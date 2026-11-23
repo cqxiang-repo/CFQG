@@ -33,7 +33,7 @@ def resolve_path(cfg, value):
 
 
 def validate(cfg):
-    required = ("api", "model", "dataset", "search", "decomposition", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "registry_path", "prompts_path", "target_language", "candidates", "pricing")
+    required = ("protocol_version", "api", "model", "dataset", "search", "decomposition", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "registry_path", "prompts_path", "target_language", "candidates", "pricing")
     for key in required:
         if key not in cfg:
             raise ConfigError(f"Missing configuration section: {key}")
@@ -48,9 +48,15 @@ def validate(cfg):
         search = cfg["search"]
         for key in ("max_expansion_calls", "max_atomic_depth"):
             positive_int(search[key], f"search.{key}")
-        if search["max_expansion_calls"] > 12 or search["max_atomic_depth"] > 2:
-            raise ConfigError("V1 budgets: max_expansion_calls <= 12 and max_atomic_depth <= 2")
-        expected = {"targets_per_expansion": 1, "max_attempts_per_action": 1,
+        legacy = cfg.get("protocol_version", "legacy_v1") == "legacy_v1"
+        if legacy and (search["max_expansion_calls"] > 12 or search["max_atomic_depth"] > 2):
+            raise ConfigError("legacy_v1 budgets: expansion <=12, depth <=2")
+        positive_int(search["max_attempts_per_action"], "search.max_attempts_per_action")
+        if legacy and search["max_attempts_per_action"] != 1:
+            raise ConfigError("legacy_v1 requires one attempt per action")
+        if search.get("policy", "random") != "random":
+            raise ConfigError("Only the random policy is implemented")
+        expected = {"targets_per_expansion": 1,
                     "action_sampling": "uniform_over_legal_actions", "semantic_node_merge": False, "online_feasibility": False}
         for key, value in expected.items():
             if search.get(key) != value:
@@ -59,7 +65,7 @@ def validate(cfg):
             positive_int(step, "checkpoint step", allow_zero=True)
         decomp = cfg["decomposition"]
         positive_int(decomp["max_calls_per_claim"], "decomposition.max_calls_per_claim", True)
-        if decomp["max_calls_per_claim"] > 16 or decomp["max_calls_per_node"] != 1 or decomp["process_on_admission"] is not True:
+        if (legacy and decomp["max_calls_per_claim"] > 16) or decomp["max_calls_per_node"] != 1 or decomp["process_on_admission"] is not True:
             raise ConfigError("V1 decomposition requires <=16 calls, one per node, process_on_admission=true")
         positive_int(cfg["feasibility"]["batch_size"], "feasibility.batch_size")
         positive_int(cfg["family"]["max_input_characters"], "family.max_input_characters")
@@ -137,3 +143,12 @@ def redact_config(cfg):
 
 def config_hash(cfg):
     return digest(redact_config(cfg))
+
+
+
+def validate_assets(cfg, registry, prompts):
+    v2 = cfg["protocol_version"] == "objective_v2"
+    if v2 != (registry.contract_version == "semantic_v2"):
+        raise ConfigError("Configured protocol and registry contract version do not match")
+    if v2 != ("Protocol: objective_v2" in prompts.templates["initialization"]["user"]):
+        raise ConfigError("Configured protocol and prompt assets do not match")

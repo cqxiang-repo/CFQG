@@ -127,3 +127,30 @@ class ObjectiveTargetTests(V2Fixture):
         raw=mock_response("feasibility","Protocol: objective_v2\nVerification Objective: veracity\n[C1]","L1")
         e=parse_feasibility(raw.replace("generic_only: no","generic_only: yes"),["C1"],"veracity",True)[0]
         self.assertFalse(e.valid)
+
+    def test_explicit_migration_preserves_credentials_and_settings(self):
+        from cfqg.migrate import migrate_config
+        original={k:v for k,v in self.cfg.items() if not k.startswith("_")}
+        original.pop("protocol_version")
+        path=self.root/"config.json";write_json(path,original)
+        before=path.read_bytes()
+        result=migrate_config(path,"objective_v2",ROOT)
+        migrated=read_json(path)
+        self.assertEqual(migrated["api"],original["api"])
+        self.assertEqual(migrated["model"],original["model"])
+        self.assertEqual(migrated["search"]["max_expansion_calls"],12)
+        self.assertEqual(__import__("pathlib").Path(result["backup"]).read_bytes(),before)
+        migrate_config(path,"legacy_v1",ROOT)
+        self.assertEqual(__import__("pathlib").Path(result["backup"]).read_bytes(),before)
+        self.assertEqual(read_json(path)["prompts_path"],"prompts/legacy_v1")
+
+    def test_config_requires_explicit_protocol_and_matching_assets(self):
+        from cfqg.config import ConfigError, validate_assets
+        bad=copy.deepcopy(self.cfg);bad.pop("protocol_version")
+        with self.assertRaises(ConfigError):validate(bad)
+        with self.assertRaises(ConfigError):validate_assets(self.cfg,Registry(ROOT/"config/atomic_registry_legacy_v1.json"),self.prompts)
+
+    def test_input_examples_have_explicit_objectives(self):
+        records=load_claims(ROOT/"examples/claims_dual_objective.jsonl")
+        self.assertEqual(len(records),8)
+        self.assertEqual({r["verification_objective"] for r in records},{"identity","veracity"})

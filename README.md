@@ -1,208 +1,79 @@
-# CFQG V1 反事实挑战自动生成
+# CFQG：条件化反事实检验问题生成
 
-按 `docs/implementation_baseline.md` 实现 M1–M10：Claim 解析 → Core FE 分解 → 随机图搜索 → 批量可行性判断 → 全局 Family 归类 → K 条任务分配 → 自然对话挑战。
+输入 Experiential Claim 与显式 `verification_objective`，经过语义初始化、Core FE 分解、Random 图搜索、批量条件可行性评价、Family 聚类和问题生成。Python 3.10+，仅使用标准库，无需安装依赖。
 
-已包含你提供的 `rocstories_silver_v2.jsonl`，共 **48 条 claim**。默认随机抽 **3 条**，不放回抽样，每条最多搜索 **12 步**、ATOMIC 深度 **2**，默认计划生成 **3 条挑战**。英文 claim 默认生成中文问题，可修改语言配置。
+当前 `objective_v2` 支持 `identity`（身份/共同经历核验）和 `veracity`（经历内容真假核验）。B 可以不出现在 Claim 中；系统不掌握私人真实事实，ATOMIC 后代始终是假设。`valid` 表示在明确条件下潜在可用，不能解释为条件已具备、前提已证伪或问题有实际区分力。
 
-## 1. 最快运行
+## 运行
 
-需要 **Python 3.10+**。仅使用标准库，**不需要安装第三方依赖**。
-
-在 PowerShell 中进入项目：
+第一次使用，将 `config.example.json` 复制成 `config.json`，填写 API 地址、密钥和六阶段模型 ID。旧的 config.json 先显式迁移，原文件会备份到被 Git 忽略的 `config.pre_repair.local.json`；迁移保留 API、模型、采样、预算等既有配置：
 
 ```powershell
-cd "C:\Users\chen\Desktop\第二篇-陷阱题自动生成\CQFG_code_1106V1"
+python scripts/migrate_config.py --config config.json --protocol objective_v2
+python scripts/run_claims.py --check-config
+python scripts/run_claims.py --sample-size 3
 ```
 
-编辑根目录 **`config.json`**，至少填这三项：
+API 密钥也可通过 `CFQG_API_KEY` 环境变量提供。配置内路径相对配置文件解析；命令行路径相对当前目录解析。推理只接收 Claim、显式 objective 和派生图/Target 信息，不接收隐藏故事。正式运行会产生服务商费用。
 
-1. `api.base_url`：服务商提供的 **OpenAI Chat Completions 兼容** API 地址，通常以 `/v1` 结尾。不要填网页聊天地址。程序自动补 `/chat/completions`，已填完整接口地址也支持。
-2. `api.api_key`：填真实 API Key；也可留空，通过 `CFQG_API_KEY` 环境变量提供。
-3. `model` 六个阶段的模型 ID：把所有 `SET_MODEL_ID` 改为服务商支持的模型名，初期可六处填同一个模型。
-
-随机抽取 **5 条 claim** 运行：
+不产生 API 费用的软件检查：
 
 ```powershell
-python scripts\run_claims.py --sample-size 5
+python scripts/run_tests.py
+python scripts/run_claims.py --config config.example.json --mock --sample-size 2
+python scripts/run_claims.py --config config.example.json --mock --input examples/claims_dual_objective.jsonl --all
 ```
 
-其中 **5 就是你说的 x**，当前可填 1–48。也可把 `config.json` 的 `dataset.sample_size` 改为 x，以后直接执行：
+Mock 是合成协议 fixture，仅验证软件闭环，不能评价模型语义质量。
 
-```powershell
-python scripts\run_claims.py
-```
-
-Windows 简便入口也支持参数：` .\run_windows.cmd --sample-size 5 `。
-
-正式运行会向你配置的服务商发送 claim 和派生语义信息，并产生 API 费用。它不会自动启动论文评价、答案模拟或事实真伪判定。
-
-## 2. 先检查程序
-
-```powershell
-# 检查正式配置、输入和静态资产，不发 API 请求
-python scripts\run_claims.py --check-config
-
-# 无需填写 Key 的模拟测试，不发 API 请求
-python scripts\run_claims.py --mock --sample-size 2
-
-# 自动化测试，使用离线响应和传输替身
-python scripts\run_tests.py
-```
-
-模拟模式使用固定借车样例和合成响应，**只检查软件流程**，不会根据输入内容生成真实语义结果，不能拿它评价生成效果。模拟/真实缓存隔离，模拟结果带有 `mock: true`。
-
-## 3. 完整配置说明
-
-**所有选项都集中在 `config.json`**，`config.example.json` 是不含真实密钥的备份模板。JSON 不支持注释，不要删掉未使用字段。配置中的相对路径相对于配置文件目录；命令行 `--input/--output` 相对于当前工作目录。
-
-| 字段 | 用途 |
-|---|---|
-| `project` | 实验名称，写入运行记录 |
-| `target_language` | 前提和问题的语言，默认 `Simplified Chinese` |
-| `api.base_url` | Chat Completions 兼容接口基础地址 |
-| `api.api_key` | 可直接填写 Key；日志、配置快照和报错会脱敏 |
-| `api.api_key_env` / `base_url_env` | 优先读取的环境变量名，默认 `CFQG_API_KEY` / `CFQG_BASE_URL` |
-| `api.timeout_seconds` | 单请求超时，默认 120 秒 |
-| `api.max_transport_retries` | V1 固定 0；失败也计预算，禁止隐式重试 |
-| `api.send_temperature` | 不接受 temperature 的模型设为 false |
-| `api.token_limit_field` | `max_tokens`、`max_completion_tokens` 或 `none`，按服务商要求选择 |
-| `api.extra_body` | 附加请求字段，例如服务商自定义的推理开关；以服务商文档为准 |
-| `api.extra_headers` | 附加请求头，值不写日志；不可覆盖 Authorization/Content-Type/Host |
-| `api.allow_insecure_http` | 默认 false；本地 HTTP 服务才按需开启 |
-| `model.initialization/decomposition/expansion/feasibility/family/generation` | 六个阶段各自的模型 ID，可全部相同 |
-| `dataset.input_path` | 输入文件，默认你提供的 JSONL |
-| `dataset.sample_size` | 随机抽取的 x，默认 3 |
-| `dataset.sampling_seed` | **抽哪些 claim** 的种子，默认 42 |
-| `dataset.claim_field` / `id_field` | 输入字段名，默认 `claim` / `claim_id` |
-| `random_seed` | **搜索/分配** 种子，与抽样种子独立，按 claim ID 派生 |
-| `output.root` | 自动新建运行批次的父目录，默认 `runs` |
-| `registry_path` / `prompts_path` | 完整关系表和原方案 Prompt 的位置 |
-| `search.max_expansion_calls` / `max_atomic_depth` | 默认 12 / 2，V1 可缩小，不可超过 12 / 2 |
-| `search.checkpoints` | 默认 `[0,3,6,9,12]`；提前结束不生成未来检查点 |
-| `search.targets_per_expansion` / `max_attempts_per_action` | V1 固定 1 / 1 |
-| `search.action_sampling` | V1 固定 `uniform_over_legal_actions`，在全部合法动作中均匀抽样 |
-| `search.semantic_node_merge` / `online_feasibility` | V1 固定 false / false |
-| `decomposition.max_calls_per_claim` | 含初始节点最多 16 次，可缩小，0 表示不分解 |
-| `decomposition.max_calls_per_node` / `process_on_admission` | V1 固定 1 / true |
-| `feasibility.batch_size` | 判断批大小，默认 10 |
-| `feasibility.checkable_aspect_required` / `compute_valid_in_program` | V1 固定 true / true，三项均 yes 才 valid |
-| `feasibility.use_cache` / `cache_path` | 相同语义输入的判断缓存及位置，不缓存 Family |
-| `family.clustering` / `require_exactly_one_group_per_valid_candidate` | V1 固定 `global_after_search` / true |
-| `family.max_input_characters` | 默认 180000 字符，超出明确失败，不偷偷分块；字符数不是模型 token 数 |
-| `generation.target_k` | 每条 claim 计划生成的题数，默认 3 |
-| `generation.cover_distinct_families_first` / `reuse_family_if_needed` | V1 固定 true / true |
-| `generation.previous_premises_context_if_reusing` | V1 固定 true，成员复用时传入已生成前提 |
-| `generation.max_format_retries` | V1 固定 0，失败保留并报告实际成功数量 |
-| `llm_sampling.<阶段>_temperature` | 六个阶段的温度；由 send_temperature 控制是否发送 |
-| `llm_sampling.max_output_tokens.<阶段>` | 每阶段输出上限，截断响应保留并报错 |
-| `candidates.exclude_primary_root` | 默认 true：主根只作背景 |
-| `candidates.include_other_initial_roots` | 默认 true：非主根可作为候选 |
-| `logging.record_full_prompts/record_raw_responses/record_usage` | 默认全部 true，控制保留的明细 |
-| `logging.replayable_event_log` | V1 固定 true |
-| `logging.console_progress` | 可选，默认 true；每次请求显示阶段、耗时和思考 token 数，便于识别耗时步骤 |
-| `pricing.input_per_million/output_per_million/currency` | 每百万 token 的价格/币种，可选；默认价格 0 表示不估算金额 |
-
-密钥只由 HTTP 请求头发送，不进入 Prompt。环境变量示例：
-
-```powershell
-$env:CFQG_API_KEY = "你的API密钥"
-```
-
-环境变量优先于配置 Key/地址。程序**不会自动读 `.env`**。`config.json` 已加入 `.gitignore`，填写真实 Key 后请保留在本地。
-
-请求格式参考 [Chat Completions 官方接口文档](https://developers.openai.com/api/reference/resources/chat)。仅支持兼容接口；只有网页会话、仅 Responses、Anthropic 原生等接口需另配兼容网关。程序不会自动换服务商/模型来掩盖错误。
-
-## 4. 抽样及输入
-
-```powershell
-# 换一组样本
-python scripts\run_claims.py --sample-size 10 --seed 2026
-
-# 全部 48 条，处理顺序仍由抽样种子决定
-python scripts\run_claims.py --all
-
-# 替换输入
-python scripts\run_claims.py --input "D:\data\claims.jsonl" --sample-size 5
-
-# 六阶段统一模型，并指定新结果目录
-python scripts\run_claims.py --model "你的模型ID" --sample-size 5 --output runs\pilot01
-```
-
-JSONL/NDJSON 每行一个记录：
+输入 JSON/JSONL 推荐每条明确标注：
 
 ```json
-{"claim_id":"C001","claim":"I borrowed your car last week."}
+{"claim_id":"CAMP_01","claim":"I went camping last Wednesday.","verification_objective":"veracity"}
 ```
 
-也支持 JSON 列表、`{"claims":[...]}`，以及每行一条 claim 的 TXT。缺 ID 自动编号；重复 ID、空 claim、超量抽样会在发 API 请求前报错。
+`dataset.default_verification_objective` 是显式兼容默认值，不能从是否提到 B 推断目标。原 48 条已明确标注 identity；新增 veracity 输入必须自行标注。TXT 或无标签旧数据可用 `--objective veracity` 指定回退值；记录自身标签优先，CLI 参数不会覆盖已有标签。每次运行记录 objective 来源。
 
-同样的数据顺序和抽样种子得到同样清单，存入 `selected_claims.jsonl`；相同图状态和搜索种子得到同样动作。**模型文本仍可能随机**，不保证真实重跑得到相同图。
+## 版本和实验设置
 
-## 5. 查看结果
+`config.example.json` 使用 `protocol_version=objective_v2`、新 Prompt/Registry。`config.legacy_v1.json` 使用保存的原 Prompt/Registry、identity 和原候选策略，供 V1 回归；真实运行需自行填 API/模型配置。也可显式迁移已有配置到 legacy_v1。旧配置缺少协议字段时会要求迁移，避免默默混用新资产。旧配置/旧 hash 的未完成批次应使用原提交恢复；不要直接跨协议 `--resume`。
 
-每次新建批次，例如 `runs/run_20261106_153000_ab1234/`。
+默认仍为 Random、12 次 Expansion、深度 2、每次一个 Tail、每个 `(node,relation)` 尝试一次。Random 对排序后的合法动作均匀 `rng.choice`；没有训练、在线动作价值 Judge 或额外知识图关系。全 Registry 保留 23 条关系，22 条可搜索，isFilledBy 只用于 filler。
 
-| 文件 | 内容 |
-|---|---|
-| `report.md` | 优先看它：Claim → Candidate → Aspect → 前提 → B 的话，含失败状态 |
-| `results.csv` | 可在 Excel 打开的逐条汇总，UTF-8 BOM |
-| `all_challenges.jsonl` | 带来源、路径、状态的挑战汇总 |
-| `summary.json` | 数量、调用/token/耗时，区分最新尝试和全部历史尝试 |
-| `selected_claims.jsonl` | 本批随机抽中的记录 |
-| `batch_manifest.json` | 输入/配置/Prompt/Registry 指纹，抽样和运行历史 |
-| `claims/.../attempt_001/` | 每条 claim 的完整运行记录 |
+`objective_v2` 可以显式设置更高预算/深度、`search.max_attempts_per_action>1` 和更高分解上限。一次动作始终只发一个 Expansion 请求；NONE、失败、拒绝、重复均消耗该预算。分解调用单独记录。重复采样的 attempt_index 不改变合法动作的均匀权重。未来 BFS/DFS/Round-Robin 只接入 `SearchPolicy.select_action(graph, legal_actions, history, rng)`；本次没有实现这些策略。
 
-单条记录含 `graph_initial.json`、`graph_final.json`、`events.jsonl`、`checkpoints/step_00/03/06/09/12.json`、`candidates.jsonl`、`feasibility.jsonl`、`feasibility_errors.jsonl`、`families.json`、`allocations.json`、`challenges.jsonl`、`calls/Lxxxxx.json`、`run_manifest.json`。阶段提前失败时保留已完成文件和 `graph_at_failure.json`。
+`generation.allocation_mode=fill_k` 保留 K=3 产品输出；`distinct_families` 只覆盖不同 Family，允许不足 K。`unique_family_count`、`unique_target_count` 和 `reused_candidate_count` 分开记录。Family 是模型给出的等价分组，仍需人工质量验证。
 
-每次调用保留 Prompt、响应、usage 和耗时；格式失败/入图拒绝也有记录。服务商不返 usage 时统计 `usage_missing_calls`，不声称实际 token/费用为 0。配置价格仅供统一粗估；各模型价格不同需按逐请求记录计算。
+候选池分别保留未知 Slot、filled FE 的 `contrastable_anchor`、配置启用的直接 Claim anchor。图节点不做语义合并；精确重复候选可在评价池去重，同时保留所有来源路径。近重复仅报告。初始化和 Expansion 在已有调用内输出实体跨度/子类型、角色、模态；没有额外逐节点分类调用。
 
-`success` 表示 K 条格式有效输出；`partial` 表示部分生成失败；`no_feasible_family` 表示无可用 Family；`failed` 表示阶段失败。**success 不代表语义质量已获独立审核。**
+## 输出与验证边界
 
-## 6. 中断续跑
+每条 attempt 保存 `run_manifest.json`（协议、objective、策略、预算、Prompt/Registry hash、模型/采样/reasoning 设置、动作种子和可选 Tail 种子）、`calls/`、`events.jsonl`、图快照/检查点、候选、`verification_targets.jsonl`、Feasibility、Family、分配与挑战。
+
+`search_metrics.json` 按关系/深度区分 attempted、accepted、no_tail、rejected、failed，记录分解失败、精确/潜在重复、候选和累计成本；`metrics.json` 增加后处理 Target/Family 数。搜索前缀里的 Target/Family 指标在尚未评价时为 null。批次导出 JSONL、CSV、Markdown 和按 objective 分组的 summary。
+
+关系类型/角色/模态的确定性规则能拒绝一部分明显错误；其余 accepted Tail 明确标记 semantic_uncertain/unverified。这是入图许可，不是自然语言蕴含证明。`format_success` 与 `target_alignment_pass`、`single_false_premise_pass`、`premise_in_question_pass`、`verified_false_in_scenario` 分离；null 表示未核实，绝不当作通过。没有独立标注时 semantic_quality_status 不会变成 verified。
+
+条件随目标、Family 和生成输入传递。欲望不蕴含交流或达成目标；交通事故等只能作为与选定路线/日期绑定、需要 B 核实为假的单一假设前提。天气、交通、物品常识不能被当作真实经历事实。故事中没有提到某细节不代表该细节是假的。
+
+## 检查点与失败恢复
+
+真实轨迹前缀重建（不调用模型）：
 
 ```powershell
-# 保留既有终态结果，继续本批尚未处理的 claim
-python scripts\run_claims.py --output runs\pilot01 --resume
-
-# 对失败/部分成功/中断的 claim 另开 attempt_002 等重跑
-python scripts\run_claims.py --output runs\pilot01 --resume --retry-failed
+python scripts/replay_prefix.py --run runs/某次批次 --config config.json --steps 3 6 9 12
 ```
 
-模拟批次需同样加 `--mock`。沿用保存样本；配置、输入、Prompt、Registry 和实际接口地址须一致（Key 可换）。改模型/Prompt/算法参数请另开批次。续跑以 claim 为单位，失败 claim 从初始化开始新尝试。旧结果和费用保留在历史中。
+加 `--postprocess` 会对前缀运行新的后处理，可能产生费用；Mock 来源需加 `--mock`。前缀是同一次搜索的配对预算切片，不能当独立重复实验。
 
-## 7. 前缀回放
+Feasibility 或 Family 格式错误后的专用恢复：
 
 ```powershell
-# 还原图、Slots 和 Candidates，不发 API 请求
-python scripts\replay_prefix.py --run runs\pilot01 --steps 3 6 9 12
-
-# 每个前缀重新判断/全局归类/分配/生成，产生新 API 请求
-python scripts\replay_prefix.py --run runs\pilot01 --steps 3 6 9 12 --postprocess
+python scripts/recover_postprocess.py --run runs/某个失败attempt --config config.json --output runs/新的恢复目录
 ```
 
-`--run` 可指批次或单条 `attempt_001`；模拟后处理加 `--mock`。事件恢复与检查点逐一比较，不存在的步数明确报告。Family 每个前缀重新全局归类，完全相同的 Feasibility 可缓存；历史搜索与新增后处理开销分开。原配置/Prompt 不同时，不当成同一次前缀比较。
+Mock 来源加 `--mock`。恢复要求相同有效配置、Prompt、Registry 与模式，复用保存的搜索图/RNG/已验证评价，只重做缺失后处理。原日志和失败 manifest 保留；新 manifest 的 totals 只统计恢复新增请求，historical_attempt_totals 保存原 attempt 全部成本；historical_search_totals 是其中的搜索前缀，不能再重复相加。失败恢复可再次恢复；恢复输出记录来源链；cumulative_lineage_totals 汇总原始 attempt 与全部恢复请求，避免多次恢复漏算费用。
 
-## 8. 已知边界和错误定位
+普通批次 `--resume` 跳过已完成项；`--resume --retry-failed` 是显式重跑整条 Claim，区别于上述 postprocess-only 恢复。
 
-- M1 的 user 输入只有 claim；不向模型提供故事正文、隐藏核验事实等元数据。
-- 初始实体依靠有文本跨度依据的本地规则和 Core FE 显式值，借车例子能登记 `B's car`；开放域召回有限。
-- 新角色只在有限的明确主动句模式恢复；不继承父角色。中文/被动句/复杂句不确定则保留 none。
-- 实体子类型依赖保守词表，未知时跳过要求子类的关系。
-- Admission 校验结构，不等于完整自然语言关系审核。Registry 缺 `allowed_target_kinds` 时用三种基本 kind 并记录 warning，不改写原表。
-- Feasibility 任一批失败时整条后处理明确失败，不只挑成功子集归类。
-- Family 不足 K 时先用不同成员，再复用同成员；可记录精确重复和 `possible_redundancy`，没有额外质量 Judge。
-- 生成器不知道现实前提真伪。受控实验需另外设相反参考事实，真实使用需由 B 核对。
-
-401/403 检查 Key/权限；404 检查地址/模型名；400 检查 temperature/token 字段/附加参数；429/超时可稍后显式重跑失败 claim。输出截断则查看 `calls`，增大对应输出上限后另开批次。
-
-代码在 `src/cfqg/`，原方案 12 份 Prompt 在 `prompts/`，完整 23 条关系在 `config/atomic_registry_v1_1.json`，开发方案快照在 `docs/implementation_baseline.md`。
-
-## 9. 2026-11-06 运行修复
-
-实际百炼运行曾在 Feasibility 输出 `[/<C1>]` 时失败。现已将 Prompt 中的候选标签示例明确为 `[C1]...[/C1]`，解析器只对候选标签中的这类多余尖括号做确定性规范化，原始回复保留，修正写入事件日志。ID、顺序、完整性、yes/no 和字段校验仍然严格执行，不新增格式修复 API 调用。
-
-百炼 Qwen3.7 Flash 默认会生成思考内容，多阶段顺序调用会明显累积耗时。对已配置的百炼模型，可用 `api.extra_body: {"enable_thinking": false}` 关闭思考；此选项会影响全部六个模块。它是模型运行设置，做实验比较时应在记录中保持一致，不能把两种模式视为相同实验条件。通用配置模板不自动加入这个服务商专用字段。
-
-每次 API 请求现在显示开始/完成、阶段、耗时及思考 token 数。Ctrl+C 会结束当前调用的日志记录，并将未返回的 usage 标为未知。旧批次不会被覆盖；修改思考模式或 Prompt 后请启动新批次。
-
-Family 的候选成员分区完整通过校验后，组顺序和 F 编号由程序按最早成员位置确定，不再只因模型的组排列不同而终止。不会改变组成员、增删分组或重做语义判断。若旧版运行仅因 `GROUP order must follow the earliest member` 失败，可执行 `python scripts\recover_family_order.py --run <批次目录>`：复用已有搜索、判断和原始分组回复，只新增原本尚未执行的题目生成请求。旧失败 manifest 会保存到该 claim 的 `recovery/`，调用/费用累计保留。
+实施与验收见 [修复设计](docs/random_repair_design.md)、[逐项落实记录](docs/random_repair_status.md)、[验证报告](docs/verification_report.md)。人工 Pilot 尚未执行，见 [复核协议和空模板](evaluation/README.md)。历史 V1 用法见 [原 README](docs/legacy_v1_readme.md)。

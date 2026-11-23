@@ -33,7 +33,7 @@ def reconstruct(run_directory, step):
                     break
     if found is None:
         raise ValueError(f"Prefix {step} does not exist in this actual search trajectory")
-    if found["step"] != step or found["expansion_calls"] != step or len(found["attempted_actions"]) != step:
+    if found["step"] != step or found["expansion_calls"] != step or len(found.get("action_history",found["attempted_actions"])) != step:
         raise ValueError("Prefix budget/action inconsistency")
     checkpoint = Path(run_directory) / f"checkpoints/step_{step:02d}.json"
     if checkpoint.exists() and read_json(checkpoint) != found:
@@ -74,6 +74,9 @@ def replay_prefix(run_directory, step, cfg, output, run_postprocess=False, mock=
     llm = LLMClient(cfg, trace, mock)
     try:
         result = postprocess(record, graph, cfg, llm, prompts, trace, rng)
+        trace.dump("metrics.json",{**state.get("metrics",{}),"valid_target":result["valid_target_count"],
+                   "unique_family":result["unique_family_count"],"new_postprocess_totals":trace.totals,
+                   "prefix_step":step,"paired_prefix":True})
         # Keep historical search and newly charged postprocessing separate to prevent double counting.
         trace.finish(**result, cost_note="totals are new postprocessing calls only; historical_search_totals contains original prefix search cost")
     except Exception as exc:

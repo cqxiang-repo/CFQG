@@ -3,7 +3,7 @@ PROTOCOLS = {"legacy_v1", "objective_v2"}
 
 
 def resolve_objective(record, cfg):
-    key = cfg.get("dataset", {}).get("objective_field", "verification_objective")
+    key = "verification_objective" if "verification_objective" in record else cfg.get("dataset", {}).get("objective_field", "verification_objective")
     if key in record:
         objective, source = record[key], "record"
     else:

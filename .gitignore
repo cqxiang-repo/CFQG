@@ -10,3 +10,6 @@ runs/
 cache/
 
 *.baiduyun.uploading.cfg
+config.*.local.json
+repair_backups/
+*.pre_repair.local.json

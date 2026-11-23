@@ -38,9 +38,12 @@ class Registry:
         subkinds = relation.get("entity_subkinds")
         return not subkinds or subtype_matches(node.entity_subkind, subkinds)
 
-    def legal_actions(self, graph, attempted, max_depth):
+    def legal_actions(self, graph, attempted, max_depth, max_attempts=1):
+        def remaining(action):
+            count = attempted.get(action, 0) if isinstance(attempted, dict) else int(action in attempted)
+            return count < max_attempts
         return sorted((node.id, rel["name"]) for node in graph.nodes.values() for rel in self.by_name.values()
-                      if (node.id, rel["name"]) not in attempted and self.eligible(node, rel, max_depth))
+                      if remaining((node.id, rel["name"])) and self.eligible(node, rel, max_depth))
 
     def target_kinds(self, relation):
         return self.by_name[relation].get("allowed_target_kinds", ["situation", "state", "entity"])

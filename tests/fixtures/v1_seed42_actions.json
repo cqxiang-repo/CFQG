@@ -1,0 +1,55 @@
+{
+  "baseline_commit": "bbd5214e4994eef254b96a31e796830564dd200b",
+  "seed": 42,
+  "claim": "I borrowed your car last week.",
+  "actions": [
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N6",
+      "MadeUpOf"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N10",
+      "HasProperty"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N4",
+      "ObjectUse"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N5",
+      "xIntent"
+    ],
+    [
+      "N10",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "xNeed"
+    ]
+  ]
+}

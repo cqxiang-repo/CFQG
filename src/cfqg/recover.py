@@ -7,7 +7,7 @@ from .allocate import allocate_k
 from .config import config_hash, resolve_path
 from .generate import generate_tasks
 from .llm_client import LLMClient
-from .logging import TraceRecorder
+from .logging import TraceRecorder, add_totals
 from .parsers import parse_families
 from .prompts import PromptLibrary
 from .registry import Registry
@@ -111,3 +111,63 @@ def recover_batch(directory, cfg):
     batch.update(status="completed_with_errors" if has_errors else "completed", finished_at=utc_now(), family_order_recovery_applied=True)
     write_json(directory / "batch_manifest.json", batch)
     return summary
+
+
+
+def recover_postprocess(directory, cfg, output, mock=False):
+    """New audited attempt; reuse completed search and validated feasibility results only."""
+    from .graph_store import GraphStore
+    from .pipeline import postprocess
+    from .schema import plain
+    from .candidate_pool import exact_evaluation_pool
+    from .feasibility import validate_saved_result
+    directory, output=Path(directory).resolve(),Path(output).resolve()
+    original=read_json(directory/"run_manifest.json")
+    if original.get("failed_stage") != "postprocessing" or original["status"] != "failed":
+        raise ValueError("Postprocess-only recovery requires a failed postprocessing attempt")
+    if output == directory or (output.exists() and any(output.iterdir())):
+        raise ValueError("Recovery output must be a separate new/empty directory")
+    if bool(original["mock"]) != bool(mock):
+        raise ValueError("Recovery mock/real mode must match source")
+    if config_hash(cfg) != original["config_hash"]:
+        raise ValueError("Recovery requires the same effective configuration (API key may change)")
+    registry=Registry(resolve_path(cfg,cfg["registry_path"]))
+    prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]))
+    if registry.hash != original["registry_hash"] or prompts.versions != original["prompt_versions"]:
+        raise ValueError("Recovery requires original registry and prompt versions")
+    state=read_json(directory/"graph_final.json")
+    graph=GraphStore.from_snapshot(state["graph"])
+    candidates=graph.candidates(cfg["candidates"])
+    if cfg["candidates"].get("exact_evaluation_dedup"):
+        candidates=exact_evaluation_pool(candidates)
+    saved=read_jsonl_if_exists(directory/"candidates.jsonl")
+    if plain(candidates) != saved:
+        raise ValueError("Saved candidate pool differs from reconstructed graph/policy")
+    record={"claim_id":original["claim_id"],"claim":original["original_claim"],"verification_objective":original.get("verification_objective","identity")}
+    validated={}
+    for evaluation in read_jsonl_if_exists(directory/"feasibility.jsonl"):
+        if evaluation["candidate_id"] not in {c.id for c in candidates}:
+            raise ValueError("Saved feasibility references an unknown candidate")
+        validate_saved_result(evaluation,record["verification_objective"],cfg.get("protocol_version") == "objective_v2")
+        validated[evaluation["candidate_id"]]=evaluation
+    trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock)
+    trace.recovered_evaluations=validated
+    trace.manifest.update(source_run=str(directory),recovery_kind="postprocess_only",new_search_calls=0,
+        historical_attempt_totals=original["totals"],historical_search_totals=state["cumulative_totals"],
+        historical_lineage_totals=add_totals(original["totals"],original.get("historical_lineage_totals")),
+        source_prompt_versions=original["prompt_versions"],source_protocol_version=original.get("protocol_version","legacy_v1"),
+        cost_note="totals are new recovery requests only; historical_attempt_totals is the immediate source attempt, historical_lineage_totals includes its full ancestry, cumulative_lineage_totals includes this recovery. historical_search_totals overlaps lineage: never add it again.")
+    trace.dump("run_manifest.json",trace.manifest)
+    trace.dump("reused_search_state.json",state)
+    trace.event("postprocess_recovery_started",source_run=str(directory),reused_feasibility_ids=list(validated),new_search_calls=0)
+    rng=random.Random(); rng.setstate(nested_tuple(state["rng_state"]))
+    try:
+        result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace,rng)
+        trace.finish(**result,completed_steps=state["step"])
+    except KeyboardInterrupt:
+        trace.finish("interrupted",failed_stage="postprocessing",error="Interrupted during postprocess recovery")
+        raise
+    except Exception as exc:
+        trace.dump("graph_final.json",state)
+        trace.finish("failed",failed_stage="postprocessing",error=trace.scrub(f"{type(exc).__name__}: {exc}"))
+    return trace.manifest

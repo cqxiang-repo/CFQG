@@ -182,7 +182,7 @@ def parse_expansion(raw, strict=False):
     if data["kind"] not in KINDS:
         raise ParseError("Invalid expansion kind")
     if extended:
-        data["roles"] = {"x": data.pop("x"), "others": [] if data["o"] == "none" else data["o"].split(",")}
+        data["roles"] = {"x": data.pop("x"), "others": [] if data["o"] == "none" else [x.strip() for x in data["o"].split(",")]}
         data.pop("o")
         parse_metadata(data)
     else:

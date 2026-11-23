@@ -34,7 +34,8 @@ class TraceRecorder:
                          "search_policy": cfg["search"].get("policy", "random"),
                          "budget": cfg["search"], "model_settings": {"model":cfg["model"], "sampling":cfg["llm_sampling"], "extra_body":redact_config(cfg)["api"]["extra_body"]},
                          "run_id": self.directory.name, "claim_id": claim_record["claim_id"], "original_claim": claim_record["claim"],
-                         "seed": seed, "started_at": utc_now(), "status": "running", "mock": mock,
+                         "seed": seed, "action_selection_seed":seed,
+                         "tail_sampling_seed":settings.get("extra_body",{}).get("seed"), "started_at": utc_now(), "status": "running", "mock": mock,
                          "config": redact_config(cfg), "config_hash": config_hash(cfg), "registry_hash": registry.hash,
                          "prompt_versions": prompts.versions, "effective_api_base_url": settings["base_url"],
                          "candidate_policy": cfg["candidates"], "registry_warnings": registry.warnings,
@@ -117,6 +118,24 @@ class TraceRecorder:
         self.event("checkpoint_saved", step=step)
 
     def finish(self, status, **data):
+        if "historical_lineage_totals" in self.manifest:
+            data["cumulative_lineage_totals"] = add_totals(self.manifest["historical_lineage_totals"],self.totals)
         self.manifest.update(status=status, finished_at=utc_now(), totals=self.totals, **data)
         self.dump("run_manifest.json", self.manifest)
         self.event("run_finished", status=status, totals=self.totals, **data)
+
+
+
+def add_totals(left, right):
+    left,right=left or {},right or {}
+    result={}
+    for key in set(left)|set(right):
+        a,b=left.get(key),right.get(key)
+        if key == "calls_by_stage":
+            a,b=a or {},b or {}
+            result[key]={stage:a.get(stage,0)+b.get(stage,0) for stage in set(a)|set(b)}
+        elif key == "estimated_cost":
+            result[key]=None if a is None and b is None else (a or 0)+(b or 0)
+        elif isinstance(a,(int,float)) or isinstance(b,(int,float)):
+            result[key]=(a or 0)+(b or 0)
+    return result

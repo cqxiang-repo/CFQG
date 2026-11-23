@@ -5,8 +5,9 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .config import ConfigError, api_settings, config_hash, load_config, redact_config, resolve_path, validate
+from .config import ConfigError, api_settings, config_hash, load_config, redact_config, resolve_path, validate, validate_assets
 from .dataset import load_claims, sample_claims
+from .objectives import resolve_objective
 from .pipeline import run_claim
 from .prompts import PromptLibrary
 from .registry import Registry
@@ -76,12 +77,15 @@ def execute(args):
         cfg["dataset"]["default_verification_objective"] = args.objective
     input_path = resolve_path(cfg, cfg["dataset"]["input_path"])
     records = load_claims(input_path, cfg["dataset"]["claim_field"], cfg["dataset"]["id_field"], cfg["dataset"].get("default_verification_objective"), cfg["dataset"].get("objective_field", "verification_objective"))
+    for record in records:
+        resolve_objective(record,cfg)
     if args.all:
         cfg["dataset"]["sample_size"] = len(records)
     validate(cfg)
     api = api_settings(cfg, require_key=not args.mock)
     registry = Registry(resolve_path(cfg, cfg["registry_path"]))
     prompts = PromptLibrary(resolve_path(cfg, cfg["prompts_path"]))
+    validate_assets(cfg,registry,prompts)
     source_hash = hashlib.sha256(input_path.read_bytes()).hexdigest()
     selected = sample_claims(records, cfg["dataset"]["sample_size"], cfg["dataset"]["sampling_seed"])
     if saved:
@@ -104,7 +108,7 @@ def execute(args):
     if not saved and batch_dir.exists() and any(batch_dir.iterdir()):
         raise ValueError("Output directory is not empty; use a new directory or --resume")
     batch_dir.mkdir(parents=True, exist_ok=True)
-    batch = saved or {"version": "1.0.0", "started_at": utc_now(), "mock": args.mock, "status": "running",
+    batch = saved or {"version": "1.1.0", "started_at": utc_now(), "mock": args.mock, "status": "running",
                       "source_file": str(input_path), "source_file_sha256": source_hash,
                       "sample_size": len(selected), "sampling_seed": cfg["dataset"]["sampling_seed"],
                       "selected_claim_ids": [r["claim_id"] for r in selected], "config": redact_config(cfg),

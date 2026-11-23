@@ -1,43 +1,21 @@
-# 交付检查记录
+# Repair verification report — 2026-11-23
 
-日期：2026-11-06。实现基准：`implementation_baseline.md`。
+Baseline: bbd5214e4994eef254b96a31e796830564dd200b. Local source text matched that commit after newline normalization. This repair uses staged commits for graph contracts, objective-aware targets, and shared search/recovery.
 
-已完成的检查：
+## Code and offline protocol validation
 
-- Python 3.13.12 下源代码、脚本和测试的编译检查通过；最低声明版本为 Python 3.10。
-- **36 项自动化测试全部通过**。覆盖严格文本块解析、角色/实体过滤、23 条关系和 22 个可搜索关系、深度约束、动作不重复、失败请求消耗预算、初始分解计入 16 次上限、候选路径、Family 完整分区、K 分配、部分生成失败、无可用 Family、真实前缀和缓存、密钥脱敏、批次续跑及历史成本。
-- HTTP 请求序列化、认证头、usage、429 错误、禁止重定向、输出截断和异常 usage 使用离线传输替身测试。**没有调用外部模型服务**。
-- 对用户提供的 48 条 JSONL 数据，以 sampling seed=42 随机抽取 2 条，模拟模式端到端通过，每条得到 3 条模拟输出。
-- 上述两条轨迹的 3/6/9/12 步共 **8 个真实前缀**均成功恢复，分别重新运行了模拟后处理；Family 每个前缀重新全局归类。
-- x=49 的超量抽样请求会在发起 API 请求前失败。
+`python scripts/run_tests.py`: 76 tests passed. Final CLI --check-config and an eight-claim dual-objective --mock --all batch also exited 0 (four identity, four veracity), exporting CSV/JSONL/Markdown successfully. These are software checks only. The suite retains the original 43 regression tests and adds typed entities/roles/subtypes, target kinds/modality, NONE, both objectives, cache isolation, contrastable/direct anchors, exact duplicate provenance, uniform policy, explicit multi-sampling, budget accounting, recovery and migration cases. Re-run this command for the current tree's exact count and status.
 
-真实 Key、服务商和模型 ID 留待用户填写；未进行真实模型生成质量试验，模拟输出不作为语义质量证据。初始实体抽取和新增角色恢复采用方案允许的保守本地规则，其开放域覆盖限制已写入 README 和运行日志。
+A golden fixture was captured by running the unmodified original local V1 code offline at seed 42 on the borrowing claim. All 12 selected (node,relation) actions match the repaired legacy_v1 run, not merely two runs of the new implementation. The selector also matches the original rng.choice RNG state on identical pools. objective_v2's changed semantic outputs can change subsequent pools; it is not claimed to reproduce V1 graph semantics.
 
-桌面目录交付时排除开发阶段的 `runs/`、`cache/`、`__pycache__/`，保留用户原始 claim 文件。可在目标目录执行 `python scripts\run_tests.py` 或 `python scripts\run_claims.py --mock --sample-size 2` 复查。
+Injected malformed Feasibility/Family and transport failures verify: no hidden retry; one expansion request per selected action; NONE/format/transport failures consume budget; no clustering of a silent partial subset; recovery reuses a graph and successful evaluations even with cache disabled; recovery produces zero Expansion requests; history is not overwritten; repeated recovery aggregates its request lineage without counting the saved search prefix twice.
 
-## 后续运行修复与真实接口验证（2026-11-06）
+## Mock verification
 
-用户运行批次 `run_20261106_111336_dd27dc` 的第一条 claim 在 30 次成功 HTTP 响应后因 Feasibility 格式解析失败结束。API 累计耗时 712.82 秒，输出 70090 token，其中 66692 为思考 token。直接格式原因是模型输出 `[/<C1>]` 等结束标签。
+Both identity and veracity complete end to end with explicit objective records, conditions, Targets and provenance. Same-input cache reuse and cross-objective isolation are checked. No hidden-story marker reaches model prompts. Mock judgments and questions are synthetic software fixtures only.
 
-本次修改：
+## Not established
 
-- Feasibility Prompt 使用具体 `[C1]...[/C1]` 示例，明确禁止标签中的尖括号。
-- 解析器仅对候选标签中的多余尖括号做确定性规范化，保留原响应并记录修正；候选 ID、数量、顺序和判断字段仍须完整通过校验，不新增重试调用。
-- 当前用户百炼配置设置 `api.extra_body.enable_thinking=false`，保留 180 秒超时、原服务商、模型和 Key。通用模板不加入服务商专用参数。
-- 每次请求显示阶段、耗时和思考 token 报告情况；中断会完成当前调用的日志记录，并将未知 usage 明确记为未知。
+No new paid live API quality experiment or independent human pilot was performed. No semantic precision/recall, verified-false-premise rate, discrimination result, inter-annotator agreement or policy superiority is established. Entity/role contract validation and lexical modality checks are incomplete natural-language heuristics. Accepted ATOMIC tails remain uncertain/unverified; quality fields remain null or failed without independent evidence.
 
-**40 项离线测试全部通过**；旧批次的三批原始响应共 22 个候选均成功重新解析，过程中未调用 API。
-
-真实接口完整验证批次：`runs/fix_verified_20261106_113025`。输入仍为此前失败的 `ROCStories-train-story_000089`；真实结果为：
-
-| 检查项 | 结果 |
-|---|---|
-| 完整运行耗时 | 64.16 秒 |
-| API 请求 | 34 次，失败 0 次 |
-| 搜索 | 12 步全部完成 |
-| 分解 | 14 次，解析失败 0 次 |
-| 候选 / 有效候选 / Family | 27 / 13 / 13 |
-| 最终挑战 | 3 条，格式成功 3 条 |
-| 总输入 / 输出 token | 41838 / 5261 |
-
-这一次实测验证了完整软件链路，未增加独立语义质量审核；不同 claim 和服务端负载下的耗时会变化。关闭与开启思考属于不同模型运行设置，后续实验应分别记录。
+Human-review rubric and blank schema: evaluation/README.md and evaluation/human_review_template.jsonl. Input-only examples are hand-written regression examples, not real model outputs or validated benchmark scenarios. The prior live/API report is preserved in verification_report_legacy_v1.md and must not be mixed with the new protocol.

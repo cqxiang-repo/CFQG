@@ -86,3 +86,12 @@ class SemanticContracts(Fixture):
         self.assertEqual(len(self.registry.by_name),23)
         self.assertFalse(self.registry.warnings)
         self.assertTrue(all(len(r["allowed_target_kinds"]) < 3 for r in self.registry.by_name.values()))
+
+    def test_T05_initialization_extracts_paper_without_role_swap(self):
+        text="A helped B revise B's paper."
+        raw="[NODE 1]\npredicate: help_revision\ntext: " + text + "\nkind: situation\nx: A\no: B\nentity_subkind: unknown\nentity_mentions: [{\"text\": \"B's paper\", \"entity_subkind\": \"artifact\"}]\nmodality: none\n[/NODE]"
+        nodes,_=parse_initialization(raw,strict=True)
+        self.assertEqual(nodes[0]["roles"],{"x":"A","others":["B"]})
+        g=GraphStore();n=g.add_node(**nodes[0]);register_mentions(g,n,n.entity_mentions,0,self.trace())
+        self.assertEqual(g.nodes["N2"].text,"B's paper")
+        self.assertIn(("N2","ObjectUse"),self.registry.legal_actions(g,set(),2))

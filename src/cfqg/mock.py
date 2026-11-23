@@ -40,9 +40,13 @@ def mock_v2(stage,user,call_id):
         text=re.sub(r"\b(?:my|My)\b","A's",text)
         x="A" if re.match(r"^A\b",text) else "B" if re.match(r"^B\b",text) else "none"
         others=[p for p in ("A","B","C") if p != x and re.search(r"\b"+p+r"\b(?!['’]s)",text)]
+        direct=re.match(r"^[A-Z] (?:told|helped|asked|visited|met) ([A-Z])\b",text)
+        if direct: others=[direct[1]]
         mentions=[{"text":"B's car","entity_subkind":"artifact"}] if "B's car" in text else []
-        modes="|".join(detect_modality(text)) or "none"
-        return f"[NODE 1]\npredicate: mock_experience\ntext: {text}\nkind: situation\nx: {x}\no: {','.join(others) or 'none'}\nentity_subkind: unknown\nentity_mentions: {json.dumps(mentions)}\nmodality: {modes}\n[/NODE]"
+        detected=detect_modality(text)
+        modes="|".join(detected) or "none"
+        kind="state" if "want" in detected or "intent" in detected else "situation"
+        return f"[NODE 1]\npredicate: mock_experience\ntext: {text}\nkind: {kind}\nx: {x}\no: {','.join(others) or 'none'}\nentity_subkind: unknown\nentity_mentions: {json.dumps(mentions)}\nmodality: {modes}\n[/NODE]"
     if stage == "expansion":
         relation=re.search(r"ATOMIC Relation:\s*([^\n]+)",user)[1]
         roles=json.loads(user.split("Participant Bindings:\n",1)[1].split("\n\n",1)[0])

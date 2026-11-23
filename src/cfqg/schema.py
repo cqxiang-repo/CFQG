@@ -65,6 +65,7 @@ class Candidate:
     provenance: list = field(default_factory=list)
     source_candidate_ids: list[str] = field(default_factory=list)
     anchor_value: str | None = None
+    semantic_status: str = "unverified"
     duplicate_exact: list[str] = field(default_factory=list)
 
 

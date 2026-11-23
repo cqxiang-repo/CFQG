@@ -1,3 +1,5 @@
+> 历史 V1 设计记录。当前 objective_v2 接口与变化以 README.md 和 docs/random_repair_status.md 为准；请勿将旧冻结设置用于新版实验。
+
 # CFQG V1｜反事实挑战自动生成系统：完整技术方案与实施手册
 
 > **版本**：Implementation Baseline V1.0 · 2026-11-06  

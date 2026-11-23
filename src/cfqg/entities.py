@@ -89,7 +89,7 @@ def initial_mentions(text):
 
 
 def register_initial(graph, parent, trace):
-    mentions = parent.entity_mentions or initial_mentions(parent.text)
+    mentions = parent.entity_mentions if trace.cfg.get("protocol_version") == "objective_v2" else initial_mentions(parent.text)
     register_mentions(graph, parent, mentions, 0, trace)
     trace.event("initial_entity_coverage", node_id=parent.id, explicit_mentions=mentions,
                 limitation="Typed model spans with local vocabulary fallback; entity semantics still require review.")
@@ -142,12 +142,12 @@ def validate_roles(text, roles):
 
 def detect_modality(text):
     patterns = {
-        "want": r"\b(?:want(?:ed|s)?|wish(?:ed|es)?|desire[ds]?)\b|想|希望|愿望",
-        "intent": r"\b(?:intend(?:ed|s)?|plan(?:ned|s)?)\b|打算|计划",
+        "want": r"\b(?:want(?:ed|s)?|wish(?:ed|es)?|desire[ds]?|hope[ds]?|long(?:ed|s)?|dislike[ds]?|hate[ds]?|avoid(?:ed|s)?)\b|想|希望|愿望|渴望|不喜欢|讨厌",
+        "intent": r"\b(?:intend(?:ed|s)?|plan(?:ned|s)?|aim(?:ed|s)?)\b|打算|计划",
         "attempt": r"\b(?:tried|try|attempt(?:ed|s)?)\b|尝试|试图",
         "reported": r"\b(?:told|said|reported|claimed|quoted)\b|告诉|说过|声称|转述",
         "possible": r"\b(?:might|may|could|possibly)\b|可能|也许",
-        "negated": r"\b(?:not|never|didn't|wasn't|no longer)\b|没有|并未|未曾",
+        "negated": r"\b(?:not|never|didn't|wasn't|no longer)\b|没有|并未|未曾|不喜欢|讨厌|\b(?:dislike[ds]?|hate[ds]?|avoid(?:ed|s)?)\b",
         "obligation": r"\b(?:must|had to|should)\b|必须|不得不",
         "conditional": r"\b(?:if|unless|would)\b|如果|假如",
     }

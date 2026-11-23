@@ -1,5 +1,6 @@
 from .schema import Candidate, Edge, Node, Slot, plain
-from .utils import has_span
+from .utils import has_span, normalize
+from difflib import SequenceMatcher
 
 
 class GraphStore:
@@ -13,6 +14,15 @@ class GraphStore:
 
     def add_node(self, **kwargs):
         node = Node(id=f"N{len(self.nodes) + 1}", **kwargs)
+        text_key=normalize(node.text).rstrip(".。")
+        for previous in self.nodes.values():
+            if previous.kind != node.kind:
+                continue
+            previous_key=normalize(previous.text).rstrip(".。")
+            if previous_key == text_key:
+                node.duplicate_exact.append(previous.id)
+            elif SequenceMatcher(None, previous_key, text_key).ratio() >= 0.9:
+                node.potential_duplicate.append(previous.id)
         self.nodes[node.id] = node
         self.discovery_order.append(("node", node.id))
         return node
@@ -79,6 +89,7 @@ class GraphStore:
             node = self.nodes[candidate.source_node_id]
             candidate.epistemic_status = node.epistemic_status
             candidate.modality = node.modality[:]
+            candidate.semantic_status = node.semantic_status
             candidate.claim_context_relations = self.claim_context_relations()
             candidate.provenance = [{"candidate_id":candidate.id,"source_node_id":candidate.source_node_id,"path":candidate.discovery_path}]
             candidate.source_candidate_ids = [candidate.id]

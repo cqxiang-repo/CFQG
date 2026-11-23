@@ -7,6 +7,7 @@ def candidate_context(candidate):
     # IDs and provenance identifiers may change across prefix replay; semantic source paths must not.
     for key in ("id", "source_candidate_ids", "provenance", "duplicate_exact"):
         data.pop(key, None)
+    data["source_paths"] = [entry["path"] for entry in candidate.provenance] or [candidate.discovery_path]
     return data
 
 
