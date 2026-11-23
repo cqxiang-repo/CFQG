@@ -171,3 +171,9 @@ members: C3
 [/GROUP 2]
 
 Now group all supplied candidates.
+
+SCOPED CONTRACT REVISION scoped_targets_v3:
+local_modality applies only to the current node text. inherited_scope records source text, modality and parent-child relation as provenance with uncertain continuation; never union or transfer negation/want/intent/attempt onto a different proposition. Parent negated camping does not imply a child desire is negated.
+claim_asserted_value means only explicitly claimed information within its original modal/reported scope, not verified truth. hypothetical_value, including a Filled FE of an ATOMIC node, is never a claim fact. Preserve value_status, epistemic_status and scope throughout target construction.
+A node candidate is not a Slot: respect source_type and test_mechanism. Unknown/partial slots, filled contrasts, hypothetical nodes, entity references and direct claim anchors have different origins.
+Potential checkability/conditional validity does not establish potential or empirical discriminability. No knowledge-versus-impostor experiment is supplied. Do not output or infer a discriminability verdict or an effectiveness claim. Independent evaluation is required.

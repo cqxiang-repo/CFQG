@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from .utils import digest, read_json
+from .schema import SOURCE_TYPES
 
 STAGES = ("initialization", "decomposition", "expansion", "feasibility", "family", "generation")
 
@@ -45,6 +46,11 @@ def validate(cfg):
             raise ConfigError("Invalid default_verification_objective")
         if cfg["generation"].get("allocation_mode", "fill_k") not in {"fill_k", "distinct_families"}:
             raise ConfigError("allocation_mode must be fill_k or distinct_families")
+        source_types = cfg["candidates"].get("include_source_types")
+        if source_types is not None and (not isinstance(source_types, list) or
+                not all(isinstance(item, str) and item in SOURCE_TYPES for item in source_types) or
+                len(source_types) != len(set(source_types))):
+            raise ConfigError("candidates.include_source_types must be null or unique supported source types")
         search = cfg["search"]
         for key in ("max_expansion_calls", "max_atomic_depth"):
             positive_int(search[key], f"search.{key}")

@@ -13,7 +13,7 @@ from .prompts import PromptLibrary
 from .registry import Registry
 from .replay import nested_tuple
 from .report import read_jsonl_if_exists, write_batch_reports
-from .schema import Candidate, FeasibilityResult
+from .schema import Candidate, FeasibilityResult, CONTRACT_REVISION
 from .utils import read_json, utc_now, write_json
 
 
@@ -123,6 +123,8 @@ def recover_postprocess(directory, cfg, output, mock=False):
     from .feasibility import validate_saved_result
     directory, output=Path(directory).resolve(),Path(output).resolve()
     original=read_json(directory/"run_manifest.json")
+    if original.get("contract_revision") != CONTRACT_REVISION:
+        raise ValueError("Recovery requires matching contract_revision; use the original commit for older runs")
     if original.get("failed_stage") != "postprocessing" or original["status"] != "failed":
         raise ValueError("Postprocess-only recovery requires a failed postprocessing attempt")
     if output == directory or (output.exists() and any(output.iterdir())):

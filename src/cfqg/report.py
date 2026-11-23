@@ -25,19 +25,29 @@ def write_batch_reports(directory, entries, mock=False):
                    "protocol_version":manifest.get("protocol_version","legacy_v1"),
                    "claim_id": manifest["claim_id"], "claim": manifest["original_claim"], "mock": mock,
                    "family_id": challenge["family_id"], "candidate_id": challenge["candidate_id"],
-                   "candidate": candidate.get("text", ""), "discovery_path": candidate.get("discovery_path", []),
+                   "candidate": candidate.get("text", ""),
+                   "source_type":candidate.get("source_type","unclassified_legacy"),
+                   "test_mechanism":candidate.get("test_mechanism","unclassified_legacy"),
+                   "value_status":candidate.get("value_status"),
+                   "local_modality":candidate.get("local_modality",[]), "inherited_scope":candidate.get("inherited_scope",[]),
+                   "potentially_checkable":evaluation.get("potentially_checkable",evaluation.get("valid")),
+                   "conditionally_valid":evaluation.get("conditionally_valid"),
+                   "potentially_discriminative":None, "empirically_discriminative":None, "discovery_path": candidate.get("discovery_path", []),
                    "target":evaluation.get("target",evaluation.get("checkable_aspect","")),
                    "checkable_aspect": evaluation.get("checkable_aspect", ""), **challenge, "attempt_path": entry["attempt_path"]}
             challenges.append(row)
             rows.append({**row, "warnings": "; ".join(challenge["warnings"]), "discovery_path": json.dumps(row["discovery_path"], ensure_ascii=False)})
     write_jsonl(directory / "all_challenges.jsonl", challenges)
-    columns = ["claim_id", "claim", "mock", "family_id", "candidate_id", "variant_index", "candidate", "discovery_path", "checkable_aspect", "false_premise", "question", "generation_status", "warnings", "error", "call_id", "attempt_path", "verification_objective", "protocol_version", "target", "target_id", "applicability_conditions", "reference_status", "format_success", "target_alignment_pass", "single_false_premise_pass", "premise_in_question_pass", "verified_false_in_scenario", "semantic_quality_status"]
+    columns = ["claim_id", "claim", "mock", "family_id", "candidate_id", "variant_index", "candidate", "discovery_path", "checkable_aspect", "false_premise", "question", "generation_status", "warnings", "error", "call_id", "attempt_path", "verification_objective", "protocol_version", "target", "target_id", "applicability_conditions", "reference_status", "format_success", "target_alignment_pass", "single_false_premise_pass", "premise_in_question_pass", "verified_false_in_scenario", "semantic_quality_status", "source_type", "test_mechanism", "value_status", "local_modality", "inherited_scope",
+               "potentially_checkable", "conditionally_valid", "potentially_discriminative", "empirically_discriminative",
+               "family_duplicate_status", "duplicate_of_call_ids", "diversity_review_required", "family_history_count"]
     with (directory / "results.csv").open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         for row in rows:
             # Keep untrusted claim/model strings as text when this report is opened in Excel.
-            writer.writerow({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "-", "@")) else v for k, v in row.items()})
+            serialized={k:json.dumps(v,ensure_ascii=False) if isinstance(v,(list,dict)) else v for k,v in row.items()}
+            writer.writerow({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "-", "@")) else v for k, v in serialized.items()})
     statuses = {}
     for entry in entries:
         status = entry["manifest"]["status"]
@@ -50,13 +60,33 @@ def write_batch_reports(directory, entries, mock=False):
     estimates = [e["manifest"].get("totals", {}).get("estimated_cost") for e in entries]
     summary["latest_attempt_totals"]["estimated_cost"] = sum(x for x in estimates if x is not None) if any(x is not None for x in estimates) else None
     summary["by_objective"] = {}
+    summary["candidate_source_metrics"] = []
+    coverage={}
     for entry in entries:
         m=entry["manifest"]; objective=m.get("verification_objective","identity")
-        bucket=summary["by_objective"].setdefault(objective,{"claims":0,"format_success":0,"valid_conditional_targets":0,"families":0,"semantic_verified":0})
+        outputs=[c for c in challenges if c["attempt_path"] == entry["attempt_path"] and c["generation_status"] == "success" and c.get("format_success",True)]
+        discovered=m.get("discovered_family_count",m.get("family_count",0))
+        selected=len({c["family_id"] for c in outputs})
+        coverage[entry["attempt_path"]]={"discovered_family_count":discovered,"selected_family_count":selected,
+            "selected_candidate_count":len({c["candidate_id"] for c in outputs}),
+            "selected_target_count":len({c.get("target_id") or c["candidate_id"] for c in outputs})}
+        bucket=summary["by_objective"].setdefault(objective,{"claims":0,"format_success":0,
+            "potentially_checkable_targets":0,"conditionally_valid_targets":0,
+            "discovered_family_count":0,"selected_family_count":0,
+            "selected_candidate_count":0,"selected_target_count":0,
+            "potentially_discriminative_targets":None,"empirically_discriminative_targets":None,"semantic_verified":0})
         bucket["claims"] += 1
-        for source,key in [("successful_challenges","format_success"),("valid_target_count","valid_conditional_targets"),("unique_family_count","families"),("semantic_verified_challenges","semantic_verified")]:
-            bucket[key] += m.get(source,0)
-    summary["quality_note"] = "Format success and potential conditional validity are not semantic correctness, confirmed falsity or discriminability."
+        bucket["format_success"] += len(outputs)
+        bucket["potentially_checkable_targets"] += m.get("potentially_checkable_target_count",m.get("valid_target_count",0))
+        bucket["conditionally_valid_targets"] += m.get("conditionally_valid_target_count",0)
+        bucket["semantic_verified"] += m.get("semantic_verified_challenges",0)
+        for key in coverage[entry["attempt_path"]]: bucket[key] += coverage[entry["attempt_path"]][key]
+        summary["candidate_source_metrics"].append({"claim_id":m["claim_id"],"attempt_path":entry["attempt_path"],
+            "metrics":m.get("candidate_source_metrics"),"note":"Shared source/family contributions are overlapping, not additive or causal."})
+    summary["discovered_family_count"]=sum(c["discovered_family_count"] for c in coverage.values())
+    summary["selected_family_count"]=sum(c["selected_family_count"] for c in coverage.values())
+    summary["family_counts_by_attempt"]=coverage
+    summary["quality_note"] = "Format success, selected family coverage and conditional checkability are separate; no potential/empirical discriminability is established. Selected family counts include format-successful outputs only."
     write_json(directory / "summary.json", summary)
     lines = ["# CFQG 运行结果", "", "模式：" + ("MOCK 模拟测试，输出仅用于检查程序。" if mock else "真实 API"), "",
              f"已处理 claim：{len(entries)}；成功生成挑战：{summary['successful_challenges']}。", "",
@@ -64,14 +94,14 @@ def write_batch_reports(directory, entries, mock=False):
     for entry in entries:
         manifest = entry["manifest"]
         lines += [f"## {manifest['claim_id']}", "", manifest["original_claim"], "", f"状态：{manifest['status']}；objective：{manifest.get('verification_objective','identity')}",
-                  f"格式成功：{manifest.get('successful_challenges',0)}；独立 Family：{manifest.get('unique_family_count',manifest.get('family_count',0))}；选用 Target：{manifest.get('unique_target_count',0)}；复用次数：{manifest.get('reused_candidate_count',0)}。",
-                  "条件满足、前提为假和实际区分力尚需独立验证。", ""]
+                  f"格式成功：{manifest.get('successful_challenges',0)}；发现 Family：{coverage[entry['attempt_path']]['discovered_family_count']}；成功输出覆盖 Family：{coverage[entry['attempt_path']]['selected_family_count']}；成功输出覆盖 Target：{coverage[entry['attempt_path']]['selected_target_count']}。",
+                  "潜在可核实、理论区分力与实证区分力分别记录；后两者尚未评价。Family 覆盖数不等于独立有效检验方向数。", ""]
         if manifest.get("error"):
             lines += [f"错误：{manifest['error']}", ""]
         for row in challenges:
             if row["claim_id"] == manifest["claim_id"]:
                 lines += [f"- 来源：{row['family_id']} / {row['candidate_id']} / variant {row['variant_index']}",
-                          f"- 候选：{row['candidate']}", f"- 检验方向：{row['checkable_aspect']}", f"- 适用条件（待确认）：{row.get('applicability_conditions',[])}",
+                          f"- 候选：{row['candidate']}", f"- 来源：{row['source_type']}；机制：{row['test_mechanism']}；值状态：{row.get('value_status')}", f"- 检验方向：{row['checkable_aspect']}", f"- 适用条件（待确认）：{row.get('applicability_conditions',[])}",
                           f"- 预设：{row['false_premise']}", f"- B 的话：{row['question']}",
                           f"- 生成状态：{row['generation_status']}", ""]
     (directory / "report.md").write_text("\n".join(lines), encoding="utf-8")

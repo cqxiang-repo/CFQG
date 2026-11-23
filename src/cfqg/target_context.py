@@ -8,6 +8,7 @@ def candidate_context(candidate):
     for key in ("id", "source_candidate_ids", "provenance", "duplicate_exact"):
         data.pop(key, None)
     data["source_paths"] = [entry["path"] for entry in candidate.provenance] or [candidate.discovery_path]
+    data["source_scopes"] = [entry.get("inherited_scope", []) for entry in candidate.provenance]
     return data
 
 

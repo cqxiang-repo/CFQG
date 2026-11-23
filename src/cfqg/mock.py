@@ -7,6 +7,10 @@ from .entities import detect_modality
 def mock_response(stage, user, call_id):
     if "Protocol: objective_v2" in user:
         return mock_v2(stage,user,call_id)
+    return _mock_legacy_response(stage,user,call_id)
+
+
+def _mock_legacy_response(stage,user,call_id):
     if stage == "initialization":
         return "[NODE 1]\npredicate: borrow\ntext: A borrowed B's car last week.\nkind: situation\nx: A\no: B\n[/NODE]"
     if stage == "decomposition":
@@ -72,4 +76,4 @@ def mock_v2(stage,user,call_id):
         ids=re.findall(r"^\[(C[0-9]+)\]",user,re.M)
         return "\n".join(f"[{cid}]\ncheckable_aspect: A synthetic observable experience detail.\nrelevance: yes\naccessibility: yes\nfalse_premise: yes\nreason: Synthetic software fixture only.\nobjective: {objective}\ntarget: A synthetic {objective} verification detail.\nclaim_scope: The supplied claimed episode; preserve modal scope.\napplicability_conditions: [\"B must confirm the selected detail and that the hypothetical premise is false\"]\nreference_status: conditional\nconstruction_basis: Synthetic conditional verification mechanism; not semantic evidence.\ngeneric_only: no\n[/{cid}]" for cid in ids)
     # Other legacy fixtures already exercise the same output format. Remove marker to avoid recursion.
-    return mock_response(stage,user.replace("Protocol: objective_v2","Synthetic v2 fixture"),call_id)
+    return _mock_legacy_response(stage,user.replace("Protocol: objective_v2","Synthetic v2 fixture"),call_id)

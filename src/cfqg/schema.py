@@ -1,6 +1,10 @@
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
+CONTRACT_REVISION = "scoped_targets_v3"
+SOURCE_TYPES = ("unresolved_slot", "partial_slot", "contrastable_anchor", "hypothetical_node",
+                "direct_claim_anchor", "entity_reference", "asserted_node")
+
 
 @dataclass
 class Node:
@@ -17,9 +21,17 @@ class Node:
     entity_mentions: list = field(default_factory=list)
     epistemic_status: str = "asserted"
     modality: list[str] = field(default_factory=list)
+    local_modality: list[str] | None = None
+    inherited_scope: list[dict] = field(default_factory=list)
     semantic_status: str = "unverified"
     duplicate_exact: list[str] = field(default_factory=list)
     potential_duplicate: list[str] = field(default_factory=list)
+
+
+    def __post_init__(self):
+        local = self.modality if self.local_modality is None else self.local_modality
+        self.local_modality = list(local)
+        self.modality = list(local)
 
 
 @dataclass
@@ -67,6 +79,12 @@ class Candidate:
     anchor_value: str | None = None
     semantic_status: str = "unverified"
     duplicate_exact: list[str] = field(default_factory=list)
+    local_modality: list[str] = field(default_factory=list)
+    inherited_scope: list[dict] = field(default_factory=list)
+    value_status: str | None = None
+    source_type: str = "unclassified"
+    source_origin: dict = field(default_factory=dict)
+    test_mechanism: str = "unclassified"
 
 
 @dataclass
@@ -86,6 +104,21 @@ class FeasibilityResult:
     construction_basis: str = ""
     generic_only: bool = False
     conditional: bool = False
+    potentially_checkable: bool | None = None
+    conditionally_valid: bool | None = None
+    potentially_discriminative: bool | None = None
+    empirically_discriminative: bool | None = None
+    valid_definition: str = "compatibility_alias_for_potentially_checkable"
+
+    def __post_init__(self):
+        if self.potentially_checkable is None:
+            self.potentially_checkable = self.valid
+        if self.valid != self.potentially_checkable:
+            raise ValueError("valid is only a potentially_checkable compatibility alias")
+        expected = bool(self.potentially_checkable and self.applicability_conditions)
+        if self.conditionally_valid is not None and self.conditionally_valid != expected:
+            raise ValueError("conditionally_valid must preserve explicit conditions")
+        self.conditionally_valid = expected
 
 
 @dataclass
@@ -103,6 +136,17 @@ class VerificationTarget:
     epistemic_status: str
     modality: list[str]
     provenance: list = field(default_factory=list)
+    local_modality: list[str] = field(default_factory=list)
+    inherited_scope: list[dict] = field(default_factory=list)
+    value_status: str | None = None
+    source_type: str = "unclassified"
+    source_origin: dict = field(default_factory=dict)
+    test_mechanism: str = "unclassified"
+    potentially_checkable: bool | None = None
+    conditionally_valid: bool | None = None
+    potentially_discriminative: bool | None = None
+    empirically_discriminative: bool | None = None
+    valid_definition: str = "compatibility_alias_for_potentially_checkable"
 
 
 @dataclass
@@ -139,6 +183,19 @@ class Challenge:
     premise_in_question_pass: bool | None = None
     verified_false_in_scenario: bool | None = None
     semantic_quality_status: str = "unverified"
+    source_type: str = "unclassified"
+    test_mechanism: str = "unclassified"
+    value_status: str | None = None
+    local_modality: list[str] = field(default_factory=list)
+    inherited_scope: list[dict] = field(default_factory=list)
+    potentially_checkable: bool | None = None
+    conditionally_valid: bool | None = None
+    potentially_discriminative: bool | None = None
+    empirically_discriminative: bool | None = None
+    family_duplicate_status: str = "not_assessed_no_prior_family_output"
+    duplicate_of_call_ids: list[str] = field(default_factory=list)
+    diversity_review_required: bool = False
+    family_history_count: int = 0
 
 
 def plain(value: Any) -> Any:

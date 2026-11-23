@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .config import ConfigError, api_settings, config_hash, load_config, redact_config, resolve_path, validate, validate_assets
 from .dataset import load_claims, sample_claims
+from .schema import CONTRACT_REVISION
 from .objectives import resolve_objective
 from .pipeline import run_claim
 from .prompts import PromptLibrary
@@ -51,6 +52,8 @@ def execute(args):
         raise ConfigError("--resume requires --output pointing to the existing batch directory")
     batch_dir = Path(args.output).resolve() if args.output else None
     saved = read_json(batch_dir / "batch_manifest.json") if args.resume else None
+    if saved and saved.get("contract_revision") != CONTRACT_REVISION:
+        raise ConfigError("Resume requires matching contract_revision; use the original commit for older runs")
     if saved and bool(saved["mock"]) != args.mock:
         raise ConfigError("--mock must match the original batch")
     if args.input:
@@ -108,7 +111,7 @@ def execute(args):
     if not saved and batch_dir.exists() and any(batch_dir.iterdir()):
         raise ValueError("Output directory is not empty; use a new directory or --resume")
     batch_dir.mkdir(parents=True, exist_ok=True)
-    batch = saved or {"version": "1.1.0", "started_at": utc_now(), "mock": args.mock, "status": "running",
+    batch = saved or {"version": "1.2.0", "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
                       "source_file": str(input_path), "source_file_sha256": source_hash,
                       "sample_size": len(selected), "sampling_seed": cfg["dataset"]["sampling_seed"],
                       "selected_claim_ids": [r["claim_id"] for r in selected], "config": redact_config(cfg),

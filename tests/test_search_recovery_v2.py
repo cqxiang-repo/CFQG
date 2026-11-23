@@ -174,9 +174,13 @@ class SearchRecoveryTests(V2Fixture):
             search_claim(self.claim["claim"],g,self.cfg,self.registry,LLMClient(self.cfg,trace,True),self.prompts,trace,random.Random(1),ReactPolicy())
         child=g.nodes["N2"]
         self.assertEqual(child.epistemic_status,"hypothetical")
-        self.assertEqual(set(child.modality),{"attempt","reported"})
+        self.assertEqual(child.local_modality,[])
+        self.assertEqual(child.modality,[])
+        self.assertEqual(set(child.inherited_scope[-1]["source_local_modality"]),{"attempt","reported"})
+        self.assertEqual(child.inherited_scope[-1]["continuation_to_target"],"uncertain")
         candidate=next(c for c in g.candidates(self.cfg["candidates"]) if c.source_node_id==child.id)
-        self.assertEqual(set(candidate.modality),{"attempt","reported"})
+        self.assertEqual(candidate.local_modality,[])
+        self.assertEqual(candidate.inherited_scope,child.inherited_scope)
 
     def test_repeated_recovery_records_full_cost_lineage(self):
         self.cfg["feasibility"]["use_cache"]=False

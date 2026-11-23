@@ -1,4 +1,6 @@
 from .entities import register_core_fe_entities
+from .scope import epistemic_context
+from .target_context import json_context
 from .graph_store import path_text
 from .llm_client import LLMError
 from .parsers import ParseError, parse_decomposition
@@ -17,7 +19,7 @@ def decompose_node(claim, node, graph, llm, prompts, trace, cfg, step):
         return
     system, user = prompts.render("decomposition", original_claim=claim, predicate=node.predicate or "none", text=node.text,
                                   kind=node.kind, optional_discovery_context="Discovery Context:\n" + path_text(graph.path(node.id)) +
-                                  ("\nEpistemic status: " + node.epistemic_status + "; modality: " + "|".join(node.modality) if cfg.get("protocol_version") == "objective_v2" else ""))
+                                  ("\nEpistemic context: " + json_context(epistemic_context(node)) if cfg.get("protocol_version") == "objective_v2" else ""))
     response = None
     try:
         response = llm.call("decomposition", system, user)

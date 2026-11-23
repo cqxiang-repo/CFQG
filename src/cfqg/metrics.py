@@ -1,4 +1,5 @@
 from .candidate_pool import exact_evaluation_pool
+from collections import Counter
 
 
 def search_metrics(graph, history, cfg, totals):
@@ -17,6 +18,12 @@ def search_metrics(graph, history, cfg, totals):
             "duplicate_exact":sum(bool(n.duplicate_exact) for n in graph.nodes.values()),
             "potential_duplicate":sum(bool(n.potential_duplicate) for n in graph.nodes.values()),
             "candidate_count":len(candidates),"unique_candidate":len(unique),
+            "candidate_counts_by_source_type":dict(Counter(c.source_type for c in candidates)),
+            "unique_candidate_counts_by_source_type":dict(Counter(c.source_type for c in unique)),
+            "potentially_checkable_target_count":None, "discovered_family_count":None, "selected_family_count":None,
+            "potentially_discriminative_target_count":None,"empirically_discriminative_target_count":None,
+            "metric_definitions":{"valid_target":"potentially_checkable_target_count compatibility alias only",
+                                  "unique_family":"selected_family_count compatibility alias; formatted output coverage is not certified independence"},
             "valid_target":None,"unique_family":None,
             "quality_note":"Target/family counts require objective-aware postprocessing of this actual prefix; prefixes are paired, not independent repeats.",
             "cost":dict(totals)}

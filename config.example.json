@@ -104,7 +104,8 @@
     "include_other_initial_roots": true,
     "include_filled_anchors": true,
     "direct_claim_targets": true,
-    "exact_evaluation_dedup": true
+    "exact_evaluation_dedup": true,
+    "include_source_types": null
   },
   "pricing": {
     "input_per_million": 0.0,

@@ -7,6 +7,7 @@ from .parsers import ParseError, parse_expansion
 from .schema import plain
 from .policies import make_policy
 from .metrics import search_metrics
+from .scope import inherited_scopes
 
 
 def state_snapshot(graph, attempted, step, rng, trace, history=None):
@@ -59,13 +60,15 @@ def search_claim(claim, graph, cfg, registry, llm, prompts, trace, rng, policy=N
             child = graph.add_node(text=parsed["text"], kind=parsed["kind"], roles=parsed.get("roles", recover_roles(parsed["text"])),
                                    entity_subkind=parsed.get("entity_subkind", infer_subkind(parsed["text"])) if parsed["kind"] == "entity" else "unknown",
                                    epistemic_status="hypothetical", semantic_status=admission["semantic_status"],
-                                   modality=sorted(set(parent.modality) | set(parsed.get("modality", [])) | set(detect_modality(parsed["text"]))),
+                                   local_modality=sorted(set(parsed.get("modality", [])) | set(detect_modality(parsed["text"]))),
                                    atomic_depth=parent.atomic_depth + 1, created_at_step=step,
                                    creation_ref=f"step:{step}:{action[0]}:{action[1]}:attempt:{attempt_index}",
                                    decomposition_status="not_applicable" if parsed["kind"] == "entity" else "pending")
+            child.inherited_scope = inherited_scopes(parent, action[1], child)
             graph.add_edge(parent.id, child.id, action[1], "atomic", step)
             trace.event("node_admitted",step=step,node_id=child.id,semantic_status=child.semantic_status,
-                        epistemic_status=child.epistemic_status,modality=child.modality,roles=child.roles,
+                        epistemic_status=child.epistemic_status,local_modality=child.local_modality,
+                        inherited_scope=child.inherited_scope,roles=child.roles,
                         duplicate_exact=child.duplicate_exact,potential_duplicate=child.potential_duplicate)
             if child.kind in {"situation", "state"}:
                 register_mentions(graph, child, admission["sanitized_entity_mentions"], step, trace)

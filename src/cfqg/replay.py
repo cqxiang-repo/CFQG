@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .config import config_hash, resolve_path
 from .graph_store import GraphStore
+from .schema import CONTRACT_REVISION
 from .llm_client import LLMClient
 from .logging import TraceRecorder
 from .pipeline import postprocess
@@ -58,6 +59,8 @@ def replay_prefix(run_directory, step, cfg, output, run_postprocess=False, mock=
     write_jsonl(output / "candidates.jsonl", graph.candidates(cfg["candidates"]))
     if not run_postprocess:
         return {"step": step, "status": "reconstructed", "output": str(output)}
+    if manifest.get("contract_revision") != CONTRACT_REVISION:
+        raise ValueError("Postprocess replay requires matching contract_revision; use the original commit for older runs")
     if bool(manifest["mock"]) != mock:
         raise ValueError("Mock/real mode must match the source run")
     if config_hash(cfg) != manifest["config_hash"]:
@@ -75,7 +78,9 @@ def replay_prefix(run_directory, step, cfg, output, run_postprocess=False, mock=
     try:
         result = postprocess(record, graph, cfg, llm, prompts, trace, rng)
         trace.dump("metrics.json",{**state.get("metrics",{}),"valid_target":result["valid_target_count"],
-                   "unique_family":result["unique_family_count"],"new_postprocess_totals":trace.totals,
+                   "unique_family":result["selected_family_count"],
+                   "discovered_family_count":result["discovered_family_count"], "selected_family_count":result["selected_family_count"],
+                   "candidate_source_metrics":result["candidate_source_metrics"],"new_postprocess_totals":trace.totals,
                    "prefix_step":step,"paired_prefix":True})
         # Keep historical search and newly charged postprocessing separate to prevent double counting.
         trace.finish(**result, cost_note="totals are new postprocessing calls only; historical_search_totals contains original prefix search cost")

@@ -4,13 +4,13 @@ from .target_context import json_context
 
 def global_cluster(claim, candidates, evaluations, cfg, llm, prompts, trace, objective="identity"):
     evaluations = {e.candidate_id: e for e in evaluations}
-    valid = [c for c in candidates if evaluations[c.id].valid]
+    valid = [c for c in candidates if evaluations[c.id].potentially_checkable]
     if not valid:
         trace.dump("families.json", [])
         return []
     blocks = "\n".join(f"[{c.id}]\ncandidate: {c.text}\naspect: {evaluations[c.id].checkable_aspect}\n[/{c.id}]" for c in valid)
     if cfg.get("protocol_version") == "objective_v2":
-        blocks = "\n".join(f"[{c.id}]\ncandidate: {c.text}\ntarget_context: {json_context(evaluations[c.id])}\n[/{c.id}]" for c in valid)
+        blocks = "\n".join(f"[{c.id}]\ncandidate: {c.text}\ntarget_context: {json_context({"evaluation":evaluations[c.id],"candidate":c})}\n[/{c.id}]" for c in valid)
     system, user = prompts.render("family", original_claim=claim, valid_candidate_blocks=blocks, verification_objective=objective)
     if len(system) + len(user) > cfg["family"]["max_input_characters"]:
         trace.event("family_failed", reason="batch_too_large", input_characters=len(system) + len(user))

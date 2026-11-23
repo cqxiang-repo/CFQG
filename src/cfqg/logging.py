@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from .config import api_settings, config_hash, redact_config
-from .schema import plain
+from .schema import plain, CONTRACT_REVISION
 from .objectives import resolve_objective
 from .utils import utc_now, write_json, write_jsonl
 
@@ -29,7 +29,9 @@ class TraceRecorder:
         self.totals = {"calls": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
                        "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None}
         objective, objective_source = resolve_objective(claim_record, cfg)
-        self.manifest = {"verification_objective": objective, "objective_source": claim_record.get("objective_source", objective_source),
+        self.manifest = {"contract_revision":CONTRACT_REVISION, "candidate_pool_definition":"verification_target_discovery",
+                         "discriminability_assessment":"not_assessed; requires independent evaluation or informed/impostor contrast experiment",
+                         "verification_objective": objective, "objective_source": claim_record.get("objective_source", objective_source),
                          "protocol_version": cfg.get("protocol_version", "legacy_v1"),
                          "search_policy": cfg["search"].get("policy", "random"),
                          "budget": cfg["search"], "model_settings": {"model":cfg["model"], "sampling":cfg["llm_sampling"], "extra_body":redact_config(cfg)["api"]["extra_body"]},

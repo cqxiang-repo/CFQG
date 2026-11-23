@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "protocol_version": "objective_v2",
   "baseline_commit": "bbd5214e4994eef254b96a31e796830564dd200b",
-  "tests_passed": 76,
+  "tests_passed": 97,
   "mock_cli_claims_passed": 8,
   "live_api_semantic_validation": "not_performed",
   "human_pilot": "not_performed",
@@ -23,8 +23,14 @@
     {
       "path": "README.md",
       "normalization": "utf8_lf",
-      "sha256": "0c36a5a2ef7eb9a2cf283d0abc439ac768ae7ebb742364df98b942f449ddeb7c",
-      "bytes": 7264
+      "sha256": "d4e617180a2c549fbb8b517b95fd9cf4164024d8ab9ff9520d5194334002872c",
+      "bytes": 9777
+    },
+    {
+      "path": "analysis/Mermaid使用说明.md",
+      "normalization": "utf8_lf",
+      "sha256": "f9ad55f167989086d92bca75c23df449b7c5b2476e5dc72c03ef8891f8935411",
+      "bytes": 4043
     },
     {
       "path": "analysis/mermaid_delivery_manifest.json",
@@ -95,8 +101,8 @@
     {
       "path": "config.example.json",
       "normalization": "utf8_lf",
-      "sha256": "c01569fc754bd45e6da0fce44356a4fe57729bb605ce0daf21b798eac785e5af",
-      "bytes": 3034
+      "sha256": "005fe9313768b2afc56134fc98b4620d212738f7456f291f12e8237c361be41f",
+      "bytes": 3068
     },
     {
       "path": "config.legacy_v1.json",
@@ -143,14 +149,20 @@
     {
       "path": "docs/random_repair_status.md",
       "normalization": "utf8_lf",
-      "sha256": "c3d655ca8217532eebd2dd050aee3612a2dcb61a42d796f23ccc63859ca41778",
-      "bytes": 5296
+      "sha256": "a4c1eefdd0ad72362f1a455ce869a9318bc94e2120982891868e6da57d59eb5b",
+      "bytes": 5607
+    },
+    {
+      "path": "docs/scoped_contract_revision.md",
+      "normalization": "utf8_lf",
+      "sha256": "afc32abb2362a52adde5f46eb064cdc15c3bc48eac71f20065d08d41e6d1f865",
+      "bytes": 6018
     },
     {
       "path": "docs/verification_report.md",
       "normalization": "utf8_lf",
-      "sha256": "89e76b759c09e64e259d6f4031e95f215e32287222705c510d1a136e8299dff0",
-      "bytes": 2963
+      "sha256": "26c060fa498628ba185cbb2c4f07b4a2bb98ba9ce849415b01707de0017fa9e4",
+      "bytes": 3844
     },
     {
       "path": "docs/verification_report_legacy_v1.md",
@@ -161,14 +173,14 @@
     {
       "path": "evaluation/README.md",
       "normalization": "utf8_lf",
-      "sha256": "acb7927a16b74fbd033585ffb53a2ba3a3d81784d9d03e3d393a3b33c9563bb5",
-      "bytes": 2884
+      "sha256": "0e54fb7dbccd505dc2c75c7aa7ab2c0c385cd91c7c6911c01b789700f616b9e8",
+      "bytes": 3494
     },
     {
       "path": "evaluation/human_review_template.jsonl",
       "normalization": "utf8_lf",
-      "sha256": "28e4c4d6fbf676eaa1546f7baa494193484562023f03c8d1ac150060025ac721",
-      "bytes": 512
+      "sha256": "856a32ff6a22cb8bd23048f5e7c4368d4f805c507e5491c62e0d0d64d380e1de",
+      "bytes": 809
     },
     {
       "path": "examples/claims_dual_objective.jsonl",
@@ -191,8 +203,8 @@
     {
       "path": "prompts/expansion_system.txt",
       "normalization": "utf8_lf",
-      "sha256": "7b25ed44dc517339984744ade6ea6087cb45a3804988ab047b1c753d83aa0f59",
-      "bytes": 2061
+      "sha256": "e4c045c7484aa8cae0dc70ed5a638eb6f75440e69dbfff75f427ca7a793a9411",
+      "bytes": 3184
     },
     {
       "path": "prompts/expansion_user.txt",
@@ -203,8 +215,8 @@
     {
       "path": "prompts/family_system.txt",
       "normalization": "utf8_lf",
-      "sha256": "b9ef61a59f4667733da119a2821284bb1138472aff3027e8a50fb20115812a71",
-      "bytes": 5869
+      "sha256": "8c772ec67beae426d887467d956995701f39c948a4eaf7306db181415d53be23",
+      "bytes": 6992
     },
     {
       "path": "prompts/family_user.txt",
@@ -215,8 +227,8 @@
     {
       "path": "prompts/feasibility_system.txt",
       "normalization": "utf8_lf",
-      "sha256": "d937f772b86f62183b15c6f53b2fd6bc2637cf4e23d385a2e029ef919db4a280",
-      "bytes": 2846
+      "sha256": "016d35faafb4cdf5abf470b9f52660f20a48d11bb22801616230f87772e850d3",
+      "bytes": 3969
     },
     {
       "path": "prompts/feasibility_user.txt",
@@ -227,8 +239,8 @@
     {
       "path": "prompts/generation_system.txt",
       "normalization": "utf8_lf",
-      "sha256": "9dbd9f9fa90b16d5b1c0080e39e4f3b3c67b207e92812633c76c25e0d431bd06",
-      "bytes": 2161
+      "sha256": "a02fcbd2aa935f9eb71449bd1d6d38296d2e7ecee9d93be11dee68b3ca639e9a",
+      "bytes": 3559
     },
     {
       "path": "prompts/generation_user.txt",
@@ -323,7 +335,7 @@
     {
       "path": "pyproject.toml",
       "normalization": "utf8_lf",
-      "sha256": "5d1a7c88cef072aab2284d9a2dcae996a3795bde089a4c1a174b3513c00c0465",
+      "sha256": "d38044e931b943ec64cdc0282d2cb93afcd41d0d59be832557a1b6a686ce141a",
       "bytes": 343
     },
     {
@@ -383,7 +395,7 @@
     {
       "path": "src/cfqg/__init__.py",
       "normalization": "utf8_lf",
-      "sha256": "d667e26848627b2b8cea0eaf3c48d30a5f41c7adca44a9ead731bda1ddcaed4f",
+      "sha256": "d151321f95b84a680678d17b1cfb43288ac11c0088fc90c17c1d3f1d3a2501ef",
       "bytes": 99
     },
     {
@@ -407,8 +419,8 @@
     {
       "path": "src/cfqg/candidate_pool.py",
       "normalization": "utf8_lf",
-      "sha256": "52ad3a37b87dc852ec0946209dfdd720a866110f48987015dc27da693d5f0332",
-      "bytes": 734
+      "sha256": "36e2a2a310085bb1c3a1ceeb3bac54faba2075758616c4ac7678e61751c07678",
+      "bytes": 1119
     },
     {
       "path": "src/cfqg/challenge_checks.py",
@@ -419,14 +431,14 @@
     {
       "path": "src/cfqg/cli.py",
       "normalization": "utf8_lf",
-      "sha256": "e6a0a380f2269cae990e1d190374bfe9bd1763d992fba59d4d4361f8b879aa4a",
-      "bytes": 10878
+      "sha256": "01ca2cb13d4ffffab016bd89071a31ea572fcb8e5eff585e336a77353bcdf4ef",
+      "bytes": 11137
     },
     {
       "path": "src/cfqg/config.py",
       "normalization": "utf8_lf",
-      "sha256": "424a6819f951335900366fb293fb3cb5ec471441ee6b38cd30efa556e17c0cff",
-      "bytes": 8974
+      "sha256": "112106bb2d05560b595decc5bd050bbedc07f5c47cf85f67e6a2cebf6562b6bc",
+      "bytes": 9428
     },
     {
       "path": "src/cfqg/dataset.py",
@@ -437,44 +449,50 @@
     {
       "path": "src/cfqg/decompose.py",
       "normalization": "utf8_lf",
-      "sha256": "4d21983bb3077b1573bb60d11c6226bf11c0ed3375cbc3f646ad01c71bae87e7",
-      "bytes": 1918
+      "sha256": "a46bd65d1416249993203b918133b91311ae30a691b8521c25078b333ceda03f",
+      "bytes": 1970
     },
     {
       "path": "src/cfqg/entities.py",
       "normalization": "utf8_lf",
-      "sha256": "37120acf6358174b22fdd911ddb6cc20280fc75e5ed0d54b1481e70b54f44380",
-      "bytes": 8765
+      "sha256": "9054cf4188c818babd5fa8b8c1fc75dd6e7c46f25f636d0e0af442bab03f9513",
+      "bytes": 8873
     },
     {
       "path": "src/cfqg/expand.py",
       "normalization": "utf8_lf",
-      "sha256": "01f0284cc7eecff541a48307a7be04b84fce749d5fe007aba1a2f21640f6e32f",
-      "bytes": 1149
+      "sha256": "bce9d9bf410fcf3e4a86aa354a5ed3586c9f690207faa2b0cd350538da73cc8f",
+      "bytes": 1142
     },
     {
       "path": "src/cfqg/families.py",
       "normalization": "utf8_lf",
-      "sha256": "4a7ba12c38f462daa8b9bf5f6903430e2ca9590d4fc39f013d82656867cff917",
-      "bytes": 1816
+      "sha256": "35204026750b324a555eca66b0c766ea25dc99afd8019035402d428f3096c18b",
+      "bytes": 1861
+    },
+    {
+      "path": "src/cfqg/family_duplicates.py",
+      "normalization": "utf8_lf",
+      "sha256": "8d6058d486f591c1627348350dbeabf9450a40c15bfc1cb3acee906278e25908",
+      "bytes": 1540
     },
     {
       "path": "src/cfqg/feasibility.py",
       "normalization": "utf8_lf",
-      "sha256": "375f12146694bcdc7bc666ca57c6c71740912c84fcca780dad733144ea00889d",
-      "bytes": 7648
+      "sha256": "011aa96641fc7c1256c4b30aa03aadd11f39a92baff37828850cb0fb6b174efe",
+      "bytes": 8638
     },
     {
       "path": "src/cfqg/generate.py",
       "normalization": "utf8_lf",
-      "sha256": "8b2b2cd5edf8c1314a1de73d3b8684eb51cff276837698e912181b33039c50c4",
-      "bytes": 3466
+      "sha256": "6807ebae6ab2f2be57bb740c4fe8a24ca1faadb9cecb80da33debb6c2b6eb6a9",
+      "bytes": 4384
     },
     {
       "path": "src/cfqg/graph_store.py",
       "normalization": "utf8_lf",
-      "sha256": "d8f504fea9707277e50667178bea0282687e991028ec8fbe7ee8e4ad5c202269",
-      "bytes": 6721
+      "sha256": "3ef41cfbb73e124f73f1e58ce1390509bb4383f0a4f6bd4f7dfa0de9bc363824",
+      "bytes": 12326
     },
     {
       "path": "src/cfqg/initialize.py",
@@ -491,14 +509,14 @@
     {
       "path": "src/cfqg/logging.py",
       "normalization": "utf8_lf",
-      "sha256": "e7e6e3a22e96e1d8e5c5f4e3853fe143a8a885722b1589a2bf4cca30b2890810",
-      "bytes": 8277
+      "sha256": "a1c89eba20e9a67b9dc43e7b5d013b8ecba19d05c8dc9e4d0e0748dbe544e4c1",
+      "bytes": 8566
     },
     {
       "path": "src/cfqg/metrics.py",
       "normalization": "utf8_lf",
-      "sha256": "2c7cba3a7f24724a3963c2df5da6ad87df79bb883b21fcc2072d0c83f1358140",
-      "bytes": 1371
+      "sha256": "ef21fdaa00fe69723ca93a58c933b73533a19783eb163126af3f43bdb100eee1",
+      "bytes": 2087
     },
     {
       "path": "src/cfqg/migrate.py",
@@ -509,8 +527,8 @@
     {
       "path": "src/cfqg/mock.py",
       "normalization": "utf8_lf",
-      "sha256": "16b0e481197adef89792dd9a8c8ee26eba221a45a99aeb312a372058ef2f035b",
-      "bytes": 6289
+      "sha256": "db7718501128bad63293fb3cb6560d7ac0ea814d4b6c547dbf30cdd0dc78d271",
+      "bytes": 6399
     },
     {
       "path": "src/cfqg/objectives.py",
@@ -527,8 +545,8 @@
     {
       "path": "src/cfqg/pipeline.py",
       "normalization": "utf8_lf",
-      "sha256": "350967d1b620354338cdca8d8d7ab1f2278a952c9a0e2149c8bd8b4d3c7b80c2",
-      "bytes": 5511
+      "sha256": "fe22eeeb20421223b877f2b4c669de9a3f9d417bd5009a7c20d29cbaa62fada5",
+      "bytes": 8533
     },
     {
       "path": "src/cfqg/policies.py",
@@ -545,8 +563,8 @@
     {
       "path": "src/cfqg/recover.py",
       "normalization": "utf8_lf",
-      "sha256": "f4d9dd4be7cc686755186ad7f81fdd2f7b914ad08a43cbce46fba6d8b6987ce5",
-      "bytes": 11353
+      "sha256": "b39a7c84ca66805d756871fbde43b66b95649314cfa0e21e2ba030c8d545ee4f",
+      "bytes": 11548
     },
     {
       "path": "src/cfqg/registry.py",
@@ -557,32 +575,44 @@
     {
       "path": "src/cfqg/replay.py",
       "normalization": "utf8_lf",
-      "sha256": "b38eed34bd672bec41cf034f1f201fb38030302d81fb2a89df87809d4930214e",
-      "bytes": 4508
+      "sha256": "4b966aac0238398a4b907771675a1ddeab059ddce2ebc0c5711199d18b3d570d",
+      "bytes": 4953
     },
     {
       "path": "src/cfqg/report.py",
       "normalization": "utf8_lf",
-      "sha256": "60cc8b486e7d64e58107d6c2f622174993e89b9a51d8a1fa5bb839ff19428d0b",
-      "bytes": 6428
+      "sha256": "ab17d1786839eb6c2e2ee9f29c5c41d3d900e7385ad4b9803d07345a5050caf4",
+      "bytes": 9468
     },
     {
       "path": "src/cfqg/schema.py",
       "normalization": "utf8_lf",
-      "sha256": "821e6d751f013016bf5eeb95951eba948fc31c6ba1747b392ae933cca7dab2eb",
-      "bytes": 3895
+      "sha256": "8db4800e97ef20a298c515553864d06b3a9a89332aacf14a2c3aead35a2e9485",
+      "bytes": 6751
+    },
+    {
+      "path": "src/cfqg/scope.py",
+      "normalization": "utf8_lf",
+      "sha256": "b6796b1d076a882c09fd03230d1d38f4414c26e1d88a621f546602c156336262",
+      "bytes": 995
     },
     {
       "path": "src/cfqg/search.py",
       "normalization": "utf8_lf",
-      "sha256": "a5cab1e73f591c156409f20a76f70f729436a06d382967e77c8b014891e9a454",
-      "bytes": 6435
+      "sha256": "a2b2ee30e94701e4d3a63b733b9c9559ed410d8057da886b2996cb901cdd9803",
+      "bytes": 6608
+    },
+    {
+      "path": "src/cfqg/source_metrics.py",
+      "normalization": "utf8_lf",
+      "sha256": "d3819e5947c6cbb34978aa3b70e439e1d6f76666c0bfbe607c359813c24a2ad9",
+      "bytes": 5268
     },
     {
       "path": "src/cfqg/target_context.py",
       "normalization": "utf8_lf",
-      "sha256": "e926ebb32e9d4e19eca8fcad85007a534a34bf8a0ad758513a4cd7f7ee19885b",
-      "bytes": 534
+      "sha256": "daeec1d863935d5fe03807667637282999dcaa7f7741cdf7ddf01c9f3cd02f8f",
+      "bytes": 631
     },
     {
       "path": "src/cfqg/utils.py",
@@ -645,10 +675,16 @@
       "bytes": 2075
     },
     {
+      "path": "tests/test_scoped_semantics_metrics.py",
+      "normalization": "utf8_lf",
+      "sha256": "1b17aa918e36526a85192b95d430c45c7d117e465f09287a4ec5a982a6fec10a",
+      "bytes": 21735
+    },
+    {
       "path": "tests/test_search_recovery_v2.py",
       "normalization": "utf8_lf",
-      "sha256": "827abed4f11ca9ca55460c4df99ed65d8e361f26f7c871e2a95fed3af1842f31",
-      "bytes": 11632
+      "sha256": "63983d15b32bc76da86a283a60a7267b9575d9f1ab806ccde332eb07ea1e373f",
+      "bytes": 11907
     },
     {
       "path": "tests/test_semantic_contracts.py",
@@ -657,5 +693,6 @@
       "bytes": 6492
     }
   ],
-  "hash_basis": "UTF-8 files normalized to LF; binary bytes unchanged"
+  "hash_basis": "UTF-8 files normalized to LF; binary bytes unchanged",
+  "contract_revision": "scoped_targets_v3"
 }

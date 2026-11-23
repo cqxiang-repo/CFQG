@@ -4,7 +4,7 @@ from .config import api_settings, resolve_path
 from .graph_store import path_text
 from .llm_client import LLMError
 from .parsers import ParseError, normalize_candidate_tags, parse_feasibility
-from .schema import FeasibilityResult
+from .schema import FeasibilityResult, CONTRACT_REVISION
 from .utils import digest, read_json, write_json
 from .target_context import candidate_context, json_context
 
@@ -36,6 +36,15 @@ def validate_saved_result(data, objective, v2):
             raise ValueError("invalid cached conditional flag")
         if data.get("reference_status") not in {"asserted_in_claim","hypothetical","conditional","generic_commonsense","unconfirmed"}:
             raise ValueError("invalid cached reference status")
+        for key in ("potentially_checkable", "conditionally_valid"):
+            if type(data.get(key)) is not bool:
+                raise ValueError("missing scoped-contract checkability label")
+        if data.get("valid_definition") != "compatibility_alias_for_potentially_checkable":
+            raise ValueError("invalid cached checkability definition")
+        if data["potentially_checkable"] != data["valid"]:
+            raise ValueError("valid must remain a checkability-only alias")
+        if data.get("potentially_discriminative") is not None or data.get("empirically_discriminative") is not None:
+            raise ValueError("Inference/cache cannot certify discriminability; independent evidence is required")
     return FeasibilityResult(**data)
 
 
@@ -46,7 +55,7 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace, objective="
     use_cache = cfg["feasibility"]["use_cache"]
     keys = {}
     for candidate in candidates:
-        key = digest({"namespace":"feasibility_objective_v2" if v2 else "legacy_v1", "objective":objective,
+        key = digest({"namespace":"feasibility_scoped_v3" if v2 else "legacy_v1", "contract_revision":CONTRACT_REVISION, "objective":objective,
                       "candidate_context":candidate_context(candidate), "claim": claim, "text": candidate.text, "path": candidate.discovery_path,
                       "prompt_version": prompts.versions["feasibility"], "model": cfg["model"]["feasibility"],
                       "temperature": cfg["llm_sampling"]["feasibility_temperature"],
@@ -58,7 +67,7 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace, objective="
         recovered = getattr(trace,"recovered_evaluations",{}).get(candidate.id)
         if recovered is not None:
             results[candidate.id] = validate_saved_result(dict(recovered),objective,v2)
-            if v2 and candidate.epistemic_status == "hypothetical" and results[candidate.id].reference_status == "asserted_in_claim":
+            if v2 and (candidate.epistemic_status != "asserted" or candidate.source_origin.get("claim_asserted_source") is not True) and results[candidate.id].reference_status == "asserted_in_claim":
                 raise ValueError("Recovered hypothetical source has asserted reference")
             trace.event("feasibility_recovery_reused",candidate_id=candidate.id,source_run=trace.manifest["source_run"],charged_new_call=False)
             continue
@@ -68,7 +77,7 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace, objective="
                 data = cached["result"]
                 data["candidate_id"] = candidate.id
                 saved_result = validate_saved_result(data,objective,v2)
-                if v2 and candidate.epistemic_status == "hypothetical" and saved_result.reference_status == "asserted_in_claim":
+                if v2 and (candidate.epistemic_status != "asserted" or candidate.source_origin.get("claim_asserted_source") is not True) and saved_result.reference_status == "asserted_in_claim":
                     raise ValueError("Cached hypothetical source has asserted reference")
                 results[candidate.id] = saved_result
                 trace.event("feasibility_cache_hit", candidate_id=candidate.id, cache_key=key,
@@ -96,8 +105,8 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace, objective="
             if v2:
                 by_id={c.id:c for c in batch}
                 for item in batch_results:
-                    if by_id[item.candidate_id].epistemic_status == "hypothetical" and item.reference_status == "asserted_in_claim":
-                        raise ParseError("Hypothetical source cannot be promoted to asserted_in_claim")
+                    if (by_id[item.candidate_id].epistemic_status != "asserted" or by_id[item.candidate_id].source_origin.get("claim_asserted_source") is not True) and item.reference_status == "asserted_in_claim":
+                        raise ParseError("Non-claim source cannot be promoted to asserted_in_claim")
             for evaluation in batch_results:
                 results[evaluation.candidate_id] = evaluation
                 if use_cache:

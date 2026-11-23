@@ -1,6 +1,7 @@
 import json
 
 from .graph_store import path_text
+from .scope import epistemic_context
 
 
 def expand_one(claim, graph, action, registry, llm, prompts):
@@ -12,5 +13,5 @@ def expand_one(claim, graph, action, registry, llm, prompts):
                                   target_requirement=relation["tail_semantics"] + "\n" + relation["expansion_guard"],
                                   allowed_target_kinds=", ".join(registry.target_kinds(relation_name)),
                                   claim_context_relations=json.dumps(graph.claim_context_relations(), ensure_ascii=False),
-                                  epistemic_context=json.dumps({"epistemic_status":node.epistemic_status,"modality":node.modality},ensure_ascii=False))
+                                  epistemic_context=json.dumps(epistemic_context(node),ensure_ascii=False))
     return llm.call("expansion", system, user)

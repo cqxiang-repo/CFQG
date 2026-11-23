@@ -2,6 +2,7 @@
 import re
 
 from .utils import has_span, normalize
+from .scope import inherited_scopes
 
 # A small transparent vocabulary, not an open-domain entity classifier.
 VOCABULARY = {
@@ -67,8 +68,9 @@ def register_mentions(graph, parent, mentions, step, trace):
         if not has_span(parent.text, mention):
             trace.event("entity_warning", node_id=parent.id, mention=mention, reason="not_in_parent_text", step=step)
             continue
-        node = graph.add_node(text=mention, kind="entity", entity_subkind=subkind, epistemic_status=parent.epistemic_status, modality=parent.modality[:], atomic_depth=parent.atomic_depth,
+        node = graph.add_node(text=mention, kind="entity", entity_subkind=subkind, epistemic_status=parent.epistemic_status, local_modality=[], atomic_depth=parent.atomic_depth,
                               created_at_step=step, creation_ref=f"entity:{parent.id}", decomposition_status="not_applicable")
+        node.inherited_scope = inherited_scopes(parent, "entity_reference", node)
         graph.add_edge(parent.id, node.id, "entity_reference", "entity_reference", step)
         existing.add(key)
         accepted.append(node.id)

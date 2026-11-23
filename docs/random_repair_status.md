@@ -16,13 +16,13 @@ Protocol: objective_v2. Legacy reproduction assets/config are retained separatel
 | P1-01 | default one try/one tail unchanged; explicit attempt_index and max_attempts_per_action ablation; distinct-tail and failed/NONE budget tests |
 | P1-02 | creation path remains a forest; initial asserted structural relations separately exposed to expansion and candidate/feasibility context; reciprocal/during test |
 | P1-03 | exact/near duplicate node flags; independent generated nodes retained; exact evaluation pool preserves all source paths; near duplicates never merged; T12 |
-| P1-04 | filled FE contrastable_anchor candidate metadata with actual asserted value; unknown Slots remain partial/unresolved only; T06 |
+| P1-04 | filled FE contrastable_anchor with claim_asserted_value/hypothetical_value/unverified_value according to source; unknown Slots remain partial/unresolved only; T06 |
 | P1-05 | configurable direct_claim_anchor fallback, or explicit empty pool; root-only policy test |
 | P1-06 | anchored role IDs, affected_participant source constraint, unresolved other invalid for v2 social eligibility; T09 |
 | P1-07 | one subtype ontology, tool -> artifact -> object, all declared runtime subtypes represented and tested |
-| P1-08 | asserted/hypothetical node/candidate status, inherited modal scope, no completed-event inference; T03/T07/T08 and descendant test |
+| P1-08 | asserted/hypothetical node/candidate status, local modality with provenance-only inherited_scope (uncertain continuation), no completed-event inference; T03/T07/T08 and descendant test |
 | P1-09 | Family input includes objective, target, conditions and construction basis; exact member partition remains enforced; real clustering correctness pending |
-| P1-10 | fill_k versus distinct_families mode, unique_target/family/reused counts; T18 |
+| P1-10 | fill_k versus distinct_families mode, discovered/selected Family counts, selected Target/Candidate counts and reuse counts; T18 |
 | P1-11 | format_success separated from alignment/single-premise/containment/falsity and semantic status; conservative checks reject/flag obvious issues, never automatically certify semantic success |
 | P1-12 | explicit recover_postprocess CLI, saved graph/RNG + validated successful results, immutable source history, full recovery cost lineage; T17 |
 | P1-13 | versioned cache key includes objective, complete candidate context/provenance paths, prompt/model/sampling/endpoint; strict cache validation; T13 |
@@ -35,3 +35,5 @@ Protocol: objective_v2. Legacy reproduction assets/config are retained separatel
 All graph edges remain initial_structural, atomic and entity_reference, with Core FE slots stored separately. No new ToM/Knows/CommunicatedTo graph is added. Search stays training-free uniform over legal actions; no online per-action judge or trained scheduler is introduced. No story omissions are labeled false. A potentially applicable Family/Target is a model judgment, not an independently proven verification direction.
 
 New default config deliberately changes semantic protocol and candidate policy; legacy_v1 must be selected explicitly for reproduction. Automatic resumption of old config-hash runs across this migration is rejected. Use the original commit for old-run exact recovery, or begin a separately versioned new run. All old local credentials, cache and experiment runs are retained during synchronization.
+
+本轮用户追加六项修复以 [scoped_contract_revision.md](scoped_contract_revision.md) 为当前接口规范；旧字段含义以其中兼容别名说明为准。
