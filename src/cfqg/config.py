@@ -38,6 +38,13 @@ def validate(cfg):
         if key not in cfg:
             raise ConfigError(f"Missing configuration section: {key}")
     try:
+        if cfg.get("protocol_version", "legacy_v1") not in {"legacy_v1", "objective_v2"}:
+            raise ConfigError("Unknown protocol_version")
+        default_objective = cfg["dataset"].get("default_verification_objective")
+        if default_objective is not None and default_objective not in {"identity", "veracity"}:
+            raise ConfigError("Invalid default_verification_objective")
+        if cfg["generation"].get("allocation_mode", "fill_k") not in {"fill_k", "distinct_families"}:
+            raise ConfigError("allocation_mode must be fill_k or distinct_families")
         search = cfg["search"]
         for key in ("max_expansion_calls", "max_atomic_depth"):
             positive_int(search[key], f"search.{key}")

@@ -23,7 +23,8 @@
       6,
       9,
       12
-    ]
+    ],
+    "policy": "random"
   },
   "decomposition": {
     "max_calls_per_claim": 16,
@@ -47,7 +48,8 @@
     "cover_distinct_families_first": true,
     "reuse_family_if_needed": true,
     "previous_premises_context_if_reusing": true,
-    "max_format_retries": 0
+    "max_format_retries": 0,
+    "allocation_mode": "fill_k"
   },
   "random_seed": 42,
   "llm_sampling": {
@@ -90,14 +92,19 @@
     "sample_size": 3,
     "sampling_seed": 42,
     "claim_field": "claim",
-    "id_field": "claim_id"
+    "id_field": "claim_id",
+    "default_verification_objective": "identity",
+    "objective_field": "verification_objective"
   },
   "output": {
     "root": "runs"
   },
   "candidates": {
     "exclude_primary_root": true,
-    "include_other_initial_roots": true
+    "include_other_initial_roots": true,
+    "include_filled_anchors": true,
+    "direct_claim_targets": true,
+    "exact_evaluation_dedup": true
   },
   "pricing": {
     "input_per_million": 0.0,
@@ -105,5 +112,6 @@
     "currency": "USD"
   },
   "registry_path": "config/atomic_registry_v1_1.json",
-  "prompts_path": "prompts"
+  "prompts_path": "prompts",
+  "protocol_version": "objective_v2"
 }

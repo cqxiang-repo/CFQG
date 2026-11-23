@@ -1,4 +1,5 @@
 from .schema import Candidate, Edge, Node, Slot, plain
+from .utils import has_span
 
 
 class GraphStore:
@@ -60,7 +61,33 @@ class GraphStore:
                 if slot.value_hint:
                     text += f" (explicit partial value: {slot.value_hint})"
                 result.append(Candidate(f"C{len(result) + 1}", "slot", text, slot.source_node_id, path, slot.created_at_step, slot.id))
+        if config.get("include_filled_anchors"):
+            for nid, decomposition in self.decompositions.items():
+                node = self.nodes[nid]
+                for raw in decomposition["core_fes"]:
+                    fe = plain(raw)
+                    if fe["status"] == "filled" and fe["value"] and has_span(node.text, fe["value"]):
+                        result.append(Candidate(f"C{len(result)+1}", "contrastable_anchor", f"{fe['role']}: {fe['meaning']} (asserted value: {fe['value']})", nid,
+                            self.path(nid) + [{"relation":"contrastable_anchor", "role":fe["role"], "value":fe["value"]}],
+                            node.created_at_step, anchor_value=fe["value"]))
+        if config.get("direct_claim_targets"):
+            for nid in self.initial_roots:
+                if not any(c.source_node_id == nid for c in result):
+                    node = self.nodes[nid]
+                    result.append(Candidate(f"C{len(result)+1}", "direct_claim_anchor", node.text, nid, self.path(nid), 0))
+        for candidate in result:
+            node = self.nodes[candidate.source_node_id]
+            candidate.epistemic_status = node.epistemic_status
+            candidate.modality = node.modality[:]
+            candidate.claim_context_relations = self.claim_context_relations()
+            candidate.provenance = [{"candidate_id":candidate.id,"source_node_id":candidate.source_node_id,"path":candidate.discovery_path}]
+            candidate.source_candidate_ids = [candidate.id]
+            candidate.duplicate_exact = node.duplicate_exact[:]
         return result
+
+    def claim_context_relations(self):
+        return [{**plain(e), "source_text":self.nodes[e.source_id].text, "target_text":self.nodes[e.target_id].text}
+                for e in self.edges if e.edge_type == "initial_structural"]
 
     def snapshot(self):
         return plain({"nodes": list(self.nodes.values()), "edges": self.edges, "slots": self.slots,
@@ -82,7 +109,9 @@ class GraphStore:
 def path_text(path):
     text = path[0]["text"]
     for part in path[1:]:
-        if part["relation"] == "core_fe_slot":
+        if part["relation"] == "contrastable_anchor":
+            text += f" --contrastable_anchor:{part['role']}--> {part['value']}"
+        elif part["relation"] == "core_fe_slot":
             text += f" --core_fe:{part['role']}--> {part['meaning']}"
             if part.get("value_hint"):
                 text += f" (value hint: {part['value_hint']})"

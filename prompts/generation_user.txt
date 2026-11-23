@@ -1,17 +1,18 @@
+Protocol: objective_v2
+Verification Objective: {verification_objective}
 Original Claim:
 {original_claim}
-
 Selected Candidate:
 {candidate_text}
-
+Verification Target:
+{target}
 Checkable Aspect:
 {checkable_aspect}
-
+Target and Conditions (unconfirmed):
+{target_context}
 Family Tested Relation:
 {family_tested_relation}
-
 Family False-Premise Pattern:
 {family_false_premise_pattern}
-
 Target Language:
 {target_language}

@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .config import api_settings, config_hash, redact_config
 from .schema import plain
+from .objectives import resolve_objective
 from .utils import utc_now, write_json, write_jsonl
 
 
@@ -27,14 +28,19 @@ class TraceRecorder:
         self.secrets = [str(v) for v in [settings.get("api_key"), *settings.get("extra_headers", {}).values(), *body_secrets(settings.get("extra_body", {}))] if v]
         self.totals = {"calls": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
                        "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None}
-        self.manifest = {"run_id": self.directory.name, "claim_id": claim_record["claim_id"], "original_claim": claim_record["claim"],
+        objective, objective_source = resolve_objective(claim_record, cfg)
+        self.manifest = {"verification_objective": objective, "objective_source": claim_record.get("objective_source", objective_source),
+                         "protocol_version": cfg.get("protocol_version", "legacy_v1"),
+                         "search_policy": cfg["search"].get("policy", "random"),
+                         "budget": cfg["search"], "model_settings": {"model":cfg["model"], "sampling":cfg["llm_sampling"], "extra_body":redact_config(cfg)["api"]["extra_body"]},
+                         "run_id": self.directory.name, "claim_id": claim_record["claim_id"], "original_claim": claim_record["claim"],
                          "seed": seed, "started_at": utc_now(), "status": "running", "mock": mock,
                          "config": redact_config(cfg), "config_hash": config_hash(cfg), "registry_hash": registry.hash,
                          "prompt_versions": prompts.versions, "effective_api_base_url": settings["base_url"],
                          "candidate_policy": cfg["candidates"], "registry_warnings": registry.warnings,
                          "source_metadata": {k: v for k, v in claim_record.items() if k not in {"claim", "claim_id"}},
                          "limitations": ["Expansion admission validates structure, not full relation semantics.",
-                                         "New role recovery and entity extraction are conservative local rules.",
+                                         "Typed model spans/roles are contract checked; natural-language semantics remain unverified.",
                                          "Constructed premise falsity is not known in real life.",
                                          "Mock mode verifies software only; it does not evaluate semantic quality."]}
         self.dump("run_manifest.json", self.manifest)

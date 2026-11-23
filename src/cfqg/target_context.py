@@ -1,0 +1,14 @@
+import json
+from .schema import plain
+
+
+def candidate_context(candidate):
+    data = plain(candidate)
+    # IDs and provenance identifiers may change across prefix replay; semantic source paths must not.
+    for key in ("id", "source_candidate_ids", "provenance", "duplicate_exact"):
+        data.pop(key, None)
+    return data
+
+
+def json_context(value):
+    return json.dumps(plain(value), ensure_ascii=False, sort_keys=True)

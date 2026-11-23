@@ -13,8 +13,8 @@ from _support import Fixture, ROOT
 
 class CliTests(Fixture):
     def save_cfg(self):
-        self.cfg["registry_path"] = str(ROOT / "config/atomic_registry_v1_1.json")
-        self.cfg["prompts_path"] = str(ROOT / "prompts")
+        self.cfg["registry_path"] = str(ROOT / "config/atomic_registry_legacy_v1.json")
+        self.cfg["prompts_path"] = str(ROOT / "prompts/legacy_v1")
         self.cfg["dataset"]["input_path"] = str(ROOT / "rocstories_silver_v2.jsonl")
         path = self.root / "config.json"
         write_json(path, {k: v for k, v in self.cfg.items() if not k.startswith("_")})

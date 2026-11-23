@@ -2,6 +2,8 @@ from .llm_client import LLMError
 from .parsers import ParseError, parse_challenge
 from .schema import Challenge
 from .utils import normalize
+from .target_context import json_context
+from .challenge_checks import check_challenge
 
 
 def generate_tasks(claim_id, claim, tasks, candidates, evaluations, families, cfg, llm, prompts, trace):
@@ -13,7 +15,13 @@ def generate_tasks(claim_id, claim, tasks, candidates, evaluations, families, cf
         candidate, family = candidates[task["candidate_id"]], families[task["family_id"]]
         if candidate.id not in family.members or not evaluations[candidate.id].valid:
             raise ValueError("Allocation references an invalid/nonmember candidate")
+        evaluation = evaluations[candidate.id]
+        objective = trace.manifest["verification_objective"]
+        metadata = {"objective":objective, "target_id":"T_"+candidate.id,
+                    "applicability_conditions":evaluation.applicability_conditions, "reference_status":evaluation.reference_status}
         system, user = prompts.render("generation", original_claim=claim, candidate_text=candidate.text,
+                                      verification_objective=objective, target=evaluation.target or evaluation.checkable_aspect,
+                                      target_context=json_context({"evaluation":evaluation,"candidate":candidate}),
                                       checkable_aspect=evaluations[candidate.id].checkable_aspect,
                                       family_tested_relation=family.tested_relation, family_false_premise_pattern=family.false_premise_pattern,
                                       target_language=cfg["target_language"])
@@ -29,10 +37,12 @@ def generate_tasks(claim_id, claim, tasks, candidates, evaluations, families, cf
                 warnings.append("exact_duplicate_premise")
             if task["variant_index"] > 1:
                 warnings.append("possible_redundancy:no_independent_semantic_judge")
-            challenge = Challenge(claim_id=claim_id, **task, **parsed, generation_status="success", warnings=warnings, call_id=response.call_id)
+            checks = check_challenge(parsed["false_premise"], parsed["question"], (evaluation.target or evaluation.checkable_aspect) + " " + candidate.text)
+            challenge = Challenge(claim_id=claim_id, **task, **parsed, **metadata, **checks, format_success=True,
+                                  generation_status="success", warnings=warnings, call_id=response.call_id)
             previous.append(challenge.false_premise)
         except (LLMError, ParseError) as exc:
-            challenge = Challenge(claim_id=claim_id, **task, false_premise="", question="", generation_status="failed", error=str(exc),
+            challenge = Challenge(claim_id=claim_id, **task, **metadata, false_premise="", question="", generation_status="failed", error=str(exc),
                                   call_id=response.call_id if response else getattr(exc, "call_id", None))
         challenges.append(challenge)
         trace.event("challenge_completed", challenge=challenge)

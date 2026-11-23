@@ -21,14 +21,17 @@ def write_batch_reports(directory, entries, mock=False):
         for challenge in read_jsonl_if_exists(attempt_dir / "challenges.jsonl"):
             candidate = candidate_index.get(challenge["candidate_id"], {})
             evaluation = evaluation_index.get(challenge["candidate_id"], {})
-            row = {"claim_id": manifest["claim_id"], "claim": manifest["original_claim"], "mock": mock,
+            row = {"verification_objective":manifest.get("verification_objective","identity"),
+                   "protocol_version":manifest.get("protocol_version","legacy_v1"),
+                   "claim_id": manifest["claim_id"], "claim": manifest["original_claim"], "mock": mock,
                    "family_id": challenge["family_id"], "candidate_id": challenge["candidate_id"],
                    "candidate": candidate.get("text", ""), "discovery_path": candidate.get("discovery_path", []),
+                   "target":evaluation.get("target",evaluation.get("checkable_aspect","")),
                    "checkable_aspect": evaluation.get("checkable_aspect", ""), **challenge, "attempt_path": entry["attempt_path"]}
             challenges.append(row)
             rows.append({**row, "warnings": "; ".join(challenge["warnings"]), "discovery_path": json.dumps(row["discovery_path"], ensure_ascii=False)})
     write_jsonl(directory / "all_challenges.jsonl", challenges)
-    columns = ["claim_id", "claim", "mock", "family_id", "candidate_id", "variant_index", "candidate", "discovery_path", "checkable_aspect", "false_premise", "question", "generation_status", "warnings", "error", "call_id", "attempt_path"]
+    columns = ["claim_id", "claim", "mock", "family_id", "candidate_id", "variant_index", "candidate", "discovery_path", "checkable_aspect", "false_premise", "question", "generation_status", "warnings", "error", "call_id", "attempt_path", "verification_objective", "protocol_version", "target", "target_id", "applicability_conditions", "reference_status", "format_success", "target_alignment_pass", "single_false_premise_pass", "premise_in_question_pass", "verified_false_in_scenario", "semantic_quality_status"]
     with (directory / "results.csv").open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
@@ -46,19 +49,29 @@ def write_batch_reports(directory, entries, mock=False):
         summary["latest_attempt_totals"][key] = sum(e["manifest"].get("totals", {}).get(key, 0) for e in entries)
     estimates = [e["manifest"].get("totals", {}).get("estimated_cost") for e in entries]
     summary["latest_attempt_totals"]["estimated_cost"] = sum(x for x in estimates if x is not None) if any(x is not None for x in estimates) else None
+    summary["by_objective"] = {}
+    for entry in entries:
+        m=entry["manifest"]; objective=m.get("verification_objective","identity")
+        bucket=summary["by_objective"].setdefault(objective,{"claims":0,"format_success":0,"valid_conditional_targets":0,"families":0,"semantic_verified":0})
+        bucket["claims"] += 1
+        for source,key in [("successful_challenges","format_success"),("valid_target_count","valid_conditional_targets"),("unique_family_count","families"),("semantic_verified_challenges","semantic_verified")]:
+            bucket[key] += m.get(source,0)
+    summary["quality_note"] = "Format success and potential conditional validity are not semantic correctness, confirmed falsity or discriminability."
     write_json(directory / "summary.json", summary)
     lines = ["# CFQG 运行结果", "", "模式：" + ("MOCK 模拟测试，输出仅用于检查程序。" if mock else "真实 API"), "",
              f"已处理 claim：{len(entries)}；成功生成挑战：{summary['successful_challenges']}。", "",
              "费用和实际调用量见 summary.json；每条 claim 的完整来源见对应 attempt 目录。", ""]
     for entry in entries:
         manifest = entry["manifest"]
-        lines += [f"## {manifest['claim_id']}", "", manifest["original_claim"], "", f"状态：{manifest['status']}", ""]
+        lines += [f"## {manifest['claim_id']}", "", manifest["original_claim"], "", f"状态：{manifest['status']}；objective：{manifest.get('verification_objective','identity')}",
+                  f"格式成功：{manifest.get('successful_challenges',0)}；独立 Family：{manifest.get('unique_family_count',manifest.get('family_count',0))}；选用 Target：{manifest.get('unique_target_count',0)}；复用次数：{manifest.get('reused_candidate_count',0)}。",
+                  "条件满足、前提为假和实际区分力尚需独立验证。", ""]
         if manifest.get("error"):
             lines += [f"错误：{manifest['error']}", ""]
         for row in challenges:
             if row["claim_id"] == manifest["claim_id"]:
                 lines += [f"- 来源：{row['family_id']} / {row['candidate_id']} / variant {row['variant_index']}",
-                          f"- 候选：{row['candidate']}", f"- 检验方向：{row['checkable_aspect']}",
+                          f"- 候选：{row['candidate']}", f"- 检验方向：{row['checkable_aspect']}", f"- 适用条件（待确认）：{row.get('applicability_conditions',[])}",
                           f"- 预设：{row['false_premise']}", f"- B 的话：{row['question']}",
                           f"- 生成状态：{row['generation_status']}", ""]
     (directory / "report.md").write_text("\n".join(lines), encoding="utf-8")

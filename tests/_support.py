@@ -23,7 +23,7 @@ class Fixture(unittest.TestCase):
             self.temp.cleanup()
         self.addCleanup(cleanup)
         self.root = Path(self.temp.name)
-        self.cfg = copy.deepcopy(load_config(ROOT / "config.example.json"))
+        self.cfg = copy.deepcopy(load_config(ROOT / "config.legacy_v1.json"))
         self.cfg["feasibility"]["cache_path"] = str(self.root / "cache")
         self.cfg["api"]["api_key"] = "unit-test-secret-never-send"
         self.cfg["api"]["api_key_env"] = "CFQG_TEST_KEY_NOT_SET"
@@ -31,8 +31,8 @@ class Fixture(unittest.TestCase):
         self.cfg["model"] = dict.fromkeys(self.cfg["model"], "test-model")
         self.cfg["logging"]["console_progress"] = False
         self.claim = {"claim_id": "TEST_001", "claim": "I borrowed your car last week.", "hidden_story": "THIS_MUST_NOT_REACH_THE_MODEL"}
-        self.registry = Registry(ROOT / "config/atomic_registry_v1_1.json")
-        self.prompts = PromptLibrary(ROOT / "prompts")
+        self.registry = Registry(ROOT / self.cfg["registry_path"])
+        self.prompts = PromptLibrary(ROOT / self.cfg["prompts_path"])
 
     def trace(self, name="trace", mock=True):
         return TraceRecorder(self.root / name, self.claim, self.cfg, 42, self.registry, self.prompts, mock)

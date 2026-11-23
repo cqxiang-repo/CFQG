@@ -193,14 +193,34 @@ def parse_expansion(raw, strict=False):
     return data
 
 
-def parse_feasibility(raw, candidate_ids):
+def parse_feasibility(raw, candidate_ids, objective=None, strict=False):
     raw, _ = normalize_candidate_tags(raw)
     parsed = blocks(raw)
     if [x[0] for x in parsed] != list(candidate_ids):
         raise ParseError("Feasibility IDs must match the exact input IDs/order")
     results = []
     for cid, body in parsed:
-        data = fields(body, ["checkable_aspect", "relevance", "accessibility", "false_premise", "reason"])
+        extended = "objective:" in body
+        if strict and not extended:
+            raise ParseError("Feasibility requires v2 objective/target/conditions")
+        names = ["checkable_aspect", "relevance", "accessibility", "false_premise", "reason"]
+        data = fields(body, names + (["objective", "target", "claim_scope", "applicability_conditions", "reference_status", "construction_basis", "generic_only"] if extended else []))
+        if extended:
+            if data["objective"] not in {"identity", "veracity"} or (objective and data["objective"] != objective):
+                raise ParseError("Feasibility objective mismatch")
+            if data["reference_status"] not in {"asserted_in_claim", "hypothetical", "conditional", "generic_commonsense", "unconfirmed"}:
+                raise ParseError("Invalid reference_status; no private-fact confirmation is available")
+            try:
+                conditions = json.loads(data["applicability_conditions"])
+                if not isinstance(conditions,list) or not all(isinstance(x,str) and x.strip() for x in conditions):
+                    raise ValueError("conditions must be an array of nonempty strings")
+                data["applicability_conditions"] = conditions
+            except (ValueError,TypeError) as exc:
+                raise ParseError(str(exc)) from exc
+            if data["generic_only"] not in {"yes", "no"}:
+                raise ParseError("generic_only must be yes/no")
+            data["generic_only"] = data["generic_only"] == "yes"
+            data["conditional"] = bool(data["applicability_conditions"])
         if data["checkable_aspect"].lower() == "none":
             raise ParseError("Every candidate requires a checkable aspect")
         for key in ("relevance", "accessibility", "false_premise"):
@@ -208,6 +228,10 @@ def parse_feasibility(raw, candidate_ids):
                 raise ParseError("Feasibility labels must be lowercase yes/no")
             data[key] = data[key] == "yes"
         data["valid"] = data["relevance"] and data["accessibility"] and data["false_premise"]
+        if extended:
+            data["valid"] = data["valid"] and not data["generic_only"]
+            if data["valid"] and not data["applicability_conditions"]:
+                raise ParseError("Potentially valid targets must specify verifier confirmation conditions")
         results.append(FeasibilityResult(candidate_id=cid, **data))
     return results
 

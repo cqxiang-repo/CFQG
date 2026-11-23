@@ -6,19 +6,22 @@ from .llm_client import LLMError
 from .parsers import ParseError, normalize_candidate_tags, parse_feasibility
 from .schema import FeasibilityResult
 from .utils import digest, read_json, write_json
+from .target_context import candidate_context, json_context
 
 
 class FeasibilityError(RuntimeError):
     pass
 
 
-def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace):
+def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace, objective="identity"):
+    v2 = cfg.get("protocol_version") == "objective_v2"
     results, pending, errors = {}, [], []
     cache_dir = resolve_path(cfg, cfg["feasibility"]["cache_path"])
     use_cache = cfg["feasibility"]["use_cache"]
     keys = {}
     for candidate in candidates:
-        key = digest({"claim": claim, "text": candidate.text, "path": candidate.discovery_path,
+        key = digest({"namespace":"feasibility_objective_v2" if v2 else "legacy_v1", "objective":objective,
+                      "candidate_context":candidate_context(candidate), "claim": claim, "text": candidate.text, "path": candidate.discovery_path,
                       "prompt_version": prompts.versions["feasibility"], "model": cfg["model"]["feasibility"],
                       "temperature": cfg["llm_sampling"]["feasibility_temperature"],
                       "max_output_tokens": cfg["llm_sampling"]["max_output_tokens"]["feasibility"],
@@ -31,7 +34,7 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace):
                 cached = read_json(path)
                 data = cached["result"]
                 data["candidate_id"] = candidate.id
-                if not all(type(data[k]) is bool for k in ("relevance", "accessibility", "false_premise", "valid")) or not data["checkable_aspect"] or not data["reason"] or data["valid"] != (data["relevance"] and data["accessibility"] and data["false_premise"]):
+                if not all(type(data[k]) is bool for k in ("relevance", "accessibility", "false_premise", "valid")) or not data["checkable_aspect"] or not data["reason"] or data["valid"] != (data["relevance"] and data["accessibility"] and data["false_premise"] and not data.get("generic_only",False)) or data.get("objective", "identity") != objective:
                     raise ValueError("invalid cached judgment")
                 results[candidate.id] = FeasibilityResult(**data)
                 trace.event("feasibility_cache_hit", candidate_id=candidate.id, cache_key=key,
@@ -45,7 +48,9 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace):
         batch = pending[start:start + batch_size]
         ids = [c.id for c in batch]
         blocks = "\n".join(f"[{c.id}]\ncandidate: {c.text}\npath: {path_text(c.discovery_path)}\n[/{c.id}]" for c in batch)
-        system, user = prompts.render("feasibility", original_claim=claim, candidate_blocks=blocks)
+        if v2:
+            blocks = "\n".join(f"[{c.id}]\ncandidate: {c.text}\ncontext: {json_context(candidate_context(c))}\n[/{c.id}]" for c in batch)
+        system, user = prompts.render("feasibility", original_claim=claim, candidate_blocks=blocks, verification_objective=objective)
         response = None
         try:
             response = llm.call("feasibility", system, user)
@@ -53,7 +58,7 @@ def evaluate_in_batches(claim, candidates, cfg, llm, prompts, trace):
             if corrections:
                 trace.event("response_format_normalized", stage="feasibility", call_id=response.call_id,
                             corrections=corrections, raw_response_preserved=True)
-            batch_results = parse_feasibility(response.text, ids)
+            batch_results = parse_feasibility(response.text, ids, objective=objective, strict=v2)
             for evaluation in batch_results:
                 results[evaluation.candidate_id] = evaluation
                 if use_cache:

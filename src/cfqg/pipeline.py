@@ -12,14 +12,23 @@ from .logging import TraceRecorder
 from .prompts import PromptLibrary
 from .registry import Registry
 from .search import search_claim
+from .objectives import resolve_objective
+from .schema import VerificationTarget
 
 
 def postprocess(claim_record, graph, cfg, llm, prompts, trace, rng):
+    objective, _ = resolve_objective(claim_record,cfg)
     candidates = graph.candidates(cfg["candidates"])
     trace.jsonl("candidates.jsonl", candidates)
-    evaluations = evaluate_in_batches(claim_record["claim"], candidates, cfg, llm, prompts, trace)
-    families = global_cluster(claim_record["claim"], candidates, evaluations, cfg, llm, prompts, trace)
-    tasks = allocate_k(families, candidates, cfg["generation"]["target_k"], rng)
+    evaluations = evaluate_in_batches(claim_record["claim"], candidates, cfg, llm, prompts, trace, objective)
+    targets = [VerificationTarget(id="T_"+c.id, target=e.target or e.checkable_aspect, objective=objective,
+        source_candidate_ids=c.source_candidate_ids or [c.id], source_path=c.discovery_path, claim_scope=e.claim_scope or claim_record["claim"],
+        applicability_conditions=e.applicability_conditions, reference_status=e.reference_status, valid=e.valid,
+        construction_basis=e.construction_basis, epistemic_status=c.epistemic_status, modality=c.modality, provenance=c.provenance)
+        for c,e in zip(candidates,evaluations)]
+    trace.jsonl("verification_targets.jsonl",targets)
+    families = global_cluster(claim_record["claim"], candidates, evaluations, cfg, llm, prompts, trace, objective)
+    tasks = allocate_k(families, candidates, cfg["generation"]["target_k"], rng, cfg["generation"].get("allocation_mode","fill_k"))
     trace.dump("allocations.json", tasks)
     trace.event("allocation_completed", tasks=tasks, rng_state=rng.getstate())
     challenges = generate_tasks(claim_record["claim_id"], claim_record["claim"], tasks, candidates, evaluations, families, cfg, llm, prompts, trace)
@@ -29,7 +38,12 @@ def postprocess(claim_record, graph, cfg, llm, prompts, trace, rng):
     status = "no_feasible_family" if not families else "success" if succeeded == len(tasks) else "partial" if succeeded else "failed"
     return {"status": status, "candidate_count": len(candidates), "valid_candidate_count": sum(e.valid for e in evaluations),
             "family_count": len(families), "planned_challenges": len(tasks), "successful_challenges": succeeded,
-            "failed_challenges": len(tasks) - succeeded}
+            "failed_challenges": len(tasks) - succeeded, "verification_objective":objective,
+            "valid_target_count":sum(e.valid for e in evaluations), "unique_family_count":len(families),
+            "unique_target_count":len({t["candidate_id"] for t in tasks}),
+            "reused_candidate_count":len(tasks)-len({t["candidate_id"] for t in tasks}),
+            "semantic_verified_challenges":sum(c.semantic_quality_status == "verified" for c in challenges),
+            "success_definition":"format_success_only; conditional targets and semantic quality require independent verification"}
 
 
 def run_claim(claim_record, cfg, directory, seed, mock=False, client_factory=None):

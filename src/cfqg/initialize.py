@@ -3,7 +3,7 @@ from .parsers import parse_initialization
 
 
 def initialize_claim(claim, graph, llm, prompts, trace):
-    system, user = prompts.render("initialization", original_claim=claim)
+    system, user = prompts.render("initialization", original_claim=claim, verification_objective=trace.manifest["verification_objective"])
     response = llm.call("initialization", system, user)
     nodes, relations = parse_initialization(response.text, strict=trace.cfg.get("protocol_version") == "objective_v2")
     for data in nodes:

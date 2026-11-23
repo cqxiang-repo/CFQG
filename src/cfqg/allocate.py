@@ -1,4 +1,4 @@
-def allocate_k(families, candidates, k, rng):
+def allocate_k(families, candidates, k, rng, mode="fill_k"):
     if not families:
         return []
     positions = {c.id: i for i, c in enumerate(candidates)}
@@ -16,7 +16,7 @@ def allocate_k(families, candidates, k, rng):
         if len(tasks) >= k:
             break
         append(family, members[family.id][0])
-    while len(tasks) < k:
+    while len(tasks) < k and mode == "fill_k":
         options = [(f, next((cid for cid in members[f.id] if cid not in used), None)) for f in order]
         options = [(f, cid) for f, cid in options if cid is not None]
         if options:

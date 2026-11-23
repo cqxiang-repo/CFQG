@@ -66,7 +66,7 @@ def replay_prefix(run_directory, step, cfg, output, run_postprocess=False, mock=
     prompts = PromptLibrary(resolve_path(cfg, cfg["prompts_path"]))
     if registry.hash != manifest["registry_hash"] or prompts.versions != manifest["prompt_versions"]:
         raise ValueError("Registry/prompts changed; prefix comparison requires the original assets")
-    record = {"claim_id": manifest["claim_id"], "claim": manifest["original_claim"]}
+    record = {"claim_id": manifest["claim_id"], "claim": manifest["original_claim"], "verification_objective":manifest.get("verification_objective","identity")}
     trace = TraceRecorder(output, record, cfg, manifest["seed"], registry, prompts, mock)
     trace.manifest.update(source_run=str(run_directory), prefix_step=step, historical_search_totals=state["cumulative_totals"])
     rng = random.Random()

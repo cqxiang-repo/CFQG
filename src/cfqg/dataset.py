@@ -1,9 +1,10 @@
 import json
 import random
 from pathlib import Path
+from .objectives import OBJECTIVES
 
 
-def load_claims(path, claim_field="claim", id_field="claim_id"):
+def load_claims(path, claim_field="claim", id_field="claim_id", default_objective=None, objective_field="verification_objective"):
     path = Path(path)
     text = path.read_text(encoding="utf-8-sig")
     if path.suffix.lower() == ".json":
@@ -35,7 +36,11 @@ def load_claims(path, claim_field="claim", id_field="claim_id"):
             raise ValueError(f"Duplicate claim ID at record {i}: {cid}")
         seen.add(cid)
         clean = dict(record)
-        clean.update(claim_id=cid, claim=record[claim_field].strip())
+        objective = record.get(objective_field, default_objective)
+        if objective not in OBJECTIVES:
+            raise ValueError(f"Input record {i} requires explicit identity/veracity verification_objective")
+        clean.update(claim_id=cid, claim=record[claim_field].strip(), verification_objective=objective,
+                     objective_source="record" if objective_field in record else "explicit_config_default")
         result.append(clean)
     if not result:
         raise ValueError("Input dataset is empty")

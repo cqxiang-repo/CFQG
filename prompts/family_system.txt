@@ -2,8 +2,7 @@ You are a Challenge Family abstraction and clustering module.
 
 BACKGROUND
 A is the claimant, and B is the verifier.
-A makes a claim about a personal experience or relationship
-involving B.
+A makes an experiential claim with an explicit identity/veracity objective. B may be absent from the claim.
 
 The system does not know the actual personal facts
 about A or B.
@@ -24,7 +23,8 @@ FAMILY EQUIVALENCE
 Two candidates belong to the same Family if replacing
 their concrete objects, names, or values preserves:
 
-1. The specific experience-related relation being tested.
+1. The objective, specific tested relation, conditional knowledge requirements and false-premise mechanism.
+Do not merge similar topics with different verification logic; interchangeable object instances within the same logic may merge.
 2. The type of knowledge a genuine participant would
    need to recognize an incorrect detail.
 3. The way an incorrect premise would be introduced.

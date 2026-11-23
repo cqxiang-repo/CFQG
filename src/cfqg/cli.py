@@ -18,6 +18,7 @@ def parser():
     result = argparse.ArgumentParser(description="CFQG V1: randomly sample claims and generate counterfactual challenges")
     result.add_argument("--config", default="config.json", help="Configuration JSON (paths inside resolve relative to this file)")
     result.add_argument("--input", help="Override input claims file")
+    result.add_argument("--objective", choices=["identity", "veracity"], help="Explicit fallback for records lacking an objective; record labels take precedence")
     group = result.add_mutually_exclusive_group()
     group.add_argument("--sample-size", "--sample", "-n", type=int, help="Randomly select x claims without replacement")
     group.add_argument("--all", action="store_true", help="Process all claims")
@@ -71,8 +72,10 @@ def execute(args):
             original_file_models = saved.get("config_file_models")
             if cfg["model"] == original_file_models:
                 cfg["model"] = saved["config"]["model"]
+    if args.objective:
+        cfg["dataset"]["default_verification_objective"] = args.objective
     input_path = resolve_path(cfg, cfg["dataset"]["input_path"])
-    records = load_claims(input_path, cfg["dataset"]["claim_field"], cfg["dataset"]["id_field"])
+    records = load_claims(input_path, cfg["dataset"]["claim_field"], cfg["dataset"]["id_field"], cfg["dataset"].get("default_verification_objective"), cfg["dataset"].get("objective_field", "verification_objective"))
     if args.all:
         cfg["dataset"]["sample_size"] = len(records)
     validate(cfg)

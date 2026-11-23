@@ -11,6 +11,12 @@ def tail(text, kind="state", x="A", o="none", subtype="unknown", mentions=None, 
 
 
 class SemanticContracts(Fixture):
+    def setUp(self):
+        super().setUp()
+        from cfqg.registry import Registry
+        from _support import ROOT
+        self.registry = Registry(ROOT / "config/atomic_registry_v1_1.json")
+
     def graph(self):
         g=GraphStore()
         n=g.add_node(text="A told C about camping.",kind="situation",roles={"x":"A","others":["C"]})
