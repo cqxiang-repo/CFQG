@@ -14,6 +14,12 @@ class Node:
     created_at_step: int = 0
     creation_ref: str | None = None
     decomposition_status: str = "pending"
+    entity_mentions: list = field(default_factory=list)
+    epistemic_status: str = "asserted"
+    modality: list[str] = field(default_factory=list)
+    semantic_status: str = "unverified"
+    duplicate_exact: list[str] = field(default_factory=list)
+    potential_duplicate: list[str] = field(default_factory=list)
 
 
 @dataclass

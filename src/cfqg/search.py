@@ -1,6 +1,6 @@
 from .admission import hard_admission
 from .decompose import decompose_node
-from .entities import infer_subkind, recover_roles, register_initial, register_mentions
+from .entities import infer_subkind, recover_roles, register_initial, register_mentions, detect_modality
 from .expand import expand_one
 from .llm_client import LLMError
 from .parsers import ParseError, parse_expansion
@@ -38,15 +38,17 @@ def search_claim(claim, graph, cfg, registry, llm, prompts, trace, rng):
         admission = {"accepted": False, "rejection_reason": None, "sanitized_entity_mentions": [], "warnings": []}
         try:
             response = expand_one(claim, graph, action, registry, llm, prompts)
-            parsed = parse_expansion(response.text)
+            parsed = parse_expansion(response.text, strict=cfg.get("protocol_version") == "objective_v2")
             admission = hard_admission(action, parsed, graph, registry, cfg["search"]["max_atomic_depth"])
         except (LLMError, ParseError) as exc:
             error = str(exc)
             admission["rejection_reason"] = "api_or_format_error: " + error
         if admission["accepted"]:
             parent = graph.nodes[action[0]]
-            child = graph.add_node(text=parsed["text"], kind=parsed["kind"], roles=recover_roles(parsed["text"]),
-                                   entity_subkind=infer_subkind(parsed["text"]) if parsed["kind"] == "entity" else "unknown",
+            child = graph.add_node(text=parsed["text"], kind=parsed["kind"], roles=parsed.get("roles", recover_roles(parsed["text"])),
+                                   entity_subkind=parsed.get("entity_subkind", infer_subkind(parsed["text"])) if parsed["kind"] == "entity" else "unknown",
+                                   epistemic_status="hypothetical", semantic_status=admission["semantic_status"],
+                                   modality=sorted(set(parent.modality) | set(parsed.get("modality", [])) | set(detect_modality(parsed["text"]))),
                                    atomic_depth=parent.atomic_depth + 1, created_at_step=step,
                                    creation_ref=f"step:{step}:{action[0]}:{action[1]}",
                                    decomposition_status="not_applicable" if parsed["kind"] == "entity" else "pending")
@@ -59,7 +61,7 @@ def search_claim(claim, graph, cfg, registry, llm, prompts, trace, rng):
         completed_step = step
         state = state_snapshot(graph, attempted, step, rng, trace)
         after = graph.snapshot()
-        trace.event("step_completed", step=step, selected_action=action, call_id=response.call_id if response else None,
+        trace.event("step_completed", step=step, selected_action=action, call_id=response.call_id if response else getattr(locals().get("exc"), "call_id", None),
                     parsed_expansion=parsed, error=error, admission_result=admission,
                     nodes_added=after["nodes"][len(before["nodes"]):], edges_added=after["edges"][len(before["edges"]):],
                     slots_added=after["slots"][len(before["slots"]):], state_after=state)

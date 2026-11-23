@@ -1,5 +1,9 @@
 """Strict parsers for the six frozen, single-line text protocols."""
 import re
+import json
+
+from .entities import MODALITIES, SUBKINDS, validate_roles, PARTICIPANTS
+from .utils import has_span, normalize
 from collections import Counter
 
 from .schema import ChallengeFamily, CoreFE, FeasibilityResult
@@ -60,7 +64,7 @@ def require_snake(value, label):
         raise ParseError(f"{label} must be snake_case: {value}")
 
 
-def parse_initialization(raw):
+def parse_initialization(raw, strict=False):
     parsed = blocks(raw)
     if parsed[0][0] == "ERROR":
         error = fields(parsed[0][1], ["reason"])
@@ -84,17 +88,24 @@ def parse_initialization(raw):
             continue
         if tag != f"NODE {len(nodes) + 1}":
             raise ParseError("NODE numbering must be consecutive from 1")
-        data = fields(body, ["predicate", "text", "kind", "x", "o"])
+        extended = "entity_subkind:" in body
+        names = ["predicate", "text", "kind", "x", "o"]
+        if strict and not extended:
+            raise ParseError("Initialization requires v2 metadata")
+        data = fields(body, names + (["entity_subkind", "entity_mentions", "modality"] if extended else []))
         require_snake(data["predicate"], "predicate")
         others = [x.strip() for x in data["o"].split(",")]
-        if data["kind"] not in KINDS or data["x"] not in {"A", "B", "other", "none"}:
+        allowed_roles = {"A", "B", "other", "none"} if not extended else {"none", *re.findall(r"(?<![A-Za-z0-9_])[A-Z](?:[0-9]+)?(?![A-Za-z0-9_])", data["text"])}
+        if data["kind"] not in KINDS or data["x"] not in allowed_roles:
             raise ParseError("Invalid node kind/x role")
-        if not set(others) <= {"A", "B", "other", "none"} or len(others) != len(set(others)) or ("none" in others and len(others) > 1):
+        if not set(others) <= allowed_roles or len(others) != len(set(others)) or ("none" in others and len(others) > 1):
             raise ParseError("Invalid other role(s)")
         if data["x"] in {"A", "B"} and data["x"] in others:
             raise ParseError("x may not also appear as the same A/B other participant")
         data["roles"] = {"x": data.pop("x"), "others": [] if others == ["none"] else others}
         data.pop("o")
+        if extended:
+            parse_metadata(data)
         nodes.append(data)
     if not nodes:
         raise ParseError("No initial nodes")
@@ -129,17 +140,56 @@ def parse_decomposition(raw):
     return frame, elements
 
 
-def parse_expansion(raw):
+def parse_metadata(data):
+    if data["entity_subkind"] not in SUBKINDS:
+        raise ParseError("Invalid entity_subkind")
+    try:
+        mentions = json.loads(data["entity_mentions"])
+        if not isinstance(mentions,list):
+            raise ValueError("mentions must be a list")
+        for m in mentions:
+            if not isinstance(m,dict) or set(m) != {"text", "entity_subkind"} or not isinstance(m["text"],str) or not m["text"].strip() or m["entity_subkind"] not in SUBKINDS - {"unknown"}:
+                raise ValueError("typed mention requires text and known entity_subkind")
+        for mention in mentions:
+            text = mention["text"]
+            if normalize(text) in PARTICIPANTS or re.fullmatch(r"[A-Z](?:[0-9]+)?",text) or re.search(r"^(?:last |next |yesterday|tomorrow|red$|blue$|昨天|明天|上周|红色$|蓝色$)",text,re.I):
+                raise ValueError("not_an_entity_span:" + text)
+            if not has_span(data["text"],text):
+                raise ValueError("entity_mention_not_in_text:" + text)
+        if data["kind"] == "entity" and mentions:
+            raise ValueError("entity_target_must_have_no_mentions")
+        data["entity_mentions"] = mentions
+        modes = [] if data["modality"] == "none" else data["modality"].split("|")
+        if not set(modes) <= MODALITIES or len(modes) != len(set(modes)):
+            raise ValueError("invalid modality")
+        data["modality"] = modes
+        validate_roles(data["text"],data["roles"])
+    except (ValueError,TypeError) as exc:
+        raise ParseError(str(exc)) from exc
+
+
+def parse_expansion(raw, strict=False):
     parsed = blocks(raw)
+    if [x[0] for x in parsed] == ["NO_EXPANSION"]:
+        return {"no_expansion": True, **fields(parsed[0][1],["reason"])}
     if [x[0] for x in parsed] != ["EXPANSION"]:
-        raise ParseError("Expected exactly one EXPANSION block")
-    data = fields(parsed[0][1], ["text", "kind", "entity_mentions"])
+        raise ParseError("Expected one EXPANSION or NO_EXPANSION block")
+    extended = "entity_subkind:" in parsed[0][1]
+    if strict and not extended:
+        raise ParseError("Expansion requires v2 metadata")
+    names = ["text", "kind", "x", "o", "entity_subkind", "entity_mentions", "modality", "affected_participant"] if extended else ["text", "kind", "entity_mentions"]
+    data = fields(parsed[0][1], names)
     if data["kind"] not in KINDS:
         raise ParseError("Invalid expansion kind")
-    mentions = [] if data["entity_mentions"] == "none" else [x.strip() for x in data["entity_mentions"].split("|")]
-    if any(not x or x == "none" for x in mentions):
-        raise ParseError("Invalid entity_mentions")
-    data["entity_mentions"] = mentions
+    if extended:
+        data["roles"] = {"x": data.pop("x"), "others": [] if data["o"] == "none" else data["o"].split(",")}
+        data.pop("o")
+        parse_metadata(data)
+    else:
+        mentions = [] if data["entity_mentions"] == "none" else [x.strip() for x in data["entity_mentions"].split("|")]
+        if any(not x or x == "none" for x in mentions):
+            raise ParseError("Invalid entity_mentions")
+        data["entity_mentions"] = mentions
     return data
 
 

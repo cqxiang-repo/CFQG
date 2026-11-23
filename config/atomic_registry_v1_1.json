@@ -68,7 +68,10 @@
       "output_mode": "proposition",
       "expansion_guard": "必须是可能先于当前情境、且能定位到该次经历的事件；不得声称真实发生。",
       "example": "露营 → isAfter → 出发前整理装备",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation"
+      ]
     },
     {
       "name": "HasSubEvent",
@@ -83,7 +86,10 @@
       "output_mode": "proposition",
       "expansion_guard": "要构成当前活动/持续性经历的可能内部活动，而非纯一般常识或值的细化；纯静态关系可能没有合格结果。",
       "example": "共同就学 → HasSubEvent → 参加学校组织的某次活动",
-      "notes": "这里将经历性关系作为情境头项，属于 CFQG 对 ATOMIC 事件输入的显式适配，不等于 ATOMIC 原文证明所有关系均可分解。"
+      "notes": "这里将经历性关系作为情境头项，属于 CFQG 对 ATOMIC 事件输入的显式适配，不等于 ATOMIC 原文证明所有关系均可分解。",
+      "allowed_target_kinds": [
+        "situation"
+      ]
     },
     {
       "name": "isBefore",
@@ -98,7 +104,10 @@
       "output_mode": "proposition",
       "expansion_guard": "不得把时间相邻偷换为因果；不得把已终止事件改写为必然有某后续活动。",
       "example": "一起露营 → isBefore → 离开露营地后整理物品",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation"
+      ]
     },
     {
       "name": "HinderedBy",
@@ -113,7 +122,11 @@
       "output_mode": "proposition",
       "expansion_guard": "候选是潜在阻碍，不意味着原 Claim 中的尝试失败，也不意味着已完成行为事实上没有完成。",
       "example": "尝试拜访对方 → HinderedBy → 对方不在家",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "Causes",
@@ -129,7 +142,11 @@
       "output_mode": "proposition",
       "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
       "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "xReason",
@@ -144,7 +161,11 @@
       "output_mode": "proposition",
       "expansion_guard": "与 xIntent 的行动者意图区分；原因可以是外部条件，不得构造为原 Claim 的已知真相。",
       "example": "A 被迫取消拜访 → xReason → 道路封闭",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "isFilledBy",
@@ -161,7 +182,10 @@
       "output_mode": "filler_only",
       "expansion_guard": "这是填空而不是发现独立语义结构；保留 ATOMIC 关系定义，不将填充值转成图搜索节点。",
       "example": "X catches ___ in the act → isFilledBy → a burglar",
-      "notes": "存在于完整 23 关系目录；当前 Graph Search 的动作过滤依据 output_mode 自动排除，不使用“关闭”状态标签。"
+      "notes": "存在于完整 23 关系目录；当前 Graph Search 的动作过滤依据 output_mode 自动排除，不使用“关闭”状态标签。",
+      "allowed_target_kinds": [
+        "entity"
+      ]
     },
     {
       "name": "xNeed",
@@ -178,7 +202,11 @@
       "output_mode": "proposition",
       "expansion_guard": "前提可能是准备活动；不能把推测的必要条件直接视为原 Claim 已发生的动作。",
       "example": "A 帮 B 修改论文 → xNeed → A 获得论文稿件",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "xAttr",
@@ -195,7 +223,10 @@
       "output_mode": "proposition",
       "expansion_guard": "尾项仅是可能的评价，不能当作 A 的真实人格事实；若无法形成经历相关命题则由 Admission 拒绝。",
       "example": "A 帮 B 搬家 → xAttr → 乐于助人",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "xEffect",
@@ -212,7 +243,11 @@
       "output_mode": "proposition",
       "expansion_guard": "保留结果性质，不能与 xWant（愿望）混同；关系型共同经历可以作为 CFQG 适配头项。",
       "example": "共同就学 → xEffect → A 形成某种学习习惯",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "xReact",
@@ -229,7 +264,10 @@
       "output_mode": "proposition",
       "expansion_guard": "尾项必须是情绪/感受，不得擅自改写为 X 实际实施了某个动作。",
       "example": "B 帮 A 找回物品 → xReact → A 感到宽慰",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "xWant",
@@ -246,7 +284,10 @@
       "output_mode": "proposition",
       "expansion_guard": "愿望不等于实际完成，新增节点须保留 want 模态。",
       "example": "A 与 B 合作完成项目 → xWant → A 想再合作",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "xIntent",
@@ -263,7 +304,10 @@
       "output_mode": "proposition",
       "expansion_guard": "只保留可能的意图；纯偶发情境可能无合适候选，返回 NONE，不借注册表凭空证明行为自愿。",
       "example": "A 给 B 发消息 → xIntent → A 想通知 B",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "oEffect",
@@ -281,7 +325,11 @@
       "output_mode": "proposition",
       "expansion_guard": "other 必须由节点参与者映射得到，不能机械地假设等于验证者 B。",
       "example": "A 给 B 提供建议 → oEffect → B 改变后续安排",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "oReact",
@@ -299,7 +347,10 @@
       "output_mode": "proposition",
       "expansion_guard": "保留情绪状态；不保证 A 能观察到，也不自动作为可用挑战。",
       "example": "A 向 B 道歉 → oReact → B 感到释然",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "oWant",
@@ -317,7 +368,10 @@
       "output_mode": "proposition",
       "expansion_guard": "愿望不是已发生动作；不保证该动机可由验证者知道。",
       "example": "A 向 B 道谢 → oWant → B 想保持联系",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "ObjectUse",
@@ -336,7 +390,11 @@
       "output_mode": "proposition",
       "expansion_guard": "输出描述用途/可用于何事，不是这次经历里已经实施的具体使用行为。",
       "example": "手电筒 → ObjectUse → 用于照明",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "AtLocation",
@@ -351,7 +409,10 @@
       "output_mode": "proposition",
       "expansion_guard": "输出是一般性可能位置，不是特定人的真实地址/学校位置；纯通用位置关联可能被 Admission 拒绝。",
       "example": "学校（实体） → AtLocation → 居住区附近",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "entity"
+      ]
     },
     {
       "name": "MadeUpOf",
@@ -366,7 +427,10 @@
       "output_mode": "proposition",
       "expansion_guard": "不能把“部分”直接当作独立经历事件；缺乏本次经历联系时拒绝。",
       "example": "汽车 → MadeUpOf → 刹车系统",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "entity"
+      ]
     },
     {
       "name": "HasProperty",
@@ -381,7 +445,10 @@
       "output_mode": "proposition",
       "expansion_guard": "不得将类属常识误当成这次经历的真实细节。",
       "example": "帐篷 → HasProperty → 防水",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "CapableOf",
@@ -400,7 +467,11 @@
       "output_mode": "proposition",
       "expansion_guard": "能力不等于在特定经历中实际执行。",
       "example": "登山者 → CapableOf → 攀爬岩壁",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "situation",
+        "state"
+      ]
     },
     {
       "name": "Desires",
@@ -418,7 +489,10 @@
       "output_mode": "proposition",
       "expansion_guard": "描述通常偏好，而非这次事件之后的特定愿望。",
       "example": "旅行者 → Desires → 安全旅程",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     },
     {
       "name": "NotDesires",
@@ -436,7 +510,11 @@
       "output_mode": "proposition",
       "expansion_guard": "描述一般厌恶，不能当作特定经历中的实情。",
       "example": "旅行者 → NotDesires → 行李丢失",
-      "notes": ""
+      "notes": "",
+      "allowed_target_kinds": [
+        "state"
+      ]
     }
-  ]
+  ],
+  "contract_version": "semantic_v2"
 }

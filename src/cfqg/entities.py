@@ -56,13 +56,18 @@ def register_mentions(graph, parent, mentions, step, trace):
     existing = {normalize(graph.nodes[e.target_id].text) for e in graph.edges if e.source_id == parent.id and e.edge_type == "entity_reference"}
     accepted = []
     for mention in mentions:
+        subkind = mention_subkind(mention)
+        mention = mention_text(mention)
         key = normalize(mention)
+        if subkind not in SUBKINDS:
+            trace.event("entity_warning", node_id=parent.id, mention=mention, reason="invalid_subkind", step=step)
+            continue
         if key in existing or key in PARTICIPANTS:
             continue
         if not has_span(parent.text, mention):
             trace.event("entity_warning", node_id=parent.id, mention=mention, reason="not_in_parent_text", step=step)
             continue
-        node = graph.add_node(text=mention, kind="entity", entity_subkind=infer_subkind(mention), atomic_depth=parent.atomic_depth,
+        node = graph.add_node(text=mention, kind="entity", entity_subkind=subkind, epistemic_status=parent.epistemic_status, modality=parent.modality[:], atomic_depth=parent.atomic_depth,
                               created_at_step=step, creation_ref=f"entity:{parent.id}", decomposition_status="not_applicable")
         graph.add_edge(parent.id, node.id, "entity_reference", "entity_reference", step)
         existing.add(key)
@@ -84,10 +89,10 @@ def initial_mentions(text):
 
 
 def register_initial(graph, parent, trace):
-    mentions = initial_mentions(parent.text)
+    mentions = parent.entity_mentions or initial_mentions(parent.text)
     register_mentions(graph, parent, mentions, 0, trace)
     trace.event("initial_entity_coverage", node_id=parent.id, explicit_mentions=mentions,
-                limitation="Conservative local vocabulary/owner-span rules; open-domain recall is not guaranteed.")
+                limitation="Typed model spans with local vocabulary fallback; entity semantics still require review.")
 
 
 def register_core_fe_entities(graph, parent, elements, step, trace):
@@ -99,3 +104,59 @@ def register_core_fe_entities(graph, parent, elements, step, trace):
             elif normalize(fe.value) not in PARTICIPANTS:
                 trace.event("fe_entity_skipped", step=step, node_id=parent.id, role=fe.role, value=fe.value, reason="not_confident_entity_phrase")
     return register_mentions(graph, parent, mentions, step, trace)
+
+
+SUBKINDS = {"unknown", "object", "artifact", "tool", "place", "person", "animal", "natural_force"}
+SUBTYPE_PARENTS = {"tool": {"artifact", "object"}, "artifact": {"object"}}
+MODALITIES = {"want", "intent", "attempt", "reported", "possible", "negated", "obligation", "conditional"}
+
+
+def subtype_matches(actual, allowed):
+    return bool(({actual} | SUBTYPE_PARENTS.get(actual, set())) & set(allowed))
+
+
+def participant_present(text, participant, allow_possessive=False):
+    if participant in {"none", "unknown", "other", ""}:
+        return False
+    suffix = "" if allow_possessive else r"(?!['’]s)"
+    return re.search(r"(?<![A-Za-z0-9_])" + re.escape(participant) + r"(?![A-Za-z0-9_])" + suffix, text) is not None
+
+
+def validate_roles(text, roles):
+    x, others = roles["x"], roles["others"]
+    for role in ([x] if x != "none" else []) + others:
+        if not re.fullmatch(r"[A-Z](?:[0-9]+)?", role) or not participant_present(text, role):
+            raise ValueError("unanchored_or_unresolved_participant:" + role)
+    if x in others or len(set(others)) != len(others):
+        raise ValueError("duplicate_participant_role")
+    # Detect obvious actor swaps, including passive clauses; complex clauses remain unverified.
+    passive = re.match(r"^[A-Z] (?:was|is|were|被).*?\bby ([A-Z])\b", text)
+    active = re.match(r"^([A-Z]) (?:helped|told|asked|wanted|tried|planned|visited|borrowed|went|felt|said)\b", text)
+    chinese = re.match(r"^([A-Z])(?:帮助|告诉|想|尝试|计划|借|去|感到)", text)
+    chinese_passive = re.match(r"^[A-Z]\s*被\s*([A-Z])", text)
+    expected = chinese_passive[1] if chinese_passive else passive[1] if passive else active[1] if active else chinese[1] if chinese else None
+    if x != "none" and expected and expected != x:
+        raise ValueError("participant_direction_mismatch")
+    return roles
+
+
+def detect_modality(text):
+    patterns = {
+        "want": r"\b(?:want(?:ed|s)?|wish(?:ed|es)?|desire[ds]?)\b|想|希望|愿望",
+        "intent": r"\b(?:intend(?:ed|s)?|plan(?:ned|s)?)\b|打算|计划",
+        "attempt": r"\b(?:tried|try|attempt(?:ed|s)?)\b|尝试|试图",
+        "reported": r"\b(?:told|said|reported|claimed|quoted)\b|告诉|说过|声称|转述",
+        "possible": r"\b(?:might|may|could|possibly)\b|可能|也许",
+        "negated": r"\b(?:not|never|didn't|wasn't|no longer)\b|没有|并未|未曾",
+        "obligation": r"\b(?:must|had to|should)\b|必须|不得不",
+        "conditional": r"\b(?:if|unless|would)\b|如果|假如",
+    }
+    return [key for key, pattern in patterns.items() if re.search(pattern,text,re.I)]
+
+
+def mention_text(mention):
+    return mention["text"] if isinstance(mention,dict) else mention
+
+
+def mention_subkind(mention):
+    return mention.get("entity_subkind","unknown") if isinstance(mention,dict) else infer_subkind(mention)

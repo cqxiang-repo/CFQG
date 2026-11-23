@@ -1,14 +1,16 @@
-from .entities import infer_subkind
+from .entities import infer_subkind, detect_modality
 from .parsers import parse_initialization
 
 
 def initialize_claim(claim, graph, llm, prompts, trace):
     system, user = prompts.render("initialization", original_claim=claim)
     response = llm.call("initialization", system, user)
-    nodes, relations = parse_initialization(response.text)
+    nodes, relations = parse_initialization(response.text, strict=trace.cfg.get("protocol_version") == "objective_v2")
     for data in nodes:
         if data["kind"] == "entity":
-            data.update(entity_subkind=infer_subkind(data["text"]), decomposition_status="not_applicable")
+            data.update(entity_subkind=data.get("entity_subkind", infer_subkind(data["text"])), decomposition_status="not_applicable")
+        if trace.cfg.get("protocol_version") == "objective_v2":
+            data["modality"] = sorted(set(data.get("modality", [])) | set(detect_modality(data["text"])))
         node = graph.add_node(**data, creation_ref=f"initialization:{response.call_id}")
         graph.initial_roots.append(node.id)
     for source, relation, target in relations:

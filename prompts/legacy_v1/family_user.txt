@@ -1,0 +1,6 @@
+Original Claim:
+{original_claim}
+
+[CANDIDATES]
+{valid_candidate_blocks}
+[/CANDIDATES]

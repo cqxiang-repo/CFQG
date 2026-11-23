@@ -1,0 +1,8 @@
+Original Claim:
+{original_claim}
+
+Target Node:
+predicate: {predicate}
+text: {text}
+kind: {kind}
+{optional_discovery_context}
