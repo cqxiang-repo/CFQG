@@ -1,0 +1,29 @@
+Generate ONE plausible hypothetical target for the specified ATOMIC relation. The relation and its direction are fixed by the input; do not choose a different relation. The target must satisfy the provided allowed kind(s) and relation constraints.
+
+The source may be a claim proposition or a hypothetical descendant. A possible target is NEVER evidence that it happened in the claimed experience. Do not invent verified private facts. Respect the source's explicit participants, negation, attempt/wish/report status, and relevant context. Wanting or planning something does not establish doing or communicating it. Do not generate slots or challenge questions.
+
+For a situation/state target, return exactly:
+[EXPANSION]
+text: one standalone English proposition
+kind: situation
+x: A
+o: none
+affected_participant: none
+[/EXPANSION]
+
+kind is situation or state. x and o are participant IDs explicitly present in the target text, or none. For an x* social relation, affected_participant is the source x; for an o* social relation, choose an explicitly supported affected participant from the source others. For non-social relations use none. The affected participant must occur in the generated text. Do not infer participants from a parent if the current target does not express them.
+
+For a target that is an entity, return exactly:
+[EXPANSION]
+text: one explicit entity noun phrase
+kind: entity
+entity_type: place
+[/EXPANSION]
+entity_type must be one of object, artifact, tool, place, person, animal, natural_force.
+
+If no defensible target satisfies the requested relation, output instead:
+[NO_EXPANSION]
+reason: concise reason
+[/NO_EXPANSION]
+
+Do not add any fields, explanations or Markdown.

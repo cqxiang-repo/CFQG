@@ -1,18 +1,19 @@
-from .entities import infer_subkind, detect_modality
 from .parsers import parse_initialization
 
 
-def initialize_claim(claim, graph, llm, prompts, trace):
-    system, user = prompts.render("initialization", original_claim=claim, verification_objective=trace.manifest["verification_objective"])
-    response = llm.call("initialization", system, user)
-    nodes, relations = parse_initialization(response.text, strict=trace.cfg.get("protocol_version") == "objective_v2")
-    for data in nodes:
-        if data["kind"] == "entity":
-            data.update(entity_subkind=data.get("entity_subkind", infer_subkind(data["text"])), decomposition_status="not_applicable")
-        if trace.cfg.get("protocol_version") == "objective_v2":
-            data["modality"] = sorted(set(data.get("modality", [])) | set(detect_modality(data["text"])))
-        node = graph.add_node(**data, creation_ref=f"initialization:{response.call_id}")
+def initialize_claim(record,graph,llm,prompts,trace):
+    context=record.get("verification_context", "")
+    system,user=prompts.render("initialization",original_claim=record["claim"],
+                               optional_verification_context=("Verification context: "+context) if context else "")
+    response=llm.call("initialization",system,user)
+    result=parse_initialization(response.text)
+    trace.set_prediction(result.objective)
+    for data in result.nodes:
+        node=graph.add_node(**data,creation_ref="initialization:"+response.call_id)
         graph.initial_roots.append(node.id)
-    for source, relation, target in relations:
-        graph.add_edge(f"N{source}", f"N{target}", relation, "initial_structural", 0)
-    trace.event("initialization_parsed", call_id=response.call_id, initial_roots=graph.initial_roots, nodes=nodes, relations=relations)
+    for a,relation,b in result.relations:
+        graph.add_edge("N{}".format(a),"N{}".format(b),relation,"initial_structural",0)
+    trace.dump("initialization.json",result)
+    trace.dump("graph_initialization.json",graph.snapshot())
+    trace.event("initialization_parsed",call_id=response.call_id,result=result)
+    return result

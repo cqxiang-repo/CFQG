@@ -1,0 +1,1182 @@
+{
+  "note": "Complete synthetic software fixture; not semantic quality evidence",
+  "protocol_version": "auto_objective_v3",
+  "contract_revision": "minimal_prompt_v3",
+  "input": {
+    "claim_id": "V3_DEMO_BORROW",
+    "claim": "I borrowed your car last week."
+  },
+  "predicted_objective": "identity",
+  "objective_source": "llm_initialization",
+  "initialization": {
+    "objective": "identity",
+    "nodes": [
+      {
+        "predicate": "synthetic_experience",
+        "text": "A borrowed B's car last week.",
+        "kind": "situation",
+        "roles": {
+          "x": "A",
+          "others": []
+        }
+      }
+    ],
+    "relations": []
+  },
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "A borrowed B's car last week.",
+      "kind": "situation",
+      "predicate": "synthetic_experience",
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "B's car",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": []
+      },
+      "entity_type": "artifact",
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    },
+    {
+      "id": "N3",
+      "text": "A checked a detail during synthetic step L00003.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 1,
+      "created_at_step": 1,
+      "creation_ref": "step:1:N1:isAfter:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N4",
+      "text": "A checked a detail during synthetic step L00005.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 1,
+      "created_at_step": 2,
+      "creation_ref": "step:2:N1:Causes:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N5",
+      "text": "A checked a detail during synthetic step L00007.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 3,
+      "creation_ref": "step:3:N3:isAfter:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N6",
+      "text": "A checked a detail during synthetic step L00009.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 4,
+      "creation_ref": "step:4:N3:HasSubEvent:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N7",
+      "text": "A checked a detail during synthetic step L00011.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 5,
+      "creation_ref": "step:5:N3:Causes:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N8",
+      "text": "A checked a detail during synthetic step L00013.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 1,
+      "created_at_step": 6,
+      "creation_ref": "step:6:N1:xReason:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N9",
+      "text": "A checked a detail during synthetic step L00015.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 1,
+      "created_at_step": 7,
+      "creation_ref": "step:7:N1:xNeed:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N10",
+      "text": "A checked a detail during synthetic step L00017.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 8,
+      "creation_ref": "step:8:N8:xReason:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N11",
+      "text": "A checked a detail during synthetic step L00019.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 9,
+      "creation_ref": "step:9:N9:isAfter:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N12",
+      "text": "A checked a detail during synthetic step L00021.",
+      "kind": "situation",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 10,
+      "creation_ref": "step:10:N8:HasSubEvent:1",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N13",
+      "text": "A was tired.",
+      "kind": "state",
+      "predicate": null,
+      "roles": {
+        "x": "A",
+        "others": []
+      },
+      "entity_type": null,
+      "epistemic_status": "hypothetical",
+      "atomic_depth": 2,
+      "created_at_step": 12,
+      "creation_ref": "step:12:N8:xEffect:1",
+      "decomposition_status": "completed"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    },
+    {
+      "source_id": "N1",
+      "target_id": "N3",
+      "relation": "isAfter",
+      "edge_type": "atomic",
+      "created_at_step": 1
+    },
+    {
+      "source_id": "N1",
+      "target_id": "N4",
+      "relation": "Causes",
+      "edge_type": "atomic",
+      "created_at_step": 2
+    },
+    {
+      "source_id": "N3",
+      "target_id": "N5",
+      "relation": "isAfter",
+      "edge_type": "atomic",
+      "created_at_step": 3
+    },
+    {
+      "source_id": "N3",
+      "target_id": "N6",
+      "relation": "HasSubEvent",
+      "edge_type": "atomic",
+      "created_at_step": 4
+    },
+    {
+      "source_id": "N3",
+      "target_id": "N7",
+      "relation": "Causes",
+      "edge_type": "atomic",
+      "created_at_step": 5
+    },
+    {
+      "source_id": "N1",
+      "target_id": "N8",
+      "relation": "xReason",
+      "edge_type": "atomic",
+      "created_at_step": 6
+    },
+    {
+      "source_id": "N1",
+      "target_id": "N9",
+      "relation": "xNeed",
+      "edge_type": "atomic",
+      "created_at_step": 7
+    },
+    {
+      "source_id": "N8",
+      "target_id": "N10",
+      "relation": "xReason",
+      "edge_type": "atomic",
+      "created_at_step": 8
+    },
+    {
+      "source_id": "N9",
+      "target_id": "N11",
+      "relation": "isAfter",
+      "edge_type": "atomic",
+      "created_at_step": 9
+    },
+    {
+      "source_id": "N8",
+      "target_id": "N12",
+      "relation": "HasSubEvent",
+      "edge_type": "atomic",
+      "created_at_step": 10
+    },
+    {
+      "source_id": "N8",
+      "target_id": "N13",
+      "relation": "xEffect",
+      "edge_type": "atomic",
+      "created_at_step": 12
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "role": "operating_condition",
+      "meaning": "Operating condition during the borrowing.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "role": "borrowed_item",
+      "meaning": "The borrowed vehicle.",
+      "status": "partial",
+      "value_hint": "B's car",
+      "created_at_step": 0
+    },
+    {
+      "id": "S3",
+      "source_node_id": "N3",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 1
+    },
+    {
+      "id": "S4",
+      "source_node_id": "N4",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 2
+    },
+    {
+      "id": "S5",
+      "source_node_id": "N5",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 3
+    },
+    {
+      "id": "S6",
+      "source_node_id": "N6",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 4
+    },
+    {
+      "id": "S7",
+      "source_node_id": "N7",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 5
+    },
+    {
+      "id": "S8",
+      "source_node_id": "N8",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 6
+    },
+    {
+      "id": "S9",
+      "source_node_id": "N9",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 7
+    },
+    {
+      "id": "S10",
+      "source_node_id": "N10",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 8
+    },
+    {
+      "id": "S11",
+      "source_node_id": "N11",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 9
+    },
+    {
+      "id": "S12",
+      "source_node_id": "N12",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 10
+    },
+    {
+      "id": "S13",
+      "source_node_id": "N13",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "status": "unresolved",
+      "value_hint": null,
+      "created_at_step": 12
+    }
+  ],
+  "candidates": [
+    {
+      "id": "C1",
+      "role": "operating_condition",
+      "meaning": "Operating condition during the borrowing.",
+      "value_hint": null,
+      "slot_id": "S1",
+      "source_node_id": "N1",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        }
+      ],
+      "epistemic_status": "asserted",
+      "discovered_at_step": 0,
+      "original_candidate_ids": [
+        "C1"
+      ],
+      "source_slot_ids": [
+        "S1"
+      ]
+    },
+    {
+      "id": "C2",
+      "role": "borrowed_item",
+      "meaning": "The borrowed vehicle.",
+      "value_hint": "B's car",
+      "slot_id": "S2",
+      "source_node_id": "N1",
+      "source_type": "partial_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        }
+      ],
+      "epistemic_status": "asserted",
+      "discovered_at_step": 0,
+      "original_candidate_ids": [
+        "C2"
+      ],
+      "source_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "id": "C3",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S3",
+      "source_node_id": "N3",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N3",
+          "text": "A checked a detail during synthetic step L00003.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 1,
+      "original_candidate_ids": [
+        "C3"
+      ],
+      "source_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "id": "C4",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S4",
+      "source_node_id": "N4",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N4",
+          "text": "A checked a detail during synthetic step L00005.",
+          "relation": "Causes",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 2,
+      "original_candidate_ids": [
+        "C4"
+      ],
+      "source_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "id": "C5",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S5",
+      "source_node_id": "N5",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N3",
+          "text": "A checked a detail during synthetic step L00003.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N5",
+          "text": "A checked a detail during synthetic step L00007.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 3,
+      "original_candidate_ids": [
+        "C5"
+      ],
+      "source_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "id": "C6",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S6",
+      "source_node_id": "N6",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N3",
+          "text": "A checked a detail during synthetic step L00003.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N6",
+          "text": "A checked a detail during synthetic step L00009.",
+          "relation": "HasSubEvent",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 4,
+      "original_candidate_ids": [
+        "C6"
+      ],
+      "source_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "id": "C7",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S7",
+      "source_node_id": "N7",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N3",
+          "text": "A checked a detail during synthetic step L00003.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N7",
+          "text": "A checked a detail during synthetic step L00011.",
+          "relation": "Causes",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 5,
+      "original_candidate_ids": [
+        "C7"
+      ],
+      "source_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "id": "C8",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S8",
+      "source_node_id": "N8",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N8",
+          "text": "A checked a detail during synthetic step L00013.",
+          "relation": "xReason",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 6,
+      "original_candidate_ids": [
+        "C8"
+      ],
+      "source_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "id": "C9",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S9",
+      "source_node_id": "N9",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N9",
+          "text": "A checked a detail during synthetic step L00015.",
+          "relation": "xNeed",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 7,
+      "original_candidate_ids": [
+        "C9"
+      ],
+      "source_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "id": "C10",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S10",
+      "source_node_id": "N10",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N8",
+          "text": "A checked a detail during synthetic step L00013.",
+          "relation": "xReason",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N10",
+          "text": "A checked a detail during synthetic step L00017.",
+          "relation": "xReason",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 8,
+      "original_candidate_ids": [
+        "C10"
+      ],
+      "source_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "id": "C11",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S11",
+      "source_node_id": "N11",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N9",
+          "text": "A checked a detail during synthetic step L00015.",
+          "relation": "xNeed",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N11",
+          "text": "A checked a detail during synthetic step L00019.",
+          "relation": "isAfter",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 9,
+      "original_candidate_ids": [
+        "C11"
+      ],
+      "source_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "id": "C12",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S12",
+      "source_node_id": "N12",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N8",
+          "text": "A checked a detail during synthetic step L00013.",
+          "relation": "xReason",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N12",
+          "text": "A checked a detail during synthetic step L00021.",
+          "relation": "HasSubEvent",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 10,
+      "original_candidate_ids": [
+        "C12"
+      ],
+      "source_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "id": "C13",
+      "role": "experience_detail",
+      "meaning": "A detail intrinsic to the target proposition.",
+      "value_hint": null,
+      "slot_id": "S13",
+      "source_node_id": "N13",
+      "source_type": "unresolved_slot",
+      "discovery_path": [
+        {
+          "node_id": "N1",
+          "text": "A borrowed B's car last week.",
+          "relation": null
+        },
+        {
+          "node_id": "N8",
+          "text": "A checked a detail during synthetic step L00013.",
+          "relation": "xReason",
+          "edge_type": "atomic"
+        },
+        {
+          "node_id": "N13",
+          "text": "A was tired.",
+          "relation": "xEffect",
+          "edge_type": "atomic"
+        }
+      ],
+      "epistemic_status": "hypothetical",
+      "discovered_at_step": 12,
+      "original_candidate_ids": [
+        "C13"
+      ],
+      "source_slot_ids": [
+        "S13"
+      ]
+    }
+  ],
+  "feasibility": [
+    {
+      "candidate_id": "C1",
+      "target": "Operating condition during the borrowing.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C2",
+      "target": "The borrowed vehicle.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C3",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C4",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C5",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C6",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C7",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C8",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C9",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C10",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C11",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C12",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    },
+    {
+      "candidate_id": "C13",
+      "target": "A detail intrinsic to the target proposition.",
+      "relevant": true,
+      "verifier_can_check": true,
+      "false_premise_possible": true,
+      "conditions": [
+        "B must independently confirm the actual detail and the chosen premise is false"
+      ],
+      "reason": "Synthetic conditional software fixture only.",
+      "potentially_checkable": true
+    }
+  ],
+  "families": [
+    {
+      "id": "F1",
+      "tested_relation": "A detail of the claimed experience.",
+      "variable": "experience_detail",
+      "false_premise_pattern": "Substitute one incorrect experience detail.",
+      "members": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "representative_candidate_id": "C1"
+    }
+  ],
+  "challenges": [
+    {
+      "claim_id": "V3_DEMO_BORROW",
+      "family_id": "F1",
+      "representative_candidate_id": "C1",
+      "generation_status": "success",
+      "false_premise": "The borrowed car's brakes were faulty.",
+      "question": "I remember my car's brakes being faulty that week; how did you manage the drive?",
+      "reason": null,
+      "error": null,
+      "call_id": "L00029",
+      "format_success": true,
+      "requires_verifier_confirmation": true,
+      "exact_duplicate_of": [],
+      "warnings": [
+        "premise_realization_requires_review"
+      ],
+      "semantic_status": "not_assessed"
+    }
+  ],
+  "metrics": {
+    "initial_nodes": 1,
+    "atomic_attempts": 12,
+    "accepted_nodes": 11,
+    "no_tail": 1,
+    "atomic_failed": 0,
+    "atomic_rejected": 0,
+    "slots_raw": 13,
+    "slots_unique": 13,
+    "decomposition_failures": 0,
+    "by_relation": {
+      "isAfter": 3,
+      "Causes": 2,
+      "HasSubEvent": 2,
+      "xReason": 2,
+      "xNeed": 1,
+      "xIntent": 1,
+      "xEffect": 1
+    },
+    "by_depth": {
+      "0": 5,
+      "1": 7
+    },
+    "status": "success",
+    "feasibility_evaluated": 13,
+    "potentially_checkable_count": 13,
+    "family_count": 1,
+    "families_discovered": 1,
+    "families_attempted": 1,
+    "generation_attempts": 1,
+    "generation_format_success": 1,
+    "generation_abstained": 0,
+    "generation_failed": 0,
+    "challenges_format_successful": 1,
+    "challenges_abstained": 0,
+    "challenges_failed": 0,
+    "global_exact_duplicates": 0,
+    "semantic_verified_count": 0,
+    "empirical_discriminability": null,
+    "candidate_source_metrics": {
+      "by_source_type": {
+        "partial_slot": {
+          "raw": 1,
+          "unique": 1,
+          "potentially_checkable": 1,
+          "checkable_rate": 1.0,
+          "families_contributed": 1,
+          "generation_attempts": 0,
+          "format_success": 0
+        },
+        "unresolved_slot": {
+          "raw": 12,
+          "unique": 12,
+          "potentially_checkable": 12,
+          "checkable_rate": 1.0,
+          "families_contributed": 1,
+          "generation_attempts": 1,
+          "format_success": 1
+        }
+      },
+      "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains."
+    }
+  },
+  "totals": {
+    "calls": 29,
+    "api_requests": 0,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1,
+      "decomposition": 12,
+      "expansion": 12,
+      "feasibility": 2,
+      "family": 1,
+      "generation": 1
+    },
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "usage_missing_calls": 29,
+    "latency_seconds": 0.002010199925280176,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 1
+      },
+      "decomposition": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 12
+      },
+      "expansion": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 12
+      },
+      "feasibility": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 2
+      },
+      "family": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 1
+      },
+      "generation": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_missing_calls": 1
+      }
+    }
+  },
+  "actual_api_requests": 0,
+  "actual_api_cost": 0.0,
+  "token_note": "No provider token usage exists in Mock; zero token counters are not measurements; usage_missing_calls records missing observations."
+}

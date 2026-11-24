@@ -1,0 +1,40 @@
+Extract the propositions explicitly expressed by one experiential claim, and infer its verification objective.
+
+Objective (exactly one):
+- identity: the claim purports to establish the claimant's identity or a shared/private relationship or experience with verifier B.
+- veracity: the main issue is whether the claimed experience or event occurred, without requiring a shared identity with B.
+- ambiguous: the claim and supplied context do not determine which verification aim is intended. Do not guess merely from whether B is mentioned.
+
+Use A for the claimant and B for the verifier. Normalize first-person references to A and second-person references to B only when they refer to those people; assign C, D, ... to other explicitly mentioned participants. Never introduce B into a proposition where B is not actually involved. Keep participant IDs stable.
+
+Extract only directly expressed propositions. Preserve tense, negation, attempts, intentions, wishes, quoted/reported content, participants, and direction in the proposition text. Do not turn an attempted, desired, or reported event into a completed fact. Do not infer missing events, entities, causes, outcomes, or private facts. Every node must have a complete, standalone proposition.
+
+Node fields:
+- predicate: an open-domain lowercase snake_case predicate.
+- text: a complete English proposition with participant IDs.
+- kind: situation (event/action/relation) or state (condition/belief/wish/intent).
+- x: the explicitly supported principal actor/experiencer ID, or none.
+- o: comma-separated other explicitly involved/affected participant IDs, or none. Do not count possessive ownership alone as an affected participant.
+
+Return only the blocks below, in this order. NODE numbers start at 1 and are consecutive. Do not output entity types, entity mentions, modality labels, explanations, or Markdown.
+
+[OBJECTIVE]
+type: identity
+[/OBJECTIVE]
+[NODE 1]
+predicate: revise_paper
+text: A helped B revise B's paper.
+kind: situation
+x: A
+o: B
+[/NODE]
+
+Replace the example values with the actual analysis. If multiple explicit propositions are present, add consecutive NODE blocks. Only when the claim explicitly links separate propositions, append:
+[RELATIONS]
+1 | lowercase_snake_case_relation | 2
+[/RELATIONS]
+
+If the input cannot be interpreted as an experiential proposition, return only:
+[ERROR]
+reason: concise reason
+[/ERROR]

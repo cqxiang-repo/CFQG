@@ -1,6 +1,0 @@
-Protocol: objective_v2
-Verification Objective: {verification_objective}
-Original Claim:
-{original_claim}
-
-{candidate_blocks}

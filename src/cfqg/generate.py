@@ -1,60 +1,38 @@
+import json
 from .llm_client import LLMError
-from .parsers import ParseError, parse_challenge
+from .parsers import ParseError,parse_challenge
 from .schema import Challenge
-from .target_context import json_context
-from .challenge_checks import check_challenge
-from .family_duplicates import check_family_duplicates
+from .target_context import compact_candidate_context
+from .objectives import require_prediction
+from .utils import normalize
 
 
-def generate_tasks(claim_id, claim, tasks, candidates, evaluations, families, cfg, llm, prompts, trace):
-    candidates = {c.id: c for c in candidates}
-    evaluations = {e.candidate_id: e for e in evaluations}
-    families = {f.id: f for f in families}
-    challenges, family_history = [], {}
-    for task in tasks:
-        candidate, family = candidates[task["candidate_id"]], families[task["family_id"]]
-        evaluation = evaluations[candidate.id]
-        if candidate.id not in family.members or not evaluation.potentially_checkable:
-            raise ValueError("Allocation references a nonmember or not potentially checkable candidate")
-        objective = trace.manifest["verification_objective"]
-        previous = family_history.setdefault(family.id, [])
-        metadata = {"objective": objective, "target_id": "T_" + candidate.id,
-                    "applicability_conditions": evaluation.applicability_conditions,
-                    "reference_status": evaluation.reference_status,
-                    "source_type": candidate.source_type, "test_mechanism": candidate.test_mechanism,
-                    "value_status": candidate.value_status, "local_modality": candidate.local_modality,
-                    "inherited_scope": candidate.inherited_scope,
-                    "potentially_checkable": evaluation.potentially_checkable,
-                    "conditionally_valid": evaluation.conditionally_valid,
-                    "potentially_discriminative": None, "empirically_discriminative": None}
-        system, user = prompts.render("generation", original_claim=claim, candidate_text=candidate.text,
-                                      verification_objective=objective, target=evaluation.target or evaluation.checkable_aspect,
-                                      target_context=json_context({"evaluation": evaluation, "candidate": candidate}),
-                                      checkable_aspect=evaluation.checkable_aspect,
-                                      family_tested_relation=family.tested_relation,
-                                      family_false_premise_pattern=family.false_premise_pattern,
-                                      target_language=cfg["target_language"])
-        if previous:
-            user += "\n\nPreviously Generated Outputs For THIS Family (including other candidates):\n" + json_context(previous)
-            user += "\nAvoid semantically equivalent premises/questions within this Family. A different candidate or wording alone does not establish a new verification direction. Keep the selected target and scope."
-        response = None
+def generate_families(claim_id,claim,candidates,evaluations,families,objective,cfg,llm,prompts,trace):
+    require_prediction(objective)
+    by_candidate={c.id:c for c in candidates};by_eval={e.candidate_id:e for e in evaluations};outputs=[]
+    for family in families:
+        cid=family.representative_candidate_id
+        if cid not in family.members or not by_eval[cid].potentially_checkable:raise ValueError("Invalid representative")
+        candidate=by_candidate[cid];evaluation=by_eval[cid]
+        system,user=prompts.render("generation",original_claim=claim,verification_objective=objective,
+            target=evaluation.target,candidate_text=compact_candidate_context(candidate),
+            applicability_conditions=json.dumps(evaluation.conditions),family_tested_relation=family.tested_relation,
+            family_false_premise_pattern=family.false_premise_pattern)
+        response=None
         try:
-            response = llm.call("generation", system, user)
-            parsed = parse_challenge(response.text)
-            duplicate_fields, warnings = check_family_duplicates(parsed, previous)
-            checks = check_challenge(parsed["false_premise"], parsed["question"],
-                                     (evaluation.target or evaluation.checkable_aspect) + " " + candidate.text)
-            if duplicate_fields["family_duplicate_status"] == "exact_duplicate":
-                checks["semantic_quality_status"] = "failed"
-            challenge = Challenge(claim_id=claim_id, **task, **parsed, **metadata, **checks, **duplicate_fields,
-                                  format_success=True, generation_status="success", warnings=warnings, call_id=response.call_id)
-            previous.append({"candidate_id": candidate.id, "false_premise": challenge.false_premise,
-                             "question": challenge.question, "call_id": response.call_id})
-        except (LLMError, ParseError) as exc:
-            challenge = Challenge(claim_id=claim_id, **task, **metadata, false_premise="", question="",
-                                  generation_status="failed", error=str(exc), family_history_count=len(previous),
-                                  call_id=response.call_id if response else getattr(exc, "call_id", None))
-        challenges.append(challenge)
-        trace.event("challenge_completed", challenge=challenge)
-        trace.jsonl("challenges.jsonl", challenges)
-    return challenges
+            response=llm.call("generation",system,user);data=parse_challenge(response.text)
+            output=Challenge(claim_id,family.id,cid,**data,call_id=response.call_id,
+                             format_success=data["generation_status"]=="success")
+            if output.format_success:
+                for old in outputs:
+                    if old.format_success and (normalize(old.false_premise)==normalize(output.false_premise) or normalize(old.question)==normalize(output.question)):
+                        output.exact_duplicate_of.append(old.call_id)
+                if output.exact_duplicate_of:output.warnings.append("global_exact_duplicate:retained_for_review")
+                if normalize(output.false_premise).rstrip(".") not in normalize(output.question):
+                    output.warnings.append("premise_realization_requires_review")
+        except (LLMError,ParseError) as exc:
+            output=Challenge(claim_id,family.id,cid,"failed",error="stage=generation call_id={}: {}".format(
+                response.call_id if response else getattr(exc,"call_id",None),exc),call_id=response.call_id if response else getattr(exc,"call_id",None))
+        outputs.append(output);trace.event("challenge_completed",challenge=output);trace.jsonl("challenges.jsonl",outputs)
+    if not families:trace.jsonl("challenges.jsonl",[])
+    return outputs

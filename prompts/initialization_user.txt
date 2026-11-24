@@ -1,5 +1,0 @@
-Protocol: objective_v2
-Verification Objective: {verification_objective}
-Extract the asserted graph independently of the objective.
-Original Claim:
-{original_claim}

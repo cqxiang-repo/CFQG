@@ -1,0 +1,55 @@
+{
+  "basis": "Static template characters; ceil(chars/4) is a rough English token-budget proxy, NOT provider token measurement or paid cost. Dynamic inputs excluded.",
+  "comparison": [
+    {
+      "stage": "initialization",
+      "old_static_chars": 2295,
+      "new_static_chars": 2446,
+      "reduction_fraction": -0.06579520697167762,
+      "old_char4_token_proxy": 574,
+      "new_char4_token_proxy": 612
+    },
+    {
+      "stage": "decomposition",
+      "old_static_chars": 6294,
+      "new_static_chars": 2644,
+      "reduction_fraction": 0.5799173816333015,
+      "old_char4_token_proxy": 1574,
+      "new_char4_token_proxy": 661
+    },
+    {
+      "stage": "expansion",
+      "old_static_chars": 3733,
+      "new_static_chars": 2061,
+      "reduction_fraction": 0.4478971336726494,
+      "old_char4_token_proxy": 934,
+      "new_char4_token_proxy": 516
+    },
+    {
+      "stage": "feasibility",
+      "old_static_chars": 4123,
+      "new_static_chars": 1936,
+      "reduction_fraction": 0.5304390007276255,
+      "old_char4_token_proxy": 1031,
+      "new_char4_token_proxy": 484
+    },
+    {
+      "stage": "family",
+      "old_static_chars": 7304,
+      "new_static_chars": 1313,
+      "reduction_fraction": 0.8202354874041621,
+      "old_char4_token_proxy": 1826,
+      "new_char4_token_proxy": 329
+    },
+    {
+      "stage": "generation",
+      "old_static_chars": 3999,
+      "new_static_chars": 1623,
+      "reduction_fraction": 0.5941485371342836,
+      "old_char4_token_proxy": 1000,
+      "new_char4_token_proxy": 406
+    }
+  ],
+  "manual_FE_quality_review": "not_performed",
+  "live_API_token_comparison": "not_performed"
+}

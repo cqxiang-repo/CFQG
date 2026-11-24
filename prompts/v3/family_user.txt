@@ -1,0 +1,4 @@
+Verification objective: {verification_objective}
+Original claim: {original_claim}
+Eligible targets and required conditions:
+{valid_candidate_blocks}

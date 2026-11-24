@@ -2,8 +2,7 @@ import json
 from pathlib import Path
 
 from .config import api_settings, config_hash, redact_config
-from .schema import plain, CONTRACT_REVISION
-from .objectives import resolve_objective
+from .schema import plain, CONTRACT_REVISION, PROTOCOL_VERSION
 from .utils import utc_now, write_json, write_jsonl
 
 
@@ -26,28 +25,28 @@ class TraceRecorder:
                     found.extend(body_secrets(item))
             return found
         self.secrets = [str(v) for v in [settings.get("api_key"), *settings.get("extra_headers", {}).values(), *body_secrets(settings.get("extra_body", {}))] if v]
-        self.totals = {"calls": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
-                       "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None}
-        objective, objective_source = resolve_objective(claim_record, cfg)
-        self.manifest = {"contract_revision":CONTRACT_REVISION, "candidate_pool_definition":"verification_target_discovery",
-                         "discriminability_assessment":"not_assessed; requires independent evaluation or informed/impostor contrast experiment",
-                         "verification_objective": objective, "objective_source": claim_record.get("objective_source", objective_source),
-                         "protocol_version": cfg.get("protocol_version", "legacy_v1"),
-                         "search_policy": cfg["search"].get("policy", "random"),
-                         "budget": cfg["search"], "model_settings": {"model":cfg["model"], "sampling":cfg["llm_sampling"], "extra_body":redact_config(cfg)["api"]["extra_body"]},
-                         "run_id": self.directory.name, "claim_id": claim_record["claim_id"], "original_claim": claim_record["claim"],
-                         "seed": seed, "action_selection_seed":seed,
-                         "tail_sampling_seed":settings.get("extra_body",{}).get("seed"), "started_at": utc_now(), "status": "running", "mock": mock,
-                         "config": redact_config(cfg), "config_hash": config_hash(cfg), "registry_hash": registry.hash,
-                         "prompt_versions": prompts.versions, "effective_api_base_url": settings["base_url"],
-                         "candidate_policy": cfg["candidates"], "registry_warnings": registry.warnings,
-                         "source_metadata": {k: v for k, v in claim_record.items() if k not in {"claim", "claim_id"}},
-                         "limitations": ["Expansion admission validates structure, not full relation semantics.",
-                                         "Typed model spans/roles are contract checked; natural-language semantics remain unverified.",
-                                         "Constructed premise falsity is not known in real life.",
-                                         "Mock mode verifies software only; it does not evaluate semantic quality."]}
+        self.totals = {"calls": 0, "api_requests": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
+                       "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None, "tokens_by_stage": {}}
+        self.manifest = {"version":"3.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION,
+                         "verification_objective":"pending", "predicted_objective":None, "objective_source":"pending",
+                         "gold_objective":claim_record.get("gold_verification_objective"),
+                         "run_id":self.directory.name, "claim_id":claim_record["claim_id"], "original_claim":claim_record["claim"],
+                         "verification_context":claim_record.get("verification_context", ""),
+                         "seed":seed, "started_at":utc_now(), "status":"running", "mock":mock,
+                         "config":redact_config(cfg), "config_hash":config_hash(cfg), "registry_hash":registry.hash,
+                         "prompt_versions":prompts.versions, "effective_api_base_url":settings["base_url"],
+                         "candidate_policy":cfg["candidates"], "search_policy":"random", "budget":cfg["search"],
+                         "annotations":claim_record.get("annotations", {}),
+                         "limitations":["Synthetic mock responses verify software only.",
+                                        "Claim assertions and hypothetical graph tails are not verified truth.",
+                                        "Conditional checkability is not empirical discrimination."]}
         self.dump("run_manifest.json", self.manifest)
         self.event("run_started", seed=seed, mock=mock)
+
+    def set_prediction(self, objective):
+        self.manifest.update(verification_objective=objective, predicted_objective=objective, objective_source="llm_initialization")
+        self.dump("run_manifest.json", self.manifest)
+        self.event("objective_predicted", predicted_objective=objective)
 
     def scrub(self, value):
         value = plain(value)
@@ -74,6 +73,7 @@ class TraceRecorder:
 
     def begin_call(self, stage, model, sampling, system, user):
         self.totals["calls"] += 1
+        self.totals["api_requests"] += int(not self.manifest["mock"])
         stage_calls = self.totals["calls_by_stage"]
         stage_calls[stage] = stage_calls.get(stage, 0) + 1
         record = {"call_id": f"L{self.totals['calls']:05d}", "stage": stage, "model": model,
@@ -108,8 +108,14 @@ class TraceRecorder:
                 self.totals["input_tokens"] += input_tokens
                 self.totals["output_tokens"] += output_tokens
                 self.totals["total_tokens"] += total_tokens
+        stage_usage = self.totals["tokens_by_stage"].setdefault(record["stage"], {"input_tokens":0,"output_tokens":0,"usage_missing_calls":0})
+        if "input_tokens" in locals() and "usage_warning" not in record:
+            stage_usage["input_tokens"] += input_tokens
+            stage_usage["output_tokens"] += output_tokens
+        else:
+            stage_usage["usage_missing_calls"] += 1
         prices = self.cfg["pricing"]
-        if prices["input_per_million"] or prices["output_per_million"]:
+        if (prices["input_per_million"] or prices["output_per_million"]) and not self.totals["usage_missing_calls"]:
             self.totals["estimated_cost"] = (self.totals["input_tokens"] * prices["input_per_million"] + self.totals["output_tokens"] * prices["output_per_million"]) / 1_000_000
         record["cumulative_totals"] = plain(self.totals)
         self.dump(f"calls/{record['call_id']}.json", record)
@@ -128,16 +134,11 @@ class TraceRecorder:
 
 
 
-def add_totals(left, right):
-    left,right=left or {},right or {}
-    result={}
+def add_totals(left,right):
+    left,right=left or {},right or {};result={}
     for key in set(left)|set(right):
-        a,b=left.get(key),right.get(key)
-        if key == "calls_by_stage":
-            a,b=a or {},b or {}
-            result[key]={stage:a.get(stage,0)+b.get(stage,0) for stage in set(a)|set(b)}
-        elif key == "estimated_cost":
-            result[key]=None if a is None and b is None else (a or 0)+(b or 0)
-        elif isinstance(a,(int,float)) or isinstance(b,(int,float)):
-            result[key]=(a or 0)+(b or 0)
+        a,b=left.get(key,0),right.get(key,0)
+        if isinstance(a,dict) or isinstance(b,dict):result[key]=add_totals(a if isinstance(a,dict) else {},b if isinstance(b,dict) else {})
+        elif key=="estimated_cost":result[key]=None if a is None or b is None else a+b
+        elif isinstance(a,(int,float)) or isinstance(b,(int,float)):result[key]=(a or 0)+(b or 0)
     return result

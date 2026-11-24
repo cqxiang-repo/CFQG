@@ -1,0 +1,10 @@
+Original claim: {original_claim}
+Source proposition: {source_node_text}
+Source kind: {source_node_kind}
+Source participants: {participant_bindings}
+Source status: {source_status}
+Discovery path: {discovery_path}
+Relation: {relation_name}
+Relation meaning: {relation_description}
+Relation constraints: {relation_constraints}
+Allowed target kinds: {allowed_target_kinds}

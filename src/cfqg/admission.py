@@ -1,63 +1,31 @@
-"""Deterministic contract checks, never a complete natural-language entailment judge."""
+"""Hard sanity guards only; accepted tails still need independent semantic review."""
 import re
-from .entities import detect_modality, mention_text, participant_present
-from .utils import has_span, normalize
+from .utils import normalize
+from .entities import participant_present
 
 
-def hard_admission(action, parsed, graph, registry, max_depth):
-    source_id, relation_name = action
-    source, relation = graph.nodes[source_id], registry.by_name[relation_name]
-    result = {"accepted": False, "rejection_reason": None, "sanitized_entity_mentions": [], "warnings": [],
-              "semantic_status": "rejected", "semantic_unverified": True}
+def hard_admission(action,parsed,graph,registry,max_depth):
+    result={"accepted":False,"rejection_reason":None,"semantic_status":"rejected"}
     if parsed.get("no_expansion"):
-        result.update(rejection_reason="no_tail", semantic_status="not_applicable", no_tail_reason=parsed["reason"])
-        return result
-    if not registry.eligible(source, relation, max_depth):
-        result["rejection_reason"] = "illegal_action_structure"
-    elif parsed["kind"] not in registry.target_kinds(relation_name):
-        result["rejection_reason"] = "target_kind_not_allowed"
-    elif normalize(parsed["text"]) in {"none", "null", ""} or normalize(parsed["text"]) == normalize(source.text):
-        result["rejection_reason"] = "empty_or_identical_target"
-    elif parsed["kind"] == "entity" and parsed["entity_mentions"]:
-        result["rejection_reason"] = "entity_target_must_have_no_mentions"
-    else:
-        if registry.contract_version != "legacy_v1":
-            text = parsed["text"]
-            modes = set(parsed.get("modality", [])) | set(detect_modality(text))
-            required = {"xWant":"want", "oWant":"want", "xIntent":"intent", "Desires":"want", "NotDesires":"want"}.get(relation_name)
-            if required and (required not in modes or required not in detect_modality(text)):
-                result["rejection_reason"] = "missing_relation_modality:" + required
-            elif relation_name == "NotDesires" and "negated" not in modes:
-                result["rejection_reason"] = "missing_aversion_negation"
-            elif relation_name in {"xReact", "oReact"} and re.search(r"\b(?:sent|messaged|called|climbed|gave)\b|发消息|打电话|登顶", text, re.I):
-                result["rejection_reason"] = "reaction_replaced_by_action"
-            elif relation_name == "HasSubEvent" and re.search(r"\b(?:afterward|afterwards|later|next day)\b|后来|第二天|之后",text,re.I):
-                result["rejection_reason"] = "subevent_replaced_by_later_event"
-            elif parsed["kind"] == "entity" and parsed.get("entity_subkind", "unknown") == "unknown":
-                result["rejection_reason"] = "entity_type_missing"
-            if relation_name.startswith(("x", "o")) and relation_name not in {"xReason", "xNeed"}:
-                expected = source.roles.get("others", []) if relation_name.startswith("o") else [source.roles.get("x")]
-                affected = parsed.get("affected_participant", "none")
-                if affected not in expected or not participant_present(text, affected):
-                    result["rejection_reason"] = "affected_participant_mismatch"
-                elif parsed.get("roles", {}).get("x") not in {"none", affected}:
-                    result["rejection_reason"] = "tail_subject_role_mismatch"
-            missing = set(detect_modality(text)) - set(parsed.get("modality", []))
-            if missing:
-                result["warnings"].append("modality_recovered:" + "|".join(sorted(missing)))
-        if result["rejection_reason"]:
-            return result
-        result.update(accepted=True, semantic_status="uncertain")
-        result["warnings"].append("semantic_unverified:requires_independent_review")
-        seen = set()
-        for mention in parsed["entity_mentions"]:
-            span = mention_text(mention)
-            key = normalize(span)
-            if key in {"a", "b"} or key in seen:
-                continue
-            if has_span(parsed["text"], span):
-                result["sanitized_entity_mentions"].append(mention)
-                seen.add(key)
-            else:
-                result["warnings"].append(f"mention_not_in_target:{span}")
+        result.update(rejection_reason="no_tail",semantic_status="not_applicable");return result
+    source=graph.nodes[action[0]];relation=action[1]
+    def reject(reason):result["rejection_reason"]=reason;return result
+    if not registry.eligible(source,registry.by_name[relation],max_depth):return reject("illegal_action")
+    if parsed["kind"] not in registry.target_kinds(relation):return reject("target_kind_not_allowed")
+    if normalize(parsed["text"]) in {"none","null","",normalize(source.text)}:return reject("empty_or_identical_tail")
+    affected=parsed.get("affected_participant","none")
+    requires=registry.by_name[relation]["requires"]
+    social=(relation.startswith("x") or relation.startswith("o")) and "x" in requires
+    if social:
+        expected=source.roles["others"] if relation.startswith("o") else [source.roles["x"]]
+        if affected not in expected or not participant_present(parsed["text"],affected):return reject("affected_participant_mismatch")
+        if parsed.get("roles",{}).get("x") not in {"none",affected}:return reject("tail_actor_mismatch")
+    elif affected!="none":return reject("non_social_affected_participant")
+    text=parsed["text"]
+    if relation in {"xWant","oWant","Desires"} and not re.search(r"\b(?:want(?:s|ed)?|wish(?:es|ed)?|desire[ds]?|hope[ds]?|longs|like)\b",text,re.I):return reject("desire_replaced_by_completed_action")
+    if relation=="NotDesires" and not re.search(r"\b(?:dislike[ds]?|hate[ds]?|avoid(?:ed|s)?|not want)\b",text,re.I):return reject("missing_aversion")
+    if relation=="xIntent" and not re.search(r"\b(?:intend|intended|intends|plan|planned|plans|aim|aimed|purpose)\b",text,re.I):return reject("missing_intention")
+    if relation in {"xReact","oReact"} and re.search(r"\b(?:sent|messaged|called|climbed|gave)\b",text,re.I):return reject("reaction_replaced_by_action")
+    if relation=="HasSubEvent" and re.search(r"\b(?:afterwards|later|next day)\b",text,re.I):return reject("independent_later_event")
+    result.update(accepted=True,semantic_status="uncertain")
     return result

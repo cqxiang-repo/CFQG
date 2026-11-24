@@ -14,7 +14,7 @@ from cfqg.utils import read_json, write_json
 def main():
     parser = argparse.ArgumentParser(description="Reconstruct actual search prefixes; optionally run fresh postprocessing")
     parser.add_argument("--run", required=True, help="A single claim attempt directory or an entire batch directory")
-    parser.add_argument("--config", default=str(ROOT / "config.json"))
+    parser.add_argument("--config", default=str(ROOT / "config.v3.local.json"))
     parser.add_argument("--steps", nargs="+", type=int, default=[3, 6, 9, 12])
     parser.add_argument("--output", help="New/empty output directory")
     parser.add_argument("--postprocess", action="store_true", help="Fresh feasibility/family/allocation/generation; charges API calls unless --mock")

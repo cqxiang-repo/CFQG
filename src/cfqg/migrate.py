@@ -1,26 +1,25 @@
-"""Explicit config migration preserving endpoint, credentials and experiment settings."""
+"""Create a separate V3 config; never overwrite an old experiment configuration."""
 from pathlib import Path
-from .utils import read_json, write_json
+from .utils import read_json,write_json
 
 
-def migrate_config(path, protocol, template_root):
-    if protocol not in {"legacy_v1","objective_v2"}:
-        raise ValueError("Choose legacy_v1 or objective_v2")
-    path,root=Path(path).resolve(),Path(template_root).resolve()
-    original=read_json(path)
-    template=read_json(root/("config.example.json" if protocol=="objective_v2" else "config.legacy_v1.json"))
-    cfg=dict(original)
-    cfg["protocol_version"]=protocol
-    for key in ("dataset","search","candidates","generation"):
-        cfg[key]={**template[key],**original.get(key,{})}
-    cfg["dataset"].setdefault("default_verification_objective","identity")
-    cfg["registry_path"]=template["registry_path"]
-    cfg["prompts_path"]=template["prompts_path"]
-    if protocol=="legacy_v1":
-        for key in ("include_filled_anchors","direct_claim_targets","exact_evaluation_dedup"):
-            cfg["candidates"][key]=False
-    backup=path.with_name(path.stem+".pre_repair.local.json")
-    if not backup.exists():
-        backup.write_bytes(path.read_bytes())
-    write_json(path,cfg)
-    return {"protocol_version":protocol,"backup":str(backup),"config":str(path)}
+def create_v3_config(source,output,root):
+    source,output,root=Path(source).resolve(),Path(output).resolve(),Path(root).resolve()
+    if source==output or output.exists():raise ValueError("V3 config must be a new separate file")
+    old=read_json(source);new=read_json(root/"config.example.json")
+    for key in ("api","model","llm_sampling","pricing","random_seed","logging"):
+        if key in old:new[key]=old[key]
+    for section in ("search","decomposition"):
+        for key in new[section]:
+            if key in old.get(section,{}):new[section][key]=old[section][key]
+    for key in new["dataset"]:
+        if key in old.get("dataset",{}):new["dataset"][key]=old["dataset"][key]
+    dataset=Path(new["dataset"]["input_path"])
+    if not dataset.is_absolute():new["dataset"]["input_path"]=str(source.parent/dataset)
+    for key in ("registry_path","prompts_path","assets_manifest_path"):
+        new[key]=str(root/new[key])
+    new["output"]["root"]=str(root/"runs"/"auto_objective_v3")
+    new["feasibility"]["cache_path"]=str(root/"cache"/"auto_objective_v3"/"feasibility")
+    from .config import validate
+    validate(new);write_json(output,new)
+    return {"source":str(source),"output":str(output),"protocol_version":new["protocol_version"]}

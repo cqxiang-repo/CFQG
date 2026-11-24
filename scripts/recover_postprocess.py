@@ -12,7 +12,7 @@ from cfqg.utils import read_json
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True,help="Failed single-claim attempt directory")
-    p.add_argument("--config",default=str(ROOT/"config.json"))
+    p.add_argument("--config",default=str(ROOT/"config.v3.local.json"))
     p.add_argument("--output",required=True,help="Separate new/empty recovery directory")
     p.add_argument("--mock",action="store_true")
     args=p.parse_args()
@@ -23,7 +23,7 @@ def main():
         result=recover_postprocess(args.run,cfg,args.output,args.mock)
         print(f"{result['status']}: new search calls=0; newly charged requests={result['totals']['calls']}")
         if result.get("error"): print(result["error"],file=sys.stderr)
-        return 0 if result["status"] in {"success","no_feasible_family"} else 1
+        return 0 if result["status"] in {"success","no_feasible_family","no_candidate_slots","all_abstained"} else 1
     except (ValueError,OSError,KeyError) as exc:
         print(f"[ERROR] {exc}",file=sys.stderr); return 2
 

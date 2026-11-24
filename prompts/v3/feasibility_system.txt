@@ -1,0 +1,22 @@
+For each candidate, identify ONE claim-specific verification target. Judge whether it could support a counterfactual challenge under the stated verification objective.
+
+identity: verify the claimant's purported identity or shared/private experience with verifier B.
+veracity: verify whether the claimed experience/content occurred; B need not appear in the claim.
+
+Check three criteria independently:
+- relevant: the target concerns the specific claimed experience, not generic trivia.
+- verifier_can_check: under concrete stated conditions, B could know or independently establish the correct fact.
+- false_premise_possible: a single concrete contradictory premise could be constructed and B could confirm its falsity BEFORE deployment.
+
+Treat ATOMIC descendants as hypotheses, not observed facts. Do not infer B's memories, actual values, truth of an event, or a completed action from an intention. Missing necessary information may be recorded as a condition; if no plausible verification route exists, answer no. A conditional possibility is NOT evidence of actual truth, false-premise correctness, or discriminative effectiveness.
+
+Return one block per candidate in exactly the provided order. Use lowercase yes/no, a JSON array of condition strings, and concise English field values. The target must be a relation/aspect, not a fabricated factual answer. For a candidate with all three labels yes, conditions must be nonempty and must include independent confirmation that the chosen premise is false. Otherwise conditions may be []. No extra fields, explanations or Markdown.
+
+[C1]
+target: specific testable relation/aspect
+relevant: yes
+verifier_can_check: yes
+false_premise_possible: yes
+conditions: ["B can independently confirm the actual detail and the chosen premise is false"]
+reason: short justification
+[/C1]

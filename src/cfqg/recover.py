@@ -1,175 +1,58 @@
-"""Finish legacy runs rejected only because valid Family groups arrived out of order."""
-import copy
 import random
 from pathlib import Path
-
-from .allocate import allocate_k
-from .config import config_hash, resolve_path
-from .generate import generate_tasks
-from .llm_client import LLMClient
-from .logging import TraceRecorder, add_totals
-from .parsers import parse_families
+from .config import config_hash,resolve_path,validate_assets
+from .schema import plain
+from .graph_store import GraphStore
 from .prompts import PromptLibrary
 from .registry import Registry
-from .replay import nested_tuple
-from .report import read_jsonl_if_exists, write_batch_reports
-from .schema import Candidate, FeasibilityResult, CONTRACT_REVISION
-from .utils import read_json, utc_now, write_json
+from .logging import TraceRecorder,add_totals
+from .llm_client import LLMClient
+from .pipeline import postprocess
+from .dataset import normalize_record
+from .candidate_pool import exact_evaluation_pool
+from .feasibility import validate_saved_result
+from .report import read_jsonl_if_exists
+from .replay import require_current,nested_tuple
+from .utils import read_json
 
 
-def recover_family_order(directory, cfg):
-    directory = Path(directory)
-    original = read_json(directory / "run_manifest.json")
-    if original["status"] != "failed" or "GROUP order must follow the earliest member" not in original.get("error", ""):
-        raise ValueError("Recovery applies only to the legacy Family ordering error")
-    if config_hash(cfg) != original["config_hash"]:
-        raise ValueError("Recovery requires the original effective configuration (Key may change)")
-    registry = Registry(resolve_path(cfg, cfg["registry_path"]))
-    prompts = PromptLibrary(resolve_path(cfg, cfg["prompts_path"]))
-    if registry.hash != original["registry_hash"] or prompts.versions != original["prompt_versions"]:
-        raise ValueError("Recovery requires the original prompts and registry")
-    candidates = [Candidate(**c) for c in read_jsonl_if_exists(directory / "candidates.jsonl")]
-    evaluations = [FeasibilityResult(**e) for e in read_jsonl_if_exists(directory / "feasibility.jsonl")]
-    ids = [c.id for c in candidates]
-    if len(evaluations) != len(ids) or {e.candidate_id for e in evaluations} != set(ids):
-        raise ValueError("All original feasibility results must exist before recovery")
-    evaluation_index = {e.candidate_id: e for e in evaluations}
-    valid_ids = [c.id for c in candidates if evaluation_index[c.id].valid]
-    family_calls = [read_json(p) for p in sorted((directory / "calls").glob("*.json"))]
-    family_calls = [c for c in family_calls if c["stage"] == "family" and c["status"] == "success"]
-    if len(family_calls) != 1:
-        raise ValueError("Expected exactly one saved, complete Family response")
-    corrections = []
-    families = parse_families(family_calls[0]["response_text"], valid_ids, corrections)
-    if not corrections:
-        raise ValueError("Saved Family response has no ordering error to recover")
-    state = read_json(directory / "graph_final.json")
-    rng = random.Random()
-    rng.setstate(nested_tuple(state["rng_state"]))
-    claim = {"claim_id": original["claim_id"], "claim": original["original_claim"]}
-    # Keep every old call, event, token charge, and the original failure manifest.
-    backup = "recovery/manifest_before_family_order_fix.json"
-    if (directory / backup).exists():
-        raise ValueError("Recovery was already attempted; inspect the existing recovery record")
-    write_json(directory / backup, original)
-    trace = TraceRecorder(directory, claim, cfg, original["seed"], registry, prompts, original["mock"])
-    trace.manifest = copy.deepcopy(original)
-    trace.totals = copy.deepcopy(original["totals"])
-    for key in ("error", "failed_stage", "finished_at"):
-        trace.manifest.pop(key, None)
-    trace.manifest.update(status="running", recovery_started_at=utc_now(),
-                          recovery={"kind": "family_order_only", "original_manifest": backup,
-                                    "reused_family_call_id": family_calls[0]["call_id"], "new_search_calls": 0})
-    trace.dump("run_manifest.json", trace.manifest)
-    trace.event("family_order_recovery_started", reused_family_call_id=family_calls[0]["call_id"],
-                corrections=corrections, reused_search_and_feasibility=True)
-    trace.dump("families.json", families)
-    tasks = allocate_k(families, candidates, cfg["generation"]["target_k"], rng)
-    trace.dump("allocations.json", tasks)
-    try:
-        llm = LLMClient(cfg, trace, original["mock"])
-        challenges = generate_tasks(claim["claim_id"], claim["claim"], tasks, candidates, evaluations, families, cfg, llm, prompts, trace)
-        succeeded = sum(c.generation_status == "success" for c in challenges)
-        status = "success" if succeeded == len(tasks) else "partial" if succeeded else "failed"
-        trace.finish(status, completed_steps=state["step"], candidate_count=len(candidates),
-                     valid_candidate_count=len(valid_ids), family_count=len(families),
-                     planned_challenges=len(tasks), successful_challenges=succeeded,
-                     failed_challenges=len(tasks) - succeeded,
-                     decomposition_failures=sum(n["decomposition_status"] == "failed" for n in state["graph"]["nodes"]))
-    except KeyboardInterrupt:
-        trace.finish("interrupted", error="Interrupted during Family order recovery")
-        raise
-    except Exception as exc:
-        trace.finish("failed", error=trace.scrub(f"{type(exc).__name__}: {exc}"))
-    return trace.manifest
-
-
-def recover_batch(directory, cfg):
-    directory = Path(directory)
-    batch = read_json(directory / "batch_manifest.json")
-    # Restore CLI sampling/model overrides recorded by the original batch.
-    cfg = copy.deepcopy(cfg)
-    cfg["dataset"] = batch["config"]["dataset"]
-    cfg["model"] = batch["config"]["model"]
-    if batch["status"] == "running":
-        raise ValueError("Wait for the original batch process to finish before recovery")
-    for entry in batch["entries"]:
-        current = read_json(directory / entry["attempt_path"] / "run_manifest.json")
-        if current["status"] == "failed" and "GROUP order must follow the earliest member" in current.get("error", ""):
-            print("Recovering Family order without repeating search: " + current["claim_id"], flush=True)
-            current = recover_family_order(directory / entry["attempt_path"], cfg)
-        entry["manifest"] = current
-    summary = write_batch_reports(directory, batch["entries"], batch["mock"])
-    all_entries = batch.get("history", []) + batch["entries"]
-    summary["all_attempts_totals"] = {key: sum(e["manifest"].get("totals", {}).get(key, 0) for e in all_entries)
-                                      for key in ("calls", "failed_calls", "input_tokens", "output_tokens", "total_tokens", "usage_missing_calls", "latency_seconds")}
-    estimates = [e["manifest"].get("totals", {}).get("estimated_cost") for e in all_entries]
-    summary["all_attempts_totals"]["estimated_cost"] = sum(x for x in estimates if x is not None) if any(x is not None for x in estimates) else None
-    summary["cost_note"] = "All saved original calls and new generation calls are included; recovered search/judgments were not charged twice."
-    write_json(directory / "summary.json", summary)
-    has_errors = any(e["manifest"]["status"] in {"failed", "partial", "interrupted"} for e in batch["entries"])
-    batch.update(status="completed_with_errors" if has_errors else "completed", finished_at=utc_now(), family_order_recovery_applied=True)
-    write_json(directory / "batch_manifest.json", batch)
-    return summary
-
-
-
-def recover_postprocess(directory, cfg, output, mock=False):
-    """New audited attempt; reuse completed search and validated feasibility results only."""
-    from .graph_store import GraphStore
-    from .pipeline import postprocess
-    from .schema import plain
-    from .candidate_pool import exact_evaluation_pool
-    from .feasibility import validate_saved_result
-    directory, output=Path(directory).resolve(),Path(output).resolve()
-    original=read_json(directory/"run_manifest.json")
-    if original.get("contract_revision") != CONTRACT_REVISION:
-        raise ValueError("Recovery requires matching contract_revision; use the original commit for older runs")
-    if original.get("failed_stage") != "postprocessing" or original["status"] != "failed":
-        raise ValueError("Postprocess-only recovery requires a failed postprocessing attempt")
-    if output == directory or (output.exists() and any(output.iterdir())):
-        raise ValueError("Recovery output must be a separate new/empty directory")
-    if bool(original["mock"]) != bool(mock):
-        raise ValueError("Recovery mock/real mode must match source")
-    if config_hash(cfg) != original["config_hash"]:
-        raise ValueError("Recovery requires the same effective configuration (API key may change)")
-    registry=Registry(resolve_path(cfg,cfg["registry_path"]))
-    prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]))
-    if registry.hash != original["registry_hash"] or prompts.versions != original["prompt_versions"]:
-        raise ValueError("Recovery requires original registry and prompt versions")
-    state=read_json(directory/"graph_final.json")
+def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
+    directory,output=Path(directory).resolve(),Path(output).resolve()
+    original=read_json(directory/"run_manifest.json");require_current(original)
+    if bool(original["mock"])!=bool(mock) or config_hash(cfg)!=original["config_hash"]:raise ValueError("Recovery requires original effective config/mode")
+    registry=Registry(resolve_path(cfg,cfg["registry_path"]));prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]));validate_assets(cfg,registry,prompts)
+    if registry.hash!=original["registry_hash"] or prompts.versions!=original["prompt_versions"]:raise ValueError("Recovery assets changed")
+    if require_failure and (original.get("failed_stage")!="postprocessing" or original["status"]!="failed"):
+        raise ValueError("Recovery applies to failed Feasibility/Family postprocessing")
     graph=GraphStore.from_snapshot(state["graph"])
     candidates=graph.candidates(cfg["candidates"])
-    if cfg["candidates"].get("exact_evaluation_dedup"):
-        candidates=exact_evaluation_pool(candidates)
-    saved=read_jsonl_if_exists(directory/"candidates.jsonl")
-    if plain(candidates) != saved:
-        raise ValueError("Saved candidate pool differs from reconstructed graph/policy")
-    record={"claim_id":original["claim_id"],"claim":original["original_claim"],"verification_objective":original.get("verification_objective","identity")}
+    if cfg["candidates"]["exact_evaluation_dedup"]:candidates=exact_evaluation_pool(candidates)
     validated={}
-    for evaluation in read_jsonl_if_exists(directory/"feasibility.jsonl"):
-        if evaluation["candidate_id"] not in {c.id for c in candidates}:
-            raise ValueError("Saved feasibility references an unknown candidate")
-        validate_saved_result(evaluation,record["verification_objective"],cfg.get("protocol_version") == "objective_v2")
-        validated[evaluation["candidate_id"]]=evaluation
-    trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock)
+    if require_failure:
+        if plain(candidates)!=read_jsonl_if_exists(directory/"candidates.jsonl"):raise ValueError("Saved candidate pool mismatch")
+        ids={c.id for c in candidates}
+        for raw in read_jsonl_if_exists(directory/"feasibility.jsonl"):
+            item=validate_saved_result(raw)
+            if item.candidate_id not in ids:raise ValueError("Unknown recovered candidate")
+            validated[item.candidate_id]=raw
+    record={"claim_id":original["claim_id"],"claim":original["original_claim"],"verification_context":original.get("verification_context", "")}
+    if original.get("gold_objective") is not None:record["gold_verification_objective"]=original["gold_objective"]
+    trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock);trace.set_prediction(original["predicted_objective"])
     trace.recovered_evaluations=validated
-    trace.manifest.update(source_run=str(directory),recovery_kind="postprocess_only",new_search_calls=0,
-        historical_attempt_totals=original["totals"],historical_search_totals=state["cumulative_totals"],
-        historical_lineage_totals=add_totals(original["totals"],original.get("historical_lineage_totals")),
-        source_prompt_versions=original["prompt_versions"],source_protocol_version=original.get("protocol_version","legacy_v1"),
-        cost_note="totals are new recovery requests only; historical_attempt_totals is the immediate source attempt, historical_lineage_totals includes its full ancestry, cumulative_lineage_totals includes this recovery. historical_search_totals overlaps lineage: never add it again.")
-    trace.dump("run_manifest.json",trace.manifest)
-    trace.dump("reused_search_state.json",state)
-    trace.event("postprocess_recovery_started",source_run=str(directory),reused_feasibility_ids=list(validated),new_search_calls=0)
-    rng=random.Random(); rng.setstate(nested_tuple(state["rng_state"]))
+    trace.manifest.update(source_run=str(directory),new_search_calls=0,historical_search_totals=state["cumulative_totals"],
+        historical_lineage_totals=add_totals(original.get("historical_lineage_totals"),original["totals"]),
+        cost_note="totals are new calls; historical_lineage_totals includes source calls. historical_search_totals is overlapping, not additive.")
+    trace.dump("run_manifest.json",trace.manifest);trace.dump("reused_search_state.json",state)
     try:
-        result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace,rng)
+        result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace)
         trace.finish(**result,completed_steps=state["step"])
-    except KeyboardInterrupt:
-        trace.finish("interrupted",failed_stage="postprocessing",error="Interrupted during postprocess recovery")
-        raise
     except Exception as exc:
-        trace.dump("graph_final.json",state)
-        trace.finish("failed",failed_stage="postprocessing",error=trace.scrub(f"{type(exc).__name__}: {exc}"))
+        trace.dump("graph_final.json",state);trace.finish("failed",failed_stage="postprocessing",error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))
     return trace.manifest
+
+
+def recover_postprocess(directory,cfg,output,mock=False):
+    directory,output=Path(directory).resolve(),Path(output).resolve()
+    if directory==output or (output.exists() and any(output.iterdir())):raise ValueError("Recovery output must be separate/new")
+    require_current(read_json(directory/"run_manifest.json"))
+    return finish_saved_graph(directory,cfg,output,mock,read_json(directory/"graph_final.json"),True)

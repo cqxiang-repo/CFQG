@@ -1,0 +1,14 @@
+{
+  "protocol_version": "auto_objective_v3",
+  "contract_revision": "minimal_prompt_v3",
+  "prompt_digests": {
+    "initialization": "ce0da8124473a9d210f44c9b4b0e6d3e599bc2093de29f4a2e1a276951a56770",
+    "decomposition": "e19fda25f0e33c62e0f92cd85a5f9c252c1452f4ee98735333c1c7cf722a8abc",
+    "expansion": "48bbf9703af7c16667ef18a4b1b1b794332ed4460053b42fcb9b2e9d4ebc6696",
+    "feasibility": "83d6355b44019f798c575db2bfae401f441240b24138ed6fab767651ecb89702",
+    "family": "056e9e09c068f5237220f7c4d8f359bcf56b319f8ea738a18ec000eb36e75a58",
+    "generation": "de073961f0ede7c858f94fa3426d32ad909e56845e56ae8de2e7a9458da592aa"
+  },
+  "registry_digest": "ed06fc797e26836c18e55eb642f3d40862b25e9ac1c149c061d760c6f1547af4",
+  "supplied_zip_sha256": "11525366abeb84cb2776696cd0ceecb19e68531301d65b71184b35f0aa5af0cc"
+}

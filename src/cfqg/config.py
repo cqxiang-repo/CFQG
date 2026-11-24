@@ -3,9 +3,8 @@ import math
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
-
+from .schema import PROTOCOL_VERSION, CONTRACT_REVISION
 from .utils import digest, read_json
-from .schema import SOURCE_TYPES
 
 STAGES = ("initialization", "decomposition", "expansion", "feasibility", "family", "generation")
 
@@ -16,16 +15,7 @@ class ConfigError(ValueError):
 
 def positive_int(value, name, allow_zero=False):
     if isinstance(value, bool) or not isinstance(value, int) or value < (0 if allow_zero else 1):
-        raise ConfigError(f"{name} must be {'nonnegative' if allow_zero else 'positive'} integer")
-
-
-def load_config(path):
-    path = Path(path).resolve()
-    cfg = read_json(path)
-    cfg["_base_dir"] = str(path.parent)
-    cfg["_config_path"] = str(path)
-    validate(cfg)
-    return cfg
+        raise ConfigError("Invalid integer: " + name)
 
 
 def resolve_path(cfg, value):
@@ -33,85 +23,75 @@ def resolve_path(cfg, value):
     return path if path.is_absolute() else Path(cfg["_base_dir"]) / path
 
 
+def load_config(path):
+    path = Path(path).resolve()
+    cfg = read_json(path)
+    cfg.update(_base_dir=str(path.parent), _config_path=str(path))
+    validate(cfg)
+    return cfg
+
+
 def validate(cfg):
-    required = ("protocol_version", "api", "model", "dataset", "search", "decomposition", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "registry_path", "prompts_path", "target_language", "candidates", "pricing")
-    for key in required:
-        if key not in cfg:
-            raise ConfigError(f"Missing configuration section: {key}")
+    expected = {
+        "dataset": {"input_path", "sample_size", "sampling_seed", "claim_field", "id_field"},
+        "search": {"max_expansion_calls", "max_atomic_depth", "targets_per_expansion", "max_attempts_per_action", "action_sampling", "semantic_node_merge", "online_feasibility", "policy", "checkpoints"},
+        "decomposition": {"max_calls_per_claim", "max_calls_per_node", "process_on_admission"},
+        "candidates": {"include_filled_anchors", "exact_evaluation_dedup"},
+        "feasibility": {"batch_size", "use_cache", "cache_path"},
+        "family": {"max_input_characters"}, "generation": {"max_format_retries"}}
+    required = {"protocol_version", "contract_revision", "project", "target_language", "api", "model", "dataset", "search", "decomposition", "candidates", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "pricing", "registry_path", "prompts_path", "assets_manifest_path"}
+    if set(k for k in cfg if not k.startswith("_")) != required:
+        raise ConfigError("V3 config keys must match config.example.json; create a separate V3 config")
+    if cfg["protocol_version"] != PROTOCOL_VERSION or cfg["contract_revision"] != CONTRACT_REVISION:
+        raise ConfigError("Wrong protocol/contract; use the original commit for legacy runs")
+    if cfg["target_language"] != "English":
+        raise ConfigError("V3 challenges use English")
     try:
-        if cfg.get("protocol_version", "legacy_v1") not in {"legacy_v1", "objective_v2"}:
-            raise ConfigError("Unknown protocol_version")
-        default_objective = cfg["dataset"].get("default_verification_objective")
-        if default_objective is not None and default_objective not in {"identity", "veracity"}:
-            raise ConfigError("Invalid default_verification_objective")
-        if cfg["generation"].get("allocation_mode", "fill_k") not in {"fill_k", "distinct_families"}:
-            raise ConfigError("allocation_mode must be fill_k or distinct_families")
-        source_types = cfg["candidates"].get("include_source_types")
-        if source_types is not None and (not isinstance(source_types, list) or
-                not all(isinstance(item, str) and item in SOURCE_TYPES for item in source_types) or
-                len(source_types) != len(set(source_types))):
-            raise ConfigError("candidates.include_source_types must be null or unique supported source types")
+        for section, keys in expected.items():
+            if set(cfg[section]) != keys:
+                raise ConfigError("Unexpected/missing V3 fields in " + section)
         search = cfg["search"]
-        for key in ("max_expansion_calls", "max_atomic_depth"):
-            positive_int(search[key], f"search.{key}")
-        legacy = cfg.get("protocol_version", "legacy_v1") == "legacy_v1"
-        if legacy and (search["max_expansion_calls"] > 12 or search["max_atomic_depth"] > 2):
-            raise ConfigError("legacy_v1 budgets: expansion <=12, depth <=2")
-        positive_int(search["max_attempts_per_action"], "search.max_attempts_per_action")
-        if legacy and search["max_attempts_per_action"] != 1:
-            raise ConfigError("legacy_v1 requires one attempt per action")
-        if search.get("policy", "random") != "random":
-            raise ConfigError("Only the random policy is implemented")
-        expected = {"targets_per_expansion": 1,
-                    "action_sampling": "uniform_over_legal_actions", "semantic_node_merge": False, "online_feasibility": False}
-        for key, value in expected.items():
-            if search.get(key) != value:
-                raise ConfigError(f"Frozen V1 setting: search.{key} must equal {value}")
+        for key in ("max_expansion_calls", "max_atomic_depth", "max_attempts_per_action"):
+            positive_int(search[key], key)
+        frozen = {"targets_per_expansion": 1, "action_sampling": "uniform_over_legal_actions", "semantic_node_merge": False, "online_feasibility": False, "policy": "random"}
+        if any(search[k] != v for k, v in frozen.items()):
+            raise ConfigError("V3 preserves the one-request uniform Random baseline")
         for step in search["checkpoints"]:
-            positive_int(step, "checkpoint step", allow_zero=True)
-        decomp = cfg["decomposition"]
-        positive_int(decomp["max_calls_per_claim"], "decomposition.max_calls_per_claim", True)
-        if (legacy and decomp["max_calls_per_claim"] > 16) or decomp["max_calls_per_node"] != 1 or decomp["process_on_admission"] is not True:
-            raise ConfigError("V1 decomposition requires <=16 calls, one per node, process_on_admission=true")
-        positive_int(cfg["feasibility"]["batch_size"], "feasibility.batch_size")
-        positive_int(cfg["family"]["max_input_characters"], "family.max_input_characters")
-        positive_int(cfg["generation"]["target_k"], "generation.target_k")
-        positive_int(cfg["dataset"]["sample_size"], "dataset.sample_size")
+            positive_int(step, "checkpoint", True)
+        positive_int(cfg["decomposition"]["max_calls_per_claim"], "decomposition budget", True)
+        if cfg["decomposition"]["max_calls_per_node"] != 1 or cfg["decomposition"]["process_on_admission"] is not True:
+            raise ConfigError("Decompose each admitted proposition at most once")
+        for section, key in (("dataset", "sample_size"), ("feasibility", "batch_size"), ("family", "max_input_characters")):
+            positive_int(cfg[section][key], section + "." + key)
+        for key in ("include_filled_anchors", "exact_evaluation_dedup"):
+            if type(cfg["candidates"][key]) is not bool:
+                raise ConfigError("Candidate switches must be booleans")
         for seed in (cfg["random_seed"], cfg["dataset"]["sampling_seed"]):
-            if isinstance(seed, bool) or not isinstance(seed, int):
-                raise ConfigError("Random seeds must be integers")
-        if cfg["generation"]["max_format_retries"] != 0 or cfg["api"]["max_transport_retries"] != 0:
-            raise ConfigError("V1 uses no hidden format/transport retries; rerun failed claims explicitly")
-        frozen_true = [("feasibility", "checkable_aspect_required"), ("feasibility", "compute_valid_in_program"),
-                       ("family", "require_exactly_one_group_per_valid_candidate"),
-                       ("generation", "cover_distinct_families_first"), ("generation", "reuse_family_if_needed"),
-                       ("generation", "previous_premises_context_if_reusing"), ("logging", "replayable_event_log")]
-        for section, key in frozen_true:
-            if cfg[section].get(key) is not True:
-                raise ConfigError(f"Frozen V1 setting: {section}.{key}=true")
-        if cfg["family"]["clustering"] != "global_after_search":
-            raise ConfigError("family.clustering must be global_after_search")
+            if type(seed) is not int:
+                raise ConfigError("Seeds must be integers")
+        if cfg["api"]["max_transport_retries"] != 0 or cfg["generation"]["max_format_retries"] != 0:
+            raise ConfigError("No hidden retries")
         for stage in STAGES:
             if not isinstance(cfg["model"][stage], str) or not cfg["model"][stage].strip():
-                raise ConfigError(f"model.{stage} must be a model ID")
-            temp = cfg["llm_sampling"][f"{stage}_temperature"]
-            if isinstance(temp, bool) or not isinstance(temp, (int, float)) or not math.isfinite(temp) or temp < 0:
-                raise ConfigError(f"Invalid temperature for {stage}")
-            positive_int(cfg["llm_sampling"]["max_output_tokens"][stage], f"{stage} output token limit")
+                raise ConfigError("Missing model ID")
+            value = cfg["llm_sampling"][stage + "_temperature"]
+            if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+                raise ConfigError("Invalid temperature")
+            positive_int(cfg["llm_sampling"]["max_output_tokens"][stage], "output token limit")
         api = cfg["api"]
-        if api["token_limit_field"] not in ("max_tokens", "max_completion_tokens", "none"):
-            raise ConfigError("api.token_limit_field must be max_tokens, max_completion_tokens, or none")
-        if not isinstance(api["timeout_seconds"], (int, float)) or not 0 < api["timeout_seconds"] <= 3600:
-            raise ConfigError("api.timeout_seconds must be between 0 and 3600")
+        if api["token_limit_field"] not in {"max_tokens", "max_completion_tokens", "none"}:
+            raise ConfigError("Invalid token_limit_field")
+        if not 0 < api["timeout_seconds"] <= 3600:
+            raise ConfigError("Invalid timeout")
         if set(api["extra_body"]) & {"model", "messages", "stream", "temperature", "max_tokens", "max_completion_tokens"}:
-            raise ConfigError("extra_body may not override model/messages/stream/temperature/token limits")
-        if any(k.lower() in ("authorization", "content-type", "host") for k in api["extra_headers"]):
-            raise ConfigError("extra_headers may not override Authorization, Content-Type, or Host")
+            raise ConfigError("extra_body cannot override core request fields")
+        if any(k.lower() in {"authorization", "content-type", "host"} for k in api["extra_headers"]):
+            raise ConfigError("Forbidden extra header")
         for key in ("input_per_million", "output_per_million"):
-            if not isinstance(cfg["pricing"][key], (int, float)) or cfg["pricing"][key] < 0:
-                raise ConfigError(f"pricing.{key} must be nonnegative")
+            if type(cfg["pricing"][key]) not in (int, float) or not math.isfinite(cfg["pricing"][key]) or cfg["pricing"][key] < 0:
+                raise ConfigError("Invalid pricing")
     except (KeyError, TypeError) as exc:
-        raise ConfigError(f"Incomplete/invalid configuration: {exc}") from exc
+        raise ConfigError("Incomplete V3 config: " + str(exc)) from exc
 
 
 def api_settings(cfg, require_key=True):
@@ -148,13 +128,15 @@ def redact_config(cfg):
 
 
 def config_hash(cfg):
-    return digest(redact_config(cfg))
+    return digest({"config":redact_config(cfg),"effective_extra_body_digest":digest(cfg["api"]["extra_body"])})
 
 
 
 def validate_assets(cfg, registry, prompts):
-    v2 = cfg["protocol_version"] == "objective_v2"
-    if v2 != (registry.contract_version == "semantic_v2"):
-        raise ConfigError("Configured protocol and registry contract version do not match")
-    if v2 != ("Protocol: objective_v2" in prompts.templates["initialization"]["user"]):
-        raise ConfigError("Configured protocol and prompt assets do not match")
+    manifest = read_json(resolve_path(cfg, cfg["assets_manifest_path"]))
+    if manifest.get("protocol_version") != PROTOCOL_VERSION or manifest.get("contract_revision") != CONTRACT_REVISION:
+        raise ConfigError("Asset contract mismatch")
+    if registry.contract_version != "semantic_v3" or registry.hash != manifest["registry_digest"]:
+        raise ConfigError("Registry digest mismatch")
+    if prompts.versions != manifest["prompt_digests"]:
+        raise ConfigError("Prompt digest mismatch; explicitly version changed assets")

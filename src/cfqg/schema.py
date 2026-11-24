@@ -1,9 +1,10 @@
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-CONTRACT_REVISION = "scoped_targets_v3"
-SOURCE_TYPES = ("unresolved_slot", "partial_slot", "contrastable_anchor", "hypothetical_node",
-                "direct_claim_anchor", "entity_reference", "asserted_node")
+PROTOCOL_VERSION = "auto_objective_v3"
+CONTRACT_REVISION = "minimal_prompt_v3"
+OBJECTIVES = {"identity", "veracity", "ambiguous"}
+ENTITY_TYPES = {"object", "artifact", "tool", "place", "person", "animal", "natural_force"}
 
 
 @dataclass
@@ -13,25 +14,12 @@ class Node:
     kind: str
     predicate: str | None = None
     roles: dict = field(default_factory=lambda: {"x": "none", "others": []})
-    entity_subkind: str = "unknown"
+    entity_type: str | None = None
+    epistemic_status: str = "asserted"
     atomic_depth: int = 0
     created_at_step: int = 0
     creation_ref: str | None = None
     decomposition_status: str = "pending"
-    entity_mentions: list = field(default_factory=list)
-    epistemic_status: str = "asserted"
-    modality: list[str] = field(default_factory=list)
-    local_modality: list[str] | None = None
-    inherited_scope: list[dict] = field(default_factory=list)
-    semantic_status: str = "unverified"
-    duplicate_exact: list[str] = field(default_factory=list)
-    potential_duplicate: list[str] = field(default_factory=list)
-
-
-    def __post_init__(self):
-        local = self.modality if self.local_modality is None else self.local_modality
-        self.local_modality = list(local)
-        self.modality = list(local)
 
 
 @dataclass
@@ -52,6 +40,12 @@ class CoreFE:
 
 
 @dataclass
+class EntityMention:
+    text: str
+    entity_type: str
+
+
+@dataclass
 class Slot:
     id: str
     source_node_id: str
@@ -63,139 +57,70 @@ class Slot:
 
 
 @dataclass
+class InitializationResult:
+    objective: str
+    nodes: list[dict]
+    relations: list[tuple[int, str, int]]
+
+
+@dataclass
 class Candidate:
     id: str
-    candidate_kind: str
-    text: str
+    role: str
+    meaning: str
+    value_hint: str | None
+    slot_id: str | None
     source_node_id: str
+    source_type: str
     discovery_path: list
+    epistemic_status: str
     discovered_at_step: int
-    slot_id: str | None = None
-    epistemic_status: str = "asserted"
-    modality: list[str] = field(default_factory=list)
-    claim_context_relations: list = field(default_factory=list)
-    provenance: list = field(default_factory=list)
-    source_candidate_ids: list[str] = field(default_factory=list)
-    anchor_value: str | None = None
-    semantic_status: str = "unverified"
-    duplicate_exact: list[str] = field(default_factory=list)
-    local_modality: list[str] = field(default_factory=list)
-    inherited_scope: list[dict] = field(default_factory=list)
-    value_status: str | None = None
-    source_type: str = "unclassified"
-    source_origin: dict = field(default_factory=dict)
-    test_mechanism: str = "unclassified"
+    original_candidate_ids: list[str] = field(default_factory=list)
+    source_slot_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
 class FeasibilityResult:
     candidate_id: str
-    checkable_aspect: str
-    relevance: bool
-    accessibility: bool
-    false_premise: bool
+    target: str
+    relevant: bool
+    verifier_can_check: bool
+    false_premise_possible: bool
+    conditions: list[str]
     reason: str
-    valid: bool
-    objective: str = "identity"
-    target: str = ""
-    claim_scope: str = ""
-    applicability_conditions: list[str] = field(default_factory=list)
-    reference_status: str = "unconfirmed"
-    construction_basis: str = ""
-    generic_only: bool = False
-    conditional: bool = False
-    potentially_checkable: bool | None = None
-    conditionally_valid: bool | None = None
-    potentially_discriminative: bool | None = None
-    empirically_discriminative: bool | None = None
-    valid_definition: str = "compatibility_alias_for_potentially_checkable"
+    potentially_checkable: bool = field(init=False)
 
     def __post_init__(self):
-        if self.potentially_checkable is None:
-            self.potentially_checkable = self.valid
-        if self.valid != self.potentially_checkable:
-            raise ValueError("valid is only a potentially_checkable compatibility alias")
-        expected = bool(self.potentially_checkable and self.applicability_conditions)
-        if self.conditionally_valid is not None and self.conditionally_valid != expected:
-            raise ValueError("conditionally_valid must preserve explicit conditions")
-        self.conditionally_valid = expected
-
-
-@dataclass
-class VerificationTarget:
-    id: str
-    target: str
-    objective: str
-    source_candidate_ids: list[str]
-    source_path: list
-    claim_scope: str
-    applicability_conditions: list[str]
-    reference_status: str
-    valid: bool
-    construction_basis: str
-    epistemic_status: str
-    modality: list[str]
-    provenance: list = field(default_factory=list)
-    local_modality: list[str] = field(default_factory=list)
-    inherited_scope: list[dict] = field(default_factory=list)
-    value_status: str | None = None
-    source_type: str = "unclassified"
-    source_origin: dict = field(default_factory=dict)
-    test_mechanism: str = "unclassified"
-    potentially_checkable: bool | None = None
-    conditionally_valid: bool | None = None
-    potentially_discriminative: bool | None = None
-    empirically_discriminative: bool | None = None
-    valid_definition: str = "compatibility_alias_for_potentially_checkable"
+        self.potentially_checkable = bool(self.relevant and self.verifier_can_check and
+                                         self.false_premise_possible and self.conditions)
 
 
 @dataclass
 class ChallengeFamily:
     id: str
-    experience: str
     tested_relation: str
     variable: str
     false_premise_pattern: str
     members: list[str]
-    objective: str = "identity"
-    applicability_conditions: list[str] = field(default_factory=list)
+    representative_candidate_id: str | None = None
 
 
 @dataclass
 class Challenge:
     claim_id: str
     family_id: str
-    candidate_id: str
-    variant_index: int
-    false_premise: str
-    question: str
+    representative_candidate_id: str
     generation_status: str
-    warnings: list[str] = field(default_factory=list)
+    false_premise: str = ""
+    question: str = ""
+    reason: str | None = None
     error: str | None = None
     call_id: str | None = None
-    objective: str = "identity"
-    target_id: str | None = None
-    applicability_conditions: list[str] = field(default_factory=list)
-    reference_status: str = "unconfirmed"
     format_success: bool = False
-    target_alignment_pass: bool | None = None
-    single_false_premise_pass: bool | None = None
-    premise_in_question_pass: bool | None = None
-    verified_false_in_scenario: bool | None = None
-    semantic_quality_status: str = "unverified"
-    source_type: str = "unclassified"
-    test_mechanism: str = "unclassified"
-    value_status: str | None = None
-    local_modality: list[str] = field(default_factory=list)
-    inherited_scope: list[dict] = field(default_factory=list)
-    potentially_checkable: bool | None = None
-    conditionally_valid: bool | None = None
-    potentially_discriminative: bool | None = None
-    empirically_discriminative: bool | None = None
-    family_duplicate_status: str = "not_assessed_no_prior_family_output"
-    duplicate_of_call_ids: list[str] = field(default_factory=list)
-    diversity_review_required: bool = False
-    family_history_count: int = 0
+    requires_verifier_confirmation: bool = True
+    exact_duplicate_of: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    semantic_status: str = "not_assessed"
 
 
 def plain(value: Any) -> Any:

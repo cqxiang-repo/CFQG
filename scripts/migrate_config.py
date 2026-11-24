@@ -3,17 +3,16 @@ from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
-from cfqg.migrate import migrate_config
+from cfqg.migrate import create_v3_config
 
 
 def main():
-    p=argparse.ArgumentParser(description="Explicitly migrate config; preserve API settings and create a local-only backup")
-    p.add_argument("--config",default=str(ROOT/"config.json"))
-    p.add_argument("--protocol",choices=["legacy_v1","objective_v2"],required=True)
-    args=p.parse_args()
-    result=migrate_config(args.config,args.protocol,ROOT)
-    print(f"Migrated to {result['protocol_version']}; original saved at {result['backup']}")
+    parser=argparse.ArgumentParser(description="Create separate V3 configuration, preserving the original file")
+    parser.add_argument("--source",default=str(ROOT/"config.json"))
+    parser.add_argument("--output",default=str(ROOT/"config.v3.local.json"))
+    args=parser.parse_args();result=create_v3_config(args.source,args.output,ROOT)
+    print("Created "+result["output"]+"; original configuration preserved.")
     return 0
 
 
-if __name__=="__main__": raise SystemExit(main())
+if __name__=="__main__":raise SystemExit(main())

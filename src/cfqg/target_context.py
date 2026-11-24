@@ -1,16 +1,10 @@
-import json
-from .schema import plain
+from .graph_store import path_text
 
 
-def candidate_context(candidate):
-    data = plain(candidate)
-    # IDs and provenance identifiers may change across prefix replay; semantic source paths must not.
-    for key in ("id", "source_candidate_ids", "provenance", "duplicate_exact"):
-        data.pop(key, None)
-    data["source_paths"] = [entry["path"] for entry in candidate.provenance] or [candidate.discovery_path]
-    data["source_scopes"] = [entry.get("inherited_scope", []) for entry in candidate.provenance]
-    return data
-
-
-def json_context(value):
-    return json.dumps(plain(value), ensure_ascii=False, sort_keys=True)
+def compact_candidate_context(candidate):
+    context="Role: {}\nMeaning: {}\nValue hint: {}\nSource: {}\nDiscovery path: {}".format(
+        candidate.role,candidate.meaning,candidate.value_hint or "none",candidate.epistemic_status,path_text(candidate.discovery_path))
+    if candidate.source_type=="contrastable_anchor":
+        label="claim assertion within source scope, not verified truth" if candidate.epistemic_status=="asserted" else "hypothetical filled value, not a claim fact"
+        context+="\nFilled contrast: "+label
+    return context
