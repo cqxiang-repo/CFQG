@@ -17,8 +17,8 @@ from .utils import digest, read_json, safe_slug, utc_now, write_json, write_json
 
 
 def parser():
-    result = argparse.ArgumentParser(description="CFQG V4: auto-predict objective, discover slots, generate one B-fillable English template per family")
-    result.add_argument("--config", default="config.v4.local.json", help="Configuration JSON (paths inside resolve relative to this file)")
+    result = argparse.ArgumentParser(description="CFQG: auto-predict objective, discover slots, generate one B-fillable English template per family")
+    result.add_argument("--config", default="config.json", help="Configuration JSON (paths inside resolve relative to this file)")
     result.add_argument("--input", help="Override input claims file")
     group = result.add_mutually_exclusive_group()
     group.add_argument("--sample-size", "--sample", "-n", type=int, help="Randomly select x claims without replacement")

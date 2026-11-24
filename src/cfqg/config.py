@@ -41,21 +41,21 @@ def validate(cfg):
         "family": {"batch_size", "max_input_characters"}, "generation": {"max_format_retries"}}
     required = {"protocol_version", "contract_revision", "project", "target_language", "api", "model", "dataset", "search", "decomposition", "candidates", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "pricing", "registry_path", "prompts_path", "assets_manifest_path"}
     if set(k for k in cfg if not k.startswith("_")) != required:
-        raise ConfigError("V4 config keys must match config.example.json; create a separate V4 config")
+        raise ConfigError("Current config keys must match config.example.json; create a separate Current config")
     if cfg["protocol_version"] != PROTOCOL_VERSION or cfg["contract_revision"] != CONTRACT_REVISION:
         raise ConfigError("Wrong protocol/contract; use the original commit for legacy runs")
     if cfg["target_language"] != "English":
-        raise ConfigError("V4 challenges use English")
+        raise ConfigError("Current challenges use English")
     try:
         for section, keys in expected.items():
             if set(cfg[section]) != keys:
-                raise ConfigError("Unexpected/missing V4 fields in " + section)
+                raise ConfigError("Unexpected/missing current fields in " + section)
         search = cfg["search"]
         for key in ("max_expansion_calls", "max_atomic_depth", "max_attempts_per_action"):
             positive_int(search[key], key)
         frozen = {"targets_per_expansion": 1, "action_sampling": "uniform_over_legal_actions", "semantic_node_merge": False, "online_feasibility": False, "policy": "random"}
         if any(search[k] != v for k, v in frozen.items()):
-            raise ConfigError("V4 preserves the one-request uniform Random baseline")
+            raise ConfigError("CFQG preserves the one-request uniform Random baseline")
         for step in search["checkpoints"]:
             positive_int(step, "checkpoint", True)
         positive_int(cfg["decomposition"]["max_calls_per_claim"], "decomposition budget", True)
@@ -67,7 +67,7 @@ def validate(cfg):
             if type(cfg["candidates"][key]) is not bool:
                 raise ConfigError("Candidate switches must be booleans")
         if cfg["candidates"]["include_filled_anchors"]:
-            raise ConfigError("Filled-anchor ablation requires the isolated legacy runtime")
+            raise ConfigError("Filled-anchor candidates are not supported by the current protocol")
         retries=cfg["feasibility"]["max_batch_retries"]
         if type(retries) is not int or retries not in {0,1} or type(cfg["feasibility"]["split_on_failure"]) is not bool:
             raise ConfigError("Feasibility allows at most one same-batch retry and one split level")
@@ -96,7 +96,7 @@ def validate(cfg):
             if type(cfg["pricing"][key]) not in (int, float) or not math.isfinite(cfg["pricing"][key]) or cfg["pricing"][key] < 0:
                 raise ConfigError("Invalid pricing")
     except (KeyError, TypeError) as exc:
-        raise ConfigError("Incomplete V4 config: " + str(exc)) from exc
+        raise ConfigError("Incomplete Current config: " + str(exc)) from exc
 
 
 def api_settings(cfg, require_key=True):

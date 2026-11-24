@@ -1,3 +1,0 @@
-Claim:
-{original_claim}
-{optional_verification_context}

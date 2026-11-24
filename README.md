@@ -1,70 +1,76 @@
-# CFQG V6 implementation (internal protocol V4)
+# CFQG
 
-Claim -> one initialized proposition + predicted identity/veracity -> frame-guided decomposition and Random ATOMIC expansion -> Open Slots -> Feasibility -> incremental Families -> one B-fillable English template per Family.
+本目录只保留当前实现。处理流程为：Claim → 自动预测 Objective 和单个主命题 → Frame 引导的 Decomposition / Random ATOMIC Search → Open Slots → Feasibility → 增量 Family → 每 Family 一个由 B 填写的英文挑战模板。
 
-The V6 delivery specification deliberately names its internal protocol `auto_objective_v4` / `frame_guided_v4`, prompts directory `prompts/v4`, and software version `4.0.0`.
+## 目录
 
-## Offline execution
+| 目录或文件 | 用途 |
+|---|---|
+| `src/cfqg/` | 当前 Python 实现 |
+| `scripts/` | 运行、测试、回放和恢复入口 |
+| `prompts/` | 当前六阶段的 12 个 Prompt |
+| `config/atomic_registry.json` | 当前英文 ATOMIC Registry，23 个关系 |
+| `config/assets.json` | 当前协议及资产哈希 |
+| `config.example.json` | 可提交的配置模板 |
+| `config.json` | 本机正在使用的 API/模型配置，不提交 Git |
+| `config.mock.local.json` | 本机离线 Mock 配置，不提交 Git |
+| `data/source_records.jsonl` | 原始数据，保留原文和元数据 |
+| `data_local/claims.jsonl` | 本机仅含 Claim/ID 的运行数据，不提交 Git |
+| `examples/` | 当前输入样例和完整 Mock 样例 |
+| `tests/test_pipeline.py` | 当前回归测试 |
+| `docs/` | 当前协议、Schema 和验证报告 |
+| `runs/`、`cache/` | 本机运行输出和缓存，不提交 Git |
 
-```powershell
-python -m compileall -q src scripts tests
-python scripts/run_tests.py
-python scripts/run_claims.py --config config.example.json --mock --all
-```
+## 运行
 
-The suite contains 19 tests. The unchanged maximum is 20; one test runs one isolated historical golden case (20 cases if its inner case is counted separately). No old full suite is run. Mock results verify engineering contracts, not model semantics or discrimination.
-
-## Configuration and input
-
-```powershell
-python scripts/migrate_config.py --source config.v3.local.json --output config.v4.local.json
-python scripts/run_claims.py --config config.v4.local.json --input examples/claims_v4.jsonl --check-config
-```
-
-Migration writes a separate file, preserves API/model/sampling and explicit budgets, and leaves the source untouched. Both script and module entry points default to `config.v4.local.json`. A real execution is a separate action and incurs provider charges. No real API experiment was performed for this delivery.
-
-Normal records have exactly two runtime fields:
+正常输入只允许 `claim_id` 和 `claim`；TXT 每行一个 Claim，自动生成 ID。额外的标签、上下文或注释字段会报错。
 
 ```json
 {"claim_id":"C001","claim":"I helped you revise your paper."}
 ```
 
-TXT lines receive generated IDs. Unknown dataset keys are errors, including old objective labels, hidden context and annotations. Existing datasets are not rewritten: export an explicitly curated claim-only copy before using an old labeled dataset. No human Objective input or third Objective is accepted.
-
-## Method and output contract
-
-- Initialization predicts `identity` for identity/acquaintance/shared-relationship claims and `veracity` for asserted actions/experiences. It emits exactly one root; scope remains in the proposition text. Semantic participant roles are open-domain. ATOMIC `others` denotes explicitly involved people, not every possessor.
-- One Decomposition request returns FRAMES / FRAME_ELEMENTS / OPEN_SLOTS / ENTITIES. These are local open-domain frames, not official FrameNet classifications. Only OPEN_SLOTS create candidates: `unexpressed_element` or `anchored_refinement`. Entities have literal spans and no fixed subtype taxonomy.
-- Search sources are Nodes, including Entity Nodes; Slots never enter the action pool. The same 23 Registry relations remain (22 searchable; `isFilledBy` filler-only). Uniform Random selects from sorted legal actions. Defaults remain 12 expansions, depth 2, one tail/request, 16 decomposition calls and at most one decomposition per proposition. Failure/NONE consumes the expansion budget. No semantic keyword judge or extra LLM stage was added.
-- Every ATOMIC descendant remains hypothetical. Full creation paths and Frame/FE anchors are retained; exact dedup never collapses distinct paths. Filled-anchor ablation is rejected by the new runtime; its historical implementation remains available in the old commit.
-- Feasibility returns five fields. `potentially_checkable` is the AND of `relevant`, `checkable`, and `counterfactual_usable`. Default batches of 10 get one visible same-batch retry, then at most one split into two single-attempt halves. A failed singleton gets at most two attempts. Only successful results are cached; unresolved IDs are reported separately and never treated as rejected or eligible.
-- Incremental Family batches default to 10. Each sees all prior Family IDs/descriptions. Local N IDs become stable global F IDs in first-use order. Oversized batches deterministically halve without dropping existing descriptions; an oversized singleton fails explicitly. A format/API failure stops clustering and preserves its successful prefix.
-- Each Family receives exactly one Generation call containing ALL eligible members. The model selects a member in that call. Outputs are `selected_candidate_id`, `template`, `verifier_fill_rule`, and `illustrative_example`, or an explicit abstention. Templates contain exactly one `[B_FILL_FALSE_DETAIL]`; B must enter a value independently known to be false. Examples are illustrations and have no certified truth value. Exact duplicate templates are retained and flagged.
-- CSV / JSONL / Markdown export these new fields. No old premise/question or Gold-accuracy columns remain. Mixed generation success/abstention/failure is `partial`; all-abstained, all-failed, zero-slot and all-rejected cases are distinct. Any unresolved Feasibility IDs force `partial` (or `failed` if none were evaluated).
-
-## Data isolation and recovery
-
-New output root: `runs/auto_objective_v4`; new cache root: `cache/auto_objective_v4/feasibility`. Prompt and Registry hashes are checked against `config/v4_assets.json`. Version/hash/mode/config guards reject cross-contract resume or postprocessing. Older outputs, caches, reports and local configurations remain unchanged; old V3 code is accessible at commit `de8fc3c`.
+离线运行，不调用真实 API：
 
 ```powershell
-python scripts/replay_prefix.py --config config.v4.local.json --run ATTEMPT --steps 3 6 9 12 --mock
-python scripts/recover_postprocess.py --config config.v4.local.json --run FAILED_OR_PARTIAL_ATTEMPT --output NEW_DIRECTORY --mock
+python scripts/run_claims.py --config config.example.json --mock --all
+python scripts/run_tests.py
 ```
 
-Use `--mock` only for Mock source runs. Prefix `--postprocess` makes new model calls. Postprocessing recovery reuses the saved graph and validated evaluations, preserving the original attempt. If eligibility is unchanged it resumes the saved Family prefix; if failed Feasibility candidates become eligible it reclusters the complete eligible sequence in the NEW recovery attempt. Unchanged successful generations are reused only after Family ID/description, member set, candidate contents and the stricter challenge format pass validation. Failed and abstained generations are retried; changed Family inputs force a fresh call. Reuse provenance is saved in `generation_reuse.jsonl`, and old successes remain unchanged. New and historical costs are recorded separately. `generation_attempts` and `generation_format_success` count new calls/results; `generation_reused_count` counts reused successes, and `challenges_format_successful` includes both. Decomposition failures force failed/partial status; budget skips are reported separately. `--resume --retry-failed` creates a fresh complete claim attempt instead.
+实际运行使用 `config.json`。新安装时复制 `config.example.json` 为 `config.json`，填写 API、六阶段模型及数据路径。本机已有配置时直接使用：
 
-Calls, actual API requests, stage tokens, missing usage and unknown cost estimates are distinct. Mock tokens of zero are counters, not measured provider usage. `semantic_verified_count=0` and `empirical_discriminability=null` deliberately make no quality claim.
+```powershell
+python scripts/run_claims.py --check-config
+python scripts/run_claims.py --input data_local/claims.jsonl --sample-size 3
+```
 
-## Delivery evidence
+`--check-config` 只检查配置、资产、凭证和数据，不发送 API 请求。第二条命令会调用实际 API。Windows 也可通过 `run_windows.cmd` 传入相同参数。
 
-- [Supplied V6 specification](docs/v6_implementation_spec.md)
-- [Full changed-file list](docs/v6_change_list.md)
-- [Six-stage protocol mapping](docs/v6_protocol_mapping.md)
-- [Dataclass field schema](docs/v6_schema.json) and [12 JSON examples](docs/v6_schema_examples.json)
-- [Ordered implementation acceptance](docs/v6_acceptance.md)
-- [Actual test and Mock results](docs/v6_verification_report.md)
-- [Complete three-claim Mock artifact](examples/mock_v4_complete.json)
+## 当前行为
 
-Historical V3 docs/assets/examples are retained for reference and describe the old contract. No real API run or human evaluation is reported as completed, and this change does not introduce a new research evaluation module.
+- Initialization 在一次调用中预测 `identity/veracity` 并输出一个根命题，保留否定、愿望、尝试和转述的文本作用域。
+- Decomposition 每个命题最多一次调用，返回 FRAMES、FRAME_ELEMENTS、OPEN_SLOTS、ENTITIES。只有 OPEN_SLOTS 建立候选；实体节点可搜索但不再分解。
+- Random 从排序后的合法动作池中均匀抽样。默认 12 次 Expansion、深度 2、16 次 Decomposition；失败和 NONE 也占扩展预算，不使用额外 LLM Judge 或搜索评分。
+- ATOMIC 后代始终是 hypothetical。候选保留语义锚点和完整发现路径。内部协议标识仍为 `auto_objective_v4 / frame_guided_v4`，软件版本仍为 `4.0.0`；整理文件名不升级协议。
+- Feasibility 使用三项判断的 AND；默认批量 10，一次同批重试、一层拆批。成功结果继续处理，未完成候选单独记录。
+- Family 默认每批 10，并读取全部已有 Family 描述。每个 Family 正常生成一次；Generation 读取所有成员并在同一次调用中选择 Candidate。
+- 模板恰好含一个 `[B_FILL_FALSE_DETAIL]`。示例必须保留模板固定前后缀；B 必须自行填写已确认错误的细节，示例值未经真值验证。
+- Decomposition 失败不会误报正常无候选：没有成功挑战时为 failed，有其他成功挑战时为 partial；预算跳过单独统计。
+- 混合成功、放弃或失败为 partial；全放弃、全失败、无候选和全部不合格分别报告。
 
-Latest engineering corrections and their verification: [V6 review follow-up](docs/v6_review_fixes_1322e510.md).
+## 回放与恢复
+
+```powershell
+python scripts/replay_prefix.py --run ATTEMPT --steps 3 6 9 12 --mock
+python scripts/recover_postprocess.py --run ATTEMPT --output NEW_DIRECTORY --mock
+```
+
+Mock 来源保留 `--mock`。真实来源不能使用该标记，后处理可能产生新的 API 费用。恢复输出必须是新目录，不覆盖源记录。恢复复用搜索图和成功评估；Family 和候选内容未变、且输出通过格式检查时，复用原成功挑战，只重新生成失败、放弃或输入变化的 Family。`generation_reuse.jsonl` 记录复用来源，新的调用和费用与历史调用分开统计。跨协议恢复会拒绝；旧协议仅允许只读状态导出。
+
+## 文档和验证
+
+- [六阶段协议](docs/protocol.md)
+- [Schema](docs/schema.json) 与 [JSON 示例](docs/schema_examples.json)
+- [当前验证报告](docs/verification_report.md)
+- [完整 Mock 样例](examples/mock_complete.json)
+
+真实实验记录按用户要求保留；旧测试输出、缓存、修复备份和多版本文件已清理。当前只运行工程测试和 Mock，真实 API 实验、人工语义质量评价和实际区分能力实验均未在本次整理中进行。Mock 成功不代表模型语义质量已经验证。历史源码可通过 Git 提交记录查看，工作目录不再保留多套版本。

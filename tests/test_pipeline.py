@@ -3,16 +3,12 @@ import contextlib
 import copy
 import io
 import json
-import os
 from pathlib import Path
 import random
-import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 from cfqg.config import load_config,validate,validate_assets,ConfigError
@@ -55,9 +51,9 @@ def decomp(text):
     return mock_response("decomposition","Target node: "+text,"1")
 
 
-class V4Tests(unittest.TestCase):
+class PipelineTests(unittest.TestCase):
     def setUp(self):
-        parent=ROOT/"runs/auto_objective_v4/_tests";parent.mkdir(parents=True,exist_ok=True)
+        parent=ROOT/"runs/_tests";parent.mkdir(parents=True,exist_ok=True)
         self.temp=tempfile.TemporaryDirectory(dir=str(parent));self.root=Path(self.temp.name)
         self.addCleanup(self.temp.cleanup)
         self.cfg=copy.deepcopy(load_config(ROOT/"config.example.json"))
@@ -68,7 +64,7 @@ class V4Tests(unittest.TestCase):
         self.cfg["api"]["api_key_env"]="CFQG_UNIT_KEY_UNUSED"
         self.cfg["api"]["base_url_env"]="CFQG_UNIT_URL_UNUSED"
         self.cfg["logging"]["console_progress"]=False
-        self.registry=Registry(ROOT/"config/atomic_registry_v4_en.json");self.prompts=PromptLibrary(ROOT/"prompts/v4")
+        self.registry=Registry(ROOT/"config/atomic_registry.json");self.prompts=PromptLibrary(ROOT/"prompts")
         self.record={"claim_id":"REVISION","claim":"I helped you revise your paper."}
 
     def trace(self,name="trace",objective="veracity"):
@@ -97,7 +93,7 @@ class V4Tests(unittest.TestCase):
             path=self.root/"bad.json";write_json(path,[{**self.record,key:"private"}])
             with self.assertRaises(ValueError):load_claims(path)
         with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):parser().parse_args(["--objective","identity"])
-        self.assertEqual(parser().parse_args([]).config,"config.v4.local.json")
+        self.assertEqual(parser().parse_args([]).config,"config.json")
         for section,key,value in [("generation","target_k",3),("feasibility","max_batch_retries",2),("candidates","include_filled_anchors",True)]:
             bad=copy.deepcopy(self.cfg);bad[section][key]=value
             with self.assertRaises(ConfigError):validate(bad)
@@ -349,7 +345,7 @@ class V4Tests(unittest.TestCase):
     def test_14_complete_cli_resume_reports_and_hash_checks(self):
         cfg=copy.deepcopy(self.cfg)
         for key in ("registry_path","prompts_path","assets_manifest_path"):cfg[key]=str(ROOT/cfg[key])
-        cfg["dataset"]["input_path"]=str(ROOT/"examples/claims_v4.jsonl")
+        cfg["dataset"]["input_path"]=str(ROOT/"examples/claims.jsonl")
         config=self.root/"config.json";write_json(config,{k:v for k,v in cfg.items() if not k.startswith("_")})
         args=["--config",str(config),"--mock","--all","--output",str(self.root/"batch")]
         with contextlib.redirect_stdout(io.StringIO()):
@@ -571,28 +567,16 @@ class V4Tests(unittest.TestCase):
         with self.assertRaises(ValueError):recover_postprocess(self.root/"run",self.cfg,self.root/"bad_recover",True)
         self.assertEqual(replay_prefix(self.root/"run",3,self.cfg,self.root/"readonly",False,True)["status"],"legacy_read_only")
 
-    def test_18_single_transport_attempt_secrets_and_nonoverwriting_migration(self):
+    def test_18_single_transport_attempt_secrets_and_nonoverwriting_run(self):
         trace=self.trace();client=LLMClient(self.cfg,trace,False)
         with patch.object(client.opener,"open",side_effect=OSError("unit-secret-never-publish")) as opened:
             with self.assertRaises(LLMError):client.call("generation","system","user")
         self.assertEqual(opened.call_count,1);self.assertEqual(trace.totals["failed_calls"],1)
         for path in trace.directory.rglob("*.json"):self.assertNotIn("unit-secret-never-publish",path.read_text(encoding="utf-8"))
-        from cfqg.migrate import create_v4_config
-        source=self.root/"old.json";write_json(source,{k:v for k,v in self.cfg.items() if not k.startswith("_")})
-        before=source.read_bytes();destination=self.root/"config.v4.local.json"
-        create_v4_config(source,destination,ROOT)
-        self.assertEqual(source.read_bytes(),before);self.assertEqual(load_config(destination)["contract_revision"],CONTRACT_REVISION)
-        with self.assertRaises(ValueError):create_v4_config(source,destination,ROOT)
-
-    def test_19_legacy_golden_in_original_isolated_snapshot(self):
-        directory=self.root/"legacy";directory.mkdir()
-        with zipfile.ZipFile(ROOT/"legacy/scoped_targets_v3_snapshot.zip") as archive:
-            for info in archive.infolist():
-                target=(directory/info.filename).resolve()
-                self.assertTrue(target.is_relative_to(directory.resolve()))
-                if info.is_dir():target.mkdir(parents=True,exist_ok=True)
-                else:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(archive.read(info))
-        code="import sys,unittest;sys.path[:0]=['src','tests'];suite=unittest.defaultTestLoader.loadTestsFromName('test_search_recovery_v2.LegacyPolicyTests.test_T15_original_V1_golden_action_sequence');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
-        python=os.environ.get("CFQG_LEGACY_PYTHON") or shutil.which("python") or sys.executable
-        result=subprocess.run([python,"-c",code],cwd=str(directory),capture_output=True,text=True)
-        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        # An existing completed attempt cannot be overwritten.
+        original=self.run_mock("protected_attempt")
+        manifest=self.root/"protected_attempt/run_manifest.json"
+        before=manifest.read_bytes()
+        with self.assertRaises(ValueError):self.run_mock("protected_attempt")
+        self.assertEqual(manifest.read_bytes(),before)
+        self.assertEqual(original["protocol_version"],PROTOCOL_VERSION)

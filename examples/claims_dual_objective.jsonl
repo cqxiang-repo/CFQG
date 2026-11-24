@@ -1,8 +1,0 @@
-{"claim_id": "SHARED_CAMP", "claim": "We went camping together.", "verification_objective": "identity"}
-{"claim_id": "SOLO_CAMP", "claim": "I went camping last Wednesday.", "verification_objective": "veracity"}
-{"claim_id": "REVISE_PAPER", "claim": "A helped B revise B's paper.", "verification_objective": "identity"}
-{"claim_id": "SCHOOL", "claim": "A and B were classmates at Riverside Primary School.", "verification_objective": "identity"}
-{"claim_id": "BORROW_CAR", "claim": "I borrowed your car last week.", "verification_objective": "identity"}
-{"claim_id": "ATTEMPT_VISIT", "claim": "A tried to visit B.", "verification_objective": "veracity"}
-{"claim_id": "WANT_SUMMIT", "claim": "A wanted to summit during the camping trip.", "verification_objective": "veracity"}
-{"claim_id": "THIRD_PARTY_REPORT", "claim": "A told B that C climbed a mountain.", "verification_objective": "veracity"}

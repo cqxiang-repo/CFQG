@@ -12,7 +12,7 @@ from cfqg.utils import read_json
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True,help="Failed single-claim attempt directory")
-    p.add_argument("--config",default=str(ROOT/"config.v4.local.json"))
+    p.add_argument("--config",default=str(ROOT/"config.json"))
     p.add_argument("--output",required=True,help="Separate new/empty recovery directory")
     p.add_argument("--mock",action="store_true")
     args=p.parse_args()

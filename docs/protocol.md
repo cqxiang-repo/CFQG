@@ -1,6 +1,6 @@
-# V6 six-stage contract mapping
+# Current six-stage contract mapping
 
-All 12 files under `prompts/v4/` are copied byte-for-byte from the supplied ZIP. Version identifiers are metadata, never injected into prompts. `config/v4_assets.json` checks their canonical digests and records the source ZIP SHA256. No legacy parser fallback exists.
+All 12 files under `prompts/` are copied byte-for-byte from the supplied ZIP. Version identifiers are metadata, never injected into prompts. `config/assets.json` checks their canonical digests and records the source ZIP SHA256. No legacy parser fallback exists.
 
 | Stage | User render inputs | Strict response / Python result |
 |---|---|---|
@@ -17,10 +17,10 @@ Every stage has `<stage>_system.txt` and `<stage>_user.txt`. Prompt hashes, vers
 
 `Node.roles` stores `x`, `others`, and open `semantic_roles`. There is no entity subtype. `FrameDefinition` and `FrameElement` have node-local F IDs. `OpenSlotSpec` references an existing element; the graph gives it a stable S ID, source Node and step. `Candidate` carries target, constraint, frame ID, anchor role, origin/source_type, epistemic source and FULL path, with aggregated original IDs after exact dedup. `Candidate.anchor` is a derived property, not an independent duplicate field.
 
-`FeasibilityResult.potentially_checkable` is computed. `ChallengeFamily` stores only id,description,members. `Challenge` has nullable selected_candidate_id for abstention/failure, B-fillable template, fill rule, illustrative example and explicit generation/format/review metadata. [Schema examples](v6_schema_examples.json) contain one successful JSON record for every dataclass.
-
-Removed from the active contract: multi-root RELATIONS, ambiguous objective, input context/annotations/Gold, CoreFE/status triples, fixed entity types/subtypes, affected participants, keyword meaning guards, filled anchors, conditions, representative candidates, global GROUP clustering, premise/question outputs and Gold accuracy. Old assets/docs retain their original fields solely as historical artifacts.
+`FeasibilityResult.potentially_checkable` is computed. `ChallengeFamily` stores only id,description,members. `Challenge` has nullable selected_candidate_id for abstention/failure, B-fillable template, fill rule, illustrative example and explicit generation/format/review metadata. [Schema examples](schema_examples.json) contain one successful JSON record for every dataclass.
 
 ## Format checks versus semantic assumptions
 
 Parser checks cover blocks/order/columns/IDs, literal frame/entity anchoring, slot references/origin consistency, booleans, selected membership and placeholder structure. FE paraphrase/reference bindings are not exact-span judged. Semantic roles, frame appropriateness, slot usefulness, relation direction and natural counterfactual wording remain model proposals. No regex, keyword lexicon, Frame Bank, fixed primitive set or additional LLM Judge claims to establish those meanings.
+
+Decomposition execution errors yield failed/partial status and retain node/call/error provenance; budget skips are counted separately. Illustrative examples must preserve the template prefix/suffix with a nonblank inserted value. Recovery reuses only successful outputs with unchanged Family ID/description/members and candidate contents, under the same config/model/prompt contract; new calls and reused results are counted separately.

@@ -1,4 +1,0 @@
-Verification objective: {verification_objective}
-Original claim: {original_claim}
-Candidates:
-{candidate_blocks}

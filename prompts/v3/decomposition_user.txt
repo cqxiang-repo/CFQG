@@ -1,8 +1,0 @@
-Original claim:
-{original_claim}
-Target proposition:
-{text}
-Target predicate: {predicate}
-Target kind: {kind}
-Source: {source_status}
-{optional_discovery_path}

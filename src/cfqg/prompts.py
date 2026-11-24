@@ -8,7 +8,7 @@ class PromptLibrary:
         directory=Path(directory)
         expected={stage+"_"+kind+".txt" for stage in STAGES for kind in ("system","user")}
         if {p.name for p in directory.glob("*.txt")}!=expected:
-            raise ValueError("V4 needs exactly the twelve versioned prompt files")
+            raise ValueError("CFQG needs exactly the twelve versioned prompt files")
         self.templates={stage:{kind:(directory/(stage+"_"+kind+".txt")).read_text(encoding="utf-8-sig").strip()
                               for kind in ("system","user")} for stage in STAGES}
         self.versions={stage:digest(values) for stage,values in self.templates.items()}

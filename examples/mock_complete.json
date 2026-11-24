@@ -1,8 +1,8 @@
 {
   "protocol_version": "auto_objective_v4",
   "contract_revision": "frame_guided_v4",
-  "kind": "Synthetic software fixtures only; examples are not verified false facts.",
-  "run_path": "runs/auto_objective_v4/v6_delivery_mock_verified_20261124",
+  "kind": "Current synthetic software fixtures; no real API requests or semantic quality claim.",
+  "run_path": "runs/verification/mock_batch",
   "claims": [
     {
       "claim_id": "feedback",
@@ -259,6 +259,12 @@
         }
       ],
       "metrics": {
+        "decomposition_completed_count": 3,
+        "decomposition_failed_count": 0,
+        "decomposition_failed_node_ids": [],
+        "decomposition_skipped_budget_count": 0,
+        "decomposition_skipped_budget_node_ids": [],
+        "decomposition_errors": [],
         "initial_nodes": 1,
         "atomic_attempts": 12,
         "accepted_nodes": 2,
@@ -292,7 +298,9 @@
         "family_count": 1,
         "families_discovered": 1,
         "families_attempted": 1,
+        "families_with_results": 1,
         "generation_attempts": 1,
+        "generation_reused_count": 0,
         "generation_format_success": 1,
         "generation_abstained": 0,
         "generation_failed": 0,
@@ -313,6 +321,7 @@
               "checkable_rate": 1.0,
               "families_contributed": 1,
               "generation_attempts": 1,
+              "reused_success": 0,
               "format_success": 1
             }
           },
@@ -335,7 +344,7 @@
         "output_tokens": 0,
         "total_tokens": 0,
         "usage_missing_calls": 19,
-        "latency_seconds": 0.009101999981794506,
+        "latency_seconds": 0.0020312999840825796,
         "estimated_cost": null,
         "tokens_by_stage": {
           "initialization": {
@@ -777,6 +786,12 @@
         }
       ],
       "metrics": {
+        "decomposition_completed_count": 3,
+        "decomposition_failed_count": 0,
+        "decomposition_failed_node_ids": [],
+        "decomposition_skipped_budget_count": 0,
+        "decomposition_skipped_budget_node_ids": [],
+        "decomposition_errors": [],
         "initial_nodes": 1,
         "atomic_attempts": 12,
         "accepted_nodes": 3,
@@ -810,7 +825,9 @@
         "family_count": 1,
         "families_discovered": 1,
         "families_attempted": 1,
+        "families_with_results": 1,
         "generation_attempts": 1,
+        "generation_reused_count": 0,
         "generation_format_success": 1,
         "generation_abstained": 0,
         "generation_failed": 0,
@@ -831,6 +848,7 @@
               "checkable_rate": 1.0,
               "families_contributed": 1,
               "generation_attempts": 1,
+              "reused_success": 0,
               "format_success": 1
             }
           },
@@ -853,7 +871,7 @@
         "output_tokens": 0,
         "total_tokens": 0,
         "usage_missing_calls": 19,
-        "latency_seconds": 0.001090899997507222,
+        "latency_seconds": 0.0009740999958012253,
         "estimated_cost": null,
         "tokens_by_stage": {
           "initialization": {
@@ -1226,6 +1244,12 @@
         }
       ],
       "metrics": {
+        "decomposition_completed_count": 4,
+        "decomposition_failed_count": 0,
+        "decomposition_failed_node_ids": [],
+        "decomposition_skipped_budget_count": 0,
+        "decomposition_skipped_budget_node_ids": [],
+        "decomposition_errors": [],
         "initial_nodes": 1,
         "atomic_attempts": 12,
         "accepted_nodes": 4,
@@ -1261,7 +1285,9 @@
         "family_count": 1,
         "families_discovered": 1,
         "families_attempted": 1,
+        "families_with_results": 1,
         "generation_attempts": 1,
+        "generation_reused_count": 0,
         "generation_format_success": 1,
         "generation_abstained": 0,
         "generation_failed": 0,
@@ -1282,6 +1308,7 @@
               "checkable_rate": 1.0,
               "families_contributed": 1,
               "generation_attempts": 1,
+              "reused_success": 0,
               "format_success": 1
             }
           },
@@ -1304,7 +1331,7 @@
         "output_tokens": 0,
         "total_tokens": 0,
         "usage_missing_calls": 20,
-        "latency_seconds": 0.0009618999902158976,
+        "latency_seconds": 0.001027099962811917,
         "estimated_cost": null,
         "tokens_by_stage": {
           "initialization": {
@@ -1362,6 +1389,8 @@
         "family_count": 2,
         "generation_attempts": 2,
         "generation_format_success": 2,
+        "generation_reused_count": 0,
+        "challenges_format_successful": 2,
         "generation_abstained": 0,
         "generation_failed": 0,
         "global_exact_duplicates": 0
@@ -1378,60 +1407,62 @@
         "family_count": 1,
         "generation_attempts": 1,
         "generation_format_success": 1,
+        "generation_reused_count": 0,
+        "challenges_format_successful": 1,
         "generation_abstained": 0,
         "generation_failed": 0,
         "global_exact_duplicates": 0
       }
     },
     "latest_attempt_totals": {
-      "latency_seconds": 0.011154799969517626,
-      "usage_missing_calls": 58,
+      "output_tokens": 0,
       "tokens_by_stage": {
-        "generation": {
+        "feasibility": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
-        },
-        "initialization": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
+          "usage_missing_calls": 3
         },
         "expansion": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 36,
-          "output_tokens": 0
-        },
-        "family": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
-        },
-        "feasibility": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
+          "usage_missing_calls": 36
         },
         "decomposition": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 10,
-          "output_tokens": 0
+          "usage_missing_calls": 10
+        },
+        "generation": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
+        },
+        "initialization": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
+        },
+        "family": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
         }
       },
-      "api_requests": 0,
-      "total_tokens": 0,
-      "calls_by_stage": {
-        "generation": 3,
-        "initialization": 3,
-        "expansion": 36,
-        "family": 3,
-        "feasibility": 3,
-        "decomposition": 10
-      },
+      "failed_calls": 0,
       "estimated_cost": null,
       "input_tokens": 0,
-      "failed_calls": 0,
-      "output_tokens": 0,
+      "latency_seconds": 0.004032499942695722,
+      "calls_by_stage": {
+        "feasibility": 3,
+        "expansion": 36,
+        "decomposition": 10,
+        "generation": 3,
+        "initialization": 3,
+        "family": 3
+      },
+      "total_tokens": 0,
+      "usage_missing_calls": 58,
+      "api_requests": 0,
       "calls": 58
     },
     "semantic_verified_count": 0,
@@ -1449,59 +1480,61 @@
     "family_count": 3,
     "generation_attempts": 3,
     "generation_format_success": 3,
+    "generation_reused_count": 0,
+    "challenges_format_successful": 3,
     "generation_abstained": 0,
     "generation_failed": 0,
     "global_exact_duplicates": 0,
     "interpretation": "Checkability and format success do not establish semantic quality or discrimination. B must fill the template; examples are unverified illustrations.",
     "all_attempts_totals": {
-      "latency_seconds": 0.011154799969517626,
-      "usage_missing_calls": 58,
+      "output_tokens": 0,
       "tokens_by_stage": {
-        "generation": {
+        "feasibility": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
-        },
-        "initialization": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
+          "usage_missing_calls": 3
         },
         "expansion": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 36,
-          "output_tokens": 0
-        },
-        "family": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
-        },
-        "feasibility": {
-          "input_tokens": 0,
-          "usage_missing_calls": 3,
-          "output_tokens": 0
+          "usage_missing_calls": 36
         },
         "decomposition": {
+          "output_tokens": 0,
           "input_tokens": 0,
-          "usage_missing_calls": 10,
-          "output_tokens": 0
+          "usage_missing_calls": 10
+        },
+        "generation": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
+        },
+        "initialization": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
+        },
+        "family": {
+          "output_tokens": 0,
+          "input_tokens": 0,
+          "usage_missing_calls": 3
         }
       },
-      "api_requests": 0,
-      "total_tokens": 0,
-      "calls_by_stage": {
-        "generation": 3,
-        "initialization": 3,
-        "expansion": 36,
-        "family": 3,
-        "feasibility": 3,
-        "decomposition": 10
-      },
+      "failed_calls": 0,
       "estimated_cost": null,
       "input_tokens": 0,
-      "failed_calls": 0,
-      "output_tokens": 0,
+      "latency_seconds": 0.004032499942695722,
+      "calls_by_stage": {
+        "feasibility": 3,
+        "expansion": 36,
+        "decomposition": 10,
+        "generation": 3,
+        "initialization": 3,
+        "family": 3
+      },
+      "total_tokens": 0,
+      "usage_missing_calls": 58,
+      "api_requests": 0,
       "calls": 58
     },
     "cost_note": "All attempts retained; simulated calls are not API requests. Missing usage/pricing is unknown."

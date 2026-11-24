@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cfqg-v1"
+name = "cfqg"
 version = "4.0.0"
 description = "Budgeted counterfactual conversational challenge generation"
 requires-python = ">=3.10"

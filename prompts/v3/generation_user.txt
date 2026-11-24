@@ -1,7 +1,0 @@
-Original claim: {original_claim}
-Verification objective: {verification_objective}
-Selected verification target: {target}
-Candidate evidence direction: {candidate_text}
-Required conditions (not yet confirmed): {applicability_conditions}
-Family tested relation: {family_tested_relation}
-Family false-premise pattern: {family_false_premise_pattern}

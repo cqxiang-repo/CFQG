@@ -19,11 +19,11 @@ def write_batch_reports(directory,entries,mock=False):
              "claims_processed":len(entries),"statuses":{},"by_predicted_objective":{},"latest_attempt_totals":{},
              "semantic_verified_count":0,"empirical_discriminability":None,"incomplete_metric_claims":[],
              "metric_aggregation":"Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries."}
-    rows=[];lines=["# CFQG V4 results","","Synthetic software fixtures only." if mock else "Real API outputs; semantic/empirical quality not established.",""]
+    rows=[];lines=["# CFQG results","","Synthetic software fixtures only." if mock else "Real API outputs; semantic/empirical quality not established.",""]
     for entry in entries:
         manifest=entry["manifest"]
         if manifest.get("protocol_version")!=PROTOCOL_VERSION or manifest.get("contract_revision")!=CONTRACT_REVISION:
-            raise ValueError("Do not rewrite legacy reports with the V4 contract")
+            raise ValueError("Do not rewrite legacy reports with the current contract")
         status=manifest["status"];summary["statuses"][status]=summary["statuses"].get(status,0)+1
         objective=manifest.get("predicted_objective") or "pending"
         bucket=summary["by_predicted_objective"].setdefault(objective,{key:0 for key in metrics})

@@ -33,7 +33,7 @@ class GraphStore:
 
     def candidates(self,config):
         if config["include_filled_anchors"]:
-            raise ValueError("Filled-anchor ablation belongs to the legacy protocol")
+            raise ValueError("Filled-anchor candidates are not supported by the current protocol")
         result=[]
         for slot in self.slots:
             node=self.nodes[slot.source_node_id];cid="C{}".format(len(result)+1)
