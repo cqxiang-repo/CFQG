@@ -23,7 +23,10 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
     if bool(original["mock"])!=bool(mock) or config_hash(cfg)!=original["config_hash"]:raise ValueError("Recovery requires original effective config/mode")
     registry=Registry(resolve_path(cfg,cfg["registry_path"]));prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]));validate_assets(cfg,registry,prompts)
     if registry.hash!=original["registry_hash"] or prompts.versions!=original["prompt_versions"]:raise ValueError("Recovery assets changed")
-    if require_failure and (original.get("failed_stage") not in {"feasibility","family","generation"} or original["status"] not in {"failed","partial"}):
+    incomplete_generation=(original["status"]=="partial" and original.get("generation_abstained",0)>0
+                           and not original.get("decomposition_failed_count",0))
+    if require_failure and (original["status"] not in {"failed","partial"} or
+            (original.get("failed_stage") not in {"feasibility","family","generation"} and not incomplete_generation)):
         raise ValueError("Recovery applies to failed/partial postprocessing")
     graph=GraphStore.from_snapshot(state["graph"])
     candidates=graph.candidates(cfg["candidates"])
@@ -36,6 +39,11 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
             item=validate_saved_result(raw)
             if item.candidate_id not in ids:raise ValueError("Unknown recovered candidate")
             validated[item.candidate_id]=raw
+    saved_generation=None
+    if require_failure and (directory/"families.json").exists():
+        saved_generation={"source_run":str(directory),"families":read_json(directory/"families.json"),
+            "candidates":read_jsonl_if_exists(directory/"candidates.jsonl"),
+            "challenges":read_jsonl_if_exists(directory/"challenges.jsonl")}
     record={"claim_id":original["claim_id"],"claim":original["original_claim"]}
     trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock);trace.set_prediction(original["predicted_objective"])
     trace.recovered_evaluations=validated
@@ -49,7 +57,7 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
     trace.dump("reused_search_state.json",state)
     trace.dump("graph_final.json",state)
     try:
-        result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace)
+        result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace,saved_generation=saved_generation)
         trace.finish(**result,completed_steps=state["step"])
     except Exception as exc:
         trace.dump("graph_final.json",state);trace.finish("failed",failed_stage=trace.manifest.get("postprocessing_stage","postprocessing"),error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))

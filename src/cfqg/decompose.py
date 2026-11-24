@@ -17,7 +17,10 @@ def decompose_node(claim,node,graph,llm,prompts,trace,cfg,step):
         frames,elements,specs,mentions=parse_decomposition(response.text,node.text)
     except (LLMError,ParseError) as exc:
         node.decomposition_status="failed"
-        trace.event("decomposition_failed",step=step,node_id=node.id,error=str(exc),call_id=response.call_id if response else getattr(exc,"call_id",None));return
+        call_id=response.call_id if response else getattr(exc,"call_id",None)
+        graph.decompositions[node.id]={"status":"failed","call_id":call_id,"error":str(exc)}
+        trace.event("decomposition_failed",step=step,node_id=node.id,error=str(exc),call_id=call_id)
+        return
     node.decomposition_status="completed"
     graph.decompositions[node.id]={"frames":frames,"frame_elements":elements,"open_slots":specs,"entity_mentions":mentions,"call_id":response.call_id}
     graph.add_slots(node,specs,step)

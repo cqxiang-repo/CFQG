@@ -209,6 +209,11 @@ def parse_challenge(raw, allowed_member_ids):
         if not re.search(r"[A-Za-z]", value) or re.search(r"[\u4e00-\u9fff]", value) or value.lower() in {"none", "null"}:
             raise ParseError("Expected nonempty English output")
         allowed = placeholder if name == "template" else ""
-        if re.search(r"\[[^]\n]+\]", value.replace(allowed, "") if allowed else value):
+        if re.search(r"\[[^]\n]*\]|\{[^{}\n]*\}|<[^<>\n]*>", value.replace(allowed, "") if allowed else value):
             raise ParseError("Unsupported placeholder")
+    prefix, suffix = data["template"].split(placeholder)
+    example = data["illustrative_example"]
+    end = len(example) - len(suffix) if suffix else len(example)
+    if not example.startswith(prefix) or not example.endswith(suffix) or end <= len(prefix) or not example[len(prefix):end].strip():
+        raise ParseError("Illustrative example must fill the template with a nonempty value")
     return {"generation_status": "success", **data}

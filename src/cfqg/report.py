@@ -14,7 +14,7 @@ def read_jsonl_if_exists(path):
 def write_batch_reports(directory,entries,mock=False):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     metrics=("initial_nodes","atomic_attempts","accepted_nodes","slots_raw","slots_unique","feasibility_evaluated","feasibility_failed_count",
-        "potentially_checkable_count","family_count","generation_attempts","generation_format_success","generation_abstained","generation_failed","global_exact_duplicates")
+        "potentially_checkable_count","family_count","generation_attempts","generation_format_success","generation_reused_count","challenges_format_successful","generation_abstained","generation_failed","global_exact_duplicates")
     summary={"protocol_version":PROTOCOL_VERSION,"contract_revision":CONTRACT_REVISION,"mock":mock,
              "claims_processed":len(entries),"statuses":{},"by_predicted_objective":{},"latest_attempt_totals":{},
              "semantic_verified_count":0,"empirical_discriminability":None,"incomplete_metric_claims":[],
@@ -41,6 +41,7 @@ def write_batch_reports(directory,entries,mock=False):
             "Families: {}; generation attempts/success/abstained/failed: {}/{}/{}/{}".format(
                 manifest.get("family_count",0),manifest.get("generation_attempts",0),manifest.get("generation_format_success",0),
                 manifest.get("generation_abstained",0),manifest.get("generation_failed",0)),""])
+        lines.extend(["Reused successful generations: {} (no new call).".format(manifest.get("generation_reused_count",0)),""])
         if manifest.get("error"):lines.extend([manifest["error"],""])
         for output in read_jsonl_if_exists(attempt/"challenges.jsonl"):
             lines.extend(["- {} / {}: {}".format(output["family_id"],output["selected_candidate_id"],output["generation_status"]),

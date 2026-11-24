@@ -321,6 +321,19 @@ class V4Tests(unittest.TestCase):
             raw.replace("illustrative_example:","illustrative_example: [B_FILL_FALSE_DETAIL]"),raw.replace("template:","template: [B_FILL_FALSE_DETAIL]")]:
             with self.assertRaises(ParseError):parse_challenge(bad,["C1"])
 
+        consistent="[CHALLENGE]\nselected_candidate_id: C1\ntemplate: You revised the [B_FILL_FALSE_DETAIL] section, right?\nverifier_fill_rule: B inserts a section B knows was not revised.\nillustrative_example: You revised the introduction section, right?\n[/CHALLENGE]"
+        self.assertEqual(parse_challenge(consistent,["C1"])["generation_status"],"success")
+        for bad in [consistent.replace("You revised the introduction section, right?","We discussed the introduction yesterday."),
+            consistent.replace("introduction section"," section"),
+            consistent.replace("[B_FILL_FALSE_DETAIL]","[B_FILL_FALSE_DETAIL] {UNKNOWN}"),
+            consistent.replace("[B_FILL_FALSE_DETAIL]","[B_FILL_FALSE_DETAIL] <UNKNOWN>"),
+            consistent.replace("[B_FILL_FALSE_DETAIL]","[B_FILL_FALSE_DETAIL] [OTHER]"),
+            consistent.replace("[B_FILL_FALSE_DETAIL]","[B_FILL_FALSE_DETAIL] [B_FILL_FALSE_DETAIL]"),
+            consistent.replace("introduction section","{UNKNOWN} section"),
+            consistent.replace("introduction section","<UNKNOWN> section"),
+            consistent.replace("introduction section","[B_FILL_FALSE_DETAIL] section")]:
+            with self.assertRaises(ParseError):parse_challenge(bad,["C1"])
+
     def test_13_duplicates_marked_and_source_attribution_uses_selected_member(self):
         trace=self.trace();cs=self.candidates(2);cs[1].source_type="unexpressed_element"
         families=[ChallengeFamily("F1","Revision aspect.",["C1","C2"]),ChallengeFamily("F2","Another mechanism.",["C1"])]
@@ -360,6 +373,44 @@ class V4Tests(unittest.TestCase):
             if stage=="decomposition":return decomp("A met B.")
             return fixture(stage,user,cid)
         with patch("cfqg.mock.mock_response",side_effect=no_slots):self.assertEqual(self.run_mock("empty")["status"],"no_candidate_slots")
+        empty=read_json(self.root/"empty/run_manifest.json")
+        self.assertEqual(empty["decomposition_completed_count"],1)
+        self.assertEqual(empty["decomposition_failed_count"],0)
+        for label in ("parser","api"):
+            def failed_root(stage,user,cid):
+                if stage=="decomposition":
+                    if label=="api":raise OSError("synthetic decomposition API failure")
+                    return "bad decomposition"
+                return fixture(stage,user,cid)
+            with patch("cfqg.mock.mock_response",side_effect=failed_root):result=self.run_mock("root_"+label)
+            self.assertEqual(result["status"],"failed");self.assertEqual(result["failed_stage"],"decomposition")
+            self.assertEqual(result["decomposition_failed_node_ids"],["N1"])
+            self.assertEqual(result["decomposition_failed_count"],1)
+            self.assertTrue(result["decomposition_errors"][0]["call_id"])
+            self.assertTrue(result["decomposition_errors"][0]["error"])
+        def partial_decomposition(stage,user,cid):
+            if stage=="expansion":
+                if "Source kind: entity" in user:return "[NO_EXPANSION]\nreason: No entity fixture.\n[/NO_EXPANSION]"
+                return expansion("A gave B feedback.",kind="situation",o="B",semantic="A=provider; B=recipient")
+            if stage=="decomposition" and "Target node: A gave B feedback." in user:return "bad child decomposition"
+            return mock_response(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=partial_decomposition):part=self.run_mock("decomposition_partial")
+        self.assertEqual(part["status"],"partial");self.assertGreater(part["decomposition_failed_count"],0)
+        self.assertGreater(part["challenges_format_successful"],0)
+        for failed_stage in ("generation","feasibility"):
+            def multiple_errors(stage,user,cid):
+                return "bad stage" if stage==failed_stage else partial_decomposition(stage,user,cid)
+            with patch("cfqg.mock.mock_response",side_effect=multiple_errors):combined=self.run_mock("combined_"+failed_stage)
+            self.assertEqual(combined["status"],"failed");self.assertEqual(combined["failed_stage"],failed_stage)
+            self.assertIn("decomposition",combined["failed_stages"])
+        budget=self.cfg["decomposition"]["max_calls_per_claim"]
+        self.cfg["decomposition"]["max_calls_per_claim"]=0
+        with patch("cfqg.mock.mock_response",side_effect=fixture):skipped=self.run_mock("budget_skipped")
+        self.cfg["decomposition"]["max_calls_per_claim"]=budget
+        self.assertEqual(skipped["status"],"no_candidate_slots")
+        self.assertEqual(skipped["decomposition_failed_count"],0)
+        self.assertEqual(skipped["decomposition_skipped_budget_node_ids"],["N1"])
+        self.assertNotIn("decomposition",skipped["totals"]["calls_by_stage"])
         for label,kind in [("reject","no_feasible_family"),("abstain","all_abstained"),("fail","failed"),("feasfail","failed")]:
             def special(stage,user,cid):
                 if label=="reject" and stage=="feasibility":return mock_response(stage,user,cid).replace("relevant: yes","relevant: no")
@@ -418,6 +469,98 @@ class V4Tests(unittest.TestCase):
         self.assertEqual(again["status"],"partial")
         final=recover_postprocess(self.root/"still_partial",self.cfg,self.root/"chain_recovered",True)
         self.assertEqual(final["status"],"success")
+
+        # Three families: preserve F1/F2 successes, call only the failed F3.
+        self.cfg["pricing"].update(input_per_million=1.5,output_per_million=2.0)
+        self.cfg["family"]["batch_size"]=10
+        def three_families(stage,user,cid):
+            if stage=="expansion":return "[NO_EXPANSION]\nreason: No tail.\n[/NO_EXPANSION]"
+            if stage=="decomposition":
+                return decomp("A helped B revise B's paper.").replace("[/OPEN_SLOTS]",
+                    "F1.assisted_activity | anchored_refinement | another aspect of the revision help | B's paper\n[/OPEN_SLOTS]")
+            if stage=="family":
+                import re
+                ids=re.findall(r"^\[(C[0-9]+)\]",user,re.M)
+                return "[ASSIGNMENTS]\n"+"\n".join(c+" | N"+c[1:] for c in ids)+"\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\n"+"\n".join("N"+c[1:]+" | Revision mechanism "+c for c in ids)+"\n[/NEW_FAMILIES]"
+            return mock_response(stage,user,cid)
+        def fail_third(stage,user,cid):
+            if stage=="generation" and "[C3]" in user:return "bad third generation"
+            return three_families(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=fail_third):original=self.run_mock("generation_source")
+        self.assertEqual(original["status"],"partial")
+        source=self.root/"generation_source"
+        old_challenges=lines(source/"challenges.jsonl")
+        snapshots={p.relative_to(source):p.read_bytes() for p in source.rglob('*') if p.is_file()}
+        with patch("cfqg.mock.mock_response",side_effect=three_families):
+            restored=recover_postprocess(source,self.cfg,self.root/"generation_restored",True)
+        self.assertEqual(restored["status"],"success")
+        self.assertEqual(restored["totals"]["calls_by_stage"],{"generation":1})
+        self.assertEqual(restored["totals"]["calls"],1);self.assertEqual(restored["totals"]["api_requests"],0)
+        self.assertEqual(restored["generation_attempts"],1);self.assertEqual(restored["generation_format_success"],1)
+        self.assertEqual(restored["generation_reused_count"],2);self.assertEqual(restored["challenges_format_successful"],3)
+        new_challenges=lines(self.root/"generation_restored/challenges.jsonl")
+        self.assertEqual(new_challenges[:2],old_challenges[:2])
+        for path,content in snapshots.items():self.assertEqual((source/path).read_bytes(),content)
+        reused=lines(self.root/"generation_restored/generation_reuse.jsonl")
+        self.assertEqual([r["family_id"] for r in reused],["F1","F2"])
+        self.assertTrue(all(not r["charged_new_call"] and r["source_run"]==str(source.resolve()) for r in reused))
+        self.assertEqual(restored["historical_lineage_totals"]["calls"],original["totals"]["calls"])
+        self.assertEqual(restored["cumulative_lineage_totals"]["calls"],original["totals"]["calls"]+1)
+        self.assertIsNone(restored["totals"]["estimated_cost"])
+        # F2 abstention is deliberately retried, never reused.
+        def abstain_second(stage,user,cid):
+            if stage=="generation" and "[C2]" in user:return "[NO_CHALLENGE]\nreason: Cannot construct.\n[/NO_CHALLENGE]"
+            return fail_third(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=abstain_second):self.run_mock("abstention_source")
+        with patch("cfqg.mock.mock_response",side_effect=three_families):
+            abstention_recovered=recover_postprocess(self.root/"abstention_source",self.cfg,self.root/"abstention_recovered",True)
+        self.assertEqual(abstention_recovered["generation_reused_count"],1)
+        self.assertEqual(abstention_recovered["totals"]["calls_by_stage"]["generation"],2)
+        def abstain_only_second(stage,user,cid):
+            if stage=="generation" and "[C2]" in user:return "[NO_CHALLENGE]\nreason: Cannot construct.\n[/NO_CHALLENGE]"
+            return three_families(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=abstain_only_second):
+            self.assertEqual(self.run_mock("only_abstention")["status"],"partial")
+        with patch("cfqg.mock.mock_response",side_effect=three_families):
+            only_abstention=recover_postprocess(self.root/"only_abstention",self.cfg,self.root/"only_abstention_restored",True)
+        self.assertEqual(only_abstention["generation_reused_count"],2)
+        self.assertEqual(only_abstention["totals"]["calls_by_stage"],{"generation":1})
+        # Deterministic provider-usage fixture checks the cost arithmetic without network calls.
+        from cfqg.llm_client import LLMResponse
+        class KnownUsageMock(LLMClient):
+            def call(client,stage,system,user):
+                call=client.trace.begin_call(stage,client.cfg["model"][stage],{},system,user)
+                text=three_families(stage,user,call["call_id"])
+                client.trace.finish_call(call,{"mock":True},text,{"prompt_tokens":10,"completion_tokens":5},0.0)
+                return LLMResponse(text,call["call_id"])
+        with patch("cfqg.recover.LLMClient",KnownUsageMock):
+            usage_result=recover_postprocess(source,self.cfg,self.root/"known_usage",True)
+        self.assertEqual(usage_result["totals"]["calls"],1)
+        self.assertEqual(usage_result["totals"]["input_tokens"],10)
+        self.assertEqual(usage_result["totals"]["output_tokens"],5)
+        self.assertAlmostEqual(usage_result["totals"]["estimated_cost"],0.000025)
+        self.assertIsNone(usage_result["cumulative_lineage_totals"]["estimated_cost"])
+        # New eligibility changes F1 membership: regenerate that family.
+        def merged_family(stage,user,cid):
+            if stage=="family":return "[ASSIGNMENTS]\nC1 | N1\nC2 | N1\nC3 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Combined revision mechanism\n[/NEW_FAMILIES]"
+            return three_families(stage,user,cid)
+        def missing_second(stage,user,cid):
+            if stage=="feasibility" and "[C2]" in user:return "unavailable C2"
+            return mock_response(stage,user,cid) if stage=="family" else three_families(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=missing_second):self.run_mock("changed_members")
+        with patch("cfqg.mock.mock_response",side_effect=merged_family):
+            changed=recover_postprocess(self.root/"changed_members",self.cfg,self.root/"changed_members_recovered",True)
+        self.assertEqual(changed["status"],"success");self.assertEqual(changed["generation_reused_count"],0)
+        self.assertEqual(changed["totals"]["calls_by_stage"]["generation"],1)
+        # Even identical members cannot reuse an output when candidate content changes.
+        from cfqg.generate import reusable_generation_successes
+        from cfqg.report import read_jsonl_if_exists
+        pool=[Candidate(**c) for c in read_jsonl_if_exists(source/"candidates.jsonl")]
+        families=[ChallengeFamily(**f) for f in read_json(source/"families.json")]
+        saved={"source_run":str(source),"families":plain(families),"candidates":plain(pool),"challenges":old_challenges}
+        pool[0].known_constraint="changed constraint"
+        checked=reusable_generation_successes(self.record["claim_id"],pool,families,saved,self.trace("changed_candidate"))
+        self.assertNotIn("F1",checked);self.assertIn("F2",checked)
 
     def test_17_replay_new_schema_and_readonly_old_contract(self):
         self.run_mock();result=replay_prefix(self.root/"run",3,self.cfg,self.root/"prefix",True,True)

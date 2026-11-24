@@ -51,7 +51,7 @@ python scripts/replay_prefix.py --config config.v4.local.json --run ATTEMPT --st
 python scripts/recover_postprocess.py --config config.v4.local.json --run FAILED_OR_PARTIAL_ATTEMPT --output NEW_DIRECTORY --mock
 ```
 
-Use `--mock` only for Mock source runs. Prefix `--postprocess` makes new model calls. Postprocessing recovery reuses the saved graph and validated evaluations, preserving the original attempt. If eligibility is unchanged it resumes the saved Family prefix; if failed Feasibility candidates become eligible it reclusters the complete eligible sequence in the NEW recovery attempt. Generation runs once per Family in that recovery attempt. New and historical costs are recorded separately. `--resume --retry-failed` creates a fresh complete claim attempt instead.
+Use `--mock` only for Mock source runs. Prefix `--postprocess` makes new model calls. Postprocessing recovery reuses the saved graph and validated evaluations, preserving the original attempt. If eligibility is unchanged it resumes the saved Family prefix; if failed Feasibility candidates become eligible it reclusters the complete eligible sequence in the NEW recovery attempt. Unchanged successful generations are reused only after Family ID/description, member set, candidate contents and the stricter challenge format pass validation. Failed and abstained generations are retried; changed Family inputs force a fresh call. Reuse provenance is saved in `generation_reuse.jsonl`, and old successes remain unchanged. New and historical costs are recorded separately. `generation_attempts` and `generation_format_success` count new calls/results; `generation_reused_count` counts reused successes, and `challenges_format_successful` includes both. Decomposition failures force failed/partial status; budget skips are reported separately. `--resume --retry-failed` creates a fresh complete claim attempt instead.
 
 Calls, actual API requests, stage tokens, missing usage and unknown cost estimates are distinct. Mock tokens of zero are counters, not measured provider usage. `semantic_verified_count=0` and `empirical_discriminability=null` deliberately make no quality claim.
 
@@ -66,3 +66,5 @@ Calls, actual API requests, stage tokens, missing usage and unknown cost estimat
 - [Complete three-claim Mock artifact](examples/mock_v4_complete.json)
 
 Historical V3 docs/assets/examples are retained for reference and describe the old contract. No real API run or human evaluation is reported as completed, and this change does not introduce a new research evaluation module.
+
+Latest engineering corrections and their verification: [V6 review follow-up](docs/v6_review_fixes_1322e510.md).

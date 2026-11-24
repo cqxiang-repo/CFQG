@@ -4,7 +4,7 @@ from .config import resolve_path,validate_assets
 from .dataset import normalize_record
 from .families import incremental_cluster
 from .feasibility import evaluate_in_batches
-from .generate import generate_families
+from .generate import generate_families,reusable_generation_successes
 from .graph_store import GraphStore
 from .initialize import initialize_claim
 from .llm_client import LLMClient
@@ -13,13 +13,15 @@ from .prompts import PromptLibrary
 from .registry import Registry
 from .search import search_claim
 from .candidate_pool import exact_evaluation_pool
-from .metrics import search_metrics
+from .metrics import search_metrics,decomposition_metrics
 from .source_metrics import source_counts
 from .parsers import InitializationError
 from .objectives import require_prediction
 
 
-def postprocess(record,graph,cfg,llm,prompts,trace):
+def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
+    decomposition=decomposition_metrics(graph)
+    trace.manifest.update(decomposition)
     objective=require_prediction(trace.manifest["predicted_objective"])
     raw=graph.candidates(cfg["candidates"])
     candidates=exact_evaluation_pool(raw) if cfg["candidates"]["exact_evaluation_dedup"] else raw
@@ -31,7 +33,10 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
     families=incremental_cluster(record["claim"],candidates,evaluations,objective,cfg,llm,prompts,trace)
     trace.manifest["family_count"]=len(families)
     trace.manifest["postprocessing_stage"]="generation"
-    outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace)
+    reused=reusable_generation_successes(record["claim_id"],candidates,families,saved_generation,trace)
+    before=trace.totals["calls_by_stage"].get("generation",0)
+    outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace,reused_challenges=reused)
+    attempts=trace.totals["calls_by_stage"].get("generation",0)-before
     successful=sum(o.format_success for o in outputs);abstained=sum(o.generation_status=="abstained" for o in outputs)
     failed=sum(o.generation_status=="failed" for o in outputs)
     failed_ids=trace.manifest["feasibility_failed_ids"]
@@ -43,12 +48,14 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
     elif abstained==len(outputs):status="all_abstained"
     elif failed==len(outputs):status="failed"
     else:status="partial"
-    contributions=source_counts(raw,candidates,evaluations,families,outputs)
+    if decomposition["decomposition_failed_count"]:
+        status="partial" if successful else "failed"
+    contributions=source_counts(raw,candidates,evaluations,families,outputs,reused_family_ids=set(reused))
     trace.dump("candidate_source_metrics.json",contributions)
-    result={"status":status,"feasibility_failed_ids":failed_ids,"feasibility_failed_count":len(failed_ids),"feasibility_evaluated":len(evaluations),
+    result={**decomposition,"status":status,"feasibility_failed_ids":failed_ids,"feasibility_failed_count":len(failed_ids),"feasibility_evaluated":len(evaluations),
         "potentially_checkable_count":sum(e.potentially_checkable for e in evaluations),
-        "family_count":len(families),"families_discovered":len(families),"families_attempted":len(outputs),
-        "generation_attempts":len(outputs),"generation_format_success":successful,
+        "family_count":len(families),"families_discovered":len(families),"families_attempted":attempts,"families_with_results":len(outputs),
+        "generation_attempts":attempts,"generation_reused_count":len(reused),"generation_format_success":successful-len(reused),
         "generation_abstained":abstained,"generation_failed":failed,
         "challenges_format_successful":successful,"challenges_abstained":abstained,"challenges_failed":failed,
         "global_exact_duplicates":sum(bool(o.exact_duplicate_of) for o in outputs),
@@ -59,7 +66,12 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
     elif failed:
         result["failed_stage"]="generation"
         result["error"]="stage=generation: "+str(failed)+" families failed"
-    if not candidates:result["reason"]="No explicit OPEN_SLOTS; no direct-claim fallback."
+    if decomposition["decomposition_failed_count"]:
+        if "failed_stage" not in result:
+            result["failed_stage"]="decomposition"
+            result["error"]="stage=decomposition: failed nodes: "+",".join(decomposition["decomposition_failed_node_ids"])
+        result["failed_stages"]=[stage for stage,present in (("decomposition",True),("feasibility",bool(failed_ids)),("generation",bool(failed))) if present]
+    if status=="no_candidate_slots":result["reason"]="No explicit OPEN_SLOTS; no direct-claim fallback."
     return result
 
 
