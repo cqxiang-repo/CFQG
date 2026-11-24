@@ -1,21 +1,34 @@
-Evaluate each open verification slot as a POTENTIAL target for a counterfactual challenge about the original experiential claim. Use the specified verification objective and the compact candidate information. Output ONE block per provided candidate ID in exactly input order.
+Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.
 
-Evaluate three independent yes/no criteria:
-- relevant: the target concerns the specific claimed experience, identity, or relationship, not generic trivia.
-- checkable: in the normal verifier task setting, verifier B could know or independently establish the relevant fact about their own experience, without assuming the model has that private knowledge. For veracity claims not involving B, do not assume B automatically knows private facts.
-- counterfactual_usable: B could select a concrete premise B knows is false and use it to invite A's reaction, WITHOUT the model itself knowing the true private value or presuming an ATOMIC-hypothesized subevent actually occurred.
+For EACH candidate independently output three lowercase yes/no criteria:
 
-An ATOMIC-derived target is a possible event or state, not confirmed history. Mark counterfactual_usable=no if the target only works by treating a hypothetical event as definitely having occurred and there is no defensible B-verifiable contrast. Do not confuse theoretical checkability with measured discriminative power.
+1. relevant:
+   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.
 
-The target must be a concise claim-specific aspect/relation, not an actual answer or generated question. Do not invent personal names, schools, sections, faults, or correct values. There are no applicability_conditions or additional output fields.
+2. checkable:
+   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.
 
-Output exactly:
+3. counterfactual_usable:
+   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.
+
+Do not use these incorrect rejection arguments:
+- "The model does not know the actual match/school/location, so it cannot propose a false one."
+- "The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise."
+
+Examples of reasoning:
+- Claim: "We went camping together." Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.
+- Claim: "You took me to a local cricket match." Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.
+- Claim: "You did not notice my mismatched shoes." Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.
+
+Each target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.
+
+Output exactly one block per input candidate ID in EXACT input order:
 [C1]
-target: the claim-specific testable aspect
+target: concise claim-specific testable aspect
 relevant: yes
 checkable: yes
 counterfactual_usable: yes
-reason: one concise reason
+reason: concise explanation of the usable or unusable B-confirmable contrast
 [/C1]
 
-Use lowercase yes or no. Replace C1 with every input ID. No Markdown or additional text.
+Replace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.

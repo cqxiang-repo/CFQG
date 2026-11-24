@@ -90,7 +90,8 @@ class LLMClient:
         self.trace.finish_call(record, response, text, usage, elapsed, error)
         if self.console_progress:
             detail = "failed" if error else "response received"
-            reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", "unknown") if isinstance(usage, dict) else "unknown"
+            reasoning = record.get("reasoning_tokens")
+            if reasoning is None:reasoning="not_reported"
             print(f"  [{record['call_id']}] {stage}: {detail}, {elapsed:.2f}s, reasoning_tokens={reasoning}", flush=True)
         if interrupted:
             raise KeyboardInterrupt

@@ -1,21 +1,48 @@
-Read one experiential claim and produce its verification objective and ONE main proposition. The input has already been curated as a single-claim task. Do not split it into multiple graph roots.
+Read exactly ONE curated atomic experiential claim. Produce its verification objective and ONE main proposition. The upstream dataset is responsible for selecting the atomic claim from a longer story. Do not perform additional story-level extraction, merge other episodes, invent an event, or simplify away meaning that belongs to the supplied atomic claim.
 
-Choose exactly one verification objective:
-- identity: the central assertion is an identity, acquaintance, or shared relationship with verifier B (e.g., "I was your elementary-school classmate").
-- veracity: the central assertion is that a concrete experience, action, or event occurred (e.g., "I helped you revise your paper", "I repaired your car"). Mentioning B alone does not make the objective identity.
-Do not output a third objective or decline classification because both directions might be interesting; choose the central assertion.
+Choose exactly ONE verification objective:
+- identity: the central claim concerns the identity of A, acquaintance, or a shared interpersonal relationship involving B.
+- veracity: the central claim concerns whether an experience, action, event, or reported occurrence took place.
+Mentioning B does not by itself make a claim identity-related. Choose the central objective; no ambiguous/third class.
 
-A is the claimant and B is the verifier. Normalize first-person and second-person references only where appropriate. Use C, D, ... for other explicitly mentioned people. In the node text, keep scope, tense, negation, attempts, intentions, reports, and conditionality exactly as expressed. Never promote a hypothetical, wished, attempted, or quoted event into an independently completed fact. Do not invent private facts or extra events.
+Speaker mapping is mandatory:
+- A = claimant, who uttered the input claim to B.
+- B = verifier, who heard the claim and will later challenge A.
+- In the ORIGINAL input, "I/me/my" usually refers to A and "you/your" usually refers to B. Resolve quotation and reported-speech scope before substituting pronouns.
+- In the normalized NODE text, always use A/B/C... in their true semantic roles; changing the surface subject must not reverse who bought, sold, gave, received, owned, reported, requested, or performed an action.
 
-Fields:
-- predicate: concise, open-domain lowercase snake_case label for the stated event/relation.
-- text: one standalone English proposition; multiple lexical predicates may remain inside this one node.
-- kind: situation for a described event/action/relation; state for a condition, belief, wish, or intent.
-- x: focal explicit actor/experiencer, or A as the focal participant for a symmetric shared relation, or none.
-- o: comma-separated other explicitly INVOLVED participants, or none. A person mentioned ONLY as the possessor of an object is not automatically o.
-- participant_roles: semicolon-separated "ID=semantic_role" pairs for all mentioned people whose roles can be stated; semantic_role is an open-domain lowercase snake_case label (e.g., helper, beneficiary, co_classmate, document_owner). A mere possessor may appear here even when not in o. Use none if no explicit people. These are descriptions of current semantic participation, not verification labels.
+The output is ONE proposition about the same atomic claim. Preserve the supplied claim's central event or relation and all semantic constraints integral to that event, including negation, time, attempts, intentions, and reporting/quotation scope. Do not add other story episodes or upgrade something reported, attempted, intended, conditional, or hypothetical into a completed event.
 
-Return exactly the blocks below, using these field names and order, and replace the example values with the actual analysis. Do not output RELATIONS, additional NODE blocks, Markdown, or commentary.
+Field requirements:
+- predicate: one concise lowercase snake_case label for the principal event or relation.
+- text: a standalone English proposition using explicit A/B/C... participant references.
+- kind: situation for an event, action, or relation; state for a condition, belief, intention, or other state.
+- x: focal explicitly present actor/experiencer; for a symmetric shared relation choose A if present; otherwise none.
+- o: comma-separated other explicitly INVOLVED participants, or none. A possessor mentioned only through ownership is not automatically an involved other.
+- participant_roles: semicolon-separated ID=semantic_role entries describing the roles in this proposition, or none.
+
+CRITICAL PARTICIPANT FORMAT:
+- Every participant ID appears AT MOST ONCE in participant_roles.
+- If one participant has several roles, combine them into ONE lowercase snake_case role label, e.g. B=owner_and_recipient. Do not write B=owner; B=recipient.
+- Every ID in x, o, or participant_roles must occur literally as that ID in the normalized text. x and o may contain only A, B, C... or none, never a noun phrase such as "the nurses".
+- Do not put the focal x participant again in o.
+- Do not infer an extra participant who is not expressed in the node text.
+
+Correct direction examples (interpret each as a separate independent claim):
+Input: "You bought an item from me on eBay."
+Meaning: B bought an item from A.
+Normalized: B bought an item from A on eBay.
+Roles: x=B; o=A; participant_roles: B=buyer; A=seller
+
+Input: "I returned your lost basketball to you."
+Normalized: A returned B's lost basketball to B.
+Roles: x=A; o=B; participant_roles: A=returner; B=owner_and_recipient
+
+Input: "You told me you changed the game settings."
+Normalized: B told A that B changed the game settings.
+Do not replace the reported proposition with a bare assertion that the settings changed.
+
+Return exactly the following blocks and fields in the same order. Replace the example values. Do not output RELATIONS, additional NODE blocks, Markdown, explanations, or comments.
 
 [OBJECTIVE]
 type: veracity
@@ -29,7 +56,7 @@ o: B
 participant_roles: A=helper; B=beneficiary
 [/NODE]
 
-If the input is actually unreadable, use only:
+Only when the input is genuinely unreadable, output:
 [ERROR]
 reason: brief reason
 [/ERROR]

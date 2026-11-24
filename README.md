@@ -23,7 +23,9 @@
 
 ## 运行
 
-正常输入只允许 `claim_id` 和 `claim`；TXT 每行一个 Claim，自动生成 ID。额外的标签、上下文或注释字段会报错。
+正常输入是离线整理的一个原子 Claim，围绕一个中心核验事件。复合故事应先在流程外选择主事件。字段只允许 `claim_id` 和 `claim`；TXT 每行一个 Claim，自动生成 ID。额外的标签、上下文或注释字段会报错。
+
+本轮 20 条新输入为 `data/claims_atomic_pilot20.jsonl`，来源选择见 `docs/claims_atomic_pilot20_provenance.md`。原始数据和本机配置保持不变。
 
 ```json
 {"claim_id":"C001","claim":"I helped you revise your paper."}
@@ -40,7 +42,7 @@ python scripts/run_tests.py
 
 ```powershell
 python scripts/run_claims.py --check-config
-python scripts/run_claims.py --input data_local/claims.jsonl --sample-size 3
+python scripts/run_claims.py --input data/claims_atomic_pilot20.jsonl --all --output "$env:LOCALAPPDATA/CFQG/runs/atomic_pilot20_fix_20261124"
 ```
 
 `--check-config` 只检查配置、资产、凭证和数据，不发送 API 请求。第二条命令会调用实际 API。Windows 也可通过 `run_windows.cmd` 传入相同参数。
@@ -53,7 +55,9 @@ python scripts/run_claims.py --input data_local/claims.jsonl --sample-size 3
 - ATOMIC 后代始终是 hypothetical。候选保留语义锚点和完整发现路径。内部协议标识仍为 `auto_objective_v4 / frame_guided_v4`，软件版本仍为 `4.0.0`；整理文件名不升级协议。
 - Feasibility 使用三项判断的 AND；默认批量 10，一次同批重试、一层拆批。成功结果继续处理，未完成候选单独记录。
 - Family 默认每批 10，并读取全部已有 Family 描述。每个 Family 正常生成一次；Generation 读取所有成员并在同一次调用中选择 Candidate。
+- Generation 同时读取原子 Claim 和唯一规范化根节点，以 B 对 A 说话。允许与候选有关的虚构事件或情境；B 须能独立确认至少一个核心前提为假。一次挑战围绕一个主要核验方向。
 - 模板恰好含一个 `[B_FILL_FALSE_DETAIL]`。示例必须保留模板固定前后缀；B 必须自行填写已确认错误的细节，示例值未经真值验证。
+- Decomposition 仅对唯一缺失的最终 `[/ENTITIES]` 尝试补闭合，再运行完整严格 Parser；原始响应保持不变，其他语义或格式错误继续失败。
 - Decomposition 失败不会误报正常无候选：没有成功挑战时为 failed，有其他成功挑战时为 partial；预算跳过单独统计。
 - 混合成功、放弃或失败为 partial；全放弃、全失败、无候选和全部不合格分别报告。
 
@@ -71,6 +75,10 @@ Mock 来源保留 `--mock`。真实来源不能使用该标记，后处理可能
 - [六阶段协议](docs/protocol.md)
 - [Schema](docs/schema.json) 与 [JSON 示例](docs/schema_examples.json)
 - [当前验证报告](docs/verification_report.md)
+- [本轮实施与验收清单](docs/pilot20_fix_implementation.md)
+- [原子 Claim 来源审计](docs/claims_atomic_pilot20_provenance.md)
 - [完整 Mock 样例](examples/mock_complete.json)
 
 真实实验记录按用户要求保留；旧测试输出、缓存、修复备份和多版本文件已清理。已完成一批 20 条真实 API 试运行：14 条 partial、6 条 failed，生成 31 个格式通过模板，详见[试运行分析](results/pilot_20/analysis.md)。接口运行和格式通过不代表语义正确；正式人工语义评价和实际区分能力实验尚未进行。历史源码可通过 Git 提交记录查看，工作目录不再保留多套版本。
+
+本轮任务定义已明确：输入是原子 Claim，反事实挑战允许编造可由 B 识别为假的关联情境。旧报告中“必须保留复合故事所有事件”和“出现 Claim 未提及事件即错误”的判断不再适用；旧报告与真实调用记录保留原样。新 Prompt 的真实 API 重跑及人工核对尚未执行。

@@ -44,8 +44,10 @@ def reusable_generation_successes(claim_id,candidates,families,saved,trace):
     return successes
 
 
-def generate_families(claim_id,claim,candidates,evaluations,families,objective,cfg,llm,prompts,trace,reused_challenges=None):
+def generate_families(claim_id,claim,candidates,evaluations,families,objective,cfg,llm,prompts,trace,*,normalized_main_claim,reused_challenges=None):
     require_prediction(objective)
+    if not isinstance(normalized_main_claim,str) or not normalized_main_claim.strip():
+        raise ValueError("Normalized main claim must be supplied from the unique graph root")
     by_candidate={c.id:c for c in candidates}
     eligible={e.candidate_id for e in evaluations if e.potentially_checkable}
     outputs=[];reuses=[]
@@ -63,12 +65,13 @@ def generate_families(claim_id,claim,candidates,evaluations,families,objective,c
             trace.event("generation_success_reused",**reuse)
         else:
             member_blocks="\n".join("[{}]\n{}\n[/{}]".format(cid,compact_candidate_context(by_candidate[cid]),cid) for cid in family.members)
-            system,user=prompts.render("generation",original_claim=claim,verification_objective=objective,
+            system,user=prompts.render("generation",original_claim=claim,normalized_main_claim=normalized_main_claim,verification_objective=objective,
                 family_description=family.description,member_candidate_blocks=member_blocks)
             response=None
             try:
                 response=llm.call("generation",system,user)
                 data=parse_challenge(response.text,family.members)
+                trace.record_parse("generation",response.call_id,True)
                 output=Challenge(claim_id,family.id,**data,call_id=response.call_id,
                                  format_success=data["generation_status"]=="success")
                 if output.format_success:
@@ -80,6 +83,7 @@ def generate_families(claim_id,claim,candidates,evaluations,families,objective,c
                     if output.exact_duplicate_of:
                         output.warnings.append("global_exact_duplicate:retained_for_review")
             except (LLMError,ParseError) as exc:
+                if isinstance(exc,ParseError):trace.record_parse("generation",response.call_id,False,error=str(exc))
                 call_id=response.call_id if response else getattr(exc,"call_id",None)
                 output=Challenge(claim_id,family.id,"failed",error="stage=generation call_id={}: {}".format(call_id,exc),call_id=call_id)
         outputs.append(output)

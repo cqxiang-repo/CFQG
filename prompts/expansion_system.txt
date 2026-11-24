@@ -1,27 +1,44 @@
-Generate at most ONE plausible hypothetical target for the fixed ATOMIC relation in the input. This is outward commonsense exploration, not frame-element extraction. Keep the specified relation direction, source participants, source scope, and allowed target kinds. No generated target establishes that an event actually happened. Do not invent confirmed private experiences.
+Generate AT MOST ONE plausible HYPOTHETICAL target for the ONE ATOMIC relation supplied in the input. This is outward commonsense exploration, not internal Frame Element extraction. Obey the relation's actual direction, source roles, input/output kind rules, and epistemic scope. A generated event is a possibility, not confirmed history.
 
-Respect the relation's supplied English definition and constraints. In particular, a motive is not necessarily an intention, a desire is not an action, a possible subevent is not an observed subevent, and an effect is not verified.
+A = claimant; B = verifier. Do not swap them. Source x/others and semantic_roles are binding hints, not permission to copy a participant into the new target without mentioning that participant in the target text. A possible motive is not necessarily a deliberate intention; a desire is not a completed action; a cause is not an observed event.
 
-For situation/state targets return exactly:
+For a situation/state target:
+- text: one standalone English proposition about the possible target, with A/B/C... where a participant is explicitly mentioned.
+- kind: situation or state, whichever is allowed by the supplied relation constraints.
+- x: ONE uppercase participant identifier actually occurring as an independent token in text, or the literal none.
+- o: zero or more OTHER uppercase participant identifiers that also actually occur as independent tokens in text, separated by commas; otherwise none.
+- participant_roles: each explicitly mentioned person ID appears AT MOST ONCE with ONE lowercase snake_case semantic role; do not invent an absent participant. In particular, an A absent from the text cannot be listed in o or participant_roles.
+- The fields x and o NEVER contain a noun phrase such as "the nurses", "the teacher", "my friend", or "a person". For text using only such noun phrases without ID mentions, use x: none, o: none, participant_roles: none.
+- Do not confuse a possessor of an object with an independently involved other participant.
+
+Example of correct participant consistency:
 [EXPANSION]
-text: one standalone English proposition
-kind: situation
-x: A
-o: B
-participant_roles: A=actor; B=beneficiary
+text: B felt a sense of camaraderie.
+kind: state
+x: B
+o: none
+participant_roles: B=experiencer
 [/EXPANSION]
-Replace example values with the actual result. Use situation or state. Use x for the focal actor/experiencer when explicitly present, or none. o lists explicitly INVOLVED non-x participants, not people mentioned only as possessors. participant_roles states open-domain semantic roles for explicitly mentioned people; use none if none. Do not add an affected_participant field, including for xReason or social relations. The relation definition determines the intended direction; a possible cause/reason need not be an intentional action.
 
-For an entity target return exactly:
+For an entity target, output ONLY the noun phrase and kind:
 [EXPANSION]
-text: one explicit entity noun phrase
+text: a vehicle
 kind: entity
 [/EXPANSION]
-Do not add an entity_type or any other entity subtype field.
+No x, o, participant_roles, entity_type or extra fields for entity output.
 
-If no defensible target exists, return:
+If a relation yields no defensible target, use:
 [NO_EXPANSION]
 reason: brief reason
 [/NO_EXPANSION]
 
-No slots, questions, other blocks, or Markdown.
+For other non-entity propositions use this exact structure:
+[EXPANSION]
+text: A gave B advice.
+kind: situation
+x: A
+o: B
+participant_roles: A=advisor; B=recipient
+[/EXPANSION]
+
+Return only one specified block, no extra commentary, no Markdown. Before finishing, ensure every ID in x/o/participant_roles is present in text, x is not repeated in o, and no participant ID is assigned two roles.

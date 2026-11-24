@@ -40,7 +40,9 @@ def incremental_cluster(claim,candidates,evaluations,objective,cfg,llm,prompts,t
         response=llm.call("family",system,user)
         try:
             assignments,created=parse_family_batch(response.text,[c.id for c in batch],{f.id for f in families})
+            trace.record_parse("family",response.call_id,True)
         except ValueError as exc:
+            trace.record_parse("family",response.call_id,False,error=str(exc))
             raise ValueError("stage=family call_id={}: {}".format(response.call_id,exc)) from exc
         before=len(families);mapping={};by_id={f.id:f for f in families};reused=set()
         for cid,fid in assignments:

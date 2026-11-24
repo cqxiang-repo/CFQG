@@ -20,6 +20,9 @@ from .objectives import require_prediction
 
 
 def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
+    if len(graph.initial_roots)!=1:
+        raise ValueError("Generation requires exactly one initialized main root")
+    normalized_main_claim=graph.nodes[graph.initial_roots[0]].text
     decomposition=decomposition_metrics(graph)
     trace.manifest.update(decomposition)
     objective=require_prediction(trace.manifest["predicted_objective"])
@@ -35,7 +38,7 @@ def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
     trace.manifest["postprocessing_stage"]="generation"
     reused=reusable_generation_successes(record["claim_id"],candidates,families,saved_generation,trace)
     before=trace.totals["calls_by_stage"].get("generation",0)
-    outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace,reused_challenges=reused)
+    outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace,normalized_main_claim=normalized_main_claim,reused_challenges=reused)
     attempts=trace.totals["calls_by_stage"].get("generation",0)-before
     successful=sum(o.format_success for o in outputs);abstained=sum(o.generation_status=="abstained" for o in outputs)
     failed=sum(o.generation_status=="failed" for o in outputs)

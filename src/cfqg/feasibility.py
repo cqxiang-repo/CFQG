@@ -55,6 +55,7 @@ def evaluate_in_batches(claim,candidates,objective,cfg,llm,prompts,trace):
         try:
             response=llm.call("feasibility",system,user)
             judgments=parse_feasibility(response.text,ids)
+            trace.record_parse("feasibility",response.call_id,True)
             for item in judgments:
                 results[item.candidate_id]=item
                 if cfg["feasibility"]["use_cache"]:
@@ -64,6 +65,7 @@ def evaluate_in_batches(claim,candidates,objective,cfg,llm,prompts,trace):
             trace.event("feasibility_batch_completed",candidate_ids=ids,call_id=response.call_id,phase=phase)
             return True
         except (LLMError,ParseError) as exc:
+            if isinstance(exc,ParseError):trace.record_parse("feasibility",response.call_id,False,error=str(exc))
             failure={"candidate_ids":ids,"call_id":response.call_id if response else getattr(exc,"call_id",None),
                      "reason":str(exc),"phase":phase}
             errors.append(failure)

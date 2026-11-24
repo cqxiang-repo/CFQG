@@ -87,6 +87,23 @@ def rows(body, count):
     return result
 
 
+def repair_terminal_entities_close(raw):
+    """Append only a uniquely missing final tag; semantic validation stays strict."""
+    if not isinstance(raw,str):
+        return raw,False
+    text=raw.rstrip()
+    expected=["[FRAMES]","[/FRAMES]","[FRAME_ELEMENTS]","[/FRAME_ELEMENTS]",
+              "[OPEN_SLOTS]","[/OPEN_SLOTS]","[ENTITIES]"]
+    if re.findall(r"\[[^]\n]+\]",text)!=expected:
+        return raw,False
+    prefix,_,_=text.partition("[ENTITIES]")
+    try:
+        require_tags(blocks(prefix),["FRAMES","FRAME_ELEMENTS","OPEN_SLOTS"])
+    except ParseError:
+        return raw,False
+    return text+"\n[/ENTITIES]",True
+
+
 def parse_decomposition(raw, source_text):
     parsed = blocks(raw)
     require_tags(parsed, ["FRAMES", "FRAME_ELEMENTS", "OPEN_SLOTS", "ENTITIES"])

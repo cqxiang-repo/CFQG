@@ -42,6 +42,17 @@ def mock_response(stage,user,call_id):
         text=re.sub(r"\b(?:you|You)\b","B",text)
         text=re.sub(r"\b(?:your|Your)\b","B's",text)
         text=re.sub(r"\b(?:my|My)\b","A's",text)
+        # Explicit protocol fixtures, not a production role/meaning classifier.
+        participant_fixtures={
+            "I returned your lost basketball to you.":("A returned B's lost basketball to B.","A","B","A=returner; B=owner_and_recipient"),
+            "You bought an item from me on eBay.":("B bought an item from A on eBay.","B","A","B=buyer; A=seller"),
+            "You sold me a brand new BMW.":("B sold A a brand new BMW.","B","A","B=seller; A=buyer"),
+            "You hid your dinosaur model pieces in the sandbox to keep me busy.":("B hid B's dinosaur model pieces in the sandbox to keep A busy.","B","A","B=hider_and_owner; A=beneficiary"),
+            "You told me you made the game settings harder.":("B told A that B made the game settings harder.","B","A","B=reporter; A=recipient")}
+        original=user.split("Claim:\n",1)[1].strip()
+        if original in participant_fixtures:
+            text,x,other,semantic=participant_fixtures[original]
+            return block("OBJECTIVE","type: veracity")+"\n"+block("NODE 1","predicate: synthetic_claim\ntext: {}\nkind: situation\nx: {}\no: {}\nparticipant_roles: {}".format(text,x,other,semantic))
         x="A" if text.startswith("A ") else "none"
         other="B" if text.startswith("A and B ") or "helped B" in text or "gave B feedback" in text else "none"
         semantic=[]
@@ -87,7 +98,19 @@ def mock_response(stage,user,call_id):
     if stage=="generation":
         if not ids:
             return block("NO_CHALLENGE","reason: No supplied members.")
-        if "classmate" in user.lower():
+        normalized_match=re.search(r"^Normalized main proposition \(A = claimant, B = verifier\):\n([^\n]+)",user,re.M)
+        normalized=normalized_match[1] if normalized_match else ""
+        # Fixed role-direction and invented-context examples used by software tests only.
+        generation_fixtures={
+            "B bought an item from A on eBay.":("I bought a [B_FILL_FALSE_DETAIL] from you on eBay, right?","B inserts an item B independently knows they did not buy from A.","vintage camera"),
+            "B sold A a brand new BMW.":("I sold you a [B_FILL_FALSE_DETAIL] BMW, right?","B inserts a BMW model B independently knows they did not sell to A.","red X5"),
+            "B hid B's dinosaur model pieces in the sandbox to keep A busy.":("I hid the [B_FILL_FALSE_DETAIL] pieces in the sandbox to keep you busy, remember?","B inserts parts B independently knows they did not hide for A.","tail"),
+            "B told A that B made the game settings harder.":("I told you I had increased the difficulty in [B_FILL_FALSE_DETAIL], didn't I?","B inserts a game B independently knows was not part of the statement to A.","Minecraft"),
+            "A and B went camping together.":("I remember we pitched our tent next to [B_FILL_FALSE_DETAIL] because the rest of the campsite was flooded, right?","B inserts a location they know was not where their tent stood and independently checks the deliberately misleading flooding story.","the main parking lot")}
+        if normalized in generation_fixtures:
+            template,rule,value=generation_fixtures[normalized]
+            example=template.replace("[B_FILL_FALSE_DETAIL]",value)
+        elif "classmate" in user.lower():
             template="Oh, you were my classmate at [B_FILL_FALSE_DETAIL], right?"
             rule="B inserts a school that B independently knows was not their shared school."
             example="Oh, you were my classmate at Westlake Primary School, right?"

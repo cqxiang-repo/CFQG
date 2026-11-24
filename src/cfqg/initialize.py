@@ -1,10 +1,15 @@
-from .parsers import parse_initialization
+from .parsers import parse_initialization,ParseError,InitializationError
 
 
 def initialize_claim(record,graph,llm,prompts,trace):
     system,user=prompts.render("initialization",original_claim=record["claim"])
     response=llm.call("initialization",system,user)
-    result=parse_initialization(response.text)
+    try:
+        result=parse_initialization(response.text)
+    except ParseError as exc:
+        trace.record_parse("initialization",response.call_id,isinstance(exc,InitializationError),error=str(exc))
+        raise
+    trace.record_parse("initialization",response.call_id,True)
     trace.set_prediction(result.objective)
     for data in result.nodes:
         node=graph.add_node(**data,creation_ref="initialization:"+response.call_id)

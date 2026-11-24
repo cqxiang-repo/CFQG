@@ -5,7 +5,10 @@ from .candidate_pool import exact_evaluation_pool
 def decomposition_metrics(graph):
     statuses={status:[n.id for n in graph.nodes.values() if n.decomposition_status==status]
               for status in ("completed","failed","skipped_budget")}
-    return {"decomposition_completed_count":len(statuses["completed"]),
+    repairs=[r["format_repair"] for r in graph.decompositions.values() if r.get("format_repair",{}).get("attempted")]
+    accepted=sum(r["accepted_by_parser"] is True for r in repairs)
+    return {"format_repair_attempted_count":len(repairs),"format_repair_accepted_count":accepted,
+        "format_repair_rejected_count":len(repairs)-accepted,"decomposition_completed_count":len(statuses["completed"]),
         "decomposition_failed_count":len(statuses["failed"]),
         "decomposition_failed_node_ids":statuses["failed"],
         "decomposition_skipped_budget_count":len(statuses["skipped_budget"]),

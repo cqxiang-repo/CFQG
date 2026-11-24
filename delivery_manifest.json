@@ -32,5 +32,21 @@
     "format_successful_templates": 31,
     "semantic_verified_count": 0,
     "empirical_discriminability": null
+  },
+  "latest_fix": {
+    "implementation": "docs/pilot20_fix_implementation.md",
+    "atomic_input": "data/claims_atomic_pilot20.jsonl",
+    "prompt_digest_comparison": "docs/prompt_digest_changes.json",
+    "software_checks": "results/pilot20_fix_validation/software_checks.json",
+    "historical_replay": {
+      "cases": 69,
+      "accepted": 60,
+      "rejected": 9,
+      "summary": "results/pilot20_fix_validation/replay_summary.json"
+    },
+    "tests_passed": 18,
+    "new_real_api_requests": 0,
+    "real_model_semantic_validation_performed": false,
+    "human_evaluation_performed": false
   }
 }

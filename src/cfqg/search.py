@@ -30,8 +30,10 @@ def search_claim(claim,graph,cfg,registry,llm,prompts,trace,rng):
         try:
             response=expand_one(claim,graph,action,registry,llm,prompts)
             parsed=parse_expansion(response.text)
+            trace.record_parse("expansion",response.call_id,True)
             admission=hard_admission(action,parsed,graph,registry,cfg["search"]["max_atomic_depth"])
         except (LLMError,ParseError) as exc:
+            if isinstance(exc,ParseError):trace.record_parse("expansion",response.call_id,False,error=str(exc))
             error=str(exc);failure_id=getattr(exc,"call_id",None);admission["rejection_reason"]="api_or_format_error"
         if admission["accepted"]:
             parent=graph.nodes[action[0]]

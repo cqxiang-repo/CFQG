@@ -1,0 +1,17 @@
+{
+  "kind": "read_only_historical_parser_replay",
+  "source": "results/pilot_20/diagnostics.jsonl",
+  "source_sha256": "ab295698552326fb8589f75dc2efb46632d9bdc0554b95fe87489e8c668dd27f",
+  "cases": 69,
+  "attempted": 69,
+  "accepted": 60,
+  "rejected": 9,
+  "remaining_errors": {
+    "Slot origin contradicts anchor value": 1,
+    "Unanchored entity mention": 3,
+    "Unknown slot anchor": 1,
+    "Unanchored evoking span": 4
+  },
+  "api_requests": 0,
+  "interpretation": "Only deterministic closing-tag repair and the actual strict parser were executed. No graph rerun, real-model improvement or semantic quality conclusion follows."
+}

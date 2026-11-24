@@ -26,7 +26,8 @@ class TraceRecorder:
             return found
         self.secrets = [str(v) for v in [settings.get("api_key"), *settings.get("extra_headers", {}).values(), *body_secrets(settings.get("extra_body", {}))] if v]
         self.totals = {"calls": 0, "api_requests": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
-                       "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None, "tokens_by_stage": {}}
+                       "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None, "tokens_by_stage": {}, "parser_failed_calls":0, "parser_results_by_stage":{},
+                       "reported_reasoning_tokens":0,"reasoning_tokens_not_reported_calls":0}
         self.manifest = {"version":"4.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION,
                          "verification_objective":"pending", "predicted_objective":None, "objective_source":"pending",
                          "run_id":self.directory.name, "claim_id":claim_record["claim_id"], "original_claim":claim_record["claim"],
@@ -113,12 +114,29 @@ class TraceRecorder:
             stage_usage["output_tokens"] += output_tokens
         else:
             stage_usage["usage_missing_calls"] += 1
+        details=usage.get("completion_tokens_details") if isinstance(usage,dict) else None
+        reasoning=details.get("reasoning_tokens") if isinstance(details,dict) else None
+        if type(reasoning) is not int or reasoning<0:
+            reasoning=None
+        record["reasoning_tokens"]=reasoning
+        if reasoning is None:
+            self.totals["reasoning_tokens_not_reported_calls"]+=1
+        else:
+            self.totals["reported_reasoning_tokens"]+=reasoning
         prices = self.cfg["pricing"]
         if (prices["input_per_million"] or prices["output_per_million"]) and not self.totals["usage_missing_calls"]:
             self.totals["estimated_cost"] = (self.totals["input_tokens"] * prices["input_per_million"] + self.totals["output_tokens"] * prices["output_per_million"]) / 1_000_000
         record["cumulative_totals"] = plain(self.totals)
         self.dump(f"calls/{record['call_id']}.json", record)
         self.event("api_call_finished", call_id=record["call_id"], stage=record["stage"], status=record["status"], cumulative_totals=self.totals)
+
+    def record_parse(self,stage,call_id,accepted,error=None,mechanically_repaired=False):
+        counts=self.totals["parser_results_by_stage"].setdefault(stage,{"attempted":0,"accepted":0,"rejected":0})
+        counts["attempted"]+=1
+        counts["accepted" if accepted else "rejected"]+=1
+        self.totals["parser_failed_calls"]+=int(not accepted)
+        self.event("parser_result",stage=stage,call_id=call_id,accepted=accepted,error=error,
+                   mechanically_repaired=mechanically_repaired)
 
     def checkpoint(self, step, state):
         self.dump(f"checkpoints/step_{step:02d}.json", state)
