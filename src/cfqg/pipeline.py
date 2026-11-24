@@ -25,7 +25,9 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
     candidates=exact_evaluation_pool(raw) if cfg["candidates"]["exact_evaluation_dedup"] else raw
     trace.jsonl("candidates_raw.jsonl",raw);trace.jsonl("candidates.jsonl",candidates)
     evaluations=evaluate_in_batches(record["claim"],candidates,objective,cfg,llm,prompts,trace)
+    trace.manifest.update(feasibility_evaluated=len(evaluations),potentially_checkable_count=sum(e.potentially_checkable for e in evaluations))
     families=global_cluster(record["claim"],candidates,evaluations,objective,cfg,llm,prompts,trace)
+    trace.manifest["family_count"]=len(families)
     outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace)
     successful=sum(o.format_success for o in outputs);abstained=sum(o.generation_status=="abstained" for o in outputs)
     failed=sum(o.generation_status=="failed" for o in outputs)
@@ -64,6 +66,9 @@ def run_claim(claim_record,cfg,directory,seed,mock=False,client_factory=None):
                          reason="Initialization could not determine the verification aim; no default objective was supplied.")
             return trace.manifest
         stage="search";state,stop=search_claim(record["claim"],graph,cfg,registry,llm,prompts,trace,rng)
+        trace.manifest.update(search_metrics(graph,state,cfg),family_count=None,generation_attempts=0,
+                              generation_format_success=0,generation_abstained=0,generation_failed=0)
+        trace.dump("run_manifest.json",trace.manifest)
         stage="postprocessing";result=postprocess(record,graph,cfg,llm,prompts,trace)
         metrics=search_metrics(graph,state,cfg);metrics.update(result);trace.dump("metrics.json",metrics)
         trace.finish(**metrics,completed_steps=state["step"],search_stop_reason=stop)

@@ -17,7 +17,8 @@ def write_batch_reports(directory,entries,mock=False):
         "potentially_checkable_count","family_count","generation_attempts","generation_format_success","generation_abstained","generation_failed","global_exact_duplicates")
     summary={"protocol_version":PROTOCOL_VERSION,"contract_revision":CONTRACT_REVISION,"mock":mock,
              "claims_processed":len(entries),"statuses":{},"by_predicted_objective":{},"latest_attempt_totals":{},
-             "semantic_verified_count":0,"empirical_discriminability":None}
+             "semantic_verified_count":0,"empirical_discriminability":None,"incomplete_metric_claims":[],
+             "metric_aggregation":"Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries."}
     rows=[];lines=["# CFQG V3 results","","Synthetic software fixtures only." if mock else "Real API outputs; semantic/empirical quality not established.",""]
     gold_total=gold_correct=0
     for entry in entries:
@@ -27,7 +28,10 @@ def write_batch_reports(directory,entries,mock=False):
         status=manifest["status"];summary["statuses"][status]=summary["statuses"].get(status,0)+1
         objective=manifest.get("predicted_objective") or "pending"
         bucket=summary["by_predicted_objective"].setdefault(objective,{key:0 for key in metrics})
-        for key in metrics:bucket[key]+=manifest.get(key,0)
+        for key in metrics:bucket[key]+=manifest.get(key) or 0
+        if status in {"failed","partial","interrupted","initialization_error"}:
+            missing=[key for key in metrics if manifest.get(key) is None]
+            summary["incomplete_metric_claims"].append({"claim_id":manifest["claim_id"],"unavailable_metrics":missing})
         gold=manifest.get("gold_objective")
         if gold is not None and objective!="pending":gold_total+=1;gold_correct+=gold==objective
         summary["latest_attempt_totals"]=add_totals(summary["latest_attempt_totals"],manifest.get("totals",{}))

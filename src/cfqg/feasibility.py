@@ -70,5 +70,6 @@ def evaluate_in_batches(claim,candidates,objective,cfg,llm,prompts,trace):
             errors.append(failure);trace.event("feasibility_batch_failed",**failure)
     ordered=[results[c.id] for c in candidates if c.id in results]
     trace.jsonl("feasibility.jsonl",ordered);trace.jsonl("feasibility_errors.jsonl",errors)
+    trace.manifest["feasibility_evaluated"]=len(ordered)
     if errors:raise FeasibilityError("Feasibility failed; no partial clustering. stage=feasibility call_id={} reason={}".format(errors[0]["call_id"],errors[0]["error"]))
     return ordered

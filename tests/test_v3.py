@@ -298,6 +298,8 @@ class V3Tests(unittest.TestCase):
         self.cfg["feasibility"]["use_cache"]=False
         def bad(stage,user,cid):return "bad family" if stage=="family" else mock_response(stage,user,cid)
         with patch("cfqg.mock.mock_response",side_effect=bad):failed=self.run_mock("failed")
+        self.assertEqual(failed["atomic_attempts"],12)
+        self.assertIsNone(failed["family_count"])
         before=(self.root/"failed/run_manifest.json").read_bytes()
         recovered=recover_postprocess(self.root/"failed",self.cfg,self.root/"recovered",True)
         self.assertEqual(recovered["status"],"success");self.assertNotIn("expansion",recovered["totals"]["calls_by_stage"])
