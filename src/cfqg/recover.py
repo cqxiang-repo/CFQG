@@ -14,6 +14,7 @@ from .feasibility import validate_saved_result
 from .report import read_jsonl_if_exists
 from .replay import require_current,nested_tuple
 from .utils import read_json
+from .metrics import search_metrics
 
 
 def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
@@ -22,8 +23,8 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
     if bool(original["mock"])!=bool(mock) or config_hash(cfg)!=original["config_hash"]:raise ValueError("Recovery requires original effective config/mode")
     registry=Registry(resolve_path(cfg,cfg["registry_path"]));prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]));validate_assets(cfg,registry,prompts)
     if registry.hash!=original["registry_hash"] or prompts.versions!=original["prompt_versions"]:raise ValueError("Recovery assets changed")
-    if require_failure and (original.get("failed_stage")!="postprocessing" or original["status"]!="failed"):
-        raise ValueError("Recovery applies to failed Feasibility/Family postprocessing")
+    if require_failure and (original.get("failed_stage") not in {"feasibility","family","generation"} or original["status"] not in {"failed","partial"}):
+        raise ValueError("Recovery applies to failed/partial postprocessing")
     graph=GraphStore.from_snapshot(state["graph"])
     candidates=graph.candidates(cfg["candidates"])
     if cfg["candidates"]["exact_evaluation_dedup"]:candidates=exact_evaluation_pool(candidates)
@@ -35,19 +36,23 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
             item=validate_saved_result(raw)
             if item.candidate_id not in ids:raise ValueError("Unknown recovered candidate")
             validated[item.candidate_id]=raw
-    record={"claim_id":original["claim_id"],"claim":original["original_claim"],"verification_context":original.get("verification_context", "")}
-    if original.get("gold_objective") is not None:record["gold_verification_objective"]=original["gold_objective"]
+    record={"claim_id":original["claim_id"],"claim":original["original_claim"]}
     trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock);trace.set_prediction(original["predicted_objective"])
     trace.recovered_evaluations=validated
+    if require_failure and not original.get("feasibility_failed_ids") and (directory/"family_state.json").exists():
+        trace.recovered_family_state=read_json(directory/"family_state.json")
     trace.manifest.update(source_run=str(directory),new_search_calls=0,historical_search_totals=state["cumulative_totals"],
         historical_lineage_totals=add_totals(original.get("historical_lineage_totals"),original["totals"]),
         cost_note="totals are new calls; historical_lineage_totals includes source calls. historical_search_totals is overlapping, not additive.")
-    trace.dump("run_manifest.json",trace.manifest);trace.dump("reused_search_state.json",state)
+    trace.manifest.update(search_metrics(graph,state,cfg))
+    trace.dump("run_manifest.json",trace.manifest)
+    trace.dump("reused_search_state.json",state)
+    trace.dump("graph_final.json",state)
     try:
         result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace)
         trace.finish(**result,completed_steps=state["step"])
     except Exception as exc:
-        trace.dump("graph_final.json",state);trace.finish("failed",failed_stage="postprocessing",error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))
+        trace.dump("graph_final.json",state);trace.finish("failed",failed_stage=trace.manifest.get("postprocessing_stage","postprocessing"),error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))
     return trace.manifest
 
 

@@ -1,5 +1,5 @@
 {
-  "project": "CFQG_V3",
+  "project": "CFQG_V6",
   "api": {
     "base_url": "https://api.openai.com/v1",
     "api_key": "",
@@ -49,11 +49,11 @@
     "output_per_million": 0.0,
     "currency": "USD"
   },
-  "protocol_version": "auto_objective_v3",
-  "contract_revision": "minimal_prompt_v3",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4",
   "target_language": "English",
   "dataset": {
-    "input_path": "rocstories_silver_v2.jsonl",
+    "input_path": "examples/claims_v4.jsonl",
     "sample_size": 3,
     "sampling_seed": 42,
     "claim_field": "claim",
@@ -88,18 +88,21 @@
   "feasibility": {
     "batch_size": 10,
     "use_cache": true,
-    "cache_path": "cache/auto_objective_v3/feasibility"
+    "cache_path": "cache/auto_objective_v4/feasibility",
+    "max_batch_retries": 1,
+    "split_on_failure": true
   },
   "family": {
-    "max_input_characters": 180000
+    "max_input_characters": 180000,
+    "batch_size": 10
   },
   "generation": {
     "max_format_retries": 0
   },
   "output": {
-    "root": "runs/auto_objective_v3"
+    "root": "runs/auto_objective_v4"
   },
-  "registry_path": "config/atomic_registry_v3_en.json",
-  "prompts_path": "prompts/v3",
-  "assets_manifest_path": "config/v3_assets.json"
+  "registry_path": "config/atomic_registry_v4_en.json",
+  "prompts_path": "prompts/v4",
+  "assets_manifest_path": "config/v4_assets.json"
 }

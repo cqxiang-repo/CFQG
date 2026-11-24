@@ -27,16 +27,13 @@ class TraceRecorder:
         self.secrets = [str(v) for v in [settings.get("api_key"), *settings.get("extra_headers", {}).values(), *body_secrets(settings.get("extra_body", {}))] if v]
         self.totals = {"calls": 0, "api_requests": 0, "failed_calls": 0, "calls_by_stage": {}, "input_tokens": 0, "output_tokens": 0,
                        "total_tokens": 0, "usage_missing_calls": 0, "latency_seconds": 0.0, "estimated_cost": None, "tokens_by_stage": {}}
-        self.manifest = {"version":"3.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION,
+        self.manifest = {"version":"4.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION,
                          "verification_objective":"pending", "predicted_objective":None, "objective_source":"pending",
-                         "gold_objective":claim_record.get("gold_verification_objective"),
                          "run_id":self.directory.name, "claim_id":claim_record["claim_id"], "original_claim":claim_record["claim"],
-                         "verification_context":claim_record.get("verification_context", ""),
                          "seed":seed, "started_at":utc_now(), "status":"running", "mock":mock,
                          "config":redact_config(cfg), "config_hash":config_hash(cfg), "registry_hash":registry.hash,
                          "prompt_versions":prompts.versions, "effective_api_base_url":settings["base_url"],
                          "candidate_policy":cfg["candidates"], "search_policy":"random", "budget":cfg["search"],
-                         "annotations":claim_record.get("annotations", {}),
                          "limitations":["Synthetic mock responses verify software only.",
                                         "Claim assertions and hypothetical graph tails are not verified truth.",
                                         "Conditional checkability is not empirical discrimination."]}
@@ -77,6 +74,8 @@ class TraceRecorder:
         stage_calls = self.totals["calls_by_stage"]
         stage_calls[stage] = stage_calls.get(stage, 0) + 1
         record = {"call_id": f"L{self.totals['calls']:05d}", "stage": stage, "model": model,
+                  "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION,
+                  "prompt_digest":self.manifest["prompt_versions"][stage],
                   "sampling": sampling, "started_at": utc_now(), "status": "started"}
         if self.cfg["logging"]["record_full_prompts"]:
             record.update(system_prompt=system, user_prompt=user)

@@ -1,0 +1,455 @@
+import ast
+import contextlib
+import copy
+import io
+import json
+import os
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+from cfqg.config import load_config,validate,validate_assets,ConfigError
+from cfqg.schema import Node,FrameDefinition,FrameElement,OpenSlotSpec,Candidate,EntityMention,FeasibilityResult,ChallengeFamily,Challenge,plain,PROTOCOL_VERSION,CONTRACT_REVISION
+from cfqg.dataset import load_claims
+from cfqg.graph_store import GraphStore
+from cfqg.parsers import parse_initialization,parse_decomposition,parse_expansion,parse_feasibility,parse_family_batch,parse_challenge,ParseError
+from cfqg.entities import register_mentions
+from cfqg.registry import Registry
+from cfqg.prompts import PromptLibrary
+from cfqg.logging import TraceRecorder
+from cfqg.llm_client import LLMClient,LLMError
+from cfqg.pipeline import run_claim,postprocess
+from cfqg.feasibility import evaluate_in_batches,cache_key,validate_saved_result
+from cfqg.families import incremental_cluster
+from cfqg.generate import generate_families
+from cfqg.candidate_pool import exact_evaluation_pool
+from cfqg.target_context import compact_candidate_context
+from cfqg.admission import hard_admission
+from cfqg.mock import mock_response
+from cfqg.replay import replay_prefix,reconstruct
+from cfqg.recover import recover_postprocess
+from cfqg.cli import main,parser
+from cfqg.utils import read_json,write_json,digest
+
+
+def lines(path):
+    return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def init(text="A helped B revise B's paper.",objective="veracity",x="A",o="B",semantic="A=helper; B=beneficiary",kind="situation"):
+    return "[OBJECTIVE]\ntype: {}\n[/OBJECTIVE]\n[NODE 1]\npredicate: experience\ntext: {}\nkind: {}\nx: {}\no: {}\nparticipant_roles: {}\n[/NODE]".format(objective,text,kind,x,o,semantic)
+
+
+def expansion(text="A wished to rest.",kind="state",x="A",o="none",semantic="A=experiencer"):
+    return "[EXPANSION]\ntext: {}\nkind: {}\nx: {}\no: {}\nparticipant_roles: {}\n[/EXPANSION]".format(text,kind,x,o,semantic)
+
+
+def decomp(text):
+    return mock_response("decomposition","Target node: "+text,"1")
+
+
+class V4Tests(unittest.TestCase):
+    def setUp(self):
+        parent=ROOT/"runs/auto_objective_v4/_tests";parent.mkdir(parents=True,exist_ok=True)
+        self.temp=tempfile.TemporaryDirectory(dir=str(parent));self.root=Path(self.temp.name)
+        self.addCleanup(self.temp.cleanup)
+        self.cfg=copy.deepcopy(load_config(ROOT/"config.example.json"))
+        self.cfg["feasibility"]["cache_path"]=str(self.root/"cache")
+        self.cfg["feasibility"]["use_cache"]=False
+        self.cfg["model"]=dict.fromkeys(self.cfg["model"],"unit-model")
+        self.cfg["api"]["api_key"]="unit-secret-never-publish"
+        self.cfg["api"]["api_key_env"]="CFQG_UNIT_KEY_UNUSED"
+        self.cfg["api"]["base_url_env"]="CFQG_UNIT_URL_UNUSED"
+        self.cfg["logging"]["console_progress"]=False
+        self.registry=Registry(ROOT/"config/atomic_registry_v4_en.json");self.prompts=PromptLibrary(ROOT/"prompts/v4")
+        self.record={"claim_id":"REVISION","claim":"I helped you revise your paper."}
+
+    def trace(self,name="trace",objective="veracity"):
+        trace=TraceRecorder(self.root/name,self.record,self.cfg,42,self.registry,self.prompts,True)
+        if objective:trace.set_prediction(objective)
+        return trace
+
+    def run_mock(self,name="run",record=None):
+        return run_claim(record or self.record,self.cfg,self.root/name,42,True)
+
+    def candidates(self,n=2):
+        return [Candidate("C{}".format(i),"S{}".format(i),"N1","F1","assisted_activity",
+            "revision aspect {}".format(i),"B's paper","anchored_refinement",
+            [{"node_id":"N1","text":"A helped B revise B's paper.","relation":None}],"asserted",0,
+            ["C{}".format(i)],["S{}".format(i)]) for i in range(1,n+1)]
+
+    def evaluations(self,candidates):
+        return [FeasibilityResult(c.id,c.target,True,True,True,"Synthetic fixture.") for c in candidates]
+
+    def test_01_claim_only_input_cli_and_config(self):
+        for suffix,body in [(".jsonl",json.dumps(self.record)+"\n"),(".txt",self.record["claim"]+"\n")]:
+            path=self.root/("input"+suffix);path.write_text(body,encoding="utf-8")
+            record=load_claims(path)[0]
+            self.assertEqual(set(record),{"claim_id","claim"});self.assertEqual(record["claim"],self.record["claim"])
+        for key in ("verification_context","gold_verification_objective","annotations","verification_objective","extra"):
+            path=self.root/"bad.json";write_json(path,[{**self.record,key:"private"}])
+            with self.assertRaises(ValueError):load_claims(path)
+        with contextlib.redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):parser().parse_args(["--objective","identity"])
+        self.assertEqual(parser().parse_args([]).config,"config.v4.local.json")
+        for section,key,value in [("generation","target_k",3),("feasibility","max_batch_retries",2),("candidates","include_filled_anchors",True)]:
+            bad=copy.deepcopy(self.cfg);bad[section][key]=value
+            with self.assertRaises(ConfigError):validate(bad)
+
+    def test_02_single_root_roles_scope_and_rejected_legacy(self):
+        fixtures=[("A helped B revise B's paper.","A","B","A=helper; B=beneficiary"),
+            ("A did not camp.","A","none","A=actor"),
+            ("A tried to visit B.","A","B","A=visitor; B=host"),
+            ("A told B that C climbed a mountain.","A","B","A=speaker; B=listener; C=climber"),
+            ("A was helped by B.","B","A","A=beneficiary; B=helper"),
+            ("A revised B's paper.","A","none","A=editor; B=document_owner")]
+        for text,x,o,semantic in fixtures:
+            result=parse_initialization(init(text,x=x,o=o,semantic=semantic))
+            self.assertEqual(len(result.nodes),1);self.assertEqual(result.nodes[0]["text"],text)
+            self.assertNotIn("relations",plain(result))
+            self.assertEqual(result.nodes[0]["roles"]["others"],[] if o=="none" else [o])
+        owner=parse_initialization(init("A revised B's paper.",o="none",semantic="A=editor; B=document_owner")).nodes[0]
+        owner_node=Node("N1",**owner)
+        self.assertFalse(self.registry.eligible(owner_node,self.registry.by_name["oEffect"],2))
+        raw=init()
+        for bad in [raw+"\n[RELATIONS]\nNONE\n[/RELATIONS]",raw+"\n"+raw.split("[NODE 1]")[1].join(["[NODE 2]", ""]),
+            raw.replace("type: veracity","type: ambiguous"),raw.replace("x: A","x: C"),
+            raw.replace("o: B","o: A"),raw.replace("B=beneficiary","C=beneficiary"),raw.replace("participant_roles:","entity_type:")]:
+            with self.assertRaises(ParseError):parse_initialization(bad)
+        # No active/passive or lexical role-direction judge in a structural parser.
+        reversed_roles=parse_initialization(init(x="B",o="A",semantic="A=beneficiary; B=helper"))
+        self.assertEqual(reversed_roles.nodes[0]["roles"]["x"],"B")
+
+    def test_03_binary_prediction_full_claim_flow_and_error(self):
+        for name,claim,objective in [("class","I was your classmate.","identity"),("help",self.record["claim"],"veracity"),("repair","I repaired your car.","veracity")]:
+            result=self.run_mock(name,{"claim_id":name,"claim":claim})
+            self.assertEqual(result["predicted_objective"],objective)
+            self.assertEqual(result["objective_source"],"llm_initialization")
+            self.assertEqual(result["totals"]["calls_by_stage"]["expansion"],12)
+            call=read_json(self.root/name/"calls/L00001.json")
+            self.assertEqual(call["user_prompt"],"Claim:\n"+claim)
+            for key in ("gold_objective","verification_context","annotations"):self.assertNotIn(key,result)
+        self.assertEqual(self.run_mock("bad",{"claim_id":"BAD","claim":"???"})["status"],"initialization_error")
+
+    def test_04_frames_slots_and_explicit_school_feedback_distinctions(self):
+        text="A helped B revise B's paper.";raw=decomp(text)
+        frames,elements,specs,mentions=parse_decomposition(raw,text)
+        self.assertEqual(len(frames),2);self.assertEqual(len(specs),2)
+        self.assertTrue(all(s.origin=="anchored_refinement" for s in specs))
+        self.assertNotIn("feedback_content",raw)
+        feedback=parse_decomposition(decomp("A gave B feedback."),"A gave B feedback.")
+        self.assertEqual(feedback[2][0].origin,"unexpressed_element")
+        for school,count in [("elementary school",1),("Experimental Primary School",0)]:
+            statement="A and B were classmates in "+school+"."
+            self.assertEqual(len(parse_decomposition(decomp(statement),statement)[2]),count)
+        none="\n".join("[{}]\nNONE\n[/{}]".format(tag,tag) for tag in ("FRAMES","FRAME_ELEMENTS","OPEN_SLOTS","ENTITIES"))
+        self.assertEqual(parse_decomposition(none,"A met B."),([],[],[],[]))
+        for bad in [raw.replace("F2 | document |","F9 | document |"),raw.replace("F2.document |","F2.unknown |"),
+            raw.replace("anchored_refinement","unexpressed_element"),raw.replace("| helped |","| imagined |"),
+            raw.replace("F1 | helper | A |","F1 | helper | A | extra |")]:
+            with self.assertRaises(ParseError):parse_decomposition(bad,text)
+
+    def test_05_assets_registry_schema_grammar_and_entity_open_domain(self):
+        validate_assets(self.cfg,self.registry,self.prompts)
+        self.assertEqual(len(self.registry.by_name),23)
+        self.assertEqual(sum(r["output_mode"]=="proposition" for r in self.registry.by_name.values()),22)
+        for cls in (Node,Candidate,Challenge,ChallengeFamily,FeasibilityResult):
+            for old in ("entity_type","affected_participant","representative_candidate_id","conditions","false_premise","question","tested_relation"):
+                self.assertNotIn(old,cls.__dataclass_fields__)
+        graph=GraphStore();text="A used a quux resonator beside B's paper."
+        parent=graph.add_node(text=text,kind="situation",epistemic_status="hypothetical");graph.initial_roots=[parent.id]
+        mentions=[EntityMention("a quux resonator"),EntityMention("B's paper")]
+        trace=self.trace();register_mentions(graph,parent,mentions,0,trace);register_mentions(graph,parent,mentions,0,trace)
+        self.assertEqual(len(graph.nodes),3)
+        self.assertTrue(all(n.epistemic_status=="hypothetical" for n in graph.nodes.values()))
+        self.assertIn(("N2","ObjectUse"),self.registry.legal_actions(graph,{},2))
+        self.assertNotIn(("N2","isFilledBy"),self.registry.legal_actions(graph,{},2))
+        self.assertTrue(all(n.decomposition_status=="not_applicable" for n in list(graph.nodes.values())[1:]))
+        for templates in self.prompts.templates.values():
+            for text in templates.values():
+                self.assertNotIn(PROTOCOL_VERSION,text);self.assertNotIn(CONTRACT_REVISION,text)
+        for path in list((ROOT/"src").rglob("*.py"))+list((ROOT/"scripts").glob("*.py"))+list((ROOT/"tests").glob("*.py")):
+            ast.parse(path.read_text(encoding="utf-8-sig"),filename=str(path),feature_version=(3,10))
+
+    def test_06_expansion_structural_admission_without_semantic_keywords(self):
+        graph=GraphStore();node=graph.add_node(**parse_initialization(init()).nodes[0])
+        for relation,text in [("xWant","A yearned for quiet."),("xReason","The revision was difficult."),("oReact","B sent a note.")]:
+            x="B" if text.startswith("B ") else "A" if text.startswith("A ") else "none"
+            parsed=parse_expansion(expansion(text,x=x,semantic=x+"=participant" if x!="none" else "none"))
+            result=hard_admission((node.id,relation),parsed,graph,self.registry,2)
+            self.assertTrue(result["accepted"]);self.assertEqual(result["semantic_status"],"uncertain")
+        tail=parse_expansion("[EXPANSION]\ntext: a quux resonator\nkind: entity\n[/EXPANSION]")
+        self.assertFalse(hard_admission((node.id,"HasSubEvent"),tail,graph,self.registry,2)["accepted"])
+        self.assertFalse(hard_admission((node.id,"xWant"),parse_expansion(expansion(node.text,kind="situation",o="B",semantic="A=helper; B=beneficiary")),graph,self.registry,2)["accepted"])
+        for bad in [expansion()+"\nextra",expansion().replace("participant_roles:","affected_participant:"),"[EXPANSION]\ntext: car\nkind: entity\nentity_type: artifact\n[/EXPANSION]"]:
+            with self.assertRaises(ParseError):parse_expansion(bad)
+
+    def test_07_random_budgets_failure_cost_and_seed(self):
+        a=self.run_mock("a");b=self.run_mock("b")
+        def actions(name):return [e["selected_action"] for e in lines(self.root/name/"events.jsonl") if e["event_type"]=="action_selected"]
+        self.assertEqual(actions("a"),actions("b"));self.assertEqual(a["atomic_attempts"],12)
+        self.assertLessEqual(a["totals"]["calls_by_stage"]["decomposition"],16)
+        counter=0
+        def bad(stage,user,cid):
+            nonlocal counter
+            if stage=="expansion":
+                counter+=1
+                if counter%3==0:raise OSError("synthetic transport error")
+                return "[NO_EXPANSION]\nreason: no tail\n[/NO_EXPANSION]" if counter%3==1 else "bad format"
+            return mock_response(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=bad):failed=self.run_mock("fail")
+        self.assertEqual(failed["atomic_attempts"],12);self.assertEqual(failed["no_tail"],4);self.assertEqual(failed["atomic_failed"],8)
+        state=reconstruct(self.root/"a",12)
+        self.assertTrue(all(n["atomic_depth"]<=2 for n in state["graph"]["nodes"]))
+        self.assertTrue(all(not e["selected_action"][0].startswith("S") for e in lines(self.root/"a/events.jsonl") if e["event_type"]=="action_selected"))
+
+    def test_08_slot_only_pool_full_path_dedup_and_epistemic_source(self):
+        graph=GraphStore();root=graph.add_node(text="A gave B feedback.",kind="situation");graph.initial_roots=[root.id]
+        frames,elements,specs,mentions=parse_decomposition(decomp(root.text),root.text)
+        graph.decompositions[root.id]={"frames":frames,"frame_elements":elements}
+        self.assertEqual(graph.candidates(self.cfg["candidates"]),[])
+        graph.add_slots(root,specs+specs,0)
+        for relation in ("xReason","xEffect"):
+            child=graph.add_node(text=root.text,kind="situation",atomic_depth=1)
+            graph.add_edge(root.id,child.id,relation,"atomic",1);graph.add_slots(child,specs,1)
+        raw=graph.candidates(self.cfg["candidates"]);unique=exact_evaluation_pool(raw)
+        self.assertEqual(len(raw),4);self.assertEqual(len(unique),3)
+        self.assertEqual(unique[0].source_slot_ids,["S1","S2"])
+        self.assertEqual(unique[1].epistemic_status,"hypothetical")
+        self.assertEqual(len(unique[1].discovery_path),2)
+        self.assertIn("Semantic anchor: F1.feedback_content",compact_candidate_context(unique[1]))
+        self.assertEqual(plain(GraphStore.from_snapshot(plain(graph.snapshot())).candidates(self.cfg["candidates"])),plain(raw))
+
+    def test_09_five_field_feasibility_cache_and_strict_saved_schema(self):
+        raw=mock_response("feasibility","[C1]\nTarget: shared school identity\n[/C1]","L1")
+        parsed=parse_feasibility(raw,["C1"])[0];self.assertTrue(parsed.potentially_checkable)
+        self.assertEqual(validate_saved_result(plain(parsed)),parsed)
+        self.assertFalse(parse_feasibility(raw.replace("checkable: yes","checkable: no"),["C1"])[0].potentially_checkable)
+        for bad in [raw.replace("relevant: yes","relevant: true"),raw.replace("reason:","conditions: []\nreason:"),raw+"\n"+raw]:
+            with self.assertRaises(ParseError):parse_feasibility(bad,["C1"])
+        with self.assertRaises(ValueError):validate_saved_result({**plain(parsed),"conditions":[]})
+        self.cfg["feasibility"]["use_cache"]=True
+        cs=self.candidates(1);trace=self.trace();client=LLMClient(self.cfg,trace,True)
+        evaluate_in_batches("claim",cs,"veracity",self.cfg,client,self.prompts,trace)
+        evaluate_in_batches("claim",cs,"veracity",self.cfg,client,self.prompts,trace)
+        self.assertEqual(trace.totals["calls"],1)
+        key=cache_key("claim","veracity",cs[0],self.cfg,client,self.prompts)
+        self.assertNotEqual(key,cache_key("claim","identity",cs[0],self.cfg,client,self.prompts))
+        path=Path(self.cfg["feasibility"]["cache_path"])/(key+".json")
+        cached=read_json(path);cached["contract_revision"]="minimal_prompt_v3";write_json(path,cached)
+        evaluate_in_batches("claim",cs,"veracity",self.cfg,client,self.prompts,trace)
+        self.assertEqual(trace.totals["calls"],2)
+
+    def test_10_feasibility_bounded_retry_split_partial_and_singleton(self):
+        cs=self.candidates(11);trace=self.trace();sent=[]
+        def failures(stage,user,cid):
+            ids=__import__('re').findall(r"^\[(C[0-9]+)\]",user,__import__('re').M);sent.append(ids)
+            if len(sent)<=2:return "malformed"
+            if len(sent)==3:raise OSError("split network error")
+            return mock_response(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=failures):
+            results=evaluate_in_batches("claim",cs,"veracity",self.cfg,LLMClient(self.cfg,trace,True),self.prompts,trace)
+        self.assertEqual([len(x) for x in sent],[10,10,5,5,1])
+        self.assertEqual([e.candidate_id for e in results],["C6","C7","C8","C9","C10","C11"])
+        self.assertEqual(trace.manifest["feasibility_failed_ids"],["C1","C2","C3","C4","C5"])
+        self.assertEqual(len(lines(trace.directory/"feasibility_errors.jsonl")),3)
+        self.assertEqual(trace.totals["calls"],5)
+        single=self.trace("single")
+        with patch("cfqg.mock.mock_response",return_value="bad"):
+            self.assertEqual(evaluate_in_batches("claim",cs[:1],"veracity",self.cfg,LLMClient(self.cfg,single,True),self.prompts,single),[])
+        self.assertEqual(single.totals["calls"],2)
+
+    def test_11_incremental_family_cross_batch_partition_and_context_limit(self):
+        cs=self.candidates(23);trace=self.trace()
+        families=incremental_cluster("claim",cs,self.evaluations(cs),"veracity",self.cfg,LLMClient(self.cfg,trace,True),self.prompts,trace)
+        self.assertEqual(len(families),1);self.assertEqual(families[0].members,[c.id for c in cs]);self.assertEqual(trace.totals["calls"],3)
+        events=[e for e in lines(trace.directory/"events.jsonl") if e["event_type"]=="family_batch_completed"]
+        self.assertEqual([len(e["candidate_ids"]) for e in events],[10,10,3]);self.assertEqual(events[1]["reused_family_count"],1)
+        raw="[ASSIGNMENTS]\nC1 | N2\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | mechanism one\nN2 | mechanism two\n[/NEW_FAMILIES]"
+        self.assertEqual(parse_family_batch(raw,["C1","C2"],set())[0][0],["C1","N2"])
+        mapping_trace=self.trace("mapping")
+        with patch("cfqg.mock.mock_response",return_value=raw):
+            mapped=incremental_cluster("claim",cs[:2],self.evaluations(cs[:2]),"veracity",self.cfg,LLMClient(self.cfg,mapping_trace,True),self.prompts,mapping_trace)
+        self.assertEqual([(f.id,f.description,f.members) for f in mapped],[("F1","mechanism two",["C1"]),("F2","mechanism one",["C2"])])
+        for bad in [raw.replace("C2 | N1","C1 | N1"),raw.replace("C2 | N1","C2 | F8"),raw.replace("C2 | N1","C2 | N2"),raw.replace("mechanism one","")]:
+            with self.assertRaises(ParseError):parse_family_batch(bad,["C1","C2"],set())
+        small=copy.deepcopy(self.cfg);small["family"]["max_input_characters"]=1
+        limited=self.trace("limit")
+        with self.assertRaisesRegex(ValueError,"single candidate"):
+            incremental_cluster("claim",cs,self.evaluations(cs),"veracity",small,LLMClient(small,limited,True),self.prompts,limited)
+        self.assertEqual(limited.totals["calls"],0)
+        # Deterministic size halving preserves full existing-family context.
+        from cfqg.target_context import compact_candidate_context
+        existing="NONE"
+        sys_prompt,user=self.prompts.render("family",original_claim="claim",verification_objective="veracity",existing_family_blocks=existing,
+            candidate_blocks="\n".join("[{}]\n{}\n[/{}]".format(c.id,compact_candidate_context(c),c.id) for c in cs[:2]))
+        small["family"]["max_input_characters"]=len(sys_prompt)+len(user)+200
+        half=self.trace("halved")
+        result=incremental_cluster("claim",cs[:4],self.evaluations(cs[:4]),"veracity",small,LLMClient(small,half,True),self.prompts,half)
+        self.assertEqual(result[0].members,[c.id for c in cs[:4]])
+        self.assertTrue(any(e["event_type"]=="family_context_halved" for e in lines(half.directory/"events.jsonl")))
+
+    def test_12_generation_all_members_once_template_and_strict_selection(self):
+        for count in (0,1,2,10):
+            trace=self.trace("g"+str(count));cs=self.candidates(max(count,3));ev=self.evaluations(cs)
+            families=[ChallengeFamily("F"+str(i+1),"Contrast a B-verifiable revision aspect.",[c.id]) for i,c in enumerate(cs[:count])]
+            if count==1:families[0].members=[c.id for c in cs]
+            sent=0
+            def response(stage,user,cid):
+                nonlocal sent
+                sent+=1
+                if count==10 and sent==9:return "[NO_CHALLENGE]\nreason: Cannot construct a usable template.\n[/NO_CHALLENGE]"
+                if count==10 and sent==10:raise OSError("synthetic API failure")
+                return mock_response(stage,user,cid)
+            with patch("cfqg.mock.mock_response",side_effect=response):
+                outputs=generate_families("X","paper claim",cs,ev,families,"veracity",self.cfg,LLMClient(self.cfg,trace,True),self.prompts,trace)
+            self.assertEqual(len(outputs),count);self.assertEqual(trace.totals["calls"],count)
+            if count==1:
+                self.assertEqual(outputs[0].selected_candidate_id,"C3")
+                user=read_json(trace.directory/"calls/L00001.json")["user_prompt"]
+                for c in cs:self.assertIn("["+c.id+"]",user)
+            if count==10:self.assertEqual([sum(o.generation_status==s for o in outputs) for s in ("success","abstained","failed")],[8,1,1])
+        raw=mock_response("generation","[C1]\npaper","L1")
+        self.assertEqual(parse_challenge(raw,["C1"])["template"].count("[B_FILL_FALSE_DETAIL]"),1)
+        for bad in [raw.replace("selected_candidate_id: C1","selected_candidate_id: C9"),raw.replace("[B_FILL_FALSE_DETAIL]","[WRONG]"),
+            raw.replace("illustrative_example:","illustrative_example: [B_FILL_FALSE_DETAIL]"),raw.replace("template:","template: [B_FILL_FALSE_DETAIL]")]:
+            with self.assertRaises(ParseError):parse_challenge(bad,["C1"])
+
+    def test_13_duplicates_marked_and_source_attribution_uses_selected_member(self):
+        trace=self.trace();cs=self.candidates(2);cs[1].source_type="unexpressed_element"
+        families=[ChallengeFamily("F1","Revision aspect.",["C1","C2"]),ChallengeFamily("F2","Another mechanism.",["C1"])]
+        outputs=generate_families("X","paper claim",cs,self.evaluations(cs),families,"veracity",self.cfg,LLMClient(self.cfg,trace,True),self.prompts,trace)
+        self.assertEqual(len(outputs),2);self.assertEqual(outputs[1].exact_duplicate_of,[outputs[0].call_id])
+        self.assertEqual(outputs[0].selected_candidate_id,"C2")
+        from cfqg.source_metrics import source_counts
+        metrics=source_counts(cs,cs,self.evaluations(cs),families,outputs)["by_source_type"]
+        self.assertEqual(metrics["unexpressed_element"]["generation_attempts"],1)
+        self.assertEqual(metrics["anchored_refinement"]["families_contributed"],2)
+        self.assertTrue(all(o.semantic_status=="not_assessed" and o.requires_verifier_confirmation for o in outputs))
+
+    def test_14_complete_cli_resume_reports_and_hash_checks(self):
+        cfg=copy.deepcopy(self.cfg)
+        for key in ("registry_path","prompts_path","assets_manifest_path"):cfg[key]=str(ROOT/cfg[key])
+        cfg["dataset"]["input_path"]=str(ROOT/"examples/claims_v4.jsonl")
+        config=self.root/"config.json";write_json(config,{k:v for k,v in cfg.items() if not k.startswith("_")})
+        args=["--config",str(config),"--mock","--all","--output",str(self.root/"batch")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(args+["--check-config"]),0);self.assertEqual(main(args),0)
+        summary=read_json(self.root/"batch/summary.json")
+        self.assertEqual(summary["claims_processed"],3);self.assertEqual(summary["statuses"],{"success":3})
+        self.assertEqual(summary["latest_attempt_totals"]["api_requests"],0)
+        self.assertEqual(summary["semantic_verified_count"],0);self.assertIsNone(summary["empirical_discriminability"])
+        self.assertNotIn("objective_gold_accuracy",summary)
+        csv=(self.root/"batch/results.csv").read_text(encoding="utf-8-sig").splitlines()[0]
+        for key in ("selected_candidate_id","template","verifier_fill_rule","illustrative_example"):self.assertIn(key,csv)
+        for key in ("false_premise","question","representative_candidate_id"):self.assertNotIn(key,csv)
+        with contextlib.redirect_stdout(io.StringIO()):self.assertEqual(main(args+["--resume"]),0)
+        self.assertEqual(read_json(self.root/"batch/batch_manifest.json")["history"],[])
+
+    def test_15_all_pipeline_statuses_and_partial_feasibility(self):
+        def fixture(stage,user,cid):
+            if stage=="expansion":return "[NO_EXPANSION]\nreason: No fixture tail.\n[/NO_EXPANSION]"
+            return mock_response(stage,user,cid)
+        def no_slots(stage,user,cid):
+            if stage=="decomposition":return decomp("A met B.")
+            return fixture(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=no_slots):self.assertEqual(self.run_mock("empty")["status"],"no_candidate_slots")
+        for label,kind in [("reject","no_feasible_family"),("abstain","all_abstained"),("fail","failed"),("feasfail","failed")]:
+            def special(stage,user,cid):
+                if label=="reject" and stage=="feasibility":return mock_response(stage,user,cid).replace("relevant: yes","relevant: no")
+                if label=="abstain" and stage=="generation":return "[NO_CHALLENGE]\nreason: Cannot construct.\n[/NO_CHALLENGE]"
+                if label=="fail" and stage=="generation":return "bad generation"
+                if label=="feasfail" and stage=="feasibility":return "bad feasibility"
+                return fixture(stage,user,cid)
+            with patch("cfqg.mock.mock_response",side_effect=special):self.assertEqual(self.run_mock(label)["status"],kind)
+        self.cfg["feasibility"]["batch_size"]=1
+        def partial(stage,user,cid):
+            if stage=="feasibility" and "[C1]" in user:return "bad C1"
+            return fixture(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=partial):result=self.run_mock("partial")
+        self.assertEqual(result["status"],"partial");self.assertEqual(result["feasibility_failed_ids"],["C1"])
+        self.assertEqual(result["generation_format_success"],1)
+        # Mixed successful / abstaining families is partial even with no generation errors.
+        self.cfg["feasibility"]["batch_size"]=10
+        def mixed(stage,user,cid):
+            if stage=="family":return "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | first mechanism\nN2 | second mechanism\n[/NEW_FAMILIES]"
+            if stage=="generation" and "[C2]" in user:return "[NO_CHALLENGE]\nreason: No template.\n[/NO_CHALLENGE]"
+            return fixture(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=mixed):self.assertEqual(self.run_mock("mixed")["status"],"partial")
+
+    def test_16_recovery_reuses_successful_family_prefix_and_evaluations(self):
+        self.cfg["family"]["batch_size"]=1
+        sent=0
+        def bad(stage,user,cid):
+            nonlocal sent
+            if stage=="expansion":return "[NO_EXPANSION]\nreason: None.\n[/NO_EXPANSION]"
+            if stage=="family":
+                sent+=1
+                if sent==2:return "bad second family batch"
+            return mock_response(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=bad):failed=self.run_mock("failed")
+        self.assertEqual(failed["status"],"failed");self.assertEqual(failed["atomic_attempts"],12)
+        self.assertEqual(read_json(self.root/"failed/family_state.json")["processed_candidate_ids"],["C1"])
+        before=(self.root/"failed/run_manifest.json").read_bytes()
+        recovered=recover_postprocess(self.root/"failed",self.cfg,self.root/"recovered",True)
+        self.assertEqual(recovered["status"],"success")
+        for stage in ("initialization","expansion","decomposition","feasibility"):self.assertNotIn(stage,recovered["totals"]["calls_by_stage"])
+        self.assertEqual(recovered["totals"]["calls_by_stage"]["family"],1)
+        self.assertEqual(before,(self.root/"failed/run_manifest.json").read_bytes())
+        self.assertEqual(recovered["atomic_attempts"],12)
+        self.assertTrue((self.root/"recovered/graph_final.json").exists())
+        self.cfg["feasibility"]["batch_size"]=1
+        def partial(stage,user,cid):
+            if stage=="feasibility" and "[C1]" in user:return "bad"
+            return mock_response(stage,user,cid)
+        with patch("cfqg.mock.mock_response",side_effect=partial):failed=self.run_mock("partial")
+        self.assertEqual(failed["status"],"partial")
+        result=recover_postprocess(self.root/"partial",self.cfg,self.root/"partial_recovered",True)
+        self.assertEqual(result["status"],"success");self.assertEqual(result["totals"]["calls_by_stage"]["feasibility"],1)
+        # Another partial recovery remains recoverable and preserves a complete saved graph.
+        with patch("cfqg.mock.mock_response",side_effect=partial):
+            again=recover_postprocess(self.root/"partial",self.cfg,self.root/"still_partial",True)
+        self.assertEqual(again["status"],"partial")
+        final=recover_postprocess(self.root/"still_partial",self.cfg,self.root/"chain_recovered",True)
+        self.assertEqual(final["status"],"success")
+
+    def test_17_replay_new_schema_and_readonly_old_contract(self):
+        self.run_mock();result=replay_prefix(self.root/"run",3,self.cfg,self.root/"prefix",True,True)
+        self.assertEqual(result["status"],"success")
+        manifest=read_json(self.root/"run/run_manifest.json");manifest.update(protocol_version="auto_objective_v3",contract_revision="minimal_prompt_v3")
+        write_json(self.root/"run/run_manifest.json",manifest)
+        with self.assertRaises(ValueError):replay_prefix(self.root/"run",3,self.cfg,self.root/"wrong",True,True)
+        with self.assertRaises(ValueError):recover_postprocess(self.root/"run",self.cfg,self.root/"bad_recover",True)
+        self.assertEqual(replay_prefix(self.root/"run",3,self.cfg,self.root/"readonly",False,True)["status"],"legacy_read_only")
+
+    def test_18_single_transport_attempt_secrets_and_nonoverwriting_migration(self):
+        trace=self.trace();client=LLMClient(self.cfg,trace,False)
+        with patch.object(client.opener,"open",side_effect=OSError("unit-secret-never-publish")) as opened:
+            with self.assertRaises(LLMError):client.call("generation","system","user")
+        self.assertEqual(opened.call_count,1);self.assertEqual(trace.totals["failed_calls"],1)
+        for path in trace.directory.rglob("*.json"):self.assertNotIn("unit-secret-never-publish",path.read_text(encoding="utf-8"))
+        from cfqg.migrate import create_v4_config
+        source=self.root/"old.json";write_json(source,{k:v for k,v in self.cfg.items() if not k.startswith("_")})
+        before=source.read_bytes();destination=self.root/"config.v4.local.json"
+        create_v4_config(source,destination,ROOT)
+        self.assertEqual(source.read_bytes(),before);self.assertEqual(load_config(destination)["contract_revision"],CONTRACT_REVISION)
+        with self.assertRaises(ValueError):create_v4_config(source,destination,ROOT)
+
+    def test_19_legacy_golden_in_original_isolated_snapshot(self):
+        directory=self.root/"legacy";directory.mkdir()
+        with zipfile.ZipFile(ROOT/"legacy/scoped_targets_v3_snapshot.zip") as archive:
+            for info in archive.infolist():
+                target=(directory/info.filename).resolve()
+                self.assertTrue(target.is_relative_to(directory.resolve()))
+                if info.is_dir():target.mkdir(parents=True,exist_ok=True)
+                else:target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(archive.read(info))
+        code="import sys,unittest;sys.path[:0]=['src','tests'];suite=unittest.defaultTestLoader.loadTestsFromName('test_search_recovery_v2.LegacyPolicyTests.test_T15_original_V1_golden_action_sequence');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+        python=os.environ.get("CFQG_LEGACY_PYTHON") or shutil.which("python") or sys.executable
+        result=subprocess.run([python,"-c",code],cwd=str(directory),capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)

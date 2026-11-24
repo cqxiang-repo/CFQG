@@ -1,0 +1,21 @@
+Evaluate each open verification slot as a POTENTIAL target for a counterfactual challenge about the original experiential claim. Use the specified verification objective and the compact candidate information. Output ONE block per provided candidate ID in exactly input order.
+
+Evaluate three independent yes/no criteria:
+- relevant: the target concerns the specific claimed experience, identity, or relationship, not generic trivia.
+- checkable: in the normal verifier task setting, verifier B could know or independently establish the relevant fact about their own experience, without assuming the model has that private knowledge. For veracity claims not involving B, do not assume B automatically knows private facts.
+- counterfactual_usable: B could select a concrete premise B knows is false and use it to invite A's reaction, WITHOUT the model itself knowing the true private value or presuming an ATOMIC-hypothesized subevent actually occurred.
+
+An ATOMIC-derived target is a possible event or state, not confirmed history. Mark counterfactual_usable=no if the target only works by treating a hypothetical event as definitely having occurred and there is no defensible B-verifiable contrast. Do not confuse theoretical checkability with measured discriminative power.
+
+The target must be a concise claim-specific aspect/relation, not an actual answer or generated question. Do not invent personal names, schools, sections, faults, or correct values. There are no applicability_conditions or additional output fields.
+
+Output exactly:
+[C1]
+target: the claim-specific testable aspect
+relevant: yes
+checkable: yes
+counterfactual_usable: yes
+reason: one concise reason
+[/C1]
+
+Use lowercase yes or no. Replace C1 with every input ID. No Markdown or additional text.

@@ -1,0 +1,655 @@
+{
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4",
+  "dataclasses": {
+    "Node": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "text",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "predicate",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "roles",
+          "type": "<class 'dict'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "epistemic_status",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "atomic_depth",
+          "type": "<class 'int'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "created_at_step",
+          "type": "<class 'int'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "creation_ref",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "decomposition_status",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        }
+      ],
+      "example": {
+        "id": "N1",
+        "text": "A helped B revise B's paper.",
+        "kind": "situation",
+        "predicate": "synthetic_claim",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "helper",
+            "B": "beneficiary"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      }
+    },
+    "Edge": {
+      "fields": [
+        {
+          "name": "source_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "target_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "relation",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "edge_type",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "created_at_step",
+          "type": "<class 'int'>",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      }
+    },
+    "FrameDefinition": {
+      "fields": [
+        {
+          "name": "local_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "evoking_span",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "meaning",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "local_id": "F1",
+        "name": "assistance",
+        "evoking_span": "helped",
+        "meaning": "Helping with an expressed activity"
+      }
+    },
+    "FrameElement": {
+      "fields": [
+        {
+          "name": "frame_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "str | None",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "meaning",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "frame_id": "F1",
+        "role": "helper",
+        "value": "A",
+        "meaning": "Person helping"
+      }
+    },
+    "OpenSlotSpec": {
+      "fields": [
+        {
+          "name": "anchor_frame_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "anchor_role",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "known_constraint",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "anchor_frame_id": "F1",
+        "anchor_role": "assisted_activity",
+        "origin": "anchored_refinement",
+        "target": "specific way A helped with the revision",
+        "known_constraint": "A helped B revise B's paper"
+      }
+    },
+    "EntityMention": {
+      "fields": [
+        {
+          "name": "text",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "text": "B's paper"
+      }
+    },
+    "Slot": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "source_node_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "frame_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "anchor_role",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "known_constraint",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "created_at_step",
+          "type": "<class 'int'>",
+          "computed": false,
+          "required": false
+        }
+      ],
+      "example": {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "assisted_activity",
+        "origin": "anchored_refinement",
+        "target": "specific way A helped with the revision",
+        "known_constraint": "A helped B revise B's paper",
+        "created_at_step": 0
+      }
+    },
+    "InitializationResult": {
+      "fields": [
+        {
+          "name": "objective",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "nodes",
+          "type": "list[dict]",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "objective": "veracity",
+        "nodes": [
+          {
+            "predicate": "synthetic_claim",
+            "text": "A helped B revise B's paper.",
+            "kind": "situation",
+            "roles": {
+              "x": "A",
+              "others": [
+                "B"
+              ],
+              "semantic_roles": {
+                "A": "helper",
+                "B": "beneficiary"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "Candidate": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "slot_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "source_node_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "frame_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "anchor_role",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "known_constraint",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "source_type",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "discovery_path",
+          "type": "<class 'list'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "epistemic_status",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "discovered_at_step",
+          "type": "<class 'int'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "original_candidate_ids",
+          "type": "list[str]",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "source_slot_ids",
+          "type": "list[str]",
+          "computed": false,
+          "required": false
+        }
+      ],
+      "example": {
+        "id": "C1",
+        "slot_id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "assisted_activity",
+        "target": "specific way A helped with the revision",
+        "known_constraint": "A helped B revise B's paper",
+        "source_type": "anchored_refinement",
+        "discovery_path": [
+          {
+            "node_id": "N1",
+            "text": "A helped B revise B's paper.",
+            "relation": null
+          }
+        ],
+        "epistemic_status": "asserted",
+        "discovered_at_step": 0,
+        "original_candidate_ids": [
+          "C1"
+        ],
+        "source_slot_ids": [
+          "S1"
+        ]
+      }
+    },
+    "FeasibilityResult": {
+      "fields": [
+        {
+          "name": "candidate_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "relevant",
+          "type": "<class 'bool'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "checkable",
+          "type": "<class 'bool'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "counterfactual_usable",
+          "type": "<class 'bool'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "potentially_checkable",
+          "type": "<class 'bool'>",
+          "computed": true,
+          "required": false
+        }
+      ],
+      "example": {
+        "candidate_id": "C1",
+        "target": "specific way A helped with the revision",
+        "relevant": true,
+        "checkable": true,
+        "counterfactual_usable": true,
+        "reason": "Synthetic software fixture; B must independently establish a false detail.",
+        "potentially_checkable": true
+      }
+    },
+    "ChallengeFamily": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "members",
+          "type": "list[str]",
+          "computed": false,
+          "required": true
+        }
+      ],
+      "example": {
+        "id": "F1",
+        "description": "Contrast one B-verifiable detail of the stated claim using a B-confirmed false value",
+        "members": [
+          "C1",
+          "C2"
+        ]
+      }
+    },
+    "Challenge": {
+      "fields": [
+        {
+          "name": "claim_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "family_id",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "generation_status",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": true
+        },
+        {
+          "name": "selected_candidate_id",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "template",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "verifier_fill_rule",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "illustrative_example",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "reason",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "call_id",
+          "type": "str | None",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "format_success",
+          "type": "<class 'bool'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "requires_verifier_confirmation",
+          "type": "<class 'bool'>",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "exact_duplicate_of",
+          "type": "list[str]",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "warnings",
+          "type": "list[str]",
+          "computed": false,
+          "required": false
+        },
+        {
+          "name": "semantic_status",
+          "type": "<class 'str'>",
+          "computed": false,
+          "required": false
+        }
+      ],
+      "example": {
+        "claim_id": "revision",
+        "family_id": "F1",
+        "generation_status": "success",
+        "selected_candidate_id": "C2",
+        "template": "You helped revise the [B_FILL_FALSE_DETAIL] part of my paper, right?",
+        "verifier_fill_rule": "B inserts an aspect B independently confirms was not addressed by the claimed revision help.",
+        "illustrative_example": "You helped revise the acknowledgments part of my paper, right?",
+        "reason": null,
+        "error": null,
+        "call_id": "L00019",
+        "format_success": true,
+        "requires_verifier_confirmation": true,
+        "exact_duplicate_of": [],
+        "warnings": [],
+        "semantic_status": "not_assessed"
+      }
+    }
+  }
+}

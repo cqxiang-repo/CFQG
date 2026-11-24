@@ -16,10 +16,10 @@ class GraphStore:
         if edge_type=="entity_reference":self.nodes[target].epistemic_status=self.nodes[source].epistemic_status
         return edge
 
-    def add_slots(self,node,elements,step):
-        for fe in elements:
-            if fe.status in {"partial","unresolved"}:
-                self.slots.append(Slot("S{}".format(len(self.slots)+1),node.id,fe.role,fe.meaning,fe.status,fe.value,step))
+    def add_slots(self,node,specs,step):
+        for spec in specs:
+            self.slots.append(Slot("S{}".format(len(self.slots)+1),node.id,spec.anchor_frame_id,
+                spec.anchor_role,spec.origin,spec.target,spec.known_constraint,step))
 
     def path(self,node_id):
         incoming={e.target_id:e for e in self.edges if e.edge_type in {"atomic","entity_reference"}}
@@ -32,20 +32,14 @@ class GraphStore:
         return [{"node_id":current,"text":self.nodes[current].text,"relation":None}]+list(reversed(chain))
 
     def candidates(self,config):
+        if config["include_filled_anchors"]:
+            raise ValueError("Filled-anchor ablation belongs to the legacy protocol")
         result=[]
         for slot in self.slots:
             node=self.nodes[slot.source_node_id];cid="C{}".format(len(result)+1)
-            result.append(Candidate(cid,slot.role,slot.meaning,slot.value_hint,slot.id,node.id,
-                slot.status+"_slot",self.path(node.id),node.epistemic_status,slot.created_at_step,[cid],[slot.id]))
-        if config["include_filled_anchors"]:
-            for nid,record in self.decompositions.items():
-                node=self.nodes[nid]
-                for raw in record["core_fes"]:
-                    fe=plain(raw)
-                    if fe["status"]=="filled":
-                        cid="C{}".format(len(result)+1)
-                        result.append(Candidate(cid,fe["role"],fe["meaning"],fe["value"],None,nid,"contrastable_anchor",
-                            self.path(nid),node.epistemic_status,node.created_at_step,[cid],[]))
+            result.append(Candidate(cid,slot.id,node.id,slot.frame_id,slot.anchor_role,slot.target,
+                slot.known_constraint,slot.origin,self.path(node.id),node.epistemic_status,
+                slot.created_at_step,[cid],[slot.id]))
         return result
 
     def snapshot(self):
@@ -63,8 +57,4 @@ class GraphStore:
 def path_text(path,graph=None):
     text=path[0]["text"]
     for part in path[1:]:text+=" --{}--> {}".format(part["relation"],part["text"])
-    if graph:
-        links=["{} {} {}".format(graph.nodes[e.source_id].text,e.relation,graph.nodes[e.target_id].text)
-               for e in graph.edges if e.edge_type=="initial_structural"]
-        if links:text+="; Claim links: "+"; ".join(links)
     return text

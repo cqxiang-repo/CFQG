@@ -35,8 +35,8 @@ def search_claim(claim,graph,cfg,registry,llm,prompts,trace,rng):
             error=str(exc);failure_id=getattr(exc,"call_id",None);admission["rejection_reason"]="api_or_format_error"
         if admission["accepted"]:
             parent=graph.nodes[action[0]]
-            child=graph.add_node(text=parsed["text"],kind=parsed["kind"],roles=parsed.get("roles",{"x":"none","others":[]}),
-                entity_type=parsed.get("entity_type"),epistemic_status="hypothetical",atomic_depth=parent.atomic_depth+1,
+            child=graph.add_node(text=parsed["text"],kind=parsed["kind"],roles=parsed.get("roles",{"x":"none","others":[],"semantic_roles":{}}),
+                epistemic_status="hypothetical",atomic_depth=parent.atomic_depth+1,
                 created_at_step=step,creation_ref="step:{}:{}:{}:{}".format(step,action[0],action[1],counts[action]),
                 decomposition_status="not_applicable" if parsed["kind"]=="entity" else "pending")
             graph.add_edge(parent.id,child.id,action[1],"atomic",step)

@@ -1,77 +1,68 @@
-# CFQG V3
+# CFQG V6 implementation (internal protocol V4)
 
-Claim → auto Objective + Initial Nodes → Constitutive Decomposition / Random ATOMIC Node Search → Slot Pool → Feasibility → global Family → one English Challenge per Family.
+Claim -> one initialized proposition + predicted identity/veracity -> frame-guided decomposition and Random ATOMIC expansion -> Open Slots -> Feasibility -> incremental Families -> one B-fillable English template per Family.
 
-Normal input needs only claim_id + claim. Initialization predicts identity/veracity/ambiguous in the same request that extracts propositions. Dataset verification_objective labels become evaluation-only gold_verification_objective; they never enter inference prompts. Ambiguous predictions save Initialization and stop without a default objective or challenge.
+The V6 delivery specification deliberately names its internal protocol `auto_objective_v4` / `frame_guided_v4`, prompts directory `prompts/v4`, and software version `4.0.0`.
 
-## Run without API charges
+## Offline execution
 
 ```powershell
-python -m compileall src scripts tests
+python -m compileall -q src scripts tests
 python scripts/run_tests.py
-python scripts/run_claims.py --config config.example.json --mock --input examples/claims_v3.jsonl --all
+python scripts/run_claims.py --config config.example.json --mock --all
 ```
 
-The suite has 19 focused cases (never more than 20). The legacy entry runs only one original golden test in an isolated snapshot, not the historical 97-test suite. Mock responses are synthetic protocol fixtures and do not measure semantic quality.
+The suite contains 19 tests. The unchanged maximum is 20; one test runs one isolated historical golden case (20 cases if its inner case is counted separately). No old full suite is run. Mock results verify engineering contracts, not model semantics or discrimination.
 
-## Create a separate real configuration
+## Configuration and input
 
 ```powershell
-python scripts/migrate_config.py --source config.json --output config.v3.local.json
-python scripts/run_claims.py --config config.v3.local.json --check-config
+python scripts/migrate_config.py --source config.v3.local.json --output config.v4.local.json
+python scripts/run_claims.py --config config.v4.local.json --input examples/claims_v4.jsonl --check-config
 ```
 
-Migration copies API/model/temperature and explicit search budgets into a NEW V3 configuration. It preserves the old config.json. Alternatively copy config.example.json into config.v3.local.json and fill api/model settings. These local files are Git-ignored. Real API keys can also be provided through CFQG_API_KEY.
+Migration writes a separate file, preserves API/model/sampling and explicit budgets, and leaves the source untouched. Both script and module entry points default to `config.v4.local.json`. A real execution is a separate action and incurs provider charges. No real API experiment was performed for this delivery.
 
-A later real execution costs money and was NOT run during this delivery:
-
-```powershell
-python scripts/run_claims.py --config config.v3.local.json --input examples/claims_v3.jsonl --sample-size 2
-```
-
-Input JSONL:
+Normal records have exactly two runtime fields:
 
 ```json
-{"claim_id":"CAMP_01","claim":"I went camping last Wednesday."}
+{"claim_id":"C001","claim":"I helped you revise your paper."}
 ```
 
-Optional verification_context must be actual supplied dialogue/task context, not a gold label or hidden source narrative. There is no --objective flag or default_verification_objective. Existing datasets are left unchanged; old labels are renamed in memory at import.
+TXT lines receive generated IDs. Unknown dataset keys are errors, including old objective labels, hidden context and annotations. Existing datasets are not rewritten: export an explicitly curated claim-only copy before using an old labeled dataset. No human Objective input or third Objective is accepted.
 
-## Method contract
+## Method and output contract
 
-- protocol_version=auto_objective_v3; contract_revision=minimal_prompt_v3; software 3.0.0.
-- The 12 supplied prompts are under prompts/v3. The unmodified English Registry is config/atomic_registry_v3_en.json (23 relations; 22 searchable, isFilledBy filler-only). config/v3_assets.json validates their semantic digests without searching prompts for protocol markers.
-- Initialization emits only Objective and situation/state propositions. Entity spans/types come from the same Decomposition request as four-column Core FEs. No entity extraction, objective prediction or semantic scoring request is added.
-- Node and Entity Node are search sources. Slot is a terminal candidate variable, never an action source. All ATOMIC descendants stay hypothetical. Attempts, wishes, negation and reports remain in text and creation paths; obsolete flat modality fields are removed.
-- Defaults remain 12 Expansion requests, depth 2, 16 Decomposition requests, one tail/request and one attempt/action. Random uses one rng.choice on sorted legal actions. NONE, API/format errors and admission rejections consume budget. No online judge, training, new relation or search policy.
-- Default candidates are partial_slot/unresolved_slot only. include_filled_anchors=false; true enables the explicit contrast ablation. No Node/Entity/direct-claim fallback enters Feasibility. Empty Slot Pool reports no_candidate_slots.
-- Feasibility emits six fields; potentially_checkable is the program's AND of three labels and nonempty conditions. This is not verified truth or discrimination.
-- Family emits four fields and exactly partitions eligible candidates. Its representative is the earliest eligible member in candidate input order. Member conditions are never unioned into a Family requirement.
-- Every discovered Family gets exactly one Generation request, in group order, with only its representative target/conditions. No K, shuffle, variants, family history or extra dedup judge. NO_CHALLENGE is abstained, not success. Exact global duplicates are retained and flagged.
+- Initialization predicts `identity` for identity/acquaintance/shared-relationship claims and `veracity` for asserted actions/experiences. It emits exactly one root; scope remains in the proposition text. Semantic participant roles are open-domain. ATOMIC `others` denotes explicitly involved people, not every possessor.
+- One Decomposition request returns FRAMES / FRAME_ELEMENTS / OPEN_SLOTS / ENTITIES. These are local open-domain frames, not official FrameNet classifications. Only OPEN_SLOTS create candidates: `unexpressed_element` or `anchored_refinement`. Entities have literal spans and no fixed subtype taxonomy.
+- Search sources are Nodes, including Entity Nodes; Slots never enter the action pool. The same 23 Registry relations remain (22 searchable; `isFilledBy` filler-only). Uniform Random selects from sorted legal actions. Defaults remain 12 expansions, depth 2, one tail/request, 16 decomposition calls and at most one decomposition per proposition. Failure/NONE consumes the expansion budget. No semantic keyword judge or extra LLM stage was added.
+- Every ATOMIC descendant remains hypothetical. Full creation paths and Frame/FE anchors are retained; exact dedup never collapses distinct paths. Filled-anchor ablation is rejected by the new runtime; its historical implementation remains available in the old commit.
+- Feasibility returns five fields. `potentially_checkable` is the AND of `relevant`, `checkable`, and `counterfactual_usable`. Default batches of 10 get one visible same-batch retry, then at most one split into two single-attempt halves. A failed singleton gets at most two attempts. Only successful results are cached; unresolved IDs are reported separately and never treated as rejected or eligible.
+- Incremental Family batches default to 10. Each sees all prior Family IDs/descriptions. Local N IDs become stable global F IDs in first-use order. Oversized batches deterministically halve without dropping existing descriptions; an oversized singleton fails explicitly. A format/API failure stops clustering and preserves its successful prefix.
+- Each Family receives exactly one Generation call containing ALL eligible members. The model selects a member in that call. Outputs are `selected_candidate_id`, `template`, `verifier_fill_rule`, and `illustrative_example`, or an explicit abstention. Templates contain exactly one `[B_FILL_FALSE_DETAIL]`; B must enter a value independently known to be false. Examples are illustrations and have no certified truth value. Exact duplicate templates are retained and flagged.
+- CSV / JSONL / Markdown export these new fields. No old premise/question or Gold-accuracy columns remain. Mixed generation success/abstention/failure is `partial`; all-abstained, all-failed, zero-slot and all-rejected cases are distinct. Any unresolved Feasibility IDs force `partial` (or `failed` if none were evaluated).
 
-## Outputs and recovery
+## Data isolation and recovery
 
-New default output/cache roots are runs/auto_objective_v3 and cache/auto_objective_v3/feasibility. API requests, simulated calls, missing usage, per-stage input/output tokens and estimates are distinguished. Without provider usage/pricing, costs are unknown; mock produces no actual API bill.
-
-Manifest metrics include initial_nodes, atomic_attempts, accepted_nodes, slots_raw/slots_unique, feasibility_evaluated, potentially_checkable_count, family_count, generation_attempts, generation_format_success, generation_abstained, generation_failed and global_exact_duplicates. semantic_verified_count stays 0 and empirical_discriminability stays null until independent evaluation exists. Multiple candidate IDs are not claimed to be semantically independent targets.
+New output root: `runs/auto_objective_v4`; new cache root: `cache/auto_objective_v4/feasibility`. Prompt and Registry hashes are checked against `config/v4_assets.json`. Version/hash/mode/config guards reject cross-contract resume or postprocessing. Older outputs, caches, reports and local configurations remain unchanged; old V3 code is accessible at commit `de8fc3c`.
 
 ```powershell
-python scripts/replay_prefix.py --config config.v3.local.json --run PATH_TO_ATTEMPT --steps 3 6 9 12
-python scripts/recover_postprocess.py --config config.v3.local.json --run FAILED_ATTEMPT --output NEW_RECOVERY_DIRECTORY
+python scripts/replay_prefix.py --config config.v4.local.json --run ATTEMPT --steps 3 6 9 12 --mock
+python scripts/recover_postprocess.py --config config.v4.local.json --run FAILED_OR_PARTIAL_ATTEMPT --output NEW_DIRECTORY --mock
 ```
 
-Add --mock for Mock sources; prefix --postprocess uses new model requests and costs money unless --mock. Postprocess-only recovery reuses search and validated results, records new/historical costs separately, and never overwrites the source attempt. --resume requires the same contract/config/assets. --resume --retry-failed creates a new complete attempt, distinct from postprocess recovery.
+Use `--mock` only for Mock source runs. Prefix `--postprocess` makes new model calls. Postprocessing recovery reuses the saved graph and validated evaluations, preserving the original attempt. If eligibility is unchanged it resumes the saved Family prefix; if failed Feasibility candidates become eligible it reclusters the complete eligible sequence in the NEW recovery attempt. Generation runs once per Family in that recovery attempt. New and historical costs are recorded separately. `--resume --retry-failed` creates a fresh complete claim attempt instead.
 
-Old experiments, caches and reports are not rewritten. Legacy read-only prefix export retains original raw fields and explicitly labels its source protocol; cross-contract postprocessing is refused. Historical code/prompts/tests are in legacy/scoped_targets_v3_snapshot.zip and Git commit 1fd811e. Legacy is not loaded into the V3 Schema.
+Calls, actual API requests, stage tokens, missing usage and unknown cost estimates are distinct. Mock tokens of zero are counters, not measured provider usage. `semantic_verified_count=0` and `empirical_discriminability=null` deliberately make no quality claim.
 
 ## Delivery evidence
 
-- [Implementation order and acceptance](docs/v3_implementation_acceptance.md)
-- [Complete changed-file list](docs/v3_change_list.md)
-- [New Schema](docs/v3_schema.json) and [old/new format comparison](docs/v3_schema_and_formats.md)
-- [Full Mock claim/graph/slots/family/challenge/cost example](examples/mock_v3_complete.json)
-- [Compilation and test results](docs/v3_verification_report.md)
-- [Static prompt budget comparison](docs/v3_prompt_budget.json)
-- [Unperformed real API and human evaluation checklist](evaluation/v3_pilot_checklist.md)
+- [Supplied V6 specification](docs/v6_implementation_spec.md)
+- [Full changed-file list](docs/v6_change_list.md)
+- [Six-stage protocol mapping](docs/v6_protocol_mapping.md)
+- [Dataclass field schema](docs/v6_schema.json) and [12 JSON examples](docs/v6_schema_examples.json)
+- [Ordered implementation acceptance](docs/v6_acceptance.md)
+- [Actual test and Mock results](docs/v6_verification_report.md)
+- [Complete three-claim Mock artifact](examples/mock_v4_complete.json)
 
-Historical verification_report.md and scoped_contract_revision.md describe the previous revision; use the V3 documents above for current behavior.
+Historical V3 docs/assets/examples are retained for reference and describe the old contract. No real API run or human evaluation is reported as completed, and this change does not introduce a new research evaluation module.

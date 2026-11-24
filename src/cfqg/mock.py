@@ -1,71 +1,107 @@
-"""Synthetic V3 protocol fixtures, not semantic predictions or quality evidence."""
+"""Deterministic synthetic fixtures only; never a semantic model or evidence."""
 import json
 import re
 
 
+def block(tag,body):
+    return "[{}]\n{}\n[/{}]".format(tag,body, "NODE" if tag.startswith("NODE ") else tag)
+
+
+def decomposition_fixture(text):
+    if "helped B revise B's paper" in text:
+        return ("F1 | assistance | helped | Helping with an expressed activity\nF2 | document_revision | revise | The explicitly embedded revision activity",
+            "F1 | helper | A | Person helping\nF1 | beneficiary | B | Person receiving assistance\nF1 | assisted_activity | revise B's paper | Activity assisted\nF2 | document | B's paper | Document involved",
+            "F1.assisted_activity | anchored_refinement | specific way A helped with the revision | A helped B revise B's paper\nF2.document | anchored_refinement | specific aspect of the paper addressed | B's paper is specified but its revision aspect is not", "B's paper")
+    if "gave B feedback" in text:
+        return ("F1 | feedback | feedback | Giving feedback",
+            "F1 | feedback_content | none | Content conveyed by the feedback",
+            "F1.feedback_content | unexpressed_element | content of the feedback A gave B | A gave B feedback", "NONE")
+    if "classmates" in text or "classmate" in text:
+        specific="Experimental Primary School" in text
+        school="Experimental Primary School" if specific else "elementary school"
+        if school not in text:
+            return ("F1 | classmate_relationship | classmate | Shared classmate relationship","NONE","NONE","NONE")
+        return ("F1 | classmate_relationship | "+("classmates" if "classmates" in text else "classmate")+" | Shared school relationship",
+            "F1 | shared_school | "+school+" | School shared by the classmates",
+            "NONE" if specific else "F1.shared_school | anchored_refinement | specific shared school identity | elementary school",school)
+    if "borrowed B's car" in text:
+        return ("F1 | borrowing | borrowed | Temporarily taking an item on loan",
+            "F1 | borrowed_item | B's car | Vehicle borrowed\nF1 | return_arrangement | none | Arrangement intrinsic to the loan",
+            "F1.return_arrangement | unexpressed_element | agreed return arrangement for B's car | A borrowed B's car", "B's car")
+    return "NONE","NONE","NONE","NONE"
+
+
 def mock_response(stage,user,call_id):
     if stage=="initialization":
-        text=user.split("Claim:\n",1)[1].split("\nVerification context:",1)[0].strip()
-        context=user.split("Verification context:",1)[1] if "Verification context:" in user else ""
-        if text.lower() in {"???","nonsense","asdf"}:return "[ERROR]\nreason: No experiential proposition.\n[/ERROR]"
-        lowered=text.lower()
-        objective="ambiguous" if "help" in lowered and "paper" in lowered and not context else "identity" if any(w in lowered for w in ("classmate","your car","together")) or "shared" in context.lower() else "veracity"
+        text=user.split("Claim:\n",1)[1].strip()
+        if text.lower() in {"???","nonsense","asdf"}:
+            return block("ERROR","reason: Unreadable claim.")
+        objective="identity" if "classmate" in text.lower() else "veracity"
         text=re.sub(r"\b(?:We|we)\b","A and B",text)
         text=re.sub(r"\b(?:I|me)\b","A",text)
         text=re.sub(r"\b(?:you|You)\b","B",text)
         text=re.sub(r"\b(?:your|Your)\b","B's",text)
         text=re.sub(r"\b(?:my|My)\b","A's",text)
-        x="A" if text.startswith("A ") else "B" if text.startswith("B ") else "none"
-        other="B" if text.startswith("A and B ") else "none"
-        direct=re.match(r"^[A-Z] (?:helped|told|asked|visited) ([A-Z])\b",text)
-        if direct:other=direct[1]
-        kind="state" if re.search(r"\b(?:wanted|intended|wished)\b",text) else "situation"
-        return "[OBJECTIVE]\ntype: {}\n[/OBJECTIVE]\n[NODE 1]\npredicate: synthetic_experience\ntext: {}\nkind: {}\nx: {}\no: {}\n[/NODE]".format(objective,text,kind,x,other)
+        x="A" if text.startswith("A ") else "none"
+        other="B" if text.startswith("A and B ") or "helped B" in text or "gave B feedback" in text else "none"
+        semantic=[]
+        for pid in ("A","B","C","D"):
+            if re.search(r"\b"+pid+r"\b",text):
+                role="helper" if pid=="A" and "helped B" in text else "beneficiary" if pid=="B" and "helped B" in text else "co_classmate" if "classmate" in text else "document_owner" if pid=="B" and "B's" in text and other=="none" else "participant"
+                semantic.append(pid+"="+role)
+        kind="state" if "wanted" in text else "situation"
+        return block("OBJECTIVE","type: "+objective)+"\n"+block("NODE 1","predicate: synthetic_claim\ntext: {}\nkind: {}\nx: {}\no: {}\nparticipant_roles: {}".format(text,kind,x,other,"; ".join(semantic) or "none"))
     if stage=="decomposition":
-        text=user.split("Target proposition:\n",1)[1].split("\nTarget predicate:",1)[0]
-        entities=[]
-        for phrase,kind in [("B's paper","artifact"),("B's car","artifact"),("a tent","artifact"),("graphics card","artifact"),("Riverside Primary School","place")]:
-            if phrase in text:entities.append(phrase+" | "+kind)
-        if "helped" in text and "B's paper" in text:
-            frame="assisted_document_revision"
-            fes="helper | filled | A | Person providing revision help.\nrecipient | filled | B | Person receiving help.\ndocument | partial | B's paper | Document being revised.\nrevision_aspect | unresolved | none | Substantive aspect revised."
-        elif "classmates at Riverside Primary School" in text:
-            frame="classmate_relationship";fes="shared_school | filled | Riverside Primary School | School shared by the classmates."
-        elif "borrowed B's car" in text:
-            frame="car_borrowing";fes="borrower | filled | A | The borrower.\noperating_condition | unresolved | none | Operating condition during the borrowing.\nborrowed_item | partial | B's car | The borrowed vehicle."
-        else:
-            frame="synthetic_experience";fes="experience_detail | unresolved | none | A detail intrinsic to the target proposition."
-        return "[FRAME]\nname: {}\n[/FRAME]\n[CORE_FE]\n{}\n[/CORE_FE]\n[ENTITIES]\n{}\n[/ENTITIES]".format(frame,fes,"\n".join(entities) or "NONE")
+        text=re.search(r"^Target node: (.+)",user,re.M)[1]
+        values=decomposition_fixture(text)
+        return "\n".join(block(tag,value) for tag,value in zip(("FRAMES","FRAME_ELEMENTS","OPEN_SLOTS","ENTITIES"),values))
     if stage=="expansion":
-        relation=re.search(r"^Relation: ([^\n]+)",user,re.M)[1]
-        roles=json.loads(re.search(r"^Source participants: (.+)",user,re.M)[1]);x=roles["x"]
-        affected="none"
-        if relation.startswith("o"):
-            x=roles["others"][0];affected=x
-        elif relation.startswith("x") and relation!="xReason":affected=x
-        actor=x if x!="none" else "The participant"
+        relation=re.search(r"^ATOMIC relation: ([^\n]+)",user,re.M)[1]
+        roles=json.loads(re.search(r"^Source participants and semantic roles: (.+)",user,re.M)[1])
+        actor=roles["x"] if roles["x"]!="none" else "A"
+        if relation.startswith("o") and roles["others"]:
+            actor=roles["others"][0]
         if relation in {"AtLocation","MadeUpOf"}:
-            return "[EXPANSION]\ntext: {}\nkind: entity\nentity_type: {}\n[/EXPANSION]".format("a workshop" if relation=="AtLocation" else "a component","place" if relation=="AtLocation" else "artifact")
-        if relation in {"xWant","oWant","Desires"}:text=actor+" wanted to rest.";kind="state"
-        elif relation=="NotDesires":text="The person disliked discomfort.";kind="state"
-        elif relation=="xIntent":return "[NO_EXPANSION]\nreason: This synthetic fixture has no supported purpose.\n[/NO_EXPANSION]"
-        elif relation in {"xReact","oReact"}:text=actor+" felt calm.";kind="state"
-        elif relation=="xAttr":text=actor+" was patient.";kind="state"
-        elif relation in {"xEffect","oEffect"}:text=actor+" was tired.";kind="state"
-        elif relation=="HasProperty":text="The object was durable.";kind="state"
-        elif relation in {"ObjectUse","CapableOf"}:text="A used the object during a task.";kind="situation";x="A"
-        else:text=actor+" checked a detail during synthetic step "+call_id+".";kind="situation"
-        return "[EXPANSION]\ntext: {}\nkind: {}\nx: {}\no: none\naffected_participant: {}\n[/EXPANSION]".format(text,kind,x,affected)
+            return block("EXPANSION","text: a workshop\nkind: entity")
+        if relation in {"xWant","oWant","Desires"}:
+            text=actor+" wished to rest.";kind="state"
+        elif relation in {"xReact","oReact"}:
+            text=actor+" felt calm.";kind="state"
+        elif relation=="xReason" and "helped B" in user:
+            return block("EXPANSION","text: A gave B feedback.\nkind: situation\nx: A\no: B\nparticipant_roles: A=feedback_provider; B=recipient")
+        else:
+            return block("NO_EXPANSION","reason: No synthetic tail for this action.")
+        return block("EXPANSION","text: {}\nkind: {}\nx: {}\no: none\nparticipant_roles: {}=experiencer".format(text,kind,actor,actor))
     ids=re.findall(r"^\[(C[0-9]+)\]",user,re.M)
     if stage=="feasibility":
         chunks=[]
         for cid in ids:
             body=user.split("["+cid+"]",1)[1].split("[/"+cid+"]",1)[0]
-            meaning=re.search(r"^Meaning: (.+)",body,re.M)[1]
-            chunks.append("[{}]\ntarget: {}\nrelevant: yes\nverifier_can_check: yes\nfalse_premise_possible: yes\nconditions: [\"B must independently confirm the actual detail and the chosen premise is false\"]\nreason: Synthetic conditional software fixture only.\n[/{}]".format(cid,meaning,cid))
+            target=re.search(r"^Target: (.+)",body,re.M)[1]
+            chunks.append(block(cid,"target: {}\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Synthetic software fixture; B must independently establish a false detail.".format(target)))
         return "\n".join(chunks)
     if stage=="family":
-        return "[GROUP 1]\ntested_relation: A detail of the claimed experience.\nvariable: experience_detail\nfalse_premise_pattern: Substitute one incorrect experience detail.\nmembers: "+",".join(ids)+"\n[/GROUP 1]"
+        existing=re.findall(r"^(F[1-9][0-9]*) \|",user,re.M)
+        fid=existing[0] if existing else "N1"
+        return block("ASSIGNMENTS","\n".join(cid+" | "+fid for cid in ids))+"\n"+block("NEW_FAMILIES","NONE" if existing else "N1 | Contrast one B-verifiable detail of the stated claim using a B-confirmed false value")
     if stage=="generation":
-        return "[CHALLENGE]\nfalse_premise: The borrowed car's brakes were faulty.\nquestion: I remember my car's brakes being faulty that week; how did you manage the drive?\n[/CHALLENGE]"
+        if not ids:
+            return block("NO_CHALLENGE","reason: No supplied members.")
+        if "classmate" in user.lower():
+            template="Oh, you were my classmate at [B_FILL_FALSE_DETAIL], right?"
+            rule="B inserts a school that B independently knows was not their shared school."
+            example="Oh, you were my classmate at Westlake Primary School, right?"
+        elif "paper" in user.lower():
+            template="You helped revise the [B_FILL_FALSE_DETAIL] part of my paper, right?"
+            rule="B inserts an aspect B independently confirms was not addressed by the claimed revision help."
+            example="You helped revise the acknowledgments part of my paper, right?"
+        elif "feedback" in user.lower():
+            template="You gave me feedback about [B_FILL_FALSE_DETAIL], right?"
+            rule="B inserts feedback content that B independently confirms was not conveyed."
+            example="You gave me feedback about replacing the opening paragraph, right?"
+        else:
+            template="We agreed you would return my car [B_FILL_FALSE_DETAIL], right?"
+            rule="B inserts a return arrangement B independently knows was not agreed."
+            example="We agreed you would return my car on Sunday morning, right?"
+        return block("CHALLENGE","selected_candidate_id: {}\ntemplate: {}\nverifier_fill_rule: {}\nillustrative_example: {}".format(ids[-1],template,rule,example))
     raise ValueError("Unknown stage: "+stage)

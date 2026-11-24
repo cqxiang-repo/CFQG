@@ -1,0 +1,72 @@
+# V6 complete changed-file list
+
+Compared with de8fc3c; no-renames listing, including additions/deletions. 64 paths.
+
+| Status | Path |
+|---|---|
+| M | `.gitignore` |
+| M | `README.md` |
+| M | `config.example.json` |
+| A | `config/atomic_registry_v4_en.json` |
+| A | `config/v4_assets.json` |
+| A | `delivery_manifest_v6.json` |
+| A | `docs/v6_acceptance.md` |
+| A | `docs/v6_change_list.md` |
+| A | `docs/v6_implementation_spec.md` |
+| A | `docs/v6_protocol_mapping.md` |
+| A | `docs/v6_schema.json` |
+| A | `docs/v6_schema_examples.json` |
+| A | `docs/v6_test_output.txt` |
+| A | `docs/v6_verification_report.md` |
+| A | `examples/claims_v4.jsonl` |
+| A | `examples/mock_v4_complete.json` |
+| A | `prompts/v4/decomposition_system.txt` |
+| A | `prompts/v4/decomposition_user.txt` |
+| A | `prompts/v4/expansion_system.txt` |
+| A | `prompts/v4/expansion_user.txt` |
+| A | `prompts/v4/family_system.txt` |
+| A | `prompts/v4/family_user.txt` |
+| A | `prompts/v4/feasibility_system.txt` |
+| A | `prompts/v4/feasibility_user.txt` |
+| A | `prompts/v4/generation_system.txt` |
+| A | `prompts/v4/generation_user.txt` |
+| A | `prompts/v4/initialization_system.txt` |
+| A | `prompts/v4/initialization_user.txt` |
+| M | `pyproject.toml` |
+| M | `scripts/migrate_config.py` |
+| M | `scripts/recover_postprocess.py` |
+| M | `scripts/replay_prefix.py` |
+| M | `scripts/run_claims.py` |
+| M | `scripts/run_tests.py` |
+| M | `src/cfqg/__init__.py` |
+| M | `src/cfqg/admission.py` |
+| M | `src/cfqg/candidate_pool.py` |
+| M | `src/cfqg/cli.py` |
+| M | `src/cfqg/config.py` |
+| M | `src/cfqg/dataset.py` |
+| M | `src/cfqg/decompose.py` |
+| M | `src/cfqg/entities.py` |
+| M | `src/cfqg/families.py` |
+| M | `src/cfqg/feasibility.py` |
+| M | `src/cfqg/generate.py` |
+| M | `src/cfqg/graph_store.py` |
+| M | `src/cfqg/initialize.py` |
+| M | `src/cfqg/logging.py` |
+| M | `src/cfqg/metrics.py` |
+| M | `src/cfqg/migrate.py` |
+| M | `src/cfqg/mock.py` |
+| M | `src/cfqg/objectives.py` |
+| M | `src/cfqg/parsers.py` |
+| M | `src/cfqg/pipeline.py` |
+| M | `src/cfqg/prompts.py` |
+| M | `src/cfqg/recover.py` |
+| M | `src/cfqg/registry.py` |
+| M | `src/cfqg/report.py` |
+| M | `src/cfqg/schema.py` |
+| M | `src/cfqg/search.py` |
+| M | `src/cfqg/source_metrics.py` |
+| M | `src/cfqg/target_context.py` |
+| D | `tests/test_v3.py` |
+| A | `tests/test_v4.py` |
+
+M=modified; A=added; D=retired from the active tree. Old V3 assets/examples/reports remain historical artifacts; test_v3.py is replaced by test_v4.py. Private configs, local runs, caches, datasets and backups are ignored and are not in this commit.

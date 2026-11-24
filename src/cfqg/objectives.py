@@ -1,8 +1,7 @@
 from .schema import OBJECTIVES
 
 
-def require_prediction(value, allow_ambiguous=False):
-    permitted = OBJECTIVES if allow_ambiguous else {"identity", "veracity"}
-    if value not in permitted:
-        raise ValueError("A resolved Initialization prediction is required for postprocessing")
+def require_prediction(value):
+    if value not in OBJECTIVES:
+        raise ValueError("An identity/veracity Initialization prediction is required")
     return value

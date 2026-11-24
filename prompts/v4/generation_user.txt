@@ -1,0 +1,5 @@
+Original claim: {original_claim}
+Verification objective: {verification_objective}
+Family description: {family_description}
+All eligible member candidates (choose ONE, with its own ID):
+{member_candidate_blocks}

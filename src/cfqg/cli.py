@@ -17,8 +17,8 @@ from .utils import digest, read_json, safe_slug, utc_now, write_json, write_json
 
 
 def parser():
-    result = argparse.ArgumentParser(description="CFQG V3: auto-predict objective, discover slots, generate one English challenge per family")
-    result.add_argument("--config", default="config.v3.local.json", help="Configuration JSON (paths inside resolve relative to this file)")
+    result = argparse.ArgumentParser(description="CFQG V4: auto-predict objective, discover slots, generate one B-fillable English template per family")
+    result.add_argument("--config", default="config.v4.local.json", help="Configuration JSON (paths inside resolve relative to this file)")
     result.add_argument("--input", help="Override input claims file")
     group = result.add_mutually_exclusive_group()
     group.add_argument("--sample-size", "--sample", "-n", type=int, help="Randomly select x claims without replacement")
@@ -106,7 +106,7 @@ def execute(args):
     if not saved and batch_dir.exists() and any(batch_dir.iterdir()):
         raise ValueError("Output directory is not empty; use a new directory or --resume")
     batch_dir.mkdir(parents=True, exist_ok=True)
-    batch = saved or {"version": "3.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
+    batch = saved or {"version": "4.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
                       "source_file": str(input_path), "source_file_sha256": source_hash,
                       "sample_size": len(selected), "sampling_seed": cfg["dataset"]["sampling_seed"],
                       "selected_claim_ids": [r["claim_id"] for r in selected], "config": redact_config(cfg),
@@ -123,7 +123,7 @@ def execute(args):
             old = next((e for e in batch["entries"] if e["manifest"]["claim_id"] == record["claim_id"]), None)
             if old:
                 status = old["manifest"]["status"]
-                if status in {"success", "no_feasible_family", "no_candidate_slots", "objective_ambiguous", "all_abstained"} or not args.retry_failed:
+                if status in {"success", "no_feasible_family", "no_candidate_slots", "all_abstained"} or not args.retry_failed:
                     print(f"[{index}/{len(selected)}] SKIP {record['claim_id']} ({status})", flush=True)
                     continue
             folder = batch_dir / "claims" / f"{index:03d}_{safe_slug(record['claim_id'])}_{digest(record['claim_id'])[:8]}"

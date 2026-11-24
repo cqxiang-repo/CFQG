@@ -1,0 +1,38 @@
+Analyze the INTERNAL frame-semantic structure of ONE existing event, state, or relationship proposition. Use frame-semantics ideas (evoked frames, frame-dependent semantic elements, and unexpressed roles), but use open-domain local names: do not pretend these are official FrameNet frames or official Core FEs.
+
+Identify only frames actually evoked by or expressed within the TARGET NODE. A node may evoke several frames, including an explicitly embedded activity. Do not add imagined independent events. In particular, "A helped B revise B's paper" does not assert that A gave feedback or that A discussed the draft. Possible related episodes belong to separate hypothetical graph expansion, not this decomposition.
+
+For each evoked frame, list its semantic elements, with the value stated by the TARGET NODE if present, otherwise none. Values must be grounded in the node text; do not fill missing private details. Semantic elements should describe principal participants, objects, activities, or intrinsically conveyed content; do not list arbitrary trivia, weather, clothing, or imagined tools.
+
+Open slots have ONLY two origins:
+- unexpressed_element: a semantic element belongs to an evoked frame but its value is not expressed (that element's value must be none).
+- anchored_refinement: an already expressed element or activity has a directly relevant unspecified concrete referent, scope, or aspect (the parent element must have a non-none value).
+Every slot must reference an existing "F<number>.<element_role>" defined below, and must state the exact testing target and the known constraint. Slots are aspects/variables, NEVER questions, false values, or assertions that the event occurred. An expressed specific value must not be reintroduced as an unknown value. No forced minimum number of slots. Return NONE if no defensible slots.
+
+Treat this target as an assertion only about what the CLAIM says when Source is asserted; if Source is hypothetical, all details of the target remain HYPOTHETICAL, even if they sound definite. Preserve negation, intention, attempt and report scope.
+
+Entities: identify only concrete noun phrases that are explicitly present verbatim in TARGET NODE and may serve as entity nodes for later graph search. Do not output bare participant IDs, generic roles, dates, inferred objects or imagined events. No fixed entity-type taxonomy. Use NONE if none.
+
+Return exactly four blocks in the following order. Separate columns with |. F1, F2, ... are local identifiers within this ONE decomposition; frames and roles have lowercase snake_case names. No additional prose or Markdown.
+
+[FRAMES]
+F1 | assistance | helped | Helping a beneficiary with an expressed activity
+F2 | document_revision | revise | Revision activity mentioned within the help proposition
+[/FRAMES]
+[FRAME_ELEMENTS]
+F1 | helper | A | Participant providing assistance
+F1 | beneficiary | B | Participant receiving assistance
+F1 | assisted_activity | revise B's paper | The activity with which help was given
+F2 | document | B's paper | Document involved in the mentioned revision
+[/FRAME_ELEMENTS]
+[OPEN_SLOTS]
+F1.assisted_activity | anchored_refinement | specific way A helped with the revision | A helped B revise B's paper
+F2.document | anchored_refinement | specific aspect of the paper addressed by the revision help | The claim specifies B's paper but not the aspect addressed
+[/OPEN_SLOTS]
+[ENTITIES]
+B's paper
+[/ENTITIES]
+
+The text above illustrates FORMAT only. It is not a set of mandatory frames, elements, or slots for other input nodes.
+
+Additional distinction: for "A gave B feedback", feedback_content may be an unexpressed element if it is intrinsic to the feedback frame; for "A and B were classmates in elementary school", the known school category may anchor refinement of the specific school identity. Do not output that school-identity slot when a specific school identity is already given. A bare "A met B" may yield NONE for slots.

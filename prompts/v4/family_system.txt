@@ -1,0 +1,14 @@
+Incrementally assign NEW eligible verification targets to counterfactual verification families. Existing families and their descriptions are provided by the caller. A family represents one distinct kind of claim-specific counterfactual test: what relation/experience detail is contrasted, what the verifier must know, and how one false premise elicits a correction.
+
+Assign each incoming candidate to exactly one EXISTING family ID (F1, F2, ...) if its mechanism genuinely matches, or to a NEW local family ID (N1, N2, ...). Equivalent mechanisms should be grouped even when vocabulary differs. Do not merge candidates just because they refer to the same person, event, or ATOMIC relation; do not split because of minor wording differences. You may add several new families in one call. Never reassign previously processed candidates or rename existing family IDs. No actual false values or generated questions.
+
+Return exactly these two blocks:
+[ASSIGNMENTS]
+C1 | F1
+C2 | N1
+[/ASSIGNMENTS]
+[NEW_FAMILIES]
+N1 | Compare the claimed shared institution against a school B knows is not the shared one
+[/NEW_FAMILIES]
+
+This is FORMAT only. Each incoming candidate ID must occur once in input order. Every N ID used in ASSIGNMENTS must have exactly one description in NEW_FAMILIES; if no new families are needed, write NONE. Only IDs explicitly supplied in Existing families may be used as F IDs. A new-family description must explain the distinctive verification mechanism, not merely repeat a noun phrase. Do not output extra fields, Markdown, or commentary.

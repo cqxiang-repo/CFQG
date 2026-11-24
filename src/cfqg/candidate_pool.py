@@ -6,9 +6,10 @@ def exact_evaluation_pool(candidates):
     result=[];seen={}
     for original in candidates:
         candidate=deepcopy(original)
-        key=digest({"role":candidate.role,"meaning":normalize(candidate.meaning),"hint":candidate.value_hint,
-                    "source_text":normalize(candidate.discovery_path[-1]["text"]),
-                    "source_type":candidate.source_type,"status":candidate.epistemic_status})
+        key=digest({"source_node_id":candidate.source_node_id,"frame_id":candidate.frame_id,
+                    "anchor_role":candidate.anchor_role,"origin":candidate.source_type,
+                    "target":normalize(candidate.target),"known_constraint":normalize(candidate.known_constraint),
+                    "status":candidate.epistemic_status,"full_discovery_path":candidate.discovery_path})
         if key in seen:
             first=seen[key]
             first.original_candidate_ids.extend(candidate.original_candidate_ids)

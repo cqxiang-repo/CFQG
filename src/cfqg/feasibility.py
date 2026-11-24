@@ -8,17 +8,12 @@ from .parsers import parse_feasibility,ParseError
 from .llm_client import LLMError
 
 
-class FeasibilityError(RuntimeError):
-    pass
-
-
 def validate_saved_result(raw):
     data=dict(raw)
-    expected={"candidate_id","target","relevant","verifier_can_check","false_premise_possible","conditions","reason","potentially_checkable"}
-    if set(data)!=expected:raise ValueError("Wrong V3 feasibility cache fields")
-    if not all(type(data[k]) is bool for k in ("relevant","verifier_can_check","false_premise_possible","potentially_checkable")):raise ValueError("Invalid cached labels")
+    expected={"candidate_id","target","relevant","checkable","counterfactual_usable","reason","potentially_checkable"}
+    if set(data)!=expected:raise ValueError("Wrong V4 feasibility cache fields")
+    if not all(type(data[k]) is bool for k in ("relevant","checkable","counterfactual_usable","potentially_checkable")):raise ValueError("Invalid cached labels")
     if not all(isinstance(data[k],str) and data[k].strip() for k in ("candidate_id","target","reason")):raise ValueError("Invalid cached text")
-    if not isinstance(data["conditions"],list) or not all(isinstance(c,str) and c.strip() for c in data["conditions"]):raise ValueError("Invalid cached conditions")
     flag=data.pop("potentially_checkable");result=FeasibilityResult(**data)
     if result.potentially_checkable!=flag:raise ValueError("Invalid cached aggregation")
     return result
@@ -51,25 +46,47 @@ def evaluate_in_batches(claim,candidates,objective,cfg,llm,prompts,trace):
                 trace.event("feasibility_cache_hit",candidate_id=c.id,cache_key=key,source_run=cached["source_run"],charged_new_call=False);continue
             except (ValueError,KeyError,TypeError,OSError) as exc:trace.event("feasibility_cache_ignored",candidate_id=c.id,error=str(exc))
         pending.append(c)
-    size=cfg["feasibility"]["batch_size"]
-    for start in range(0,len(pending),size):
-        batch=pending[start:start+size];ids=[c.id for c in batch]
+    def attempt(batch, phase):
+        ids=[c.id for c in batch]
         candidate_blocks="\n".join("[{}]\n{}\n[/{}]".format(c.id,compact_candidate_context(c),c.id) for c in batch)
         system,user=prompts.render("feasibility",verification_objective=objective,original_claim=claim,candidate_blocks=candidate_blocks)
         response=None
+        trace.event("feasibility_batch_attempt",candidate_ids=ids,phase=phase)
         try:
-            response=llm.call("feasibility",system,user);judgments=parse_feasibility(response.text,ids)
+            response=llm.call("feasibility",system,user)
+            judgments=parse_feasibility(response.text,ids)
             for item in judgments:
                 results[item.candidate_id]=item
                 if cfg["feasibility"]["use_cache"]:
                     write_json(cache_dir/(keys[item.candidate_id]+".json"),trace.scrub({"protocol_version":PROTOCOL_VERSION,
                         "contract_revision":CONTRACT_REVISION,"result":asdict(item),"source_call":response.call_id,"source_run":str(trace.directory)}))
-            trace.event("feasibility_batch_completed",candidate_ids=ids,call_id=response.call_id)
+            trace.jsonl("feasibility.jsonl",[results[c.id] for c in candidates if c.id in results])
+            trace.event("feasibility_batch_completed",candidate_ids=ids,call_id=response.call_id,phase=phase)
+            return True
         except (LLMError,ParseError) as exc:
-            failure={"candidate_ids":ids,"call_id":response.call_id if response else getattr(exc,"call_id",None),"error":str(exc)}
-            errors.append(failure);trace.event("feasibility_batch_failed",**failure)
+            failure={"candidate_ids":ids,"call_id":response.call_id if response else getattr(exc,"call_id",None),
+                     "reason":str(exc),"phase":phase}
+            errors.append(failure)
+            trace.jsonl("feasibility_errors.jsonl",errors)
+            trace.event("feasibility_batch_failed",**failure)
+            return False
+
+    size=cfg["feasibility"]["batch_size"]
+    for start in range(0,len(pending),size):
+        batch=pending[start:start+size]
+        if attempt(batch,"initial"):
+            continue
+        if cfg["feasibility"]["max_batch_retries"] and attempt(batch,"retry"):
+            continue
+        if len(batch)>1 and cfg["feasibility"]["split_on_failure"]:
+            middle=len(batch)//2
+            attempt(batch[:middle],"split_left")
+            attempt(batch[middle:],"split_right")
     ordered=[results[c.id] for c in candidates if c.id in results]
-    trace.jsonl("feasibility.jsonl",ordered);trace.jsonl("feasibility_errors.jsonl",errors)
-    trace.manifest["feasibility_evaluated"]=len(ordered)
-    if errors:raise FeasibilityError("Feasibility failed; no partial clustering. stage=feasibility call_id={} reason={}".format(errors[0]["call_id"],errors[0]["error"]))
+    failed_ids=[c.id for c in candidates if c.id not in results]
+    trace.jsonl("feasibility.jsonl",ordered)
+    trace.jsonl("feasibility_errors.jsonl",errors)
+    trace.manifest.update(feasibility_evaluated=len(ordered),feasibility_failed_ids=failed_ids,
+                          feasibility_failed_count=len(failed_ids))
+    trace.dump("run_manifest.json",trace.manifest)
     return ordered

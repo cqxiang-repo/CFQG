@@ -14,12 +14,12 @@ def decompose_node(claim,node,graph,llm,prompts,trace,cfg,step):
     response=None
     try:
         response=llm.call("decomposition",system,user)
-        frame,elements,mentions=parse_decomposition(response.text,node.text)
+        frames,elements,specs,mentions=parse_decomposition(response.text,node.text)
     except (LLMError,ParseError) as exc:
         node.decomposition_status="failed"
         trace.event("decomposition_failed",step=step,node_id=node.id,error=str(exc),call_id=response.call_id if response else getattr(exc,"call_id",None));return
     node.decomposition_status="completed"
-    graph.decompositions[node.id]={"frame":frame,"core_fes":elements,"entity_mentions":mentions,"call_id":response.call_id}
-    graph.add_slots(node,elements,step)
+    graph.decompositions[node.id]={"frames":frames,"frame_elements":elements,"open_slots":specs,"entity_mentions":mentions,"call_id":response.call_id}
+    graph.add_slots(node,specs,step)
     register_mentions(graph,node,mentions,step,trace)
-    trace.event("decomposition_completed",step=step,node_id=node.id,frame=frame,core_fes=elements,entity_mentions=mentions,call_id=response.call_id)
+    trace.event("decomposition_completed",step=step,node_id=node.id,frames=frames,frame_elements=elements,open_slots=specs,entity_mentions=mentions,call_id=response.call_id)

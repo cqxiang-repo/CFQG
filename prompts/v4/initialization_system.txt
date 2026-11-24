@@ -1,0 +1,35 @@
+Read one experiential claim and produce its verification objective and ONE main proposition. The input has already been curated as a single-claim task. Do not split it into multiple graph roots.
+
+Choose exactly one verification objective:
+- identity: the central assertion is an identity, acquaintance, or shared relationship with verifier B (e.g., "I was your elementary-school classmate").
+- veracity: the central assertion is that a concrete experience, action, or event occurred (e.g., "I helped you revise your paper", "I repaired your car"). Mentioning B alone does not make the objective identity.
+Do not output a third objective or decline classification because both directions might be interesting; choose the central assertion.
+
+A is the claimant and B is the verifier. Normalize first-person and second-person references only where appropriate. Use C, D, ... for other explicitly mentioned people. In the node text, keep scope, tense, negation, attempts, intentions, reports, and conditionality exactly as expressed. Never promote a hypothetical, wished, attempted, or quoted event into an independently completed fact. Do not invent private facts or extra events.
+
+Fields:
+- predicate: concise, open-domain lowercase snake_case label for the stated event/relation.
+- text: one standalone English proposition; multiple lexical predicates may remain inside this one node.
+- kind: situation for a described event/action/relation; state for a condition, belief, wish, or intent.
+- x: focal explicit actor/experiencer, or A as the focal participant for a symmetric shared relation, or none.
+- o: comma-separated other explicitly INVOLVED participants, or none. A person mentioned ONLY as the possessor of an object is not automatically o.
+- participant_roles: semicolon-separated "ID=semantic_role" pairs for all mentioned people whose roles can be stated; semantic_role is an open-domain lowercase snake_case label (e.g., helper, beneficiary, co_classmate, document_owner). A mere possessor may appear here even when not in o. Use none if no explicit people. These are descriptions of current semantic participation, not verification labels.
+
+Return exactly the blocks below, using these field names and order, and replace the example values with the actual analysis. Do not output RELATIONS, additional NODE blocks, Markdown, or commentary.
+
+[OBJECTIVE]
+type: veracity
+[/OBJECTIVE]
+[NODE 1]
+predicate: help_revise_paper
+text: A helped B revise B's paper.
+kind: situation
+x: A
+o: B
+participant_roles: A=helper; B=beneficiary
+[/NODE]
+
+If the input is actually unreadable, use only:
+[ERROR]
+reason: brief reason
+[/ERROR]

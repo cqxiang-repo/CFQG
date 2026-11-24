@@ -2,7 +2,7 @@ import random
 from pathlib import Path
 from .config import resolve_path,validate_assets
 from .dataset import normalize_record
-from .families import global_cluster
+from .families import incremental_cluster
 from .feasibility import evaluate_in_batches
 from .generate import generate_families
 from .graph_store import GraphStore
@@ -24,21 +24,28 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
     raw=graph.candidates(cfg["candidates"])
     candidates=exact_evaluation_pool(raw) if cfg["candidates"]["exact_evaluation_dedup"] else raw
     trace.jsonl("candidates_raw.jsonl",raw);trace.jsonl("candidates.jsonl",candidates)
+    trace.manifest["postprocessing_stage"]="feasibility"
     evaluations=evaluate_in_batches(record["claim"],candidates,objective,cfg,llm,prompts,trace)
     trace.manifest.update(feasibility_evaluated=len(evaluations),potentially_checkable_count=sum(e.potentially_checkable for e in evaluations))
-    families=global_cluster(record["claim"],candidates,evaluations,objective,cfg,llm,prompts,trace)
+    trace.manifest["postprocessing_stage"]="family"
+    families=incremental_cluster(record["claim"],candidates,evaluations,objective,cfg,llm,prompts,trace)
     trace.manifest["family_count"]=len(families)
+    trace.manifest["postprocessing_stage"]="generation"
     outputs=generate_families(record["claim_id"],record["claim"],candidates,evaluations,families,objective,cfg,llm,prompts,trace)
     successful=sum(o.format_success for o in outputs);abstained=sum(o.generation_status=="abstained" for o in outputs)
     failed=sum(o.generation_status=="failed" for o in outputs)
-    if not candidates:status="no_candidate_slots"
+    failed_ids=trace.manifest["feasibility_failed_ids"]
+    if failed_ids and len(failed_ids)==len(candidates):status="failed"
+    elif failed_ids:status="partial"
+    elif not candidates:status="no_candidate_slots"
     elif not families:status="no_feasible_family"
-    elif failed:status="partial" if successful or abstained else "failed"
-    elif not successful:status="all_abstained"
-    else:status="success"
+    elif successful==len(outputs):status="success"
+    elif abstained==len(outputs):status="all_abstained"
+    elif failed==len(outputs):status="failed"
+    else:status="partial"
     contributions=source_counts(raw,candidates,evaluations,families,outputs)
     trace.dump("candidate_source_metrics.json",contributions)
-    result={"status":status,"feasibility_evaluated":len(evaluations),
+    result={"status":status,"feasibility_failed_ids":failed_ids,"feasibility_failed_count":len(failed_ids),"feasibility_evaluated":len(evaluations),
         "potentially_checkable_count":sum(e.potentially_checkable for e in evaluations),
         "family_count":len(families),"families_discovered":len(families),"families_attempted":len(outputs),
         "generation_attempts":len(outputs),"generation_format_success":successful,
@@ -46,7 +53,13 @@ def postprocess(record,graph,cfg,llm,prompts,trace):
         "challenges_format_successful":successful,"challenges_abstained":abstained,"challenges_failed":failed,
         "global_exact_duplicates":sum(bool(o.exact_duplicate_of) for o in outputs),
         "semantic_verified_count":0,"empirical_discriminability":None,"candidate_source_metrics":contributions}
-    if not candidates:result["reason"]="No partial/unresolved slots (or enabled filled contrasts); no direct-claim fallback."
+    if failed_ids:
+        result["failed_stage"]="feasibility"
+        result["error"]="stage=feasibility: unevaluated candidates: "+",".join(failed_ids)
+    elif failed:
+        result["failed_stage"]="generation"
+        result["error"]="stage=generation: "+str(failed)+" families failed"
+    if not candidates:result["reason"]="No explicit OPEN_SLOTS; no direct-claim fallback."
     return result
 
 
@@ -60,11 +73,7 @@ def run_claim(claim_record,cfg,directory,seed,mock=False,client_factory=None):
     llm=client_factory(cfg,trace,mock) if client_factory else LLMClient(cfg,trace,mock)
     graph=GraphStore();rng=random.Random(seed);stage="initialization"
     try:
-        initialized=initialize_claim(record,graph,llm,prompts,trace)
-        if initialized.objective=="ambiguous":
-            trace.finish("objective_ambiguous",initial_nodes=len(graph.initial_roots),generation_attempts=0,generation_format_success=0,
-                         reason="Initialization could not determine the verification aim; no default objective was supplied.")
-            return trace.manifest
+        initialize_claim(record,graph,llm,prompts,trace)
         stage="search";state,stop=search_claim(record["claim"],graph,cfg,registry,llm,prompts,trace,rng)
         trace.manifest.update(search_metrics(graph,state,cfg),family_count=None,generation_attempts=0,
                               generation_format_success=0,generation_abstained=0,generation_failed=0)
@@ -77,5 +86,5 @@ def run_claim(claim_record,cfg,directory,seed,mock=False,client_factory=None):
     except Exception as exc:
         error=trace.scrub("{}: {}".format(type(exc).__name__,exc));trace.dump("graph_at_failure.json",graph.snapshot())
         trace.event("pipeline_failed",stage=stage,error=error)
-        trace.finish("initialization_error" if isinstance(exc,InitializationError) else "failed",failed_stage=stage,error=error)
+        trace.finish("initialization_error" if isinstance(exc,InitializationError) else "failed",failed_stage=trace.manifest.get("postprocessing_stage",stage) if stage=="postprocessing" else stage,error=error)
     return trace.manifest

@@ -1,4 +1,4 @@
-"""Explicitly recover only failed feasibility/family postprocessing, preserving search."""
+"""Explicitly recover failed/partial postprocessing, preserving search."""
 import argparse
 from pathlib import Path
 import sys
@@ -12,7 +12,7 @@ from cfqg.utils import read_json
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True,help="Failed single-claim attempt directory")
-    p.add_argument("--config",default=str(ROOT/"config.v3.local.json"))
+    p.add_argument("--config",default=str(ROOT/"config.v4.local.json"))
     p.add_argument("--output",required=True,help="Separate new/empty recovery directory")
     p.add_argument("--mock",action="store_true")
     args=p.parse_args()
@@ -21,7 +21,7 @@ def main():
         original=read_json(Path(args.run)/"run_manifest.json")
         for key in ("dataset","model"): cfg[key]=original["config"][key]
         result=recover_postprocess(args.run,cfg,args.output,args.mock)
-        print(f"{result['status']}: new search calls=0; newly charged requests={result['totals']['calls']}")
+        print(f"{result['status']}: new search calls=0; new API requests={result['totals']['api_requests']}; model calls={result['totals']['calls']}")
         if result.get("error"): print(result["error"],file=sys.stderr)
         return 0 if result["status"] in {"success","no_feasible_family","no_candidate_slots","all_abstained"} else 1
     except (ValueError,OSError,KeyError) as exc:

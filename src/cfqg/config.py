@@ -37,35 +37,40 @@ def validate(cfg):
         "search": {"max_expansion_calls", "max_atomic_depth", "targets_per_expansion", "max_attempts_per_action", "action_sampling", "semantic_node_merge", "online_feasibility", "policy", "checkpoints"},
         "decomposition": {"max_calls_per_claim", "max_calls_per_node", "process_on_admission"},
         "candidates": {"include_filled_anchors", "exact_evaluation_dedup"},
-        "feasibility": {"batch_size", "use_cache", "cache_path"},
-        "family": {"max_input_characters"}, "generation": {"max_format_retries"}}
+        "feasibility": {"batch_size", "use_cache", "cache_path", "max_batch_retries", "split_on_failure"},
+        "family": {"batch_size", "max_input_characters"}, "generation": {"max_format_retries"}}
     required = {"protocol_version", "contract_revision", "project", "target_language", "api", "model", "dataset", "search", "decomposition", "candidates", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "pricing", "registry_path", "prompts_path", "assets_manifest_path"}
     if set(k for k in cfg if not k.startswith("_")) != required:
-        raise ConfigError("V3 config keys must match config.example.json; create a separate V3 config")
+        raise ConfigError("V4 config keys must match config.example.json; create a separate V4 config")
     if cfg["protocol_version"] != PROTOCOL_VERSION or cfg["contract_revision"] != CONTRACT_REVISION:
         raise ConfigError("Wrong protocol/contract; use the original commit for legacy runs")
     if cfg["target_language"] != "English":
-        raise ConfigError("V3 challenges use English")
+        raise ConfigError("V4 challenges use English")
     try:
         for section, keys in expected.items():
             if set(cfg[section]) != keys:
-                raise ConfigError("Unexpected/missing V3 fields in " + section)
+                raise ConfigError("Unexpected/missing V4 fields in " + section)
         search = cfg["search"]
         for key in ("max_expansion_calls", "max_atomic_depth", "max_attempts_per_action"):
             positive_int(search[key], key)
         frozen = {"targets_per_expansion": 1, "action_sampling": "uniform_over_legal_actions", "semantic_node_merge": False, "online_feasibility": False, "policy": "random"}
         if any(search[k] != v for k, v in frozen.items()):
-            raise ConfigError("V3 preserves the one-request uniform Random baseline")
+            raise ConfigError("V4 preserves the one-request uniform Random baseline")
         for step in search["checkpoints"]:
             positive_int(step, "checkpoint", True)
         positive_int(cfg["decomposition"]["max_calls_per_claim"], "decomposition budget", True)
         if cfg["decomposition"]["max_calls_per_node"] != 1 or cfg["decomposition"]["process_on_admission"] is not True:
             raise ConfigError("Decompose each admitted proposition at most once")
-        for section, key in (("dataset", "sample_size"), ("feasibility", "batch_size"), ("family", "max_input_characters")):
+        for section, key in (("dataset", "sample_size"), ("feasibility", "batch_size"), ("family", "max_input_characters"), ("family", "batch_size")):
             positive_int(cfg[section][key], section + "." + key)
         for key in ("include_filled_anchors", "exact_evaluation_dedup"):
             if type(cfg["candidates"][key]) is not bool:
                 raise ConfigError("Candidate switches must be booleans")
+        if cfg["candidates"]["include_filled_anchors"]:
+            raise ConfigError("Filled-anchor ablation requires the isolated legacy runtime")
+        retries=cfg["feasibility"]["max_batch_retries"]
+        if type(retries) is not int or retries not in {0,1} or type(cfg["feasibility"]["split_on_failure"]) is not bool:
+            raise ConfigError("Feasibility allows at most one same-batch retry and one split level")
         for seed in (cfg["random_seed"], cfg["dataset"]["sampling_seed"]):
             if type(seed) is not int:
                 raise ConfigError("Seeds must be integers")
@@ -91,7 +96,7 @@ def validate(cfg):
             if type(cfg["pricing"][key]) not in (int, float) or not math.isfinite(cfg["pricing"][key]) or cfg["pricing"][key] < 0:
                 raise ConfigError("Invalid pricing")
     except (KeyError, TypeError) as exc:
-        raise ConfigError("Incomplete V3 config: " + str(exc)) from exc
+        raise ConfigError("Incomplete V4 config: " + str(exc)) from exc
 
 
 def api_settings(cfg, require_key=True):
@@ -136,7 +141,7 @@ def validate_assets(cfg, registry, prompts):
     manifest = read_json(resolve_path(cfg, cfg["assets_manifest_path"]))
     if manifest.get("protocol_version") != PROTOCOL_VERSION or manifest.get("contract_revision") != CONTRACT_REVISION:
         raise ConfigError("Asset contract mismatch")
-    if registry.contract_version != "semantic_v3" or registry.hash != manifest["registry_digest"]:
+    if registry.contract_version != "semantic_v4" or registry.hash != manifest["registry_digest"]:
         raise ConfigError("Registry digest mismatch")
     if prompts.versions != manifest["prompt_digests"]:
         raise ConfigError("Prompt digest mismatch; explicitly version changed assets")

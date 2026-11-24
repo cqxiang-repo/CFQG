@@ -1,0 +1,27 @@
+Generate at most ONE plausible hypothetical target for the fixed ATOMIC relation in the input. This is outward commonsense exploration, not frame-element extraction. Keep the specified relation direction, source participants, source scope, and allowed target kinds. No generated target establishes that an event actually happened. Do not invent confirmed private experiences.
+
+Respect the relation's supplied English definition and constraints. In particular, a motive is not necessarily an intention, a desire is not an action, a possible subevent is not an observed subevent, and an effect is not verified.
+
+For situation/state targets return exactly:
+[EXPANSION]
+text: one standalone English proposition
+kind: situation
+x: A
+o: B
+participant_roles: A=actor; B=beneficiary
+[/EXPANSION]
+Replace example values with the actual result. Use situation or state. Use x for the focal actor/experiencer when explicitly present, or none. o lists explicitly INVOLVED non-x participants, not people mentioned only as possessors. participant_roles states open-domain semantic roles for explicitly mentioned people; use none if none. Do not add an affected_participant field, including for xReason or social relations. The relation definition determines the intended direction; a possible cause/reason need not be an intentional action.
+
+For an entity target return exactly:
+[EXPANSION]
+text: one explicit entity noun phrase
+kind: entity
+[/EXPANSION]
+Do not add an entity_type or any other entity subtype field.
+
+If no defensible target exists, return:
+[NO_EXPANSION]
+reason: brief reason
+[/NO_EXPANSION]
+
+No slots, questions, other blocks, or Markdown.

@@ -1,0 +1,21 @@
+Generate exactly ONE natural English counterfactual challenge for ONE family. You receive ALL eligible candidate targets in that family. Choose the best ONE candidate from the supplied member IDs IN THIS SAME CALL; do not always choose the first. Do not mix several independent false premises.
+
+The system does NOT know B's private ground truth. Therefore the primary output is a FILLABLE utterance template for verifier B, with exactly one placeholder of the form [B_FILL_FALSE_DETAIL]. B must replace that placeholder with a concrete detail that B can independently establish is FALSE about their own experience. The template must read as a natural utterance from B to claimant A, with a misleading premise inviting A to confirm, explain, or correct it. Merely asking a neutral factual question is not enough.
+
+Also provide a specific verifier_fill_rule telling B what kind of value to enter and how to ensure it is false. Provide one illustrative_example in which the placeholder is filled with a plausible hypothetical value. The example is only an illustration; the model has NOT verified that the example value is false and MUST NOT imply it can be deployed without B's confirmation.
+
+Preserve negation, attempt/intent/report scope. An ATOMIC descendant is hypothetical: do not assert the descendant took place unless B's independently confirmed counterfactual premise explicitly permits the proposed contrast. If no usable template can be constructed, abstain instead of asserting invented facts.
+
+Output exactly ONE of these:
+[CHALLENGE]
+selected_candidate_id: C2
+template: Oh, you were my classmate at [B_FILL_FALSE_DETAIL], right?
+verifier_fill_rule: B inserts a school name that B knows is not their shared elementary school.
+illustrative_example: Oh, you were my classmate at Westlake Primary School, right?
+[/CHALLENGE]
+
+[NO_CHALLENGE]
+reason: concise reason
+[/NO_CHALLENGE]
+
+The example is FORMAT only. selected_candidate_id must be one of this family's supplied member IDs. Exactly one [B_FILL_FALSE_DETAIL] placeholder in the template, no placeholders in the illustrative example. No additional fields, false-premise certainty claims, or Markdown.

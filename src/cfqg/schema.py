@@ -1,10 +1,9 @@
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-PROTOCOL_VERSION = "auto_objective_v3"
-CONTRACT_REVISION = "minimal_prompt_v3"
-OBJECTIVES = {"identity", "veracity", "ambiguous"}
-ENTITY_TYPES = {"object", "artifact", "tool", "place", "person", "animal", "natural_force"}
+PROTOCOL_VERSION = "auto_objective_v4"
+CONTRACT_REVISION = "frame_guided_v4"
+OBJECTIVES = {"identity", "veracity"}
 
 
 @dataclass
@@ -13,8 +12,7 @@ class Node:
     text: str
     kind: str
     predicate: str | None = None
-    roles: dict = field(default_factory=lambda: {"x": "none", "others": []})
-    entity_type: str | None = None
+    roles: dict = field(default_factory=lambda: {"x": "none", "others": [], "semantic_roles": {}})
     epistemic_status: str = "asserted"
     atomic_depth: int = 0
     created_at_step: int = 0
@@ -32,27 +30,44 @@ class Edge:
 
 
 @dataclass
-class CoreFE:
+class FrameDefinition:
+    local_id: str
+    name: str
+    evoking_span: str
+    meaning: str
+
+
+@dataclass
+class FrameElement:
+    frame_id: str
     role: str
-    status: str
     value: str | None
     meaning: str
 
 
 @dataclass
+class OpenSlotSpec:
+    anchor_frame_id: str
+    anchor_role: str
+    origin: str
+    target: str
+    known_constraint: str
+
+
+@dataclass
 class EntityMention:
     text: str
-    entity_type: str
 
 
 @dataclass
 class Slot:
     id: str
     source_node_id: str
-    role: str
-    meaning: str
-    status: str
-    value_hint: str | None = None
+    frame_id: str
+    anchor_role: str
+    origin: str
+    target: str
+    known_constraint: str
     created_at_step: int = 0
 
 
@@ -60,17 +75,17 @@ class Slot:
 class InitializationResult:
     objective: str
     nodes: list[dict]
-    relations: list[tuple[int, str, int]]
 
 
 @dataclass
 class Candidate:
     id: str
-    role: str
-    meaning: str
-    value_hint: str | None
-    slot_id: str | None
+    slot_id: str
     source_node_id: str
+    frame_id: str
+    anchor_role: str
+    target: str
+    known_constraint: str
     source_type: str
     discovery_path: list
     epistemic_status: str
@@ -78,41 +93,41 @@ class Candidate:
     original_candidate_ids: list[str] = field(default_factory=list)
     source_slot_ids: list[str] = field(default_factory=list)
 
+    @property
+    def anchor(self):
+        return self.frame_id + "." + self.anchor_role
+
 
 @dataclass
 class FeasibilityResult:
     candidate_id: str
     target: str
     relevant: bool
-    verifier_can_check: bool
-    false_premise_possible: bool
-    conditions: list[str]
+    checkable: bool
+    counterfactual_usable: bool
     reason: str
     potentially_checkable: bool = field(init=False)
 
     def __post_init__(self):
-        self.potentially_checkable = bool(self.relevant and self.verifier_can_check and
-                                         self.false_premise_possible and self.conditions)
+        self.potentially_checkable = bool(self.relevant and self.checkable and self.counterfactual_usable)
 
 
 @dataclass
 class ChallengeFamily:
     id: str
-    tested_relation: str
-    variable: str
-    false_premise_pattern: str
+    description: str
     members: list[str]
-    representative_candidate_id: str | None = None
 
 
 @dataclass
 class Challenge:
     claim_id: str
     family_id: str
-    representative_candidate_id: str
     generation_status: str
-    false_premise: str = ""
-    question: str = ""
+    selected_candidate_id: str | None = None
+    template: str = ""
+    verifier_fill_rule: str = ""
+    illustrative_example: str = ""
     reason: str | None = None
     error: str | None = None
     call_id: str | None = None
