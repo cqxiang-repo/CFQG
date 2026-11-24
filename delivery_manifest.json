@@ -15,10 +15,22 @@
   "test_limit": 20,
   "mock_claims": 3,
   "mock_simulated_calls": 58,
-  "real_api_requests": 0,
-  "real_api_experiments_performed": false,
+  "real_api_experiments_performed": true,
   "human_evaluation_performed": false,
   "current_only_tree": true,
   "real_experiment_directories_preserved": 5,
-  "real_experiment_files_verified": 292
+  "real_experiment_files_verified": 292,
+  "mock_real_api_requests": 0,
+  "latest_real_pilot": {
+    "analysis": "results/pilot_20/analysis.md",
+    "summary": "results/pilot_20/summary.json",
+    "sample_size": 20,
+    "complete_success": 0,
+    "partial": 14,
+    "failed": 6,
+    "canonical_api_requests": 515,
+    "format_successful_templates": 31,
+    "semantic_verified_count": 0,
+    "empirical_discriminability": null
+  }
 }

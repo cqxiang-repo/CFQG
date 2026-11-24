@@ -1,0 +1,413 @@
+{
+  "schema": "cfqg_pilot_results",
+  "code_commit": "3ad5470c97bda88bf6e2f3c566edf143a2f7974d",
+  "sample_size": 20,
+  "dataset_size": 48,
+  "sampling_seed": 42,
+  "search_seed_base": 42,
+  "mock": false,
+  "started_at": "2026-11-24T12:10:52.740233+00:00",
+  "finished_at": "2026-11-24T12:30:36.441029+00:00",
+  "batch_status": "completed_with_errors",
+  "claim_statuses": {
+    "partial": 14,
+    "failed": 6
+  },
+  "claims_with_format_successful_templates": 14,
+  "predicted_objectives": {
+    "veracity": 19,
+    "unresolved": 1
+  },
+  "canonical_20_claim_attempts": {
+    "api_requests": 515,
+    "usage_missing_calls": 0,
+    "total_tokens": 412784,
+    "estimated_cost": null,
+    "failed_calls": 0,
+    "input_tokens": 359740,
+    "calls": 515,
+    "latency_seconds": 1016.2755448997486,
+    "tokens_by_stage": {
+      "initialization": {
+        "usage_missing_calls": 0,
+        "input_tokens": 12133,
+        "output_tokens": 1475
+      },
+      "generation": {
+        "usage_missing_calls": 0,
+        "input_tokens": 21277,
+        "output_tokens": 3780
+      },
+      "feasibility": {
+        "usage_missing_calls": 0,
+        "input_tokens": 14443,
+        "output_tokens": 5705
+      },
+      "expansion": {
+        "usage_missing_calls": 0,
+        "input_tokens": 118290,
+        "output_tokens": 10426
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "input_tokens": 184702,
+        "output_tokens": 30222
+      },
+      "family": {
+        "usage_missing_calls": 0,
+        "input_tokens": 8895,
+        "output_tokens": 1436
+      }
+    },
+    "output_tokens": 53044,
+    "calls_by_stage": {
+      "initialization": 20,
+      "generation": 34,
+      "feasibility": 18,
+      "expansion": 228,
+      "decomposition": 201,
+      "family": 14
+    }
+  },
+  "stage_call_counts": {
+    "initialization": 20,
+    "decomposition": 201,
+    "expansion": 228,
+    "feasibility": 18,
+    "family": 14,
+    "generation": 34
+  },
+  "finish_reasons": {
+    "stop": 515
+  },
+  "responses_with_nonempty_reasoning_content": 0,
+  "max_observed_output_tokens_by_stage": {
+    "initialization": 84,
+    "decomposition": 357,
+    "expansion": 186,
+    "feasibility": 735,
+    "family": 151,
+    "generation": 161
+  },
+  "decomposition": {
+    "calls": 201,
+    "completed": 108,
+    "failed": 93,
+    "root_failed": 11,
+    "errors": {
+      "Malformed or extra response text": 69,
+      "Unanchored evoking span": 13,
+      "Unanchored entity mention": 9,
+      "Slot origin contradicts anchor value": 1,
+      "Unknown slot anchor": 1
+    },
+    "malformed_missing_closing_blocks": {
+      "ENTITIES": 69
+    },
+    "budget_skips": 0
+  },
+  "search": {
+    "attempts": 228,
+    "accepted_nodes": 193,
+    "no_tail": 20,
+    "parser_failed": 13,
+    "identical_tail_rejected": 2,
+    "parser_errors": {
+      "unanchored_other": 10,
+      "unanchored_x": 3
+    }
+  },
+  "candidates": {
+    "raw": 81,
+    "unique": 81,
+    "evaluated": 81,
+    "potentially_checkable": 41,
+    "by_source_and_epistemic_status": {
+      "anchored_refinement / asserted": 10,
+      "anchored_refinement / hypothetical": 68,
+      "unexpressed_element / hypothetical": 3
+    }
+  },
+  "generation": {
+    "families": 34,
+    "attempts": 34,
+    "format_success": 31,
+    "failed": 2,
+    "abstained": 1,
+    "exact_duplicate_outputs_flagged": 1,
+    "selected_candidate_sources": {
+      "anchored_refinement / asserted": 8,
+      "anchored_refinement / hypothetical": 22,
+      "unexpressed_element / hypothetical": 1
+    }
+  },
+  "cache": {
+    "feasibility_hits": 0,
+    "feasibility_failed_batches": 0
+  },
+  "extra_interrupted_executions": [
+    {
+      "execution": "handoff_interrupted_claim_3",
+      "recorded_attempts": 10,
+      "responses_with_known_usage": 9,
+      "unknown_outcomes": 1,
+      "input_tokens": 6283,
+      "output_tokens": 831,
+      "total_tokens": 7114,
+      "calls": [
+        {
+          "call_id": "L00001",
+          "stage": "initialization",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 603,
+            "total_tokens": 674,
+            "prompt_tokens_details": {
+              "cached_tokens": 576
+            }
+          }
+        },
+        {
+          "call_id": "L00002",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 199,
+            "prompt_tokens": 900,
+            "total_tokens": 1099,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        },
+        {
+          "call_id": "L00003",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 520,
+            "total_tokens": 562,
+            "prompt_tokens_details": {
+              "cached_tokens": 320
+            }
+          }
+        },
+        {
+          "call_id": "L00004",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 96,
+            "prompt_tokens": 903,
+            "total_tokens": 999,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        },
+        {
+          "call_id": "L00005",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 511,
+            "total_tokens": 558,
+            "prompt_tokens_details": {
+              "cached_tokens": 320
+            }
+          }
+        },
+        {
+          "call_id": "L00006",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 195,
+            "prompt_tokens": 927,
+            "total_tokens": 1122,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        },
+        {
+          "call_id": "L00007",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 507,
+            "total_tokens": 547,
+            "prompt_tokens_details": {
+              "cached_tokens": 320
+            }
+          }
+        },
+        {
+          "call_id": "L00008",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 89,
+            "prompt_tokens": 901,
+            "total_tokens": 990,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        },
+        {
+          "call_id": "L00009",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 511,
+            "total_tokens": 563,
+            "prompt_tokens_details": {
+              "cached_tokens": 448
+            }
+          }
+        },
+        {
+          "call_id": "L00010",
+          "stage": "decomposition",
+          "status": "started",
+          "usage": null
+        }
+      ]
+    },
+    {
+      "execution": "desktop_write_interruption",
+      "recorded_attempts": 7,
+      "responses_with_known_usage": 7,
+      "unknown_outcomes": 0,
+      "input_tokens": 4858,
+      "output_tokens": 675,
+      "total_tokens": 5533,
+      "calls": [
+        {
+          "call_id": "L00001",
+          "stage": "initialization",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 73,
+            "prompt_tokens": 609,
+            "total_tokens": 682,
+            "prompt_tokens_details": {
+              "cached_tokens": 576
+            }
+          }
+        },
+        {
+          "call_id": "L00002",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 187,
+            "prompt_tokens": 900,
+            "total_tokens": 1087,
+            "prompt_tokens_details": {
+              "cached_tokens": 896
+            }
+          }
+        },
+        {
+          "call_id": "L00003",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 515,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 448
+            }
+          }
+        },
+        {
+          "call_id": "L00004",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 495,
+            "total_tokens": 531,
+            "prompt_tokens_details": {
+              "cached_tokens": 320
+            }
+          }
+        },
+        {
+          "call_id": "L00005",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 89,
+            "prompt_tokens": 906,
+            "total_tokens": 995,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        },
+        {
+          "call_id": "L00006",
+          "stage": "expansion",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 49,
+            "prompt_tokens": 521,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 448
+            }
+          }
+        },
+        {
+          "call_id": "L00007",
+          "stage": "decomposition",
+          "status": "success",
+          "usage": {
+            "completion_tokens": 186,
+            "prompt_tokens": 912,
+            "total_tokens": 1098,
+            "prompt_tokens_details": {
+              "cached_tokens": 832
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounting_including_interruptions": {
+    "recorded_call_attempts": 532,
+    "responses_with_known_usage": 531,
+    "unknown_call_outcomes": 1,
+    "known_input_tokens": 370881,
+    "known_output_tokens": 54550,
+    "known_total_tokens_lower_bound": 425431,
+    "note": "The canonical source summary counts only the 20 selected completed attempts. Orphan/interrupted calls are accounted here separately. One interrupted request has unknown remote outcome/usage. Earlier unrelated one-claim debugging runs are excluded."
+  },
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "estimated_cost": null,
+  "limitations": [
+    "Format acceptance is not semantic correctness.",
+    "All initialized claims predicted veracity; identity coverage/accuracy is not established.",
+    "Assistant qualitative notes are not independent human evaluation or experimental validation.",
+    "Pricing is not configured; zero price fields do not mean a free run."
+  ],
+  "assistant_review": {
+    "scope": {
+      "parsed_initializations": 19,
+      "format_successful_templates": 31
+    },
+    "clear_initialization_clause_omissions": 6,
+    "clear_speaker_role_reversal_templates": 9,
+    "note": "These are issue flags, not an independently validated accuracy estimate. Unflagged outputs are not declared semantically correct. Categories overlap; do not add counts into a failure rate."
+  }
+}
