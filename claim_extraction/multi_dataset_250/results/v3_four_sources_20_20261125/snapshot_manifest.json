@@ -1,0 +1,1281 @@
+{
+  "snapshot": "v3_four_sources_20_20261125",
+  "run_version": "claim_construction_v3",
+  "construction_protocol": "source_inspired_v2_knowledge_coverage",
+  "total_claims": 80,
+  "target_per_source": 20,
+  "datasets": [
+    {
+      "dataset": "rocstories",
+      "accepted": 20,
+      "source_attempts": 90,
+      "constructor_passed": 48,
+      "auditor_passed": 20,
+      "claim_form_counts": {
+        "event": 17,
+        "relation": 0,
+        "commitment": 2,
+        "state": 1,
+        "other": 0
+      },
+      "coverage_hint_records": 90
+    },
+    {
+      "dataset": "share",
+      "accepted": 20,
+      "source_attempts": 33,
+      "constructor_passed": 33,
+      "auditor_passed": 24,
+      "claim_form_counts": {
+        "event": 12,
+        "relation": 1,
+        "commitment": 3,
+        "state": 4,
+        "other": 0
+      },
+      "coverage_hint_records": 33
+    },
+    {
+      "dataset": "msc",
+      "accepted": 20,
+      "source_attempts": 42,
+      "constructor_passed": 36,
+      "auditor_passed": 20,
+      "claim_form_counts": {
+        "event": 10,
+        "relation": 2,
+        "commitment": 6,
+        "state": 2,
+        "other": 0
+      },
+      "coverage_hint_records": 42
+    },
+    {
+      "dataset": "teleantifraud",
+      "accepted": 20,
+      "source_attempts": 70,
+      "constructor_passed": 33,
+      "auditor_passed": 21,
+      "claim_form_counts": {
+        "event": 8,
+        "relation": 6,
+        "commitment": 2,
+        "state": 4,
+        "other": 0
+      },
+      "coverage_hint_records": 70
+    }
+  ],
+  "claim_form_counts": {
+    "event": 47,
+    "state": 11,
+    "commitment": 13,
+    "relation": 9
+  },
+  "files": [
+    {
+      "file": "rocstories/claims.jsonl",
+      "bytes": 2466,
+      "sha256": "16c0628190124a01587d4033cfe66f07690b472526784308b5326bf2962fcd44",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/claims.full.jsonl",
+      "bytes": 30994,
+      "sha256": "208eb25972f8815ba709121faafa3214634f65113d1a6b6ad4070de04c7ebe60",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/summary.json",
+      "bytes": 8425,
+      "sha256": "61dd692f3fbead19ebe19a034e86daa5d78e5c26db64bd3f979d0e8fa49a08e4",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/manifest.json",
+      "bytes": 2341,
+      "sha256": "2410b88dc44031ea9ee365d7a4a9037a2a8eb142360149b787daca23cccbddf3",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/rejected.jsonl",
+      "bytes": 7258,
+      "sha256": "1bae54bf5a35ba5936c6e2dbc61af29099b96c7cd9f428f47fb416ce8b4642e2",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "rocstories/coverage_hints.jsonl",
+      "bytes": 40490,
+      "sha256": "828ac3c3eca882bc50e35cfbbd39cbc1f4087a411575636eb0124e135819413f",
+      "original_output": false
+    },
+    {
+      "file": "share/claims.jsonl",
+      "bytes": 2336,
+      "sha256": "856a8c8fba722f671ba1f382c1926fd2615a5d64771ae18520452f1a72c1bfef",
+      "original_output": true
+    },
+    {
+      "file": "share/claims.full.jsonl",
+      "bytes": 31436,
+      "sha256": "e0b0b84f4ddcd58a6802c8ca12e14c543d85d2c365db6ba2055cc7526e6a1019",
+      "original_output": true
+    },
+    {
+      "file": "share/summary.json",
+      "bytes": 9809,
+      "sha256": "8dafd0d3af273f2befbb9822ed1325c0b54f695b157076ca8d10f54e2ebacd6d",
+      "original_output": true
+    },
+    {
+      "file": "share/manifest.json",
+      "bytes": 2335,
+      "sha256": "d6bb65e87541e62783eed455756460e6c53cc4d41bac3cba9d419b3661282a3f",
+      "original_output": true
+    },
+    {
+      "file": "share/rejected.jsonl",
+      "bytes": 867,
+      "sha256": "f42a334f060d75d436b89bb21f78930648dce640092f638b74023ac7cfbf6118",
+      "original_output": true
+    },
+    {
+      "file": "share/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "share/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "share/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "share/coverage_hints.jsonl",
+      "bytes": 14520,
+      "sha256": "9f26455ce4a0257a17cd7b9f0bf9f0a32c34d133e1759475ea442212ee2ef4f5",
+      "original_output": false
+    },
+    {
+      "file": "msc/claims.jsonl",
+      "bytes": 2309,
+      "sha256": "133bbceec3291c1493db0cbae0ca065c75ee7a6aa2c2b3612c294f20f680ff68",
+      "original_output": true
+    },
+    {
+      "file": "msc/claims.full.jsonl",
+      "bytes": 37618,
+      "sha256": "3c77c972c63eddc3fb3291edb6deb87ae421c7747e393739e95abc6d0f0720f0",
+      "original_output": true
+    },
+    {
+      "file": "msc/summary.json",
+      "bytes": 8109,
+      "sha256": "42034a0495b100ebaeddaa8cf532a728c135d4fbfd48f8bf9f252b1384c6a91e",
+      "original_output": true
+    },
+    {
+      "file": "msc/manifest.json",
+      "bytes": 2333,
+      "sha256": "3c398e6018650ccc9a702cc573302d49220584098b80d2894649dc10f7feec62",
+      "original_output": true
+    },
+    {
+      "file": "msc/rejected.jsonl",
+      "bytes": 2095,
+      "sha256": "4bcf612d010035ad8651729adaff97f5b61418899d63d0d45704d119314ccd3d",
+      "original_output": true
+    },
+    {
+      "file": "msc/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "msc/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "msc/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "msc/coverage_hints.jsonl",
+      "bytes": 22044,
+      "sha256": "6950fc5833c7dacbfa9a2fe85c86e0ced467efe787c69cbac6986b8b594b5156",
+      "original_output": false
+    },
+    {
+      "file": "teleantifraud/claims.jsonl",
+      "bytes": 2650,
+      "sha256": "580a0b8f45627fba21ef324f86eb47a290dabb77813dfb23ac360546d9217fec",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/claims.full.jsonl",
+      "bytes": 35013,
+      "sha256": "c926110b03d265c221a32ab5df6a04fc8f3613a7e5ef571b1ce923087b0a29cb",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/summary.json",
+      "bytes": 10250,
+      "sha256": "c39d3e7cfb67dae10ff964d754bed112cce678051c03b45def7bc725d491f713",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/manifest.json",
+      "bytes": 2350,
+      "sha256": "b7fddbc42498f6d9f3e263ed803d4d52d7f32adcc07fa9247552e0e6dbda1d32",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/rejected.jsonl",
+      "bytes": 6353,
+      "sha256": "7c40bf1411025ad5635ef044960094e2b3d7bd50d2e71d1dbfb5f9cce89d0ca1",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/dedup_rejected.jsonl",
+      "bytes": 836,
+      "sha256": "232c56c83a16c3264ff35a0ec218fdcf84253c4ecd4f02e2f88725900413ac28",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/dedup_decisions.jsonl",
+      "bytes": 770,
+      "sha256": "3c64606a899b495bffc483c08e84202f4b7ad98f4b82f19999cadfe36bb06f68",
+      "original_output": true
+    },
+    {
+      "file": "teleantifraud/coverage_hints.jsonl",
+      "bytes": 32610,
+      "sha256": "420e968cf2859432bd9f3e613b7dd6a43a4e93bd59055bf7fc86a4f14f9df21c",
+      "original_output": false
+    },
+    {
+      "file": "all.claims.jsonl",
+      "bytes": 9761,
+      "sha256": "a0ee99c9ee7eacf5fc690a9c399993cce2be0ba56bcb153afc298406e8b8cfb9",
+      "original_output": true
+    },
+    {
+      "file": "all.summary.json",
+      "bytes": 44162,
+      "sha256": "7dfa40c703c316ebf8001fcbf4a732f7c3e0aa7abea4a8452df60a228d1c0508",
+      "original_output": true
+    },
+    {
+      "file": "all.coverage.json",
+      "bytes": 11133,
+      "sha256": "fc15b00560d67892ac508de1bbfd708899cee4e2a19565b12c59c831daccffc6",
+      "original_output": true
+    },
+    {
+      "file": "all.cross_dataset_candidates.jsonl",
+      "bytes": 345,
+      "sha256": "6c31e694e0bdf31218bb2dc2905955b74d1e3cc9d82aa1ad7d7f066480678fe7",
+      "original_output": true
+    },
+    {
+      "file": "all.cross_dataset_summary.json",
+      "bytes": 1245,
+      "sha256": "ac4e5b93623ad39efa0fed33af0901f3165c74b511cce5e281169e26ce7bfd2b",
+      "original_output": true
+    },
+    {
+      "file": "README.md",
+      "bytes": 1615,
+      "sha256": "4d986311d2c0370647ef8171464146dd70df1175b1ec581aee80e247f6e7c679",
+      "original_output": false
+    }
+  ],
+  "original_coverage_hint_files": [
+    {
+      "file": "rocstories/coverage_hints/02a2130b73d7d4663f72d7c7b93aab900ddb12d5458c125b2541d0d114627354.json",
+      "sha256": "f3ed254a9f200cfb6ead99b1aae5b3236217a1c5b083db2ad1b1347c28cd6b4e"
+    },
+    {
+      "file": "rocstories/coverage_hints/060410381172602bb5502cfd949b07ec061cc833ef06a99636168a156a8820a5.json",
+      "sha256": "d980fbc2e228d9f2ba2296d9158fcb43fda96d69b9548aced35bfaf92c0e00bf"
+    },
+    {
+      "file": "rocstories/coverage_hints/0a622767880e542814f9e7bad31c26101d88f587bd263643fef93ad42338f2da.json",
+      "sha256": "d7794729c89aa4b580d911d5a1ab61bd1dc7f9ecf6c270e89a4121d0021a7025"
+    },
+    {
+      "file": "rocstories/coverage_hints/0af1911ed5dcd92b1de5f99b9731515ecf5504c2a5c60eec707be41e593280cf.json",
+      "sha256": "02a682371f093aa988c3daee82ccf46888534f50eb465abce5cc86b56da4797a"
+    },
+    {
+      "file": "rocstories/coverage_hints/0ea98c50f06a1a2569596e28ded044f7eec386a60449980817e5adab2c1ee96a.json",
+      "sha256": "27dfd31a6f4a03a75dd617bdc360707a602082c4299826e4b2e2cee94e800422"
+    },
+    {
+      "file": "rocstories/coverage_hints/0f4dda0d418381a6df81be82d7f8ad3d4ab92618dd8884d45f4195c90e357471.json",
+      "sha256": "74fd53d927944c973177a20e585e6d214cd41e7e18af25f1f1346618d6f12e28"
+    },
+    {
+      "file": "rocstories/coverage_hints/17f484b562a4edf88c8380b5b28cec4251f9dde474460a22fe4504c5eaf935ee.json",
+      "sha256": "deb8cadbdf60bf649d8d8346cd0a033b3789b7edbe523b7a180660bcf8e3ab03"
+    },
+    {
+      "file": "rocstories/coverage_hints/19430bd258400668ce5b1df9f0cbf77419b601d3cea0aa2e20563d44d72ddf4f.json",
+      "sha256": "803330a651362dfd6110427394f0166c4835c01851694987457dc2fd26c1379d"
+    },
+    {
+      "file": "rocstories/coverage_hints/1e7eec1ce9471bfe55c8d66afde98cd13351d897e49889b946c93ee42515e8da.json",
+      "sha256": "27b5dda49e0c02c46c7bd859d547808ad2e7e2146d4acbd17c6e176ba2a604c0"
+    },
+    {
+      "file": "rocstories/coverage_hints/220d017c3d64f87d4b8771a2e39817d8401f0c6ee5c4efacc8d726e806210499.json",
+      "sha256": "c17b581c0498a40846a16ea8786ba4e4a61a246070adb0ecb82b668cfa23ebd6"
+    },
+    {
+      "file": "rocstories/coverage_hints/260623e8ca67f1aee944f7ab0fed27947db6779cd0273f38c08c565e56b1d9f2.json",
+      "sha256": "f65664682f79a60778834f128c3f5b16e7ab5ab2c38d24dd9285151c3471dd49"
+    },
+    {
+      "file": "rocstories/coverage_hints/2b71017343be5da016ab5e13103bfcd0e6af211a49c0df90b27775b59eda0d61.json",
+      "sha256": "11e199a2899a7823b80a9720e44aa058c2a19c82817e5212f5011003c008823a"
+    },
+    {
+      "file": "rocstories/coverage_hints/2f24c52e7a0d30c3fb15344e5a808dab74ae562e4b501302cfb618ce3a91854b.json",
+      "sha256": "0e33d2cfeb1a31763c57ba024fce1dca2f315866d3d66c225308f05aa319754b"
+    },
+    {
+      "file": "rocstories/coverage_hints/2f62775d8a0a9055267edb1261eda13d36b4f05586eac13a09da2618f03a4154.json",
+      "sha256": "48a439bb1e7932f974c93b5e40863f3e4dbeb1c89c774ec7405c2add28366433"
+    },
+    {
+      "file": "rocstories/coverage_hints/2fffe48d5669ce970d3d81e193053023e3313b130d215862e73303d6cf925f8d.json",
+      "sha256": "db0c7c5a63b50d8d1498883a51b227d2702c74d4cc41eb3afd9c81db35bd6495"
+    },
+    {
+      "file": "rocstories/coverage_hints/30b1ad8726da584cbe375573586ea7f0acf1aaa0c8d8b0b469a1a1d5e5221316.json",
+      "sha256": "d91f03e35fa0a21e82f64482115331c3b0968b5005b7fbb5c67968ccb03fdc8a"
+    },
+    {
+      "file": "rocstories/coverage_hints/31656df12e85e373c86f1d693ee7bbaadcfdb99ac11afdbd31d1ba8585341a44.json",
+      "sha256": "1f51587bd84d435e973ee30ba35cd2e3ffa275b7db62cd03d63f611632e5579a"
+    },
+    {
+      "file": "rocstories/coverage_hints/35373c451acfdbb21ecb893b1e545035483175de2d6f3ac1958c2a812a7af475.json",
+      "sha256": "105473e010b8f8014e4976b571cae307d2b7f7d5aceebfe67aca427716dcc2e8"
+    },
+    {
+      "file": "rocstories/coverage_hints/454fbf7ab8e9ba0f41c99dc2377c9cce46f961f8fdccc6972e96ec9fc9add37c.json",
+      "sha256": "c06e0008f820e814c76f25d4bd80cac29fbbccd6f6a2d067c640bbe769d98a63"
+    },
+    {
+      "file": "rocstories/coverage_hints/45634478cecb94c33749d7be612628509ad41110afbfac08c54a7126e318990b.json",
+      "sha256": "3b688a34352813b5710833cc415be01d8330306af6702333b43513917975270d"
+    },
+    {
+      "file": "rocstories/coverage_hints/486c8f49a45f2eb2b3f9bb27359b429048f0347a42b35cceee8522b19a85d95b.json",
+      "sha256": "84cf5c57d28d32f8077ef6514b5e30d3f77e0b81b4e0581324117fe30db10f03"
+    },
+    {
+      "file": "rocstories/coverage_hints/48e158897f2b15752fc9215ca7d3ab1f4a7d298b045d677d69b943bdac76a389.json",
+      "sha256": "8f77f656fd56f4fc21cb165d088fefa427a3710450015c3448ce6b234f1015c5"
+    },
+    {
+      "file": "rocstories/coverage_hints/48e812e3df056577b2429cd60966e0bb68773d0a0bd50168de6c7540f8a5013b.json",
+      "sha256": "71a939abf85fe50ef218fd59cc24dcffa8f63f127e569c53a07fcfca52864ea3"
+    },
+    {
+      "file": "rocstories/coverage_hints/4c8bc9a70a79e82b9e732493ebc32144624b8b44853bb185180d3ac9c504164b.json",
+      "sha256": "fdbe4dddc83231806d358f2b2da762eaee0dc457a70a6d9bfe5c9bf262bc1baf"
+    },
+    {
+      "file": "rocstories/coverage_hints/4d96fbf9aa5a9d93a11a1a60a60a7d5d3ec234d306547210407f9a6db278c32d.json",
+      "sha256": "39498081bfa08a4a7e01ee24098874c69018e729116bfba3a58520e5df4ecb9e"
+    },
+    {
+      "file": "rocstories/coverage_hints/5117902c395ccda0f28d69bf4db64928f083dcc76b463f3a1fc949df6b5e6bb2.json",
+      "sha256": "457ca3c5ffda7b8f16ff6fa6a44a2ad90edc9ca5c97a21ee06f66308365726f8"
+    },
+    {
+      "file": "rocstories/coverage_hints/53a4628ed7b3754f0c1f10fb3e99483ab5fcec4d2160a27ea30ea42607a42308.json",
+      "sha256": "ce417144602583b5aa85c4f30fb4c7dce2414481cb65da023e1506029bb1a6ca"
+    },
+    {
+      "file": "rocstories/coverage_hints/57bd186a4dc0d6ec1399c88e226c41b576dd26343d7d3bce7492035d42e8650e.json",
+      "sha256": "87ae26f3e82d99d2d44134b9590b3e2f7f2f4f4501157c725568bdd55b2ec91b"
+    },
+    {
+      "file": "rocstories/coverage_hints/59432b4308e226b13c034c1f27abd60d7a464eff92d452946ba9a543f9a81a7b.json",
+      "sha256": "42f6999a63210591095d5bf09f9877539d9a38d7f0c4c7d5beab0731397ee3da"
+    },
+    {
+      "file": "rocstories/coverage_hints/5b453519f2639ced307a0b765c0d2959ad59ae55cd8cc61b49dfdbac96e23aa3.json",
+      "sha256": "515ea3040aca636bbb6e6ffe81d456b2c5b11e239b9d65c8124ed721b19afd66"
+    },
+    {
+      "file": "rocstories/coverage_hints/5b4bb3a53494e1542edd80f3d02a318979cc00758874a7aa13a81c455bb8a5af.json",
+      "sha256": "517aa1e00db28a9841d1daf4af61b6b3ec858c678d659d4ebe4a163aa2ed8b13"
+    },
+    {
+      "file": "rocstories/coverage_hints/5c43305b68d5e9d1738c44a6ac6310ead990b8f6b80f3125e1bcc173f76f1138.json",
+      "sha256": "52b2e85551e22801d8609d62fe1667b94f141334a75bac4341c83661b2586b3f"
+    },
+    {
+      "file": "rocstories/coverage_hints/60b92ef5904d4bb04b174712cbda4d790f470f6ec8f6755898f209a250660abe.json",
+      "sha256": "2cb27a5cc2cf2ffaab8f29b8fdca5590d8447215e36e339002e97c96044d7773"
+    },
+    {
+      "file": "rocstories/coverage_hints/64eaf431f3d79f741e81b74ed6b463846779efaca0e48e4c810d2f30e1120afd.json",
+      "sha256": "ca7d223c4e00f225aa69e8a87d42aa277f3458038b4099823f9583a30f067f80"
+    },
+    {
+      "file": "rocstories/coverage_hints/651693ef6918a44f9f1466bc77a764319f22dc3adf22e1a810ec166b4c3f2ac0.json",
+      "sha256": "d5962f4019156df2b7b23861139d1609a347b1287c3b5b75c85a564ce2ca72df"
+    },
+    {
+      "file": "rocstories/coverage_hints/67a37c1b01f0be7dd16e909e0c3f0a24d6f0454096c94ac7f6582e08c90f845e.json",
+      "sha256": "337730c1689f7ca5531bad7403fdbf7835afff4b86e82ac38fd673b74cec7837"
+    },
+    {
+      "file": "rocstories/coverage_hints/6bb4c21197934c854d72fa3ca5cd56f92b03795a5f043bc5ffa28fe24df99732.json",
+      "sha256": "e14cdc2127c0e3127753f5c7ccdc4050088dce98448cc7a10234a475b7f42457"
+    },
+    {
+      "file": "rocstories/coverage_hints/6e1f47750d5eae9bdb35a821cc5c23659f612299a6d30ae4cbd59a2ff4adc0d0.json",
+      "sha256": "4e8d2729a6dcf82855e7f5f09afa0ada7b333f1379ff1bb56f2ab930ab777f07"
+    },
+    {
+      "file": "rocstories/coverage_hints/6e517840200f221896634804f853469dbbe5469ebd01d55f79e5e27459ba084d.json",
+      "sha256": "a1e350ab5ca6588bfc1f364693780a2b32d5266d64307237218df74c447fafcf"
+    },
+    {
+      "file": "rocstories/coverage_hints/71b046d1d5a86556db625f07230b1ee4689ca54b1febeb105b9f62268ee70612.json",
+      "sha256": "9209d6356cdb899407e9c152c25537de059a279ec159aaf0ea2c87335501cca2"
+    },
+    {
+      "file": "rocstories/coverage_hints/77a102e98401473b1dfaf4bc12d8ea8dfa0ac85e0ddeac22d5728a6cb66da53a.json",
+      "sha256": "25661d8175e27503b7c2527ca008f9802f0b45e3c52395f632f00904f01e7dbb"
+    },
+    {
+      "file": "rocstories/coverage_hints/84d22941127a7574c4ccb012931bbbe2c82b2ba08d0ab9756be0c534e7554f32.json",
+      "sha256": "2a7730b414cb2ab754d9ac08fda9ade8c9c4c6834a7c888073de2dbc57ffc692"
+    },
+    {
+      "file": "rocstories/coverage_hints/8a04c0ce10e6c334e5dc3291bef3eb7e5aaa0a839c087e228dba6f656b8c464b.json",
+      "sha256": "4f081a5dbfc9c8e65cab4d4c5955e81df7e97c2046d4cda15ab1cad1e78efed2"
+    },
+    {
+      "file": "rocstories/coverage_hints/8a71fdd5720e9e71da7e6c45de7cbd48560de12e0845f8b86180d4fb6796f50f.json",
+      "sha256": "164191ba43dd05995491670300440e4180d2d52b2a3393d1febc2086ed7f9516"
+    },
+    {
+      "file": "rocstories/coverage_hints/8ccea073681099ccd0ce52218e6b415577416fefc2052f9c70731d704c534ec6.json",
+      "sha256": "5e1ade8d9da926f2bba7a8c616410b309e018a3731ace2df29c130a8f74a2a36"
+    },
+    {
+      "file": "rocstories/coverage_hints/8e2571014c3ff0d0dab6d5e0a709390787541bd98225ae9206d84a62e08f2ba7.json",
+      "sha256": "7f0d03ade05d83e70cc906626fc4da71985c7e5b4e5241b655e21871c4d7a709"
+    },
+    {
+      "file": "rocstories/coverage_hints/8ec8ef1b5fd1e743a0165c80aacf18c60d6727dd43daa476f459574351b1669e.json",
+      "sha256": "4aab499008d1167561adefc42c90cb76a3c93c4e2a245d4f143f7092ed1daea9"
+    },
+    {
+      "file": "rocstories/coverage_hints/8ee5b7391926fa691a2d06a4a92f1551a3ca4b92008c30d518a55514fd7211dc.json",
+      "sha256": "c67643a7ec45e0f2216957529d3d6bc8fc7935bbdeaba8ec6383b9013bfcd786"
+    },
+    {
+      "file": "rocstories/coverage_hints/8f3f41f0071449c8c01df56c839af3eedabd95bd245f317fdc992802d74f6b86.json",
+      "sha256": "dd03190c098a4b9f144128acf0c6f771141f4798ccfe7585e31f08cfd268c41a"
+    },
+    {
+      "file": "rocstories/coverage_hints/90c2c047effe91a95e8777f39a57d80d9e024bc000139d283aca22b3ad18d304.json",
+      "sha256": "7aca4d9f67c79a9fc5292ce191fa608d00e0d9eb27f276eda469aeec98fdc3ee"
+    },
+    {
+      "file": "rocstories/coverage_hints/934ca50934a7f9d19f743ec113d8efd0ebbfc4f1f9353fda717ac24a4798ea3e.json",
+      "sha256": "fbfcee3066f3fd07b113bd7cbc60abc9ced550f3e1e3dfaf122e57f0a1eb51bd"
+    },
+    {
+      "file": "rocstories/coverage_hints/9356f236b88a68e5055696459782cf3dad7ba5d5297cda1b3f0577568145d342.json",
+      "sha256": "9cb2cc14f266ab6435167403f40614c15f1694591144684386b5fb0418d2fc77"
+    },
+    {
+      "file": "rocstories/coverage_hints/960cddc5267eea8d8399ac12a3979bafc4bb1498436a5959db2065b70eaa5d11.json",
+      "sha256": "87e1e8bba3d6e9ba45da1ec6c4af2217589380065bceebd4bd42edd6b7b2ec71"
+    },
+    {
+      "file": "rocstories/coverage_hints/9ae2d494f9395385039d263021971202597d130c05a12f843a3b85837acb8112.json",
+      "sha256": "f0423fab4ca4baa7c3090307c579e22db8e987a16fbd53342b65b7d5893a75e1"
+    },
+    {
+      "file": "rocstories/coverage_hints/9df41b7b31b047c04abca3fd5833c476ca0b785e21a7480c4d56e6c32fdf1df1.json",
+      "sha256": "196abd6cfd14e7c2bde1c1f4a0200aa8a816af630b1738ea9c8aa3301b0692fa"
+    },
+    {
+      "file": "rocstories/coverage_hints/a4ffda05020a60876da3fcd155203e6ce347920482ee9b336190e5a37d0866d2.json",
+      "sha256": "961b57fdf86ba14f25347437d4f9af45e7da3591a51d660680b1185c78d75967"
+    },
+    {
+      "file": "rocstories/coverage_hints/a5f63414ae5012560e6a74b3cecb7bb1c283099138a71617b1a4ee844e77f763.json",
+      "sha256": "887fe586246c0fba11326cc02f08f84fefe232b06292935ffc6a9f3d07a42c98"
+    },
+    {
+      "file": "rocstories/coverage_hints/a7be64566b50fd3d09ad1fad772d3336e6bd0b8a8accee1ea856f749b5b9c8d3.json",
+      "sha256": "ae402e7aa518535bd57da15c7c7d4ad7c581380218bb78f37ec7cd63821aa968"
+    },
+    {
+      "file": "rocstories/coverage_hints/a958c16e2868b7508b29b42059746294cea7b5eed8aa1706d383f8d310e823be.json",
+      "sha256": "4279027a98c2fb510514afb5b5c0ff7b885cea6a62fe3bf234feb8d1dfe116d3"
+    },
+    {
+      "file": "rocstories/coverage_hints/abfb30a5794fbd77bf76c79c74556baeb709ec7fdf79020c4f2df13efaacbb2e.json",
+      "sha256": "129c52b30d94da65315c198fb2656a5392e6261003c1c31a7addd76967305a96"
+    },
+    {
+      "file": "rocstories/coverage_hints/afe3654e580007318dbcd2412cae512e0c928f49094172f5185c738f1d94162c.json",
+      "sha256": "ab130ca7addf8a222bca49259288c3fe7bcb2f525f3651fe7d14a5bb1b85592f"
+    },
+    {
+      "file": "rocstories/coverage_hints/b12e33c8eb74e83e5546bc28df372f403ddeff501ad1cdaf372a45a5855f2e0c.json",
+      "sha256": "48cf94ae16ad08cd4290ff49c69a7ad2d7b5a5e5e73e3326099db106533e086f"
+    },
+    {
+      "file": "rocstories/coverage_hints/b63024f169ea929dc8e3436c71244295b6e8538f4e0aa9c56511ba99091ea8aa.json",
+      "sha256": "c4c899a49c0b0e44bedffa9009b2ca5839ccf5e9d4349da474ab2e9107480f6e"
+    },
+    {
+      "file": "rocstories/coverage_hints/b8118e1ea0edb6d2826caa87061c89eeecec648be9ec3514561ca684733dfcb8.json",
+      "sha256": "989a5b5812bc5c02e22ea1b82eb48639f23f4dfa6c8d2cea93bcc4db40ef092c"
+    },
+    {
+      "file": "rocstories/coverage_hints/bbaca1d1df4a139bdc95772f884ae00ccad8eb90d753cbaba525f52b88a89808.json",
+      "sha256": "917ebb8aa0eb6e235444fc7e7613fa1a1574d436584a8d23c22c4dd8477fd71b"
+    },
+    {
+      "file": "rocstories/coverage_hints/bd4562d209e176b8905a16546c0c461ebf04448b2012df0368cb17a7d6a7755a.json",
+      "sha256": "518b8b49d3d43f0add018a024b0d3e9f11fb06ccb4a3376f9ae01629a5c1d91b"
+    },
+    {
+      "file": "rocstories/coverage_hints/bd89ba6e81078c65bcbded9a3c26c2786855b2957c81666a40767522b6f87f61.json",
+      "sha256": "292aa23ee14555484c5b50b8bc2161d5da4fa6edfc18dfcd6a4a818ca9350874"
+    },
+    {
+      "file": "rocstories/coverage_hints/c451ddd2b65a7d6ec8cd8c380efbf0e35a93146b5a7aaaff7b3ff9ab027e1892.json",
+      "sha256": "114c2a69f83b1bbc27832c36d3affe5ca7d1db24751fb84bf0c89bffdf588883"
+    },
+    {
+      "file": "rocstories/coverage_hints/c5af2349552d01fafc33a2cc20ea7b1bc5567de9f25305c3d22037d0722aa77b.json",
+      "sha256": "8dd19dbea9634f9fa218c1d1d55e6ebb165eddc733dc9d9ee3dc26ee31817720"
+    },
+    {
+      "file": "rocstories/coverage_hints/ce7f6b2caa23030efcf171abd5ac904c3d6d0fa4f0f80e281db0c82ba8e1c708.json",
+      "sha256": "e3823d14e6a8e74384e2a26856335834e425acb4eaa56ba1a3d3c588319b3367"
+    },
+    {
+      "file": "rocstories/coverage_hints/d23087ad250a8767b1983dc0d389e3d51f62cd42584ee51544b427bd8e658b06.json",
+      "sha256": "ea140860f5d0d7f997f58ea7d62be951309fb62a3b8bf8d4b974ed98c22e9687"
+    },
+    {
+      "file": "rocstories/coverage_hints/d3ea7345d91e3f3cd59f1174ca3aff172f9eea089ea84a2149f79a39e9f46528.json",
+      "sha256": "050b8c2bb9283067aa03f2ed5f13907fac6c43816b47673c3451673c38594ee8"
+    },
+    {
+      "file": "rocstories/coverage_hints/d773f8a3dc8abb17c0694f2752ffeae4ca2698eb0a812b7ddf5b945f4b837361.json",
+      "sha256": "700aba409fc01111bf203ea06c3307a92f42b2fb7f64b31862986cdbf2066102"
+    },
+    {
+      "file": "rocstories/coverage_hints/d9848280ad74b71cd5feaa9ff54fbde78df6c3535d46a487f826fd6c253b3894.json",
+      "sha256": "dac2c21393bfe7409fe9feb6627c6d82659872f56617e087ca9479245d6073b5"
+    },
+    {
+      "file": "rocstories/coverage_hints/db5f0c79ca6b92c7103becb91ba98f3617f77f8470b9974f1046699fcd056b6c.json",
+      "sha256": "7ae8d84aa2db46fb231b59210e2391c8790a8d93444d8dd251ef2c61fd4a8129"
+    },
+    {
+      "file": "rocstories/coverage_hints/e268026c6ce4b05624586e723cbf8d71eb0323b89f5658902282032a9132e945.json",
+      "sha256": "08f0ac9336ed48d1215a7e46f29fcd7e2c3db211ccf685c8c4d3e4fe5556784f"
+    },
+    {
+      "file": "rocstories/coverage_hints/e3d4013eb3cd0de06af6a4ea6f2177e1b8651469e9d02de80de9f98639e3e3df.json",
+      "sha256": "9b16cc373e5a4f2ae8c13a936df2526c78765c7436b0f297268e6f8c2f51eee4"
+    },
+    {
+      "file": "rocstories/coverage_hints/e42c3f94d729007918ac3d67f46f49dcaccc10577c181b0f17e69596b31713ec.json",
+      "sha256": "ada993c7fd304b6515f54cf8497bbd207600883c7fa2a19556adbc9a5532b9e1"
+    },
+    {
+      "file": "rocstories/coverage_hints/e5001a8cb9d6f9d5e92caebe0426bba7c10dba613ad26b2a1531cfa5ba94fe2b.json",
+      "sha256": "6b0744b25efa3a00744a871817d0cb1d1c77e46b31f104f8d0eca388bfb7a3bc"
+    },
+    {
+      "file": "rocstories/coverage_hints/e51ba48fd655f2588e13c4511e5305a47e23fc7eb3a0b9caa68194a8c7e5aee0.json",
+      "sha256": "a1b71412289e770e6ac2705073717e66daaf6c8248fca7aa8f4eb7c13ad883f1"
+    },
+    {
+      "file": "rocstories/coverage_hints/f05ea321766c58338ee09e3a065396f2b7555a7f44da42537719490a47309010.json",
+      "sha256": "71b7691adee2058ccf4823ee76a3b2284b5bd0b94b8e8a9dec28eff08d582685"
+    },
+    {
+      "file": "rocstories/coverage_hints/f2db2dc4a7302f2303c21254d53a68f0b513862d4b21cb66d9242ebbdf390a8d.json",
+      "sha256": "ea4db05a002847ad0836655c35fb4004542cc08a0346ca102a26e98c7bfbc878"
+    },
+    {
+      "file": "rocstories/coverage_hints/f3f060ea8906adb95492bff3bed1b97586627d097b8909c2a6c58458ddef7b91.json",
+      "sha256": "0d39384fa829e7dd61093cb4c7db3084f07d854f9fca993fbd605b47851832e8"
+    },
+    {
+      "file": "rocstories/coverage_hints/f519af4faf7c85dff2b6dccd8bb48441a9141c309424661f71680bbf620ff5fa.json",
+      "sha256": "4b12857cadb814a63a6b8864b8168f88eb20679c5ab37f1189cbfdb6a5728ffe"
+    },
+    {
+      "file": "rocstories/coverage_hints/f866391dd8dab1f9053596b5bf7fd6498d16c4b963eb5ee534956871c39ed1ad.json",
+      "sha256": "ad13622ff42dceb1b297a4cc16fb3e64f6e6caded040f64a8dc12c1b8697c714"
+    },
+    {
+      "file": "rocstories/coverage_hints/f905416051a3d44eee95217ee1ce4cf93e2fb7801cbf62f2cf8ff32832ecb57f.json",
+      "sha256": "89dde1bf968cafbf9bd25aa5ba8f58cef336f387b2baada1a939ab9a298a3e21"
+    },
+    {
+      "file": "rocstories/coverage_hints/fd61401381a75469e5b3665a057030277e8d8f86f601a21bec6775ce02ecb2c1.json",
+      "sha256": "3cd4f114c06fbc0e7872b18bc2cabc14cd8db02a1abfbc63bdd79275697f4a6b"
+    },
+    {
+      "file": "rocstories/coverage_hints/fdfe053ac583baf9e5e745afe7c515fa5b39280ee56f9eb2d16ddce484445b96.json",
+      "sha256": "30f42d16877ca85ba70e5ed010dac7540bf260e0c753618ddb858309caa6c33f"
+    },
+    {
+      "file": "rocstories/coverage_hints/fe2b0f27d5807941d4071943a6ca3c86316d181718b86613a7f64761ae65e32c.json",
+      "sha256": "d280920d1dca2d7fa5eff8919d0d6e1a18e473aa5cdd5a7b49a8ba1735f10db0"
+    },
+    {
+      "file": "rocstories/coverage_hints/feaaf4354426237050f01f67171af2eb64e230c0526430689962b22744db266d.json",
+      "sha256": "3c334c689c3f539e73bde26a8b4d9b24d8c2c0ad4c76f85ee84756a38dd12981"
+    },
+    {
+      "file": "share/coverage_hints/05cc1780d98fccaaf8e63dac748784b6ce9c6dbb8f158cac89a09ae909be00de.json",
+      "sha256": "41fa58ea9eb3806dd48b587df016982f55a466be6fab1207d0910ed7787ce194"
+    },
+    {
+      "file": "share/coverage_hints/0bb79326f831a4d6cb81059df2309ef9d2897753e94704e01c192f2288d9527e.json",
+      "sha256": "1cf597171c7985df755efedef747edf1683abd15d201cf5240a83a49970602b9"
+    },
+    {
+      "file": "share/coverage_hints/100f1c635beb62cca3e540e9b2a1f5f1d8b5b20f30fe11f59e97b481de340438.json",
+      "sha256": "a84295738370b5791639ab068ce3572ec2bd67d11d713613c0bb86459af0cfdb"
+    },
+    {
+      "file": "share/coverage_hints/1a0c55331e5f2403a0ce71c5d710e2fce55ddd0bc6e8536e7241b5bcc65276bf.json",
+      "sha256": "765528d0d5d8a11f6777e59d02edebd79b41a01a953f11c1c1e7f8879416c4f9"
+    },
+    {
+      "file": "share/coverage_hints/2591fccf1a618a771b7879928ceac42a77105abfe35c1b934cd23e881f866e0b.json",
+      "sha256": "01d082aff36d1783e470d1c8a121ff7966dd5db1153f59e82066a44f18874615"
+    },
+    {
+      "file": "share/coverage_hints/2815a1bae8cbe69c48b0c0cfab1eaadc7fa783030cc99817d6ae072c9ca67ace.json",
+      "sha256": "1e1bd950c6178333bcae11f730d0213544cb4c6cbfdc90808ce1f768756e52ea"
+    },
+    {
+      "file": "share/coverage_hints/2cfc793a0984c3a082bba4389059ebe17ebc4e340163dffde16db685261bc70c.json",
+      "sha256": "c88a642041a5eeec4eec1eb215faa22dee84c848d12cc54f9433bcefe3d9c1f7"
+    },
+    {
+      "file": "share/coverage_hints/459f7611f8b8c477a226ac2e2611aba9a3ff7ffc232b277bba46fd4e56c81840.json",
+      "sha256": "49f58df368263a5c457795a8f9a6c24fc5198eb4a02db8f3f77bb1561a1a7076"
+    },
+    {
+      "file": "share/coverage_hints/4f9ee16c5070ba7a8f0020d0447c6a944fb24495d7f8491f8448815dc4b5934f.json",
+      "sha256": "5f1b1498ed70ab88946f1b343aa39103a5c1e09c658047eece797ef87f0e371d"
+    },
+    {
+      "file": "share/coverage_hints/5207bb5ea1782f97e9ddc23ccf8639d5e6af68eaede33b5fb910a1bc0e6ec354.json",
+      "sha256": "ff8e7a044fd0d03bd205bcacc2d9ee91f8ae3e02b83cef84c0814daa08abab03"
+    },
+    {
+      "file": "share/coverage_hints/5616fc5b4ee1ca86a065e60348cfbdedb7861bb4327b3d907e9b9ba1960560df.json",
+      "sha256": "04ae0f22d8e59c752a5fa9e392dca4f089979f38ea013777f3c66154f9c5e4de"
+    },
+    {
+      "file": "share/coverage_hints/6ab633ad5543445c614e78bac84abaf730d15e6f90eb5195aaf9b5562a606551.json",
+      "sha256": "c81cf9f671bb77df40a42d2e277e9a7c1e5e32b98e1ddcd0ec742214e7e93799"
+    },
+    {
+      "file": "share/coverage_hints/6e9374dcb378e70a6e717ae903405b4a4b901f5a741776e4db75a1f055e694e1.json",
+      "sha256": "6aac7dc87bfb6b17f5588e33275931d2cfc6b4c1805a1da171e5ba352e65834c"
+    },
+    {
+      "file": "share/coverage_hints/73777f04e4d43b26d6f50fa8bb98172bb26df6f13b56a31376d62478ac64e712.json",
+      "sha256": "ea4ddca51aa095998fcfb66f91cdc5217013e3f7c34947f11559f7fa7722a8e7"
+    },
+    {
+      "file": "share/coverage_hints/786bfa0fb9f482612bd0d2c550fc82fa7faa5c80706b185186c5c85ab5452210.json",
+      "sha256": "7ec43c07d284231cd222447dbebf34c137666f6132669dafe4a2ef04670c814c"
+    },
+    {
+      "file": "share/coverage_hints/83913ecdbb9840c413f36b054aa68b1a1395afd51d21c698ab2f1a5403337940.json",
+      "sha256": "a9dd8fec701fcba5cc985ea044067ff7961fc1f7c666dd93b9ab985c02cc3901"
+    },
+    {
+      "file": "share/coverage_hints/8f0be6b7abc79c1ff4d0d5128ac1dcfbfc7b27b69f2182a4f3cd56a6d21a7253.json",
+      "sha256": "924f1e5bebf12bbf684070773b3f524fb71a607cd44184f3fb76b8c5186eb2a7"
+    },
+    {
+      "file": "share/coverage_hints/93d6fd20f4d2570a6c8569bb981d09774ed1c03bd27734d2165f14ce868ca54d.json",
+      "sha256": "0f60fe534de8a20ad1ee2f1b224889bad82840dfb94218a027b4af295d9a0bb4"
+    },
+    {
+      "file": "share/coverage_hints/9477db11caafa71a3ee8c546eced07936a0df3fc83024e0559122930b3af9ce4.json",
+      "sha256": "e1d79b23ce6adb13edcde03c387e1095cbcc31cda91d4f2d84177fa881731472"
+    },
+    {
+      "file": "share/coverage_hints/a7218203bdb90b72a70921935122ab51b3a8cb1c5c6972407954371955504480.json",
+      "sha256": "5f2d1cb102ce286a442d0642222744aa9c5439695935c7db365648a625fb57be"
+    },
+    {
+      "file": "share/coverage_hints/a9904c76a77ffc568563ecac8195dc38fab4ea73d7564902258b8eef85d6954c.json",
+      "sha256": "d3b743f41634899499413f5617093a77c2fd205067a1ccd02a87225b988a965e"
+    },
+    {
+      "file": "share/coverage_hints/ad177a66c29569f7abccbdc7e799850eb30c04458f13507570a0e675f93aa480.json",
+      "sha256": "e24062e3444658c0f6443382e905ab68c62dcd2f3261bc9651d0ea388102a7f7"
+    },
+    {
+      "file": "share/coverage_hints/b4e1770975c01bc9fced009973a0f96ebb52efa73080e0a92d1400e415958a7a.json",
+      "sha256": "2ad03f0e514d87fed3ff9785a506a0503af1f5d993e1ff2095ee241125d826c1"
+    },
+    {
+      "file": "share/coverage_hints/c99cc3b69f3585480ab78e21224a947f37f818a8ad83412e1f154219d729019b.json",
+      "sha256": "e796eca78aa11b2d9624c21525b1c68806e9937e055d10efce6370411a025f7a"
+    },
+    {
+      "file": "share/coverage_hints/d3682f0f2d716ee0ce8c2938c0fd17f914b65451041589ca56054dd9f20f4661.json",
+      "sha256": "8c32378f63926def8f56f64c0fa0c197cb4bb37e605292b8e0ae93f2f8f681eb"
+    },
+    {
+      "file": "share/coverage_hints/dc81e2aa460f28baa10a30db158ef13e5094dd6520ab36dbf3c8c1935198a3b9.json",
+      "sha256": "e3e75fc739fa9ab09d5678fca6375d4dc97143bf65d0bfc1b9d53a597afa49fe"
+    },
+    {
+      "file": "share/coverage_hints/e233d5bb1f4e5c78d63916f939a509b7b6ff9a75f720057514afd87703050ab9.json",
+      "sha256": "4096135c85bc2f81d9b83621faf5abf81a3b4305fbfafc304fd6e662f56c926e"
+    },
+    {
+      "file": "share/coverage_hints/e7f16a0426ea7185e145e27184ab0446213f32b34e8f7cfa239ebc5bc5e093c3.json",
+      "sha256": "9544d8bf3cd88230ff9930200040818dec4e9c651f7951438520ae83de86f956"
+    },
+    {
+      "file": "share/coverage_hints/eefb5cb8ef0cbee0ee3a9a840574fa8e19cdd8e10e14f360ce5829ea8cf52801.json",
+      "sha256": "4c7e2518b8ede0849eb2f74f60bf1ff4c0e07b1df319db1d32941dd284464697"
+    },
+    {
+      "file": "share/coverage_hints/f15fe40304726f87470d64e7bbdde769b189ec88e7ba921a167cdf298821a84f.json",
+      "sha256": "8da7215869b547464111142052468cc2156a428d16da8a47e40750dd0ace719e"
+    },
+    {
+      "file": "share/coverage_hints/f547045f8bb899a4e69a00ed63bd2e8422fac33a12b494bb0554f610e26468a8.json",
+      "sha256": "7b3c87a3ce64378177619364541038f1c9ec3cee13f3c4c36bbb6617949a04c7"
+    },
+    {
+      "file": "share/coverage_hints/f914d8f3966cd7535526083b80e3ba63f191d7414f22bb1fc20488468e63eb58.json",
+      "sha256": "9d49bdbdbfc58103b15d7c2d61df2f8841531a2889a5bfca5cf48d91ecfa8053"
+    },
+    {
+      "file": "share/coverage_hints/f9d15338bea3d0dfc5649e916ce6070066717a2d3d739ac83f968e055ef84a94.json",
+      "sha256": "7045e1c3b04a909d20b88705a2f08fc347b33f578845152c6d8d2b7000aeaef0"
+    },
+    {
+      "file": "msc/coverage_hints/0431339201266cfc65504a24980239490c1362357dec594b9ea8946382d5bf06.json",
+      "sha256": "88c57d2b447f9e4e2ad221bfec43f085d863e23e67c8615d10440d7af44251ad"
+    },
+    {
+      "file": "msc/coverage_hints/0830f6acb2866006c94a31321883a4a55519a0ae4cfd0e3f97407ea33a6c47a2.json",
+      "sha256": "6d6b29546001e8160b9582ad15bf99a0316115404f6cf0d1973d57e4231480ac"
+    },
+    {
+      "file": "msc/coverage_hints/1b326d3e62178b40168ef29c5bb277bc9075bad824067c635a89d04ebeea1450.json",
+      "sha256": "304950db4f6bdae0eb33295c5fd53f9b753ff2168b500c842955cefbf14c8282"
+    },
+    {
+      "file": "msc/coverage_hints/20949b087d5797c0a86515395f948aa47fc2572495ef1e7bd37fb9e9c748bf98.json",
+      "sha256": "58e0fc6de07a6734035418b08af577ae1a51de966ee1ed4119319fc84169c226"
+    },
+    {
+      "file": "msc/coverage_hints/228e19023957884dc103c78cd7f9d153505428a65dd718d4016b4de796df95f8.json",
+      "sha256": "a4f985993764636b06ece12db0ab03f77fd77a153a8d6a1d96bfff1f3554ae12"
+    },
+    {
+      "file": "msc/coverage_hints/2767bb11fa2a537df1bef82af264167972901ed5780426214348a2df7b0b54c3.json",
+      "sha256": "3527527cb5bae2a0edb77af7002a4ad7ed963c242ae6e3435fdb8096fe94a343"
+    },
+    {
+      "file": "msc/coverage_hints/27fac001c975b21a27e6e23f402ddfbef27649aa6f5abc7474ff1f693917b48b.json",
+      "sha256": "db92564a6c8b6a9a218e1266e237a7303d5765aa12037971c73851368cd32086"
+    },
+    {
+      "file": "msc/coverage_hints/307236602f04022b33275be16d618ff249b6797dcd8082dcda54b937481d214d.json",
+      "sha256": "a4205341540db0a4d629d4592c2cefe4c8dcce2fd16ac702557d9d60023bf196"
+    },
+    {
+      "file": "msc/coverage_hints/37b5da142f3074fabbb36e2e963b2760bebdb30f4b655d452c3ca95524a45bb2.json",
+      "sha256": "f57edf6c56256532c653db1ec4685b6c478d20a7bcf2efb8ab9ba57c336f6dcb"
+    },
+    {
+      "file": "msc/coverage_hints/3bd603bd277e7c3e3ca9ba4766f2d45376aac810fba2d613953e699886b40c95.json",
+      "sha256": "32deeb0ea89fac5c0dafcafa7963d089db3bb7531e1dce84da09ae7ed2665170"
+    },
+    {
+      "file": "msc/coverage_hints/4bec69deb83015c4813c347103b06ec33f33556e0fab908ed384cb92a4baf482.json",
+      "sha256": "1e05998c0f8091eff880e59337ec6c0cbb2290d6e7a42a313fa87e9ea79c3660"
+    },
+    {
+      "file": "msc/coverage_hints/4c112b200068d7035cdc216924e7378e54fe413b10c70933c1ba30352b31a3b7.json",
+      "sha256": "715e4f3d5c4a8a951544410978f896190b3323f1fee8b24d225d085a9726bf81"
+    },
+    {
+      "file": "msc/coverage_hints/4c94eb2d4e2f70d9070fc6d5c2e987ce5b68c8db001db32aa978521d6c6dce1e.json",
+      "sha256": "fdb8f23717c9e7b3a2535d20a89b7baaf41b4f1a2ce57fe42d762e81353ef79a"
+    },
+    {
+      "file": "msc/coverage_hints/506aee69afbffb035521816a9e8de569eaabe849d2effda9aa2ce4f004836719.json",
+      "sha256": "1c7a54c55e467ddab248c0cffcf21ed42fa18783fa0d8c3f5eeea8fc3e0e3432"
+    },
+    {
+      "file": "msc/coverage_hints/54ec5d271a515cdb8ea1a0d82e660020d06d2f1ad278694e1de11eae42e79f7e.json",
+      "sha256": "b7384b2725e7462bcb07a4d2bbc05c60d0349496579e8b11f821a5c11a43cb5f"
+    },
+    {
+      "file": "msc/coverage_hints/566eed421b5eb0ee6343d3a8c048998b0fe92980c90aaff02304698b442b0e72.json",
+      "sha256": "99f0337d12b91098521a11e3e73c3c92b44a2435893258f79acbc712e1555731"
+    },
+    {
+      "file": "msc/coverage_hints/57d6bcac7b05860f71718263a6d0b204950b81259fd37f137726853f47857620.json",
+      "sha256": "c0fc0b25588124ab22313ad01c4f914c3b2572675c023fc0cbdacd269da186f1"
+    },
+    {
+      "file": "msc/coverage_hints/6301a532271f59b025eb2ce3d817d76e6727b996268ac47d11b08c08a5f5657d.json",
+      "sha256": "45a04212e2d1ee871992a7532846af45f1a0e82d7ea7ace66ce867e88ae236e6"
+    },
+    {
+      "file": "msc/coverage_hints/7064c02d24b1b6e21704c8694546c5e905c870050e1d4c88288916384615c0d8.json",
+      "sha256": "d2728b0f29405207ac1348744d8a4fe31351450fda059048a46b74542c477856"
+    },
+    {
+      "file": "msc/coverage_hints/766e669e12cc47fe8450b50be885adc920ba1ef9fb686e17b8bcfd1024e4b7b7.json",
+      "sha256": "8cadd086a83556e101621a59307c9f2911db74fee51138c0b9ddb7ca15e97fa1"
+    },
+    {
+      "file": "msc/coverage_hints/80b9c314c8c7bfbc6576cd1bd3f5c7a153ef645fab7c719e2a2b391ad1884974.json",
+      "sha256": "54792e95fefec6616f76221ed8c39248db8e70860d4087330af5cbb167bb6d52"
+    },
+    {
+      "file": "msc/coverage_hints/81856814d061ddefff2ee6f163fefe8f2d0722c609af004f41ad79f7746c66eb.json",
+      "sha256": "5afc505dc2668d6c1aef5a53509ba611266ce33d0cdfd4dfb44e1d85024189f8"
+    },
+    {
+      "file": "msc/coverage_hints/89c2640099ef06ba5be8698c93f91bf025903e81801f7c6fc73ae02a109787cb.json",
+      "sha256": "20109bdf7fb94bd4dd8ebece8817d423c8c13ecd877d7771e4d7ee31cf8a0227"
+    },
+    {
+      "file": "msc/coverage_hints/94b92415f322624d1eaaa1006bfdfe4379d8940dcd656031a2cea67934b611aa.json",
+      "sha256": "e25fa72d938879d042e2ed98fee260b248990b4b25b6c3af2cf891715c4e0d28"
+    },
+    {
+      "file": "msc/coverage_hints/9831182e56d47c8310b833ddc184acb96e55eb41a2d75bed85e933619ab188a0.json",
+      "sha256": "2befb75aa6a4ec5cf5c8350775a6a77e0580adb325c3f91146406fa9642cf4a9"
+    },
+    {
+      "file": "msc/coverage_hints/9a62c5e7c425877a8357d9bb81ef716242313232708d4fa4e21ca7ecdfd1b624.json",
+      "sha256": "6d7bcc646bbef25298c6d4afa7724cead7983df8cedfd8d6258baa68b813537a"
+    },
+    {
+      "file": "msc/coverage_hints/ac45da930921ef85abe9a053d38ef2cd80914d14d62ca44065d7f2a101b24828.json",
+      "sha256": "a2ad84cc5c6a12ebe4da129f9c6d37e80a43149e396fb33e88eee9b5bf155412"
+    },
+    {
+      "file": "msc/coverage_hints/b5d2a733bb16dd40c0fa0f7f9b5febf1c225e8cd05c9f2e3cf0d4afdfac74907.json",
+      "sha256": "3f3ea3749eb9bd29ca89ba0ce34a38c96e8f2cda2b7d6a91fd2065ab57ac63d0"
+    },
+    {
+      "file": "msc/coverage_hints/bd8fcdede267e80071d1826b38f5fd4ae2c3a80a1053036ae7a35117655bbf3d.json",
+      "sha256": "f213c6fb71b6c6b12a1d6fb41209f268d46080dd158c30eef07551d688df4779"
+    },
+    {
+      "file": "msc/coverage_hints/bf8cdd5f603d2f0b732a032e7296ecfdaa722f5dee2fa5ce32500be93f6b3c46.json",
+      "sha256": "46d555bb5caa1fe0245f9d8a7465e8db1892def56757c0263a8340cedaab6273"
+    },
+    {
+      "file": "msc/coverage_hints/c0b0785e8033d8ad891401344e6bf49632a8e2c7231eea1da3e88050cb2530f1.json",
+      "sha256": "16e281602987a94857c1cf53140433f95892223ed77f1575dfba5457bf4c89c9"
+    },
+    {
+      "file": "msc/coverage_hints/c0edd072449285fe1e040681f56b4b5656799a5f404f2045733d7ebe552b27d1.json",
+      "sha256": "8113a7293fb95ac19119e2fe09dd0db263823634b56ab9370362747894ad99c6"
+    },
+    {
+      "file": "msc/coverage_hints/c35c645f06eee284dfaca9befaf31e2cf35f8067b8aae8d8d2d75856aec5214c.json",
+      "sha256": "eb74492f171220cee19939251e6ae39c64f0ca74279b1ea24c2875e5308da1d3"
+    },
+    {
+      "file": "msc/coverage_hints/c839846b183301e59a161182b16a195ed15bd998532d6d7bb27b0d0b9a17b995.json",
+      "sha256": "0ce7d1aa46ec7f48862c304d8ad913f021a57c855483fbc6bccca71dcf191c25"
+    },
+    {
+      "file": "msc/coverage_hints/ca69ba0b5287ebfc6751ae056e9241475cf41c8ba76dc651601ce4f0af7a42e7.json",
+      "sha256": "6de19033575c3f62276759a4db522cc157704144a02fdd47e41b85a786721b1c"
+    },
+    {
+      "file": "msc/coverage_hints/d482fcc1ed760190bab5e415ff2d8fa76f353ae4534fcc6f24e123910f2a0f0e.json",
+      "sha256": "c20c6230297c0060bb027f474592280d1598682a621f7d0c94859b9b21035ea4"
+    },
+    {
+      "file": "msc/coverage_hints/e853cafc2c481932f9785c85cf9e59319bb4985b14a25d385930b6506f70392e.json",
+      "sha256": "e0ad5f0576229b6a437e1e154e6bfa680f79ef581ab8c3bc93c5f78cd13e1c52"
+    },
+    {
+      "file": "msc/coverage_hints/edea20d7efda48ee85110451dd78b0044fb1ea82a32a6a064212007b5914bd37.json",
+      "sha256": "85893d43f071701f57e07ddd9ad98b4720158b5ded8aa534099021ee66f93bae"
+    },
+    {
+      "file": "msc/coverage_hints/ee421b838b5c14635c0bcd67f58b8e68c7fe74f87f82cd244ba7a0d049d0df34.json",
+      "sha256": "4a3eae557de3245b5449bd4efe750952d45d6ee504891b225691d3beb32ea93d"
+    },
+    {
+      "file": "msc/coverage_hints/f304d2fd030ec61436e74cbb99371308792d3e6ccb1d1221ae8a99f667e8bd2b.json",
+      "sha256": "320e5c30929cc87895c52fa763bd6f059f01a03d4a34be76d5d55b552d75945f"
+    },
+    {
+      "file": "msc/coverage_hints/f64883863aaf44bcf55eb69f527a5eaa2244cdec96623a08633086c089a68cbf.json",
+      "sha256": "3cd4a08f4e091eda3f0dd1a8d59f1edbcd5c52d2028b5c54141cde96248cde72"
+    },
+    {
+      "file": "msc/coverage_hints/fa9a15c3f47297c6f6976265beba21fdb74cf7f53bafcbfa4a5e16f48d98c4c1.json",
+      "sha256": "74f5b47c8251d0d95e11855fd857fb733d14c46fffd3d2eb0710811a02a64117"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/07c59955d7114ec334ded9f5335d857a5501759447c0febd2652130d3ec09df6.json",
+      "sha256": "300cf542c718ff78e80a05014d03ee596901b903b97e7b3e2d04a8fe29ac35b6"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/097c0260282dc3a4c8e23331d57f98f2e10837a4268ec9c49217009233f9b9f9.json",
+      "sha256": "aa97647efaabfbc5dca0c15d5a4f45160edf70759a9139c343d2b8a20a307451"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/0c71d15219e1ce88b3637562a018fa92c7922abeb75236079ce7bfebfcd473b2.json",
+      "sha256": "34d0e8b2664682b8664166eea8d2b7fb3cd6f8b7e9bf40816f47a0f3145794f4"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/0ce20770dccd005e782f25b705cc804f6fb7953696f965155fe3531c6ca5a2e0.json",
+      "sha256": "2c7a1b562cb977305d684b00ac4f49b809143c5f88b59f199050bc8b62108350"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/0d4966f12c5ebfa89527fbf33a1ffce6dae91962b10cedc6857bd8550535b7cd.json",
+      "sha256": "22ea70633df77a543e9917d0a5e765d79854106475b04c355a6baddc408177d7"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/0f12d78bcdd6777dd5ef1ca26f1db283ec89d14cb257c8731bd7e66cec2fb226.json",
+      "sha256": "e94cedf8c035a0a7d874ab26d680e49f1aa430ecade838576ce7b365f83942fc"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/12f3262b5786f053ad64f91b5adf6d9ad2ff8439062c56d2b1927758db8ccb72.json",
+      "sha256": "d8f26bd7044931f65c82f1c6e54be826b343add2643b6197e8fd3214020611b3"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/16fc507c16a80918b4ddafc083e911b3d377ef592398bfd6f58f971dd7a2bce6.json",
+      "sha256": "a100e62355b71b832720b1480c78592b82b5c7a75a077def02df23719b281c65"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/192b8bdf1ae24c75d2e3edd86eed29129214027f80f9d4ebe020f028a59f720d.json",
+      "sha256": "46cd74a693e2e45651b687e19070ab22e7d7011dbe7087ca8191192f9ae5c375"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/1e8427690dbc14d0f2116f0e03c314f91a5b2b0058d592c16bf3fdc04ca89f49.json",
+      "sha256": "71f9b4ff72f5aa4f809eeec9680de6ca1ffa570228d5253525e979498bf3d8e9"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/205a2acbc7c9ad9cc1c051cbd008c934fa1108ca2617252c1c603f377038c570.json",
+      "sha256": "9d6b1dbf8e90890407bf36ae25e2fb137f2be0e582395e225cc406b7347283ed"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/248ddf604be47cd7c355074baa1fbda002b51ea652ce748dbafd02c6ed6e029f.json",
+      "sha256": "0afe7db182288f5deb982ad098f7604b0b0fa963e4f204b3e7c1712c7543768f"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/2a0a50e5a00e8f70fd79dcdb012b39d693d3b22fa4dd1fd50123755f25f3b040.json",
+      "sha256": "ff217509534a18b4bbb6fb34817efe2136281b394c6a6674669dde846369a8e0"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/38371931c21520766edd95e3d07c4277ccdf1adec913fd7aee6484195903f040.json",
+      "sha256": "002384fe87f2e98e95497486787fb0a27ad65c7ae552bd95df2ba88bfbed1b7d"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/38dc5d5f71c95f7f2f5d7d7b07a5d9cd81eb35610684d117a9a9787a4d957436.json",
+      "sha256": "cc1fcdc0dea1671ca8b9b33bbebb5b16217b78e154fea98075270c9046054da9"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/38e71af647a620ebc877d8e01fb6c796a18d9b1a96dcab7a4f82a204d4f25068.json",
+      "sha256": "acfdaa61162ff2f68a8e974fdaaef2a82c128fe36e24b0cfe7cb5bcfff3f4d6d"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/38edf238ad1301788a17c5e0653350a934edcde57588fd5d2b5808b939cd76f7.json",
+      "sha256": "dbba8d8d2516a4dbb05a953ec66b9f4deaff205f26c056d25224f792539db6a6"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/3b2ca83c0a63bcdca1a60b5151f72d360f71a584d1557b020cae2cb868481b05.json",
+      "sha256": "213a1487e81e00fd075e518392fa79d83491ec7b5514315070c9ec111108c838"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/3d3e66d8459ae2c7708bbf5944d420ebece62b1e33a922a55e78530fe2b75df8.json",
+      "sha256": "8670c633da11803b41a5545ef2e6c66f019a2562c7c0f5a045516e8e8dc301c8"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/3e76a66ca9c9bfd303828a088a97ed722e830a1f2309e9b228f0f442ecbd2fe7.json",
+      "sha256": "9157cdf77ff481d92cd714a32eefbec76e7ebb61bd260e652e3e0bcba039ac52"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/3fc535e44a16c2f8c37f5ba5d8deda6c1e216bedc7136ddd07ceffc32acd02b0.json",
+      "sha256": "033dddb2e919fddf491d6fedec21361b936a642458469a4744862704c423a050"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/43b3bc49027889a036883344166870ff59ebd0df9e09641cf98b4fe90edcf12c.json",
+      "sha256": "af6df60ce927349a9408365a5e295006b6ea75636517bce25ae13b34d098a237"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/46711367146187cf46689d20362de1770e4cfea89c914a1d60f98e0f17cf4cf4.json",
+      "sha256": "b7f698716f3931330a376e22f4db0cd1d1e082dcaf4ad389e200996263f32708"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/4c2cfb0c599d8ac661111bc6b344b3a6c9dc8891bac6b42800f2fb4b1f218b72.json",
+      "sha256": "cfebdd2dfd1a08f55af6c69ade4af3321a961e1e6adce21a1e0f7020ad1e6dee"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/52ae8602e0d991e71655b78889c344bb6688e56eb64a97f41208c636fe93ed73.json",
+      "sha256": "7d75782549b1021c2970dc85c8c97e3b9f78262262197edc5d84dde3c6a82712"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5aae57fcf814bb49972c46f0c7a80b3ba9f9c71e9e026517f4fb6376744a28ac.json",
+      "sha256": "2a37ec378f8ffcfeb3691ad8fe9dc5c86edbec67af688d912734c24b1a81030f"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5ad272b5beb8b6f42826e830e3fadbf57cc1f5b7476e017020fed3ef3db7e3fc.json",
+      "sha256": "73e3b9ab58413cef8d78b60a4dc0225c595cadbc2e2f1720854cf57a8d0137af"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5c5c7ba75f235bb0f16e7d7a26529d55b6b163cdc80e8e8edf18395dd04e337f.json",
+      "sha256": "ec881f63220b01ea9b2630505141e6f6379e9b961896f6ab2163bdf745464f81"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5c714cd9f8a170f6b448fc85988add87e692090876ac2a0456981027982b5772.json",
+      "sha256": "c756fd4bc368e5296c2f40f1a196ae2c5f044579d153693a0481ceaa6e559238"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5cd51a3dfb72945cca0c320f212b6537e988e3fa6640d5435097b7d55be44232.json",
+      "sha256": "718c10e37864a9ec637da4705e54b6cb6165bac5e84b6e85be17c32e28388b8b"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/5cf32b2ba59e549e2a9fee430a85e5078aed744fb3350798bf16ad88066076ae.json",
+      "sha256": "8a51bb21757c036d4401c799ca0523327afd9c7f7370004af838aeee974bc12e"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/6150a3f8876e6e8a2b2107d52519b1274aeba373333967b5236d7fad69baab21.json",
+      "sha256": "47bcf228ad631bfef50ab5a93aa4425cd77e40d410aa7d8f747b9f945b6cbe25"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/618d6e9637c31e9ab8e6d659b2ee071b2ad3a35963a62e509eeb4bc7b7b2dc51.json",
+      "sha256": "a12fa7876afadbaa989692ae08d3867fdc85ead638735a33bac5702d01d90735"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/62789c4573d7574fe62d8c62108f0989d3dcacb882875055ef31b676e9104ac6.json",
+      "sha256": "5f60f5a8d857e73ef53630eaa9ad82a5dcda770435b4cd83fabf0996d906beaa"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/64bf819e730846ece56c8db0d6a8bd75d3c8e687d11ef34a193afa4c763e9a1f.json",
+      "sha256": "675ce080e85c7b91a41936a1d3df6db0ee86f7516145cebf64bdcdf954e7b798"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/6611ab0dd7a7fad1fe06317bff40216d299e5f6165a75852b0b89fdd26ef8ac1.json",
+      "sha256": "b29fe7ad57fcb5b4b8c028bba87d64318d793a0160082a7994d951288d38ca44"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/67207d5ff7f903286c3297e65cd4fa6c035cf24605ebf7eb8d0bc7d0c157555d.json",
+      "sha256": "741c53fa60c986831657050ae4f443b5c52fa151076d211c1939a904189d1500"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/69e60737339779dbaa69ab0073c6988ff6bf74479aa5d5a531d2bb1802cbea0e.json",
+      "sha256": "b41478a455503e23b1c2a63610622bc5fe9e4922faef8661c381fa1e46fc5e9d"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/6a1aad5102935e140e8ec2f0dd31b47fcda1448059a0248a09bc03f4b61bacc9.json",
+      "sha256": "2c3f5e4001bd8f4e405bb727f303870d54d3fa52b8782a14e816d13d307a8382"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/6c610f5a246a18cb1bef42f37f23afa62223386dff4da132a6b1a15d1427fb35.json",
+      "sha256": "b2603af0516bfcfacc6719d6dfb9c3e6c4b3a9da594ee5b06e8276c3ac326d51"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/6f353b2212766f653d4a6d80f52268eb54689e7f6426d81bb943d2a14ecf05b7.json",
+      "sha256": "36acbfa845209d97a3a0b26cf7370fac72ef0358f9ffbff38b4f69dddda8e9d5"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/7067f56b471e105035fffdd0c395afb2e0a1d55675dc70c54579b9b69eda215b.json",
+      "sha256": "31b82df0a99c8ce19481b05f0b20f7cb39f7e7f20349778a0d4030900fa07115"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/747f22a154f65da4ffdd5339bed1517988309f6fe2ff37413561e4e102ade233.json",
+      "sha256": "699047d50590944d6fe41f77bb4d453cd604289823b866f89ea0450365b4d48a"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/88deac5e4fa72a4ab0fa39fbde5ea2d91eae89c9c96e6cfbd266d368c04b25e0.json",
+      "sha256": "27935a743b33efc805c438ee6d7121dd3053743a52dda88a41e0505fd32167aa"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/8a2773b1b1bd4a158cb9359df8c7c1e871c1b61342e130fbaaa298bcdf5cd669.json",
+      "sha256": "a9d7526bdf260a842dbf71c4123c8b628a51f199e0ac78a584a31dd607505e02"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/8b76f7112d3c6097d3fd959e8a7646d566204be5bd2d8426d24a6e423c833f1e.json",
+      "sha256": "38c5f6e47e51a064d842f499f24fd6335669524dfce31a8cb40090d95f335669"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/946680b954abddf03f42b496ea095d89438084600217974c50864f35bd4649fe.json",
+      "sha256": "445d7a65e001a6e36de0544c0a371c3882b2b8812eba021df26341e7013972f1"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/a8cd7099554ea16fa98af06727c0906e3f6379c322697db4f13b39984836552a.json",
+      "sha256": "6722f3d2a6ce2e8dab9f48b8253e6effdaf27b0d9fce8c3461718125c1977490"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/a99f6650bf4852ec4c8643a81bd9a2fce7566ebca20d559b499754f6931db349.json",
+      "sha256": "fe215e228ac5af6dcdf6f042c6be7f2a9101f8bcaed7aad7262a48de5300aaf9"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/aac9b9e23eef67e8e49695d6cb59a797293d419a36572d5ced0c6259ba19cf33.json",
+      "sha256": "a3b44700c6b07bb106ae41442d537d534359e0ea9d8c0ce08cbdc262b28ccaa3"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/ab766a709642aeab728ec460363a789002d4f6d805f27dc409024cf0cafd1c87.json",
+      "sha256": "84dc69b42060abc2d58211c27e9a74ed3d5e7828c2c2b2b70e7d77368f33be56"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/af4b295cad8b6910cc2eb70fd76a4181340b5e829fa49f186abbac3d331fb213.json",
+      "sha256": "0271582898b3484d358a5f6814865f45fe3fd12a48a08cfd8f16ad5bb3fc6841"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/b330db804b3752d344333865fa61abab4d6755c973ca08375eff7fb5f05d7f55.json",
+      "sha256": "f269ab7f669d72fcaaa790cd347f9513f291b3561b10d5bc7e3dd06b824aff8f"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/b3fa0881e288c51c01874375cfb8abf48c184cd250b3a2d438e76e0cca9fb12f.json",
+      "sha256": "072c6fd7d3e6700dfc984689e19afcb8b06e0377a7635b0da0af65ad3910341b"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/c20ec913fa22fa0825b966524c4082ecd8ebcf54643f45d4a170140f610f510c.json",
+      "sha256": "72955892d04b0f106b750fe7644435cf343e0a69ae514133a7a29ece203fb878"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/c457998b7f5d9a46b913ea50922e2df85f493cf5f2f31033f579bdf9f5af0182.json",
+      "sha256": "dc0adcbd00ac92bddee87c8d15fd25ad0971f35aacfc1cddde3e33feebd9faf5"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/c59878987c0593d991cb2fbb03729a2902ddd9408e636c00e23404cece77e9c8.json",
+      "sha256": "dc25f73981b53952445a9285127b509fbd62101d612ba1aaf1e6ed4ae89da848"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/ca305a91763d397d52717df7242e12b9d8854f0cab5654118ecbd059993ce21f.json",
+      "sha256": "dff179fa64230c13580345e2e851be4e949ae664b14845d9fba914a217882717"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/d13005075b58d3aa196f5b3549545147bf183228a6044868b7ba29cb4f4a7153.json",
+      "sha256": "1dda68b74cd05a11b10f7d211695fc6b8bd3a14613e58ef3f3e67ee3f32f3400"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/d819c3bcedcdf8d2d1732f3d977d285946f5c5f58b7627fd6a5d719f162bc914.json",
+      "sha256": "a360e63e49dcbacde21f2fbaf81b67130f891987f9e47fbf7c40dc014634da71"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/dd20fac85b22464de0b85ad91b1e9ba88228346232bea10b4dc93e1ca4a147c6.json",
+      "sha256": "b2af9c503b82379131f61334f6952621ce1340c4e43c812be27612958e650084"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/e13baf76e41a4b213618f777b42ceb4bb9a90e4b2acfd52e10d2c2a4b7179d83.json",
+      "sha256": "e528793743aac84b4d28fc207e526c9d61bfb8e9b49a3541ea4c8e058a8bbd7b"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/e47c7e782efcee0c136b0a18d5dbeb470530c3edcecd4ee8b3767a39e0f0a30d.json",
+      "sha256": "8b9dc14a677db4ef8c0f92cac40b0e0adaba293fa9badb18dd4cba6f53168be4"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/e99ab4b0762ef8950383c8603a48e9954fc41c3b96ee2e8ab3bfe0c383643fb8.json",
+      "sha256": "32f73179cc3dd5ea45744e45f5b28020c701a32c266552db5163b2133dcdc7af"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/ebf92573a23fa4330b8d64314f1e47d594e40e02cd99a2ab40c3cb5918066e9f.json",
+      "sha256": "b5190bdadb9bfadfb410226e497274309a773386936a5e264bd890b895906b82"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/f78e39faf8ec938c2b65dee32c0f67e0c9964b6864a74421bdc4684b23b7d501.json",
+      "sha256": "ecbb40443e7eb686b55a48a53b4233a1ec0a8ed0cf69d5a0a7ef7c53483d480c"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/f8422cbdb2d1da386c23861a69fd1cee1fd0c50eb1db5444befe001d8d7e34c1.json",
+      "sha256": "2afb941cf4007ef549a67486f5b639eaa6cd89a150ac9b9689c0071803d81c17"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/f9070c374c6662cba15d1286cbd6d136c8df3d84b78f3d45d58810e57faca0fb.json",
+      "sha256": "d295c2e2839fb948ec713a139d6b50b6d715926d1d9e9f9ffc4109b8a3ef6c87"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/fe3a81446001927bfc31d589e149f9be133b78031fe4eb2b8014cdf8bab337f2.json",
+      "sha256": "2a53e1f3816330023be447d29e3407180460fe5ce0acca096ea6d0b80ab120eb"
+    },
+    {
+      "file": "teleantifraud/coverage_hints/ffcc5461d6491a63aa2928d39fbb10cb7ff069b5d82db08ce296c0a63a0d259b.json",
+      "sha256": "09e6338a25021503f6e7cf25b0eea0382a11354395af940ab287c80bef58a5ee"
+    }
+  ],
+  "cross_dataset_policy": "report_only",
+  "quality_status": "Original model-accepted outputs; not independently human-validated or curated.",
+  "excluded": [
+    "credentials",
+    "bulk API logs",
+    "raw source corpora",
+    "model/vector caches",
+    "stale partial exports"
+  ],
+  "new_model_calls": 0
+}

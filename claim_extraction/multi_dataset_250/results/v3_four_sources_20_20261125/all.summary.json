@@ -1,0 +1,1459 @@
+{
+  "status": "complete",
+  "run_version": "claim_construction_v3",
+  "complete": true,
+  "pilot_complete": false,
+  "active_claims_file": "all.claims.jsonl",
+  "accepted": 80,
+  "datasets": [
+    {
+      "dataset": "rocstories",
+      "status": "complete",
+      "complete": true,
+      "run_version": "claim_construction_v3",
+      "run_mode": "formal",
+      "target": 20,
+      "accepted": 20,
+      "source_attempts": 90,
+      "constructor_passed": 48,
+      "constructor_completed": 90,
+      "auditor_completed": 48,
+      "auditor_passed": 20,
+      "audited_unique_keep_including_reserve": 20,
+      "reserve_count": 0,
+      "literal_duplicates": 0,
+      "semantic_duplicates": 0,
+      "empty_normalized_claims": 0,
+      "provider_content_rejections": 0,
+      "source_failure_counts": {},
+      "model": "qwen3.7-flash",
+      "language": "source",
+      "construction_protocol": "source_inspired_v2_knowledge_coverage",
+      "semantic_dedup_enabled": true,
+      "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+      "cross_dataset_policy": "report_only",
+      "source_stats": {
+        "raw_groups": 78528,
+        "duplicate_group_or_content": 4,
+        "empty_evidence": 0,
+        "excerpted_sources": 0,
+        "oversize_evidence_items_omitted": 0,
+        "source_fingerprint": "41755a5c546fe11144b0eae343c1507281581ce3d46270ff837cdff89bf44113",
+        "available_unique_units": 78524,
+        "selected_units": 5000
+      },
+      "verification_basis_counts": {
+        "shared_history": 17,
+        "responsibility": 2,
+        "relationship": 1
+      },
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "rejection_counts": {
+        "CONSTRUCTOR:NO_VERIFIER_LINKED_BASIS": 19,
+        "CONSTRUCTOR:NO_VERIFIER": 19,
+        "CONSTRUCTOR:OTHER": 1,
+        "CONSTRUCTOR:NONVIABLE_VERIFIER": 1,
+        "CONSTRUCTOR:AMBIGUOUS_PARTICIPANTS": 1,
+        "CONSTRUCTOR:NO_PROPOSITION": 1,
+        "AUDITOR:UNSUPPORTED_FACT": 24,
+        "AUDITOR:NONVIABLE_VERIFIER": 2,
+        "AUDITOR:INVALID_VERIFIER": 1,
+        "AUDITOR:REVERSED_FOCUS": 1
+      },
+      "consumed_rejection_counts": {
+        "CONSTRUCTOR:NO_VERIFIER_LINKED_BASIS": 19,
+        "AUDITOR:UNSUPPORTED_FACT": 24,
+        "AUDITOR:NONVIABLE_VERIFIER": 2,
+        "AUDITOR:INVALID_VERIFIER": 1,
+        "AUDITOR:REVERSED_FOCUS": 1,
+        "CONSTRUCTOR:NO_VERIFIER": 19,
+        "CONSTRUCTOR:OTHER": 1,
+        "CONSTRUCTOR:NONVIABLE_VERIFIER": 1,
+        "CONSTRUCTOR:AMBIGUOUS_PARTICIPANTS": 1
+      },
+      "usage": {
+        "requests": 37,
+        "reported_tokens": {
+          "prompt_tokens": 78221,
+          "completion_tokens": 85149,
+          "total_tokens": 163370
+        },
+        "requests_without_usage": 0,
+        "stages": {
+          "constructor": {
+            "requests": 18,
+            "failed_or_unfinished": 0,
+            "prompt_tokens": 41725,
+            "completion_tokens": 82371,
+            "total_tokens": 124096,
+            "unique_inputs": 90
+          },
+          "auditor": {
+            "requests": 19,
+            "failed_or_unfinished": 2,
+            "prompt_tokens": 36496,
+            "completion_tokens": 2778,
+            "total_tokens": 39274,
+            "unique_inputs": 48
+          }
+        },
+        "cache_hits_this_process": {
+          "constructor": 0,
+          "auditor": 0,
+          "dedup": 0
+        },
+        "response_recoveries": 0
+      },
+      "error": null,
+      "dedup": {
+        "completed_comparisons": 0,
+        "judgment_cache_hits_this_process": 0,
+        "embedding": {
+          "model": "BAAI/bge-m3",
+          "requested_revision": null,
+          "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "local_model_fingerprint": null,
+          "device": "cpu",
+          "sentence_transformers_version": "6.3.0",
+          "numpy_version": "2.4.6",
+          "dimensions": 1024,
+          "max_seq_length": 8192
+        },
+        "encoding": {
+          "encoded_texts": 20,
+          "encoding_seconds": 2.3792124000319745,
+          "disk_cache_hits": 0,
+          "memory_cache_hits": 40
+        }
+      },
+      "coverage": {
+        "feedback_enabled": true,
+        "accepted": 20,
+        "reference_datasets": [
+          "rocstories"
+        ],
+        "claim_form_counts": {
+          "event": 17,
+          "relation": 0,
+          "commitment": 2,
+          "state": 1,
+          "other": 0
+        },
+        "knowledge_basis_counts": {
+          "direct_participation": 14,
+          "prior_communication": 3,
+          "direct_observation": 3,
+          "role_access": 0,
+          "shared_record": 0,
+          "other": 0
+        },
+        "scenario_tag_counts": {
+          "family": 8,
+          "education": 1,
+          "workplace": 0,
+          "collaboration": 0,
+          "professional_service": 3,
+          "commerce": 0,
+          "social_leisure": 7,
+          "personal_assistance": 0,
+          "general_conversation": 1,
+          "other": 0
+        },
+        "form_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "family",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "professional_service",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "education",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "family",
+            "count": 7
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "professional_service",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "social_leisure",
+            "count": 7
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "professional_service",
+            "count": 1
+          }
+        ],
+        "form_basis_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "family",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "professional_service",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "family",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "education",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "family",
+            "count": 5
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "professional_service",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "social_leisure",
+            "count": 7
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "family",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "professional_service",
+            "count": 1
+          }
+        ],
+        "reference_proportions": {
+          "event": 0.68,
+          "relation": 0.22,
+          "commitment": 0.08,
+          "state_or_other": 0.02
+        },
+        "observed_proportions": {
+          "event": 0.85,
+          "relation": 0.0,
+          "commitment": 0.1,
+          "state_or_other": 0.05
+        },
+        "under_reference": [
+          {
+            "bucket": "relation",
+            "count": 0,
+            "expected_at_current_n": 4.4
+          }
+        ],
+        "concentrated_groups": [],
+        "examples_by_form": {
+          "event": [
+            {
+              "claim_id": "ROCStories-8d5cfb5fd96707c08223",
+              "claim": "I jabbed a stick at a crab while we were at the beach and everyone laughed when I ran away."
+            },
+            {
+              "claim_id": "ROCStories-14a928b66307d498702e",
+              "claim": "You gradually became a friend to me."
+            }
+          ],
+          "relation": [],
+          "commitment": [
+            {
+              "claim_id": "ROCStories-93f86e3c10d759a9fb49",
+              "claim": "I offered to help you pay for your first car."
+            },
+            {
+              "claim_id": "ROCStories-7ec978ab38b300847fae",
+              "claim": "You agreed to come inspect my wiring issue tomorrow morning."
+            }
+          ],
+          "state": [
+            {
+              "claim_id": "ROCStories-e14037058615f8f1b150",
+              "claim": "There is a water leak under my sink that needs fixing."
+            }
+          ],
+          "other": []
+        },
+        "note": "Soft reference only; not a taxonomy, representativeness guarantee, or hard quota. Model acceptance is not human validation."
+      },
+      "constructor_claim_form_counts": {
+        "event": 41,
+        "commitment": 4,
+        "state": 3
+      }
+    },
+    {
+      "dataset": "share",
+      "status": "complete",
+      "complete": true,
+      "run_version": "claim_construction_v3",
+      "run_mode": "formal",
+      "target": 20,
+      "accepted": 20,
+      "source_attempts": 33,
+      "constructor_passed": 33,
+      "constructor_completed": 33,
+      "auditor_completed": 33,
+      "auditor_passed": 24,
+      "audited_unique_keep_including_reserve": 24,
+      "reserve_count": 4,
+      "literal_duplicates": 0,
+      "semantic_duplicates": 0,
+      "empty_normalized_claims": 0,
+      "provider_content_rejections": 0,
+      "source_failure_counts": {},
+      "model": "qwen3.7-flash",
+      "language": "source",
+      "construction_protocol": "source_inspired_v2_knowledge_coverage",
+      "semantic_dedup_enabled": true,
+      "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+      "cross_dataset_policy": "report_only",
+      "source_stats": {
+        "raw_groups": 3216,
+        "duplicate_group_or_content": 0,
+        "empty_evidence": 0,
+        "excerpted_sources": 111,
+        "oversize_evidence_items_omitted": 6937,
+        "source_fingerprint": "ea37dec7f999024c2e546f4bf8d32248672e7a2579cef813ac8efe6a5482b520",
+        "available_unique_units": 3216,
+        "selected_units": 3216
+      },
+      "verification_basis_counts": {
+        "shared_history": 11,
+        "relationship": 7,
+        "other": 1,
+        "responsibility": 1
+      },
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "rejection_counts": {
+        "AUDITOR:UNSUPPORTED_FACT": 6,
+        "AUDITOR:WRONG_BASIS_TYPE": 1,
+        "AUDITOR:NO_COMMITMENT": 2
+      },
+      "consumed_rejection_counts": {
+        "AUDITOR:UNSUPPORTED_FACT": 6,
+        "AUDITOR:WRONG_BASIS_TYPE": 1,
+        "AUDITOR:NO_COMMITMENT": 2
+      },
+      "usage": {
+        "requests": 14,
+        "reported_tokens": {
+          "prompt_tokens": 107104,
+          "completion_tokens": 39493,
+          "total_tokens": 146597
+        },
+        "requests_without_usage": 0,
+        "stages": {
+          "constructor": {
+            "requests": 7,
+            "failed_or_unfinished": 0,
+            "prompt_tokens": 53140,
+            "completion_tokens": 37846,
+            "total_tokens": 90986,
+            "unique_inputs": 33
+          },
+          "auditor": {
+            "requests": 7,
+            "failed_or_unfinished": 0,
+            "prompt_tokens": 53964,
+            "completion_tokens": 1647,
+            "total_tokens": 55611,
+            "unique_inputs": 33
+          }
+        },
+        "cache_hits_this_process": {
+          "constructor": 0,
+          "auditor": 0,
+          "dedup": 0
+        },
+        "response_recoveries": 0
+      },
+      "error": null,
+      "dedup": {
+        "completed_comparisons": 0,
+        "judgment_cache_hits_this_process": 0,
+        "embedding": {
+          "model": "BAAI/bge-m3",
+          "requested_revision": null,
+          "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "local_model_fingerprint": null,
+          "device": "cpu",
+          "sentence_transformers_version": "6.3.0",
+          "numpy_version": "2.4.6",
+          "dimensions": 1024,
+          "max_seq_length": 8192
+        },
+        "encoding": {
+          "encoded_texts": 24,
+          "encoding_seconds": 1.2957850999955554,
+          "disk_cache_hits": 0,
+          "memory_cache_hits": 40
+        }
+      },
+      "coverage": {
+        "feedback_enabled": true,
+        "accepted": 20,
+        "reference_datasets": [
+          "share"
+        ],
+        "claim_form_counts": {
+          "event": 12,
+          "relation": 1,
+          "commitment": 3,
+          "state": 4,
+          "other": 0
+        },
+        "knowledge_basis_counts": {
+          "direct_participation": 13,
+          "prior_communication": 4,
+          "direct_observation": 2,
+          "role_access": 1,
+          "shared_record": 0,
+          "other": 0
+        },
+        "scenario_tag_counts": {
+          "family": 3,
+          "education": 0,
+          "workplace": 3,
+          "collaboration": 4,
+          "professional_service": 3,
+          "commerce": 1,
+          "social_leisure": 4,
+          "personal_assistance": 1,
+          "general_conversation": 1,
+          "other": 0
+        },
+        "form_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "collaboration",
+            "count": 2
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "family",
+            "count": 3
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "personal_assistance",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "professional_service",
+            "count": 3
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "social_leisure",
+            "count": 2
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "workplace",
+            "count": 1
+          }
+        ],
+        "form_basis_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "family",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "family",
+            "count": 2
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "personal_assistance",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "professional_service",
+            "count": 3
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "social_leisure",
+            "count": 2
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "collaboration",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "role_access",
+            "scenario_tag": "commerce",
+            "count": 1
+          }
+        ],
+        "reference_proportions": {
+          "event": 0.54,
+          "relation": 0.26,
+          "commitment": 0.14,
+          "state_or_other": 0.06
+        },
+        "observed_proportions": {
+          "event": 0.6,
+          "relation": 0.05,
+          "commitment": 0.15,
+          "state_or_other": 0.2
+        },
+        "under_reference": [
+          {
+            "bucket": "relation",
+            "count": 1,
+            "expected_at_current_n": 5.2
+          }
+        ],
+        "concentrated_groups": [],
+        "examples_by_form": {
+          "event": [
+            {
+              "claim_id": "SHARE-bd4b445513a008f04cef",
+              "claim": "You programmed me to gather intelligence."
+            },
+            {
+              "claim_id": "SHARE-77e877945b40b13cedc6",
+              "claim": "You denied my request to see Anna Bryant because I am not family."
+            }
+          ],
+          "relation": [
+            {
+              "claim_id": "SHARE-68a5b39ac347c72c47b2",
+              "claim": "You used to spend enough time at my place to develop a familiar grip on my sofa's armrest."
+            }
+          ],
+          "commitment": [
+            {
+              "claim_id": "SHARE-f8764d39318c8005a5ce",
+              "claim": "You asked me to take care of Hellboy for you."
+            },
+            {
+              "claim_id": "SHARE-393bb5e5e5dcfc3e6eee",
+              "claim": "You said you were on leave for the Fourth."
+            }
+          ],
+          "state": [
+            {
+              "claim_id": "SHARE-71ef15e147103e67b598",
+              "claim": "Hiring our son would ruin my business."
+            },
+            {
+              "claim_id": "SHARE-b726daa024aceb06a172",
+              "claim": "I memorized the major thoroughfares and landmarks in the metro area."
+            }
+          ],
+          "other": []
+        },
+        "note": "Soft reference only; not a taxonomy, representativeness guarantee, or hard quota. Model acceptance is not human validation."
+      },
+      "constructor_claim_form_counts": {
+        "event": 21,
+        "commitment": 7,
+        "state": 4,
+        "relation": 1
+      }
+    },
+    {
+      "dataset": "msc",
+      "status": "complete",
+      "complete": true,
+      "run_version": "claim_construction_v3",
+      "run_mode": "formal",
+      "target": 20,
+      "accepted": 20,
+      "source_attempts": 42,
+      "constructor_passed": 36,
+      "constructor_completed": 42,
+      "auditor_completed": 36,
+      "auditor_passed": 20,
+      "audited_unique_keep_including_reserve": 20,
+      "reserve_count": 0,
+      "literal_duplicates": 0,
+      "semantic_duplicates": 0,
+      "empty_normalized_claims": 0,
+      "provider_content_rejections": 0,
+      "source_failure_counts": {},
+      "model": "qwen3.7-flash",
+      "language": "source",
+      "construction_protocol": "source_inspired_v2_knowledge_coverage",
+      "semantic_dedup_enabled": true,
+      "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+      "cross_dataset_policy": "report_only",
+      "source_stats": {
+        "raw_groups": 4000,
+        "duplicate_group_or_content": 0,
+        "empty_evidence": 0,
+        "excerpted_sources": 0,
+        "oversize_evidence_items_omitted": 0,
+        "source_fingerprint": "ef82df2c6e6bc5348ebeea2d700101897f41ec705ffea7121c4b783a09500cca",
+        "available_unique_units": 4000,
+        "selected_units": 4000
+      },
+      "verification_basis_counts": {
+        "shared_history": 20
+      },
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "rejection_counts": {
+        "CONSTRUCTOR:NO_PROPOSITION": 6,
+        "AUDITOR:NO_COMMITMENT": 3,
+        "AUDITOR:UNSUPPORTED_FACT": 9,
+        "AUDITOR:NONVIABLE_VERIFIER": 2,
+        "AUDITOR:ANCHOR_MISMATCH": 2
+      },
+      "consumed_rejection_counts": {
+        "AUDITOR:NO_COMMITMENT": 3,
+        "AUDITOR:UNSUPPORTED_FACT": 9,
+        "CONSTRUCTOR:NO_PROPOSITION": 6,
+        "AUDITOR:NONVIABLE_VERIFIER": 2,
+        "AUDITOR:ANCHOR_MISMATCH": 2
+      },
+      "usage": {
+        "requests": 28,
+        "reported_tokens": {
+          "prompt_tokens": 259019,
+          "completion_tokens": 61453,
+          "total_tokens": 320472
+        },
+        "requests_without_usage": 0,
+        "stages": {
+          "constructor": {
+            "requests": 14,
+            "failed_or_unfinished": 1,
+            "prompt_tokens": 142959,
+            "completion_tokens": 59640,
+            "total_tokens": 202599,
+            "unique_inputs": 42
+          },
+          "auditor": {
+            "requests": 14,
+            "failed_or_unfinished": 0,
+            "prompt_tokens": 116060,
+            "completion_tokens": 1813,
+            "total_tokens": 117873,
+            "unique_inputs": 36
+          }
+        },
+        "cache_hits_this_process": {
+          "constructor": 0,
+          "auditor": 0,
+          "dedup": 0
+        },
+        "response_recoveries": 0
+      },
+      "error": null,
+      "dedup": {
+        "completed_comparisons": 0,
+        "judgment_cache_hits_this_process": 0,
+        "embedding": {
+          "model": "BAAI/bge-m3",
+          "requested_revision": null,
+          "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "local_model_fingerprint": null,
+          "device": "cpu",
+          "sentence_transformers_version": "6.3.0",
+          "numpy_version": "2.4.6",
+          "dimensions": 1024,
+          "max_seq_length": 8192
+        },
+        "encoding": {
+          "encoded_texts": 20,
+          "encoding_seconds": 1.5129294999933336,
+          "disk_cache_hits": 0,
+          "memory_cache_hits": 40
+        }
+      },
+      "coverage": {
+        "feedback_enabled": true,
+        "accepted": 20,
+        "reference_datasets": [
+          "msc"
+        ],
+        "claim_form_counts": {
+          "event": 10,
+          "relation": 2,
+          "commitment": 6,
+          "state": 2,
+          "other": 0
+        },
+        "knowledge_basis_counts": {
+          "direct_participation": 6,
+          "prior_communication": 14,
+          "direct_observation": 0,
+          "role_access": 0,
+          "shared_record": 0,
+          "other": 0
+        },
+        "scenario_tag_counts": {
+          "family": 0,
+          "education": 0,
+          "workplace": 0,
+          "collaboration": 0,
+          "professional_service": 0,
+          "commerce": 0,
+          "social_leisure": 18,
+          "personal_assistance": 0,
+          "general_conversation": 2,
+          "other": 0
+        },
+        "form_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "social_leisure",
+            "count": 6
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "social_leisure",
+            "count": 10
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          }
+        ],
+        "form_basis_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "social_leisure",
+            "count": 6
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "social_leisure",
+            "count": 6
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "social_leisure",
+            "count": 4
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          }
+        ],
+        "reference_proportions": {
+          "event": 0.72,
+          "relation": 0.06,
+          "commitment": 0.2,
+          "state_or_other": 0.02
+        },
+        "observed_proportions": {
+          "event": 0.5,
+          "relation": 0.1,
+          "commitment": 0.3,
+          "state_or_other": 0.1
+        },
+        "under_reference": [
+          {
+            "bucket": "event",
+            "count": 10,
+            "expected_at_current_n": 14.4
+          }
+        ],
+        "concentrated_groups": [
+          {
+            "claim_form": "event",
+            "scenario_tag": "social_leisure",
+            "count": 10,
+            "share_within_form": 1.0
+          },
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "social_leisure",
+            "count": 6,
+            "share_within_form": 1.0
+          }
+        ],
+        "examples_by_form": {
+          "event": [
+            {
+              "claim_id": "MSC-8557f7a42efa010de9ec",
+              "claim": "You gave me a cheesecake the other day."
+            },
+            {
+              "claim_id": "MSC-6e2ab8d8ce9fa716f7b3",
+              "claim": "You mentioned that you had been on a fishing excursion in Hawaii and off the coast of Alaska."
+            }
+          ],
+          "relation": [
+            {
+              "claim_id": "MSC-245fb0e6867c9b8352c0",
+              "claim": "You mentioned that you teach art and that drawing is your passion."
+            },
+            {
+              "claim_id": "MSC-29da05fa54abff07d794",
+              "claim": "You stated that you work as a salesperson."
+            }
+          ],
+          "commitment": [
+            {
+              "claim_id": "MSC-a33d4faaa98aede61987",
+              "claim": "You agreed to give me a piece of your artwork as a wedding gift."
+            },
+            {
+              "claim_id": "MSC-a849e1c2bc7e60c493b2",
+              "claim": "You said you would bring some Italian food from your restaurant when you visit LA."
+            }
+          ],
+          "state": [
+            {
+              "claim_id": "MSC-66386230c162de45660f",
+              "claim": "You mentioned that your husband works for a telecom company."
+            },
+            {
+              "claim_id": "MSC-bb88c257a4d33bea82c1",
+              "claim": "You said you are a drummer in a rock band."
+            }
+          ],
+          "other": []
+        },
+        "note": "Soft reference only; not a taxonomy, representativeness guarantee, or hard quota. Model acceptance is not human validation."
+      },
+      "constructor_claim_form_counts": {
+        "commitment": 15,
+        "event": 14,
+        "relation": 3,
+        "state": 4
+      }
+    },
+    {
+      "dataset": "teleantifraud",
+      "status": "complete",
+      "complete": true,
+      "run_version": "claim_construction_v3",
+      "run_mode": "formal",
+      "target": 20,
+      "accepted": 20,
+      "source_attempts": 70,
+      "constructor_passed": 33,
+      "constructor_completed": 70,
+      "auditor_completed": 33,
+      "auditor_passed": 21,
+      "audited_unique_keep_including_reserve": 21,
+      "reserve_count": 0,
+      "literal_duplicates": 0,
+      "semantic_duplicates": 1,
+      "empty_normalized_claims": 0,
+      "provider_content_rejections": 0,
+      "source_failure_counts": {},
+      "model": "qwen3.7-flash",
+      "language": "source",
+      "construction_protocol": "source_inspired_v2_knowledge_coverage",
+      "semantic_dedup_enabled": true,
+      "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+      "cross_dataset_policy": "report_only",
+      "source_stats": {
+        "raw_groups": 9487,
+        "duplicate_group_or_content": 5,
+        "empty_evidence": 0,
+        "excerpted_sources": 0,
+        "oversize_evidence_items_omitted": 0,
+        "source_fingerprint": "3ce0c01f5dc389a30871b27a2e7a0a6985aa5c1192a18bc85fe215c495b7f136",
+        "available_unique_units": 9482,
+        "selected_units": 5000
+      },
+      "verification_basis_counts": {
+        "responsibility": 10,
+        "shared_history": 7,
+        "other": 2,
+        "relationship": 1
+      },
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "rejection_counts": {
+        "SEMANTIC_DUPLICATE": 1,
+        "CONSTRUCTOR:NO_PROPOSITION": 22,
+        "CONSTRUCTOR:NO_SHARED_HISTORY_BASIS": 5,
+        "CONSTRUCTOR:NO_VERIFIER_LINKED_BASIS": 5,
+        "CONSTRUCTOR:NONVIABLE_VERIFIER": 5,
+        "AUDITOR:NO_COMMITMENT": 6,
+        "AUDITOR:NONVIABLE_VERIFIER": 3,
+        "AUDITOR:UNSUPPORTED_FACT": 2,
+        "AUDITOR:ANCHOR_MISMATCH": 1
+      },
+      "consumed_rejection_counts": {
+        "AUDITOR:NO_COMMITMENT": 6,
+        "CONSTRUCTOR:NO_PROPOSITION": 22,
+        "CONSTRUCTOR:NO_SHARED_HISTORY_BASIS": 5,
+        "SEMANTIC_DUPLICATE": 1,
+        "AUDITOR:NONVIABLE_VERIFIER": 3,
+        "CONSTRUCTOR:NO_VERIFIER_LINKED_BASIS": 5,
+        "AUDITOR:UNSUPPORTED_FACT": 2,
+        "CONSTRUCTOR:NONVIABLE_VERIFIER": 5,
+        "AUDITOR:ANCHOR_MISMATCH": 1
+      },
+      "usage": {
+        "requests": 31,
+        "reported_tokens": {
+          "prompt_tokens": 91516,
+          "completion_tokens": 86083,
+          "total_tokens": 177599
+        },
+        "requests_without_usage": 0,
+        "stages": {
+          "constructor": {
+            "requests": 16,
+            "failed_or_unfinished": 2,
+            "prompt_tokens": 55715,
+            "completion_tokens": 83847,
+            "total_tokens": 139562,
+            "unique_inputs": 70
+          },
+          "auditor": {
+            "requests": 14,
+            "failed_or_unfinished": 1,
+            "prompt_tokens": 35290,
+            "completion_tokens": 2149,
+            "total_tokens": 37439,
+            "unique_inputs": 33
+          },
+          "dedup": {
+            "requests": 1,
+            "failed_or_unfinished": 0,
+            "prompt_tokens": 511,
+            "completion_tokens": 87,
+            "total_tokens": 598,
+            "unique_inputs": 1
+          }
+        },
+        "cache_hits_this_process": {
+          "constructor": 0,
+          "auditor": 0,
+          "dedup": 0
+        },
+        "response_recoveries": 0
+      },
+      "error": null,
+      "dedup": {
+        "completed_comparisons": 1,
+        "judgment_cache_hits_this_process": 0,
+        "embedding": {
+          "model": "BAAI/bge-m3",
+          "requested_revision": null,
+          "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "local_model_fingerprint": null,
+          "device": "cpu",
+          "sentence_transformers_version": "6.3.0",
+          "numpy_version": "2.4.6",
+          "dimensions": 1024,
+          "max_seq_length": 8192
+        },
+        "encoding": {
+          "encoded_texts": 21,
+          "encoding_seconds": 1.6506721999903675,
+          "disk_cache_hits": 0,
+          "memory_cache_hits": 41
+        }
+      },
+      "coverage": {
+        "feedback_enabled": true,
+        "accepted": 20,
+        "reference_datasets": [
+          "teleantifraud"
+        ],
+        "claim_form_counts": {
+          "event": 8,
+          "relation": 6,
+          "commitment": 2,
+          "state": 4,
+          "other": 0
+        },
+        "knowledge_basis_counts": {
+          "direct_participation": 8,
+          "prior_communication": 2,
+          "direct_observation": 2,
+          "role_access": 6,
+          "shared_record": 2,
+          "other": 0
+        },
+        "scenario_tag_counts": {
+          "family": 0,
+          "education": 0,
+          "workplace": 1,
+          "collaboration": 0,
+          "professional_service": 5,
+          "commerce": 11,
+          "social_leisure": 1,
+          "personal_assistance": 1,
+          "general_conversation": 1,
+          "other": 0
+        },
+        "form_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "scenario_tag": "commerce",
+            "count": 2
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "commerce",
+            "count": 7
+          },
+          {
+            "claim_form": "event",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "professional_service",
+            "count": 4
+          },
+          {
+            "claim_form": "relation",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "commerce",
+            "count": 2
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "personal_assistance",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "scenario_tag": "professional_service",
+            "count": 1
+          }
+        ],
+        "form_basis_scenario_counts": [
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "commitment",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "commerce",
+            "count": 4
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "workplace",
+            "count": 1
+          },
+          {
+            "claim_form": "event",
+            "knowledge_basis": "shared_record",
+            "scenario_tag": "commerce",
+            "count": 2
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "professional_service",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "direct_participation",
+            "scenario_tag": "social_leisure",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "prior_communication",
+            "scenario_tag": "general_conversation",
+            "count": 1
+          },
+          {
+            "claim_form": "relation",
+            "knowledge_basis": "role_access",
+            "scenario_tag": "professional_service",
+            "count": 3
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "direct_observation",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "role_access",
+            "scenario_tag": "commerce",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "role_access",
+            "scenario_tag": "personal_assistance",
+            "count": 1
+          },
+          {
+            "claim_form": "state",
+            "knowledge_basis": "role_access",
+            "scenario_tag": "professional_service",
+            "count": 1
+          }
+        ],
+        "reference_proportions": {
+          "event": 0.46,
+          "relation": 0.26,
+          "commitment": 0.18,
+          "state_or_other": 0.1
+        },
+        "observed_proportions": {
+          "event": 0.4,
+          "relation": 0.3,
+          "commitment": 0.1,
+          "state_or_other": 0.2
+        },
+        "under_reference": [
+          {
+            "bucket": "event",
+            "count": 8,
+            "expected_at_current_n": 9.2
+          },
+          {
+            "bucket": "commitment",
+            "count": 2,
+            "expected_at_current_n": 3.6
+          }
+        ],
+        "concentrated_groups": [
+          {
+            "claim_form": "event",
+            "scenario_tag": "commerce",
+            "count": 7,
+            "share_within_form": 0.875
+          }
+        ],
+        "examples_by_form": {
+          "event": [
+            {
+              "claim_id": "TeleAntiFraud-28k-60904d8801476ad9356f",
+              "claim": "您前两天寄出的包裹在运输过程中不慎丢失了，需要办理退款。"
+            },
+            {
+              "claim_id": "TeleAntiFraud-28k-6edee060e307bc3f32c9",
+              "claim": "You previously booked dinner for four people at our restaurant."
+            }
+          ],
+          "relation": [
+            {
+              "claim_id": "TeleAntiFraud-28k-a5387903ca6cd0da934e",
+              "claim": "我是金融咨询公司的王经理，可以为你提供贷款服务。"
+            },
+            {
+              "claim_id": "TeleAntiFraud-28k-bbca94a39c9bfd39530a",
+              "claim": "我是招商银行的客服专员李经理，可以提供低利率贷款服务。"
+            }
+          ],
+          "commitment": [
+            {
+              "claim_id": "TeleAntiFraud-28k-99eb0d2e06be0b6d299f",
+              "claim": "我在你店里订了一份外卖，目前尚未送达。"
+            },
+            {
+              "claim_id": "TeleAntiFraud-28k-3c5ca8ce7a25e1b67f4c",
+              "claim": "We agreed to meet this Saturday at 10 AM at the Xingfu Road subway station to view the apartment."
+            }
+          ],
+          "state": [
+            {
+              "claim_id": "TeleAntiFraud-28k-0f691f35bc86188311d1",
+              "claim": "我看到你的车停在门口了。"
+            },
+            {
+              "claim_id": "TeleAntiFraud-28k-c7200e7cdcb56bc1f39b",
+              "claim": "Your household's water bill for this month remains unpaid, and the payment deadline is today."
+            }
+          ],
+          "other": []
+        },
+        "note": "Soft reference only; not a taxonomy, representativeness guarantee, or hard quota. Model acceptance is not human validation."
+      },
+      "constructor_claim_form_counts": {
+        "relation": 7,
+        "state": 8,
+        "commitment": 6,
+        "event": 12
+      }
+    }
+  ],
+  "error": null,
+  "semantic_dedup_enabled": true,
+  "selected_datasets": [
+    "rocstories",
+    "share",
+    "msc",
+    "teleantifraud"
+  ],
+  "missing_datasets": [],
+  "accepted_by_dataset": {
+    "rocstories": 20,
+    "share": 20,
+    "msc": 20,
+    "teleantifraud": 20
+  },
+  "cross_dataset_policy": "report_only",
+  "cross_dataset_report": {
+    "policy": "report_only",
+    "candidate_pairs": 1,
+    "exact_surface_pairs": 0,
+    "threshold": 0.85,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "requested_revision": null,
+      "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "local_model_fingerprint": null,
+      "device": "cpu",
+      "sentence_transformers_version": "6.3.0",
+      "numpy_version": "2.4.6",
+      "dimensions": 1024,
+      "max_seq_length": 8192
+    },
+    "file": "all.cross_dataset_candidates.jsonl",
+    "encoding_by_dataset": {
+      "rocstories": {
+        "encoded_texts": 20,
+        "encoding_seconds": 2.3792124000319745,
+        "disk_cache_hits": 20,
+        "memory_cache_hits": 40
+      },
+      "share": {
+        "encoded_texts": 24,
+        "encoding_seconds": 1.2957850999955554,
+        "disk_cache_hits": 20,
+        "memory_cache_hits": 40
+      },
+      "msc": {
+        "encoded_texts": 20,
+        "encoding_seconds": 1.5129294999933336,
+        "disk_cache_hits": 20,
+        "memory_cache_hits": 40
+      },
+      "teleantifraud": {
+        "encoded_texts": 21,
+        "encoding_seconds": 1.6506721999903675,
+        "disk_cache_hits": 20,
+        "memory_cache_hits": 41
+      }
+    },
+    "note": "Candidate similarity is not a semantic equivalence decision; no cross-source deletion."
+  },
+  "coverage_report": "all.coverage.json",
+  "coverage_status": "complete",
+  "coverage_error": null,
+  "report_status": "complete",
+  "report_errors": {}
+}
