@@ -28,6 +28,12 @@ PowerShell 入口 `run_250.ps1` 也支持 `-DryRun`、`-Resume`、`-Target`、`-
 
 缺依赖、模型不可用或模型 revision 无法确定时明确报错，不自动跳过去重。可用 `--no-semantic-dedup` 做诊断；这是不同契约，summary 明确注明未执行语义检查。不要将诊断结果称为完成了 V2 语义去重。
 
+### 已修复：模型下载后提示 revision 无法解析
+
+旧代码依赖 Transformers 的私有 `_commit_hash` 属性，在 `cfqg` 环境的新版库中该属性为空，导致权重虽已下载，程序仍在生成前退出。现在改为**加载前**从 Hugging Face 缓存快照或 Hub 元数据解析不可变提交号，并固定版本加载；完整缓存直接作为本地目录离线加载，避免重复下载权重或触发多余的格式转换。版本身份检查仍保留，不通过跳过去重绕过错误。未固定 revision 时优先复用当前分支/标签的缓存版本；需切换版本可显式设置 embedding_revision 并另开运行目录。
+
+已在实际 `cfqg` 环境中离线加载 BGE-M3，并成功编码三条文本为 `3×1024` 归一化向量，记录见 [缓存加载验证](docs/embedding_cache_validation.json)。这仅验证 Embedding 加载和编码，尚未调用 Claim 生成 LLM。若失败目录只有锁文件、没有 manifest/calls，可直接重跑原命令，不加 --resume；存在正式旧契约的运行仍须新目录。
+
 模型仍默认 `qwen3.7-flash`，Constructor thinking=true、Auditor thinking=false；等价判断默认同一模型、thinking=false。可通过 `CFQG_MODEL`、`DASHSCOPE_BASE_URL` 覆盖通用模型/地址，或在配置中指定独立 `dedup_model`。环境变量不进入 Prompt 或上传副本。
 
 ## 构造协议与下游边界

@@ -18,16 +18,51 @@ def normalize(vector):
     return [x / norm for x in vector]
 
 
+def is_commit(value):
+    return isinstance(value, str) and len(value) == 40 and all(c in "0123456789abcdef" for c in value)
+
+
+def resolve_model_reference(settings):
+    """Pin BEFORE loading; do not depend on Transformers' private _commit_hash."""
+    name, requested = settings["embedding_model"], settings["embedding_revision"]
+    if Path(name).is_dir():
+        return name, None, True, "local_directory"
+    from huggingface_hub import HfApi, try_to_load_from_cache
+    cached = try_to_load_from_cache(name, "config.json", revision=requested or "main")
+    revision = requested if is_commit(requested) else None
+    if isinstance(cached, str):
+        snapshot = Path(cached).parent
+        cached_revision = snapshot.name if snapshot.parent.name == "snapshots" and is_commit(snapshot.name) else None
+        if revision and cached_revision and revision != cached_revision:
+            raise RuntimeError("HF cache snapshot does not match the requested embedding revision")
+        revision = revision or cached_revision
+        # Local loading also prevents an unnecessary background checkpoint conversion
+        # or a second multi-GB weights download for an already usable snapshot.
+        has_weights = any(snapshot.glob("*.bin")) or any(snapshot.glob("*.safetensors")) or any(snapshot.glob("*.index.json"))
+        if cached_revision and has_weights:
+            return str(snapshot), revision, True, "hf_cache_snapshot"
+    if not revision:
+        if settings["local_files_only"]:
+            raise RuntimeError("No cached embedding commit is available for this revision; use an existing snapshot or download it first")
+        try:
+            revision = HfApi().model_info(name, revision=requested or "main").sha
+        except Exception as exc:
+            raise RuntimeError(f"Cannot resolve embedding revision before loading ({type(exc).__name__}); use a cached snapshot or pin a commit") from None
+        if not is_commit(revision):
+            raise RuntimeError("HF Hub did not return an immutable embedding commit SHA")
+    return name, revision, settings["local_files_only"], "hub_pinned_revision"
+
+
 class LocalEncoder:
     def __init__(self, settings):
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError:
             raise RuntimeError("Semantic dedup is enabled. Install: python -m pip install -r requirements-semantic.txt") from None
-        self.model = SentenceTransformer(settings["embedding_model"], revision=settings["embedding_revision"],
-            device=settings["device"], local_files_only=settings["local_files_only"])
-        first = self.model._first_module()
-        revision = getattr(getattr(getattr(first, "auto_model", None), "config", None), "_commit_hash", None)
+        model_reference, revision, local_only, origin = resolve_model_reference(settings)
+        self.load_origin = origin
+        self.model = SentenceTransformer(model_reference, revision=None if origin != "hub_pinned_revision" else revision,
+            device=settings["device"], local_files_only=local_only)
         local_fingerprint = None
         local_path = Path(settings["embedding_model"])
         if local_path.is_dir():
@@ -39,15 +74,17 @@ class LocalEncoder:
                         hasher.update(chunk)
                 files.append([str(path.relative_to(local_path)), hasher.hexdigest()])
             local_fingerprint = digest(dumps(files))
-        requested = settings["embedding_revision"]
-        pinned_request = isinstance(requested, str) and len(requested) == 40 and all(c in "0123456789abcdef" for c in requested)
-        if not revision and not local_fingerprint and not pinned_request:
-            raise RuntimeError("Embedding revision could not be resolved; use a pinned commit or a local versioned model directory")
+        if not revision and not local_fingerprint:
+            raise RuntimeError("Embedding identity could not be established from a commit or local files")
+        dimension_getter = getattr(self.model, "get_embedding_dimension", None)
+        if dimension_getter is None:
+            dimension_getter = self.model.get_sentence_embedding_dimension
         self.metadata = {"model": settings["embedding_model"], "requested_revision": settings["embedding_revision"],
             "resolved_revision": revision, "local_model_fingerprint": local_fingerprint, "device": settings["device"],
             "sentence_transformers_version": version("sentence-transformers"), "numpy_version": version("numpy"),
-            "dimensions": self.model.get_sentence_embedding_dimension(), "max_seq_length": self.model.max_seq_length}
+            "dimensions": dimension_getter(), "max_seq_length": self.model.max_seq_length}
         self.batch_size = settings["embedding_batch_size"]
+        print(f"[embedding] {settings['embedding_model']} revision={revision or local_fingerprint} source={origin}", flush=True)
 
     def encode(self, texts):
         return self.model.encode(texts, batch_size=self.batch_size, normalize_embeddings=True,

@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "environment_python": "C:\\Users\\chen\\miniconda3\\envs\\cfqg\\python.exe",
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "load_origin": "hf_cache_snapshot",
+  "vectors_shape": [
+    3,
+    1024
+  ],
+  "vector_norms": [
+    0.9999999403953552,
+    1.0000001192092896,
+    1.0
+  ],
+  "all_finite": true,
+  "seconds": 48.18367460000445,
+  "local_files_only": true,
+  "paid_llm_calls": 0,
+  "claim_generation_performed": false
+}
