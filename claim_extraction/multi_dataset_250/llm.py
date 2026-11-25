@@ -113,12 +113,14 @@ class Client:
             event.update(content=content, usage=usage)
             return content, path, event
         except urllib.error.HTTPError as exc:
-            event.update(status="http_error", http_status=exc.code)
+            code = exc.code
+            exc.close()
+            event.update(status="http_error", http_status=code)
             atomic_json(path, event)
             # Authentication, endpoint and parameter errors should fail immediately.
-            if exc.code not in (408, 409, 429) and exc.code < 500:
-                raise FatalAPIError(f"HTTP {exc.code}: check model, endpoint, API key and thinking configuration") from None
-            raise RetryableError(f"HTTP {exc.code}") from None
+            if code not in (408, 409, 429) and code < 500:
+                raise FatalAPIError(f"HTTP {code}: check model, endpoint, API key and thinking configuration") from None
+            raise RetryableError(f"HTTP {code}") from None
         except Exception as exc:
             event.update(status="transport_error", error_type=type(exc).__name__)
             atomic_json(path, event)

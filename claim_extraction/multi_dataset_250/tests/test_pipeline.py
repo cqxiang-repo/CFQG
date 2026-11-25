@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def candidate(unit, claim=None):
     return {"id": unit["source_unit_id"], "eligible": True, "claimant": "A", "verifier": "B",
         "relation": "direct interaction", "verification_basis_type": "shared_history",
-        "verification_basis": "A gave B a book", "minimal_anchor": "A gave B a book",
+        "verification_basis": "B gave A a book", "minimal_anchor": "B gave A a book",
         "claim": claim or "You gave me a book.", "evidence_quote": unit["evidence"][0]["text"],
         "reject_reason": None}
 
@@ -167,6 +167,57 @@ class WorkflowTests(unittest.TestCase):
             validate([good, good], units, "constructor", "rocstories")
         with self.assertRaises(ValueError):
             validate([{"id": good["id"], "decision": "KEEP", "reason": "UNSUPPORTED_FACT"}], units[:1], "auditor", "rocstories")
+
+    def test_source_inspired_roles_and_protocol_metadata(self):
+        units, _ = prepare("rocstories", self.input, {}, 42, 1, 18000)
+        receiving = candidate(units[0], "You gave me a book.")
+        giving = {**receiving, "claim": "I gave you a book.", "verification_basis": "A gave B a book",
+                  "minimal_anchor": "A gave B a book"}
+        # Quote remains exact source text; no hardcoded source-entailment/direction check.
+        validate([receiving], units, "constructor", "rocstories")
+        validate([giving], units, "constructor", "rocstories")
+        self.run_it()
+        directory = self.output / "rocstories"
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["construction_protocol"], "source_inspired_v1")
+        row = json.loads((directory / "claims.full.jsonl").read_text(encoding="utf-8").splitlines()[0])
+        self.assertFalse(row["metadata"]["source_is_verified_claim_memory"])
+
+    def cli_fixture(self, status, accepted):
+        path = self.root / "config.json"
+        # Only runtime fields; do not copy any user's optional credential field.
+        cfg = {k: v for k, v in self.config.items() if k == "api_key_env" or "api_key" not in k.lower()}
+        path.write_text(json.dumps(cfg), encoding="utf-8")
+        directory = self.output / "rocstories"
+        directory.mkdir(parents=True, exist_ok=True)
+        write = [{"claim_id": str(i), "claim": f"Claim {i}"} for i in range(accepted)]
+        (directory / "claims.jsonl").write_text("".join(json.dumps(r) + "\n" for r in write), encoding="utf-8")
+        return path, {"dataset": "rocstories", "status": status, "accepted": accepted}
+
+    def test_partial_merge_keeps_old_complete_file_and_marks_active_partial(self):
+        path, result = self.cli_fixture("insufficient_sources", 2)
+        previous = self.output / "rocstories.claims.jsonl"
+        previous.write_text("old complete result", encoding="utf-8")
+        with patch("run_claims.run_dataset", return_value=result):
+            code = main(["--config", str(path), "--datasets", "rocstories"])
+        self.assertEqual(code, 2)
+        self.assertEqual(previous.read_text(encoding="utf-8"), "old complete result")
+        summary = json.loads((self.output / "rocstories.summary.json").read_text(encoding="utf-8"))
+        self.assertFalse(summary["complete"])
+        self.assertEqual(summary["active_claims_file"], "rocstories.partial.claims.jsonl")
+
+    def test_complete_merge_and_failure_status(self):
+        path, result = self.cli_fixture("complete", 3)
+        with patch("run_claims.run_dataset", return_value=result):
+            self.assertEqual(main(["--config", str(path), "--datasets", "rocstories"]), 0)
+        summary_path = self.output / "rocstories.summary.json"
+        self.assertTrue(json.loads(summary_path.read_text(encoding="utf-8"))["complete"])
+        with patch("run_claims.run_dataset", side_effect=RuntimeError("test failure")):
+            with self.assertRaises(RuntimeError):
+                main(["--config", str(path), "--datasets", "rocstories", "--resume"])
+        failed = json.loads(summary_path.read_text(encoding="utf-8"))
+        self.assertEqual(failed["status"], "error")
+        self.assertIsNone(failed["active_claims_file"])
 
 
 class AdapterTests(unittest.TestCase):

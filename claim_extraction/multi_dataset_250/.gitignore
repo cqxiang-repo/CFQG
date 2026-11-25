@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 outputs/
+outputs_*/
+semantic_dedup/
 *_outputs/
 .env
 .env.*

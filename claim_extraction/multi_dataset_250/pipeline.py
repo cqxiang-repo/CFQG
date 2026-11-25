@@ -11,6 +11,7 @@ from adapters import POLICIES, digest, dumps, prepare, text_key
 from llm import Client, RetryableError, atomic_json
 
 BASIS = {"shared_history", "relationship", "responsibility"}
+CONSTRUCTION_PROTOCOL = "source_inspired_v1"
 FIELDS = {"id", "eligible", "claimant", "verifier", "relation", "verification_basis_type",
           "verification_basis", "minimal_anchor", "claim", "evidence_quote", "reject_reason"}
 NULLABLE = FIELDS - {"id", "eligible", "reject_reason"}
@@ -188,7 +189,9 @@ def export(directory, dataset, units, client, config, stats, status, error=None)
                     accepted.append({"claim_id": uid, "claim": candidate["claim"],
                         "source_dataset": unit["source_dataset"], "source_unit_id": uid,
                         "source_group_id": unit["source_group_id"], "source_key": unit["source_key"],
-                        "source_files": unit["source_files"], "metadata": unit["metadata"],
+                        "source_files": unit["source_files"], "metadata": {
+                            **unit["metadata"], "construction_protocol": CONSTRUCTION_PROTOCOL,
+                            "source_is_verified_claim_memory": False},
                         "construction": candidate, "audit": audit})
         if reason:
             rejected.append({"source_unit_id": uid, "reason": reason})
@@ -200,6 +203,8 @@ def export(directory, dataset, units, client, config, stats, status, error=None)
     summary = {"dataset": dataset, "status": status, "target": config["target_per_dataset"],
         "accepted": len(accepted), "audited_unique_keep_including_reserve": all_kept,
         "model": config["model"], "language": config["language"],
+        "construction_protocol": CONSTRUCTION_PROTOCOL,
+        "verification_basis_counts": dict(Counter(r["construction"]["verification_basis_type"] for r in accepted)),
         "constructor_completed": len(client.results["constructor"]),
         "auditor_completed": len(client.results["auditor"]), "source_stats": stats,
         "rejection_counts": dict(reason_counts), "usage": client.usage(), "error": error}
@@ -241,7 +246,8 @@ def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False
             atomic_json(manifest_path, {"signature": signature, "dataset": dataset, "model": config["model"],
                         "input": str(path), "seed": config["seed"], "source_stats": stats,
                         "constructor_thinking": config["constructor_thinking"],
-                        "auditor_thinking": config["auditor_thinking"], "language": config["language"]})
+                        "auditor_thinking": config["auditor_thinking"], "language": config["language"],
+                        "construction_protocol": CONSTRUCTION_PROTOCOL})
         client = client_factory(config, directory)
         current = export(directory, dataset, units, client, config, stats, "running")
         try:

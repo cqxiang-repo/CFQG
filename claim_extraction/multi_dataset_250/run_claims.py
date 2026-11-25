@@ -54,8 +54,19 @@ def main(argv=None):
     if not args.dry_run and not os.environ.get(config["api_key_env"]):
         raise ValueError(f"Set {config['api_key_env']} before running (or use --dry-run)")
     summaries = []
-    for dataset in dict.fromkeys(args.datasets):
-        summaries.append(run_dataset(dataset, config, config_path.parent, output, args.resume, args.dry_run))
+    bundle = "all" if set(args.datasets) == set(LOADERS) else "_".join(dict.fromkeys(args.datasets))
+    if not args.dry_run:
+        atomic_json(output / f"{bundle}.summary.json", {
+            "status": "running", "complete": False, "active_claims_file": None, "datasets": []})
+    try:
+        for dataset in dict.fromkeys(args.datasets):
+            summaries.append(run_dataset(dataset, config, config_path.parent, output, args.resume, args.dry_run))
+    except BaseException as exc:
+        if not args.dry_run:
+            atomic_json(output / f"{bundle}.summary.json", {
+                "status": "interrupted" if isinstance(exc, KeyboardInterrupt) else "error", "complete": False,
+                "active_claims_file": None, "datasets": summaries, "error": str(exc)})
+        raise
     if args.dry_run:
         return 0
     # Bundle only the datasets explicitly selected in this invocation, after all finish.
@@ -63,11 +74,13 @@ def main(argv=None):
     for dataset in dict.fromkeys(args.datasets):
         with (output / dataset / "claims.jsonl").open(encoding="utf-8") as handle:
             rows.extend(json.loads(line) for line in handle if line.strip())
-    bundle = "all" if set(args.datasets) == set(LOADERS) else "_".join(dict.fromkeys(args.datasets))
-    write_jsonl(output / f"{bundle}.claims.jsonl", rows)
-    atomic_json(output / f"{bundle}.summary.json", summaries)
-    complete = all(s["status"] == "complete" for s in summaries)
-    print(f"{'COMPLETE' if complete else 'INCOMPLETE'}: {len(rows)} Claims -> {output / (bundle + '.claims.jsonl')}")
+    complete = all(s["status"] == "complete" and s["accepted"] == config["target_per_dataset"] for s in summaries)
+    filename = f"{bundle}.claims.jsonl" if complete else f"{bundle}.partial.claims.jsonl"
+    write_jsonl(output / filename, rows)
+    atomic_json(output / f"{bundle}.summary.json", {
+        "status": "complete" if complete else "incomplete", "complete": complete,
+        "active_claims_file": filename, "accepted": len(rows), "datasets": summaries})
+    print(f"{'COMPLETE' if complete else 'INCOMPLETE'}: {len(rows)} Claims -> {output / filename}")
     return 0 if complete else 2
 
 
