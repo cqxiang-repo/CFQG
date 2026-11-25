@@ -4,7 +4,7 @@ from pathlib import Path
 
 from adapters import digest, dumps, text_key
 from embedding import VectorCache, similarities
-from llm import RetryableError, atomic_json
+from llm import RetryableError, ProviderContentRejected, atomic_json
 from semantic_dedup import make_pair
 
 
@@ -54,7 +54,8 @@ class AcceptanceState:
                 raise ValueError("Incompatible or unordered V2 acceptance journal")
             last = self.positions[uid]
             candidate = client.results["constructor"].get(uid)
-            if candidate is None or digest(dumps(candidate)) != event["constructor_sha256"]:
+            provider_skip = event["reason"] == "PROVIDER_CONTENT_REJECTED" and event["action"] == "reject" and uid in client.source_failures
+            if (candidate is None and not provider_skip) or digest(dumps(candidate)) != event["constructor_sha256"]:
                 raise ValueError("Committed Claim does not match the saved Constructor result")
             if event["action"] == "accept":
                 audit = client.results["auditor"].get(uid)
@@ -77,7 +78,7 @@ class AcceptanceState:
     def _commit(self, row, action, reason=None, match=None, pair_ids=()):
         uid = row["claim_id"]
         event = {"run_signature": self.signature, "source_unit_id": uid, "source_index": self.positions[uid],
-            "constructor_sha256": digest(dumps(self.client.results["constructor"][uid])),
+            "constructor_sha256": digest(dumps(self.client.results["constructor"].get(uid))),
             "action": action, "reason": reason, "match": match, "compared_pair_ids": list(pair_ids),
             "record": {**row, "dedup": {"enabled": self.enabled, "run_signature": self.signature,
                 "decision": action, "compared_pair_ids": list(pair_ids), "reason": reason, "match": match}}}
@@ -128,7 +129,7 @@ class AcceptanceState:
                         {**pair, "stage_contract": self.client.stage_contract("dedup")})
         try:
             self.client.generate("dedup", self.prompt, dumps(missing), lambda rows: validate_equivalence(rows, missing))
-        except RetryableError:
+        except (RetryableError, ProviderContentRejected):
             if len(missing) == 1:
                 raise
             middle = len(missing) // 2
@@ -164,7 +165,12 @@ class AcceptanceState:
             neighbors.update(sorted(range(len(scores)), key=lambda i: (-scores[i], i))[:fallback])
             pairs = [make_pair(self.accepted[i], row, scores[i]) for i in sorted(neighbors)]
             for batch in pair_batches(pairs, self.settings, self.config["batch_chars"]):
-                self._judge(batch)
+                try:
+                    self._judge(batch)
+                except ProviderContentRejected as exc:
+                    self.client.skip_source(uid, "dedup", exc)
+                    self._commit(row, "reject", "PROVIDER_CONTENT_REJECTED", {"provider": exc.provider}, pair_ids)
+                    return
                 for pair in batch:
                     decision = self.client.results["dedup"][pair["pair_id"]]
                     pair_ids.append(pair["pair_id"])

@@ -25,6 +25,40 @@ class RetryableError(RuntimeError):
     pass
 
 
+class ProviderContentRejected(RuntimeError):
+    def __init__(self, provider, call_file=None):
+        self.provider, self.call_file = provider, call_file
+        super().__init__(f"Provider content rejection: {provider.get('code')}: {provider.get('message')}")
+
+
+def provider_error(value):
+    """Accept JSON or SSE error envelopes, including the saved diagnostic wrapper."""
+    if isinstance(value, str):
+        value = value.strip()
+        if value.startswith("data:"):
+            value = value[5:].strip()
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return {"code": "unknown", "message": value[:4000]}
+    if not isinstance(value, dict):
+        return {"code": "unknown", "message": "No structured provider error"}
+    if isinstance(value.get("error"), dict):
+        return {"code": str(value["error"].get("code", value["error"].get("type", "unknown"))),
+                "message": str(value["error"].get("message", ""))[:4000]}
+    if isinstance(value.get("body"), dict):
+        return provider_error(value["body"])
+    if isinstance(value.get("message"), str) and value["message"].lstrip().startswith("data:"):
+        return provider_error(value["message"])
+    return {"code": str(value.get("code", "unknown")), "message": str(value.get("message", ""))[:4000]}
+
+
+def is_content_rejection(error):
+    code = "".join(c for c in error.get("code", "").casefold() if c.isalnum())
+    return code in {"datainspectionfailed", "inputdatainspectionfailed", "outputdatainspectionfailed",
+                    "contentpolicyviolation", "contentfilter"}
+
+
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temp = path.with_suffix(path.suffix + ".tmp")
@@ -76,6 +110,9 @@ def stream_response(response):
             break
         chunk = json.loads(data)
         if chunk.get("error"):
+            detail = provider_error(chunk)
+            if is_content_rejection(detail):
+                raise ProviderContentRejected(detail)
             raise RetryableError("Server reported an error in the event stream")
         if chunk.get("usage"):
             usage = chunk["usage"]
@@ -104,6 +141,7 @@ class Client:
         self.saved_files = list(sorted(self.calls_dir.glob("*.json")))
         self.recovery_dir = dataset_dir / "response_recovery"
         self.response_recoveries = 0
+        self.source_failures = {}
         # A 'started' event is saved BEFORE network I/O, so interrupted attempts count too.
         self.request_count = len(self.saved)
         self.results = {"constructor": {}, "auditor": {}, "dedup": {}}
@@ -125,6 +163,18 @@ class Client:
             for row in recovery["records"]:
                 self.results[stage].setdefault(row[key], row)
             self.response_recoveries += 1
+        for path in sorted((dataset_dir / "source_failures").glob("*.json")):
+            failure = json.loads(path.read_text(encoding="utf-8"))
+            if failure["run_signature"] != self.config.get("_run_signature"):
+                raise ValueError("Incompatible saved source failure")
+            self.source_failures[failure["source_unit_id"]] = failure
+
+    def skip_source(self, uid, stage, error):
+        failure = {"source_unit_id": uid, "stage": stage, "run_signature": self.config.get("_run_signature"),
+                   "reason": "PROVIDER_CONTENT_REJECTED", "provider": error.provider, "call_file": error.call_file}
+        atomic_json(self.calls_dir.parent / "source_failures" / (digest(uid) + ".json"), failure)
+        self.source_failures[uid] = failure
+        print(f"[skip] {stage} {uid}: {error.provider.get('code')} (continue with next source)", flush=True)
 
     def stage_contract(self, stage):
         if stage != "dedup":
@@ -182,10 +232,17 @@ class Client:
     def request(self, stage, system, user):
         if not self.key:
             raise FatalAPIError(f"Set environment variable {self.config['api_key_env']} before making API requests")
-        if self.request_count >= self.config["max_requests_per_dataset"]:
-            raise RequestLimitError("API request cap reached; increase max_requests_per_dataset to resume")
         cfg = self.config
         body = self.request_body(stage, system, user)
+        request_hash = digest(dumps(body))
+        for old_path, saved in reversed(list(zip(self.saved_files, self.saved))):
+            if (saved.get("stage") == stage and (saved.get("http_status") == 400 or saved.get("status") == "provider_rejected")
+                and saved.get("request_sha256") == request_hash):
+                detail = provider_error(saved.get("provider_error", {}))
+                if is_content_rejection(detail):
+                    raise ProviderContentRejected(detail, old_path.name)
+        if self.request_count >= self.config["max_requests_per_dataset"]:
+            raise RequestLimitError("API request cap reached; increase max_requests_per_dataset to resume")
         model = body["model"]
         self.request_count += 1
         path = self.calls_dir / f"{self.request_count:07d}.json"
@@ -203,13 +260,22 @@ class Client:
             return content, path, event
         except urllib.error.HTTPError as exc:
             code = exc.code
+            raw = exc.read(65536).decode("utf-8", errors="replace").replace(self.key, "[REDACTED]")
+            detail = provider_error(raw)
             exc.close()
-            event.update(status="http_error", http_status=code)
+            event.update(status="http_error", http_status=code, provider_error=detail)
             atomic_json(path, event)
+            if code == 400 and is_content_rejection(detail):
+                raise ProviderContentRejected(detail, path.name) from None
             # Authentication, endpoint and parameter errors should fail immediately.
             if code not in (408, 409, 429) and code < 500:
-                raise FatalAPIError(f"HTTP {code}: check model, endpoint, API key and thinking configuration") from None
+                raise FatalAPIError(f"HTTP {code}: {detail['code']}: {detail['message'] or 'check model, endpoint, API key and thinking configuration'}") from None
             raise RetryableError(f"HTTP {code}") from None
+        except ProviderContentRejected as exc:
+            exc.call_file = path.name
+            event.update(status="provider_rejected", provider_error=exc.provider)
+            atomic_json(path, event)
+            raise
         except Exception as exc:
             event.update(status="transport_error", error_type=type(exc).__name__)
             atomic_json(path, event)

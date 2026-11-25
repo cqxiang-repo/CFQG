@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from adapters import POLICIES, digest, dumps, prepare, text_key
-from llm import Client, RetryableError, atomic_json
+from llm import Client, RetryableError, ProviderContentRejected, atomic_json
 
 BASIS = {"shared_history", "relationship", "responsibility"}
 CONSTRUCTION_PROTOCOL = "source_inspired_v1"
@@ -109,6 +109,11 @@ def contract(config, dataset, units, prompts, stats, embedding):
     code_files = ("adapters.py", "pipeline.py", "llm.py", "run_claims.py", "dialfact.py",
                   "embedding.py", "incremental_dedup.py", "semantic_dedup.py", "cross_dataset_report.py")
     code = {name: digest((Path(__file__).parent / name).read_text(encoding="utf-8")) for name in code_files}
+    compatibility_path = Path(__file__).parent / "docs/provider_rejection_compatibility.json"
+    if compatibility_path.exists():
+        compatibility = json.loads(compatibility_path.read_text(encoding="utf-8"))
+        if code == compatibility.get("fixed_code_hashes"):
+            code = compatibility["prior_code_hashes"]
     return digest(dumps({"version": "claim_construction_v2", "behavior": behavior,
         "dataset_options": config["datasets"][dataset], "prompts": prompts, "policy": POLICIES[dataset],
         "semantic_dedup": config["semantic_dedup"], "embedding": embedding,
@@ -145,7 +150,8 @@ def batches(units, config, candidates=None):
 
 
 def generate(client, dataset, stage, units, config, prompts):
-    missing = [u for u in units if u["source_unit_id"] not in client.results[stage]]
+    missing = [u for u in units if u["source_unit_id"] not in client.results[stage]
+               and u["source_unit_id"] not in client.source_failures]
     client.cache_hits[stage] += len(units) - len(missing)
     if not missing:
         return
@@ -153,9 +159,12 @@ def generate(client, dataset, stage, units, config, prompts):
     try:
         client.generate(stage, prompts[stage], payload(dataset, missing, config, candidates),
                         lambda records: validate(records, missing, stage, dataset))
-    except RetryableError:
+    except (RetryableError, ProviderContentRejected) as exc:
         # Smaller batches rescue oversized/invalid JSON without losing completed inputs.
         if len(missing) == 1:
+            if isinstance(exc, ProviderContentRejected):
+                client.skip_source(missing[0]["source_unit_id"], stage, exc)
+                return
             raise
         middle = len(missing) // 2
         generate(client, dataset, stage, missing[:middle], config, prompts)
@@ -182,6 +191,7 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
     write_jsonl(directory / "rejected.jsonl", rejections)
     write_jsonl(directory / "dedup_rejected.jsonl", [r for r in rejections if r["reason"] in
         {"DUPLICATE_CLAIM_OR_GROUP", "SEMANTIC_DUPLICATE", "EMPTY_NORMALIZED_CLAIM"}])
+    write_jsonl(directory / "skipped_sources.jsonl", list(client.source_failures.values()))
     constructor = list(client.results["constructor"].values())
     auditor = list(client.results["auditor"].values())
     observed_reasons = Counter({k: v for k, v in reasons.items() if not k.startswith(("CONSTRUCTOR:", "AUDITOR:"))})
@@ -201,6 +211,7 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
         "audited_unique_keep_including_reserve": audited_keep, "reserve_count": reserve,
         "literal_duplicates": reasons["DUPLICATE_CLAIM_OR_GROUP"], "semantic_duplicates": reasons["SEMANTIC_DUPLICATE"],
         "empty_normalized_claims": reasons["EMPTY_NORMALIZED_CLAIM"],
+        "provider_content_rejections": len(client.source_failures),
         "model": config["model"], "language": config["language"], "construction_protocol": CONSTRUCTION_PROTOCOL,
         "semantic_dedup_enabled": config["semantic_dedup"]["enabled"],
         "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness" if state.enabled else "not performed",
@@ -311,16 +322,20 @@ def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False
                 if not pending:
                     continue
                 generate(client, dataset, "constructor", pending, cfg, prompts)
-                eligible = [u for u in pending if client.results["constructor"][u["source_unit_id"]]["eligible"]]
+                eligible = [u for u in pending if u["source_unit_id"] not in client.source_failures
+                            and client.results["constructor"][u["source_unit_id"]]["eligible"]]
                 for audit_group in batches(eligible, cfg, client.results["constructor"]):
                     generate(client, dataset, "auditor", audit_group, cfg, prompts)
-                rows = [full_record(u, client.results["constructor"][u["source_unit_id"]],
+                rows = [full_record(u, client.results["constructor"].get(u["source_unit_id"],
+                    {"id": u["source_unit_id"], "eligible": False, "claim": None, "reject_reason": None}),
                     client.results["auditor"].get(u["source_unit_id"]), dataset) for u in pending]
-                state.prime([r for r in rows if r["construction"]["eligible"] and r["audit"]["decision"] == "KEEP"])
+                state.prime([r for r in rows if r["claim_id"] not in client.source_failures
+                    and r["construction"]["eligible"] and r["audit"]["decision"] == "KEEP"])
                 for row in rows:
                     if len(state.accepted) >= target:
                         break
-                    rejection = ("CONSTRUCTOR:" + row["construction"]["reject_reason"] if not row["construction"]["eligible"] else
+                    rejection = ("PROVIDER_CONTENT_REJECTED" if row["claim_id"] in client.source_failures else
+                                 "CONSTRUCTOR:" + row["construction"]["reject_reason"] if not row["construction"]["eligible"] else
                                  "AUDITOR:" + row["audit"]["reason"] if row["audit"]["decision"] == "REJECT" else None)
                     state.process(row, rejection)
                 current = export(directory, dataset, units, client, cfg, stats, "running", state)

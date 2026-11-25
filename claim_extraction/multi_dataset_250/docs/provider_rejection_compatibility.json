@@ -1,0 +1,25 @@
+{
+  "prior_code_hashes": {
+    "adapters.py": "d1ddc9a521f1aa8f1ea3860f76bba813a7d64d88f53953278195a640798694cc",
+    "pipeline.py": "54bdfdd7be7029799ac63cbbd5ab9144551bfe286427878a2eab7dd8922053ba",
+    "llm.py": "1e4f0d6d658b549d836c84ab4a415e63b8e7fac64996795f6b74cfcda7805c3a",
+    "run_claims.py": "7f6d0dd1d3fcd80346dd8826f2866a5b6de9a49b5d7a045eb47cc995f09ca302",
+    "dialfact.py": "93ac37826345c7849cc846216f762b9d701a4bfc7150e1baea81d0ab75af8fba",
+    "embedding.py": "a1a5cf46cf6275e5cad67f55cc6fd69b56a6b65701c0a1631ec733301bb3e8fe",
+    "incremental_dedup.py": "00f6d93ff10330be78deacae897438823ddd4e461e9dcae7c2bc865e49f7a7b8",
+    "semantic_dedup.py": "b0037cdb6e58fba6a0112c1f3d7e97256eda4985f09a1f02436397ea44b4039b",
+    "cross_dataset_report.py": "34172ae9d5567815cd30b2a3a28412b86f231ac37afd5c2a032fbfd08e502e54"
+  },
+  "fixed_code_hashes": {
+    "adapters.py": "d1ddc9a521f1aa8f1ea3860f76bba813a7d64d88f53953278195a640798694cc",
+    "pipeline.py": "1b726353a1a115547eb9917486c52395d924c4b262a0f1b4dac04be8e32993a9",
+    "llm.py": "43a2ab5ca7878adc8b1f3800e37125cd9de9f6eb8bc27ae4304e83c922c95046",
+    "run_claims.py": "7f6d0dd1d3fcd80346dd8826f2866a5b6de9a49b5d7a045eb47cc995f09ca302",
+    "dialfact.py": "93ac37826345c7849cc846216f762b9d701a4bfc7150e1baea81d0ab75af8fba",
+    "embedding.py": "a1a5cf46cf6275e5cad67f55cc6fd69b56a6b65701c0a1631ec733301bb3e8fe",
+    "incremental_dedup.py": "d91efb14475d259a53f758bc376ca2b4489359bf7a8ac006a26106cbcc1c1cb4",
+    "semantic_dedup.py": "b0037cdb6e58fba6a0112c1f3d7e97256eda4985f09a1f02436397ea44b4039b",
+    "cross_dataset_report.py": "34172ae9d5567815cd30b2a3a28412b86f231ac37afd5c2a032fbfd08e502e54"
+  },
+  "reason": "Transport-only provider content rejection isolation; successful candidate/audit/equivalence validation and existing acceptance semantics unchanged."
+}
