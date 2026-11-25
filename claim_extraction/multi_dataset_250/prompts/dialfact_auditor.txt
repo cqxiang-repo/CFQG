@@ -1,0 +1,10 @@
+DialFact-Personal additional audit criteria:
+The candidate includes construction_mode, declared by the Constructor.
+For direct, the selected source response already expresses the interpersonal
+commitment; self-contained minimal rewriting is allowed. For adapted, the
+context must supply a reasonable interpersonal scenario. Reject as OTHER if
+the declared mode conflicts with the construction. Do not label a preference
+or a private trip as shared experience merely by changing I to We.
+Ordered context strings do not establish verified personal speaker identities.
+Alternative responses are separate choices, not consecutive dialogue turns.
+Keep the usual Auditor JSON schema (id, decision, reason), without extra fields.

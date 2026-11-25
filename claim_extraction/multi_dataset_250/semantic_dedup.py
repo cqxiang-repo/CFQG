@@ -14,7 +14,7 @@ from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 
-from adapters import LOADERS, digest, dumps, text_key
+from adapters import DEFAULT_DATASETS, LOADERS, digest, dumps, text_key
 from llm import atomic_json
 from pipeline import exclusive_lock, write_jsonl
 
@@ -283,7 +283,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     discover = commands.add_parser("discover", help="Local embedding candidate discovery; no API calls")
     discover.add_argument("--run-dir", required=True, type=Path)
-    discover.add_argument("--datasets", nargs="+", choices=list(LOADERS), default=list(LOADERS))
+    discover.add_argument("--datasets", nargs="+", choices=list(LOADERS), default=list(DEFAULT_DATASETS))
     discover.add_argument("--model", default="BAAI/bge-m3")
     discover.add_argument("--revision", help="Pin a model commit/version for repeatability")
     discover.add_argument("--threshold", type=float, default=0.85)

@@ -67,6 +67,7 @@ class WorkflowTests(unittest.TestCase):
         self.config = load_config(ROOT / "config.json")
         self.config.update(target_per_dataset=3, seed=42, max_source_units=50, batch_size=5,
                            request_attempts=1, output_dir=str(self.root / "outputs"))
+        self.config["semantic_dedup"]["enabled"] = False
         self.config["datasets"] = {"rocstories": {"path": str(self.input), "split": "train"}}
         self.output = self.root / "outputs"
         self.env = patch.dict(os.environ, {"DASHSCOPE_API_KEY": "local-test-key"})
@@ -132,9 +133,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result["constructor_completed"], 14)
 
     def test_rejections_and_duplicates_trigger_replenishment(self):
-        self.config["target_per_dataset"] = 10
+        # V2 stops as soon as quota is reached; exhaust the fixture to inspect all rejections.
+        self.config["target_per_dataset"] = 12
         result = self.run_it()
-        self.assertEqual(result["accepted"], 10)
+        self.assertEqual(result["accepted"], 11)
         self.assertEqual(result["rejection_counts"]["CONSTRUCTOR:NO_VERIFIER"], 1)
         self.assertEqual(result["rejection_counts"]["AUDITOR:UNSUPPORTED_FACT"], 1)
         self.assertEqual(result["rejection_counts"]["DUPLICATE_CLAIM_OR_GROUP"], 1)
@@ -217,7 +219,7 @@ class WorkflowTests(unittest.TestCase):
                 main(["--config", str(path), "--datasets", "rocstories", "--resume"])
         failed = json.loads(summary_path.read_text(encoding="utf-8"))
         self.assertEqual(failed["status"], "error")
-        self.assertIsNone(failed["active_claims_file"])
+        self.assertEqual(failed["active_claims_file"], "rocstories.partial.claims.jsonl")
 
 
 class AdapterTests(unittest.TestCase):

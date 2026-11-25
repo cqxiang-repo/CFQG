@@ -31,6 +31,27 @@
     },
     "teleantifraud": {
       "path": "../../../TeleAntiFraud-28k/TeleAntiFraud-28k/merged_result"
+    },
+    "dialfact": {
+      "path": "../../datasets/dialfact",
+      "splits": [
+        "valid",
+        "test"
+      ]
     }
+  },
+  "semantic_dedup": {
+    "enabled": true,
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": null,
+    "device": "cpu",
+    "embedding_batch_size": 32,
+    "local_files_only": false,
+    "threshold": 0.85,
+    "top_k_fallback": 0,
+    "dedup_batch_size": 16,
+    "dedup_thinking": false,
+    "dedup_model": null,
+    "cross_dataset_policy": "report_only"
   }
 }

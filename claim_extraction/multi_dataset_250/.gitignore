@@ -2,6 +2,10 @@ __pycache__/
 *.py[cod]
 outputs/
 outputs_*/
+outputs_*.txt
+datasets/
+models/
+*.tmp
 semantic_dedup/
 *_outputs/
 .env

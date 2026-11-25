@@ -83,26 +83,48 @@ class Client:
         self.saved = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.calls_dir.glob("*.json"))]
         # A 'started' event is saved BEFORE network I/O, so interrupted attempts count too.
         self.request_count = len(self.saved)
-        self.results = {"constructor": {}, "auditor": {}}
+        self.results = {"constructor": {}, "auditor": {}, "dedup": {}}
+        self.cache_hits = {"constructor": 0, "auditor": 0, "dedup": 0}
         for event in self.saved:
-            if event.get("status") == "success":
-                self.results[event["stage"]].update({r["id"]: r for r in event["records"]})
+            if event.get("status") == "success" and event.get("stage") in self.results:
+                stage = event["stage"]
+                if stage == "dedup" and event.get("stage_contract") != self.stage_contract(stage):
+                    raise ValueError("Incompatible dedup judgment cache")
+                key = "pair_id" if stage == "dedup" else "id"
+                self.results[stage].update({r[key]: r for r in event["records"]})
+
+    def stage_contract(self, stage):
+        if stage != "dedup":
+            return self.config.get("_run_signature")
+        settings = self.config["semantic_dedup"]
+        prompt = (Path(__file__).parent / "prompts/semantic_equivalence.txt").read_text(encoding="utf-8")
+        return digest(dumps({"settings": settings, "prompt": prompt,
+            "model": settings.get("dedup_model") or self.config["model"],
+            "run_contract": self.config.get("_run_signature")}))
 
     def request(self, stage, system, user):
         if self.request_count >= self.config["max_requests_per_dataset"]:
             raise RequestLimitError("API request cap reached; increase max_requests_per_dataset to resume")
         cfg = self.config
-        body = {"model": cfg["model"], "messages": [{"role": "system", "content": system},
+        settings = cfg.get("semantic_dedup", {})
+        model = (settings.get("dedup_model") or cfg["model"]) if stage == "dedup" else cfg["model"]
+        body = {"model": model, "messages": [{"role": "system", "content": system},
                 {"role": "user", "content": user}], "stream": True,
                 "stream_options": {"include_usage": True}, "temperature": cfg["temperature"],
                 "max_tokens": cfg["max_tokens"]}
-        thinking = cfg[f"{stage}_thinking"]
+        thinking = settings["dedup_thinking"] if stage == "dedup" else cfg[f"{stage}_thinking"]
         if thinking is not None:
             body["enable_thinking"] = thinking
         self.request_count += 1
         path = self.calls_dir / f"{self.request_count:07d}.json"
-        event = {"stage": stage, "status": "started", "model": cfg["model"],
+        event = {"stage": stage, "status": "started", "model": model, "stage_contract": self.stage_contract(stage),
                  "utc": datetime.now(timezone.utc).isoformat(), "request_sha256": digest(dumps(body))}
+        try:
+            inputs = json.loads(user if stage == "dedup" else user.split("\n", 2)[2])
+            key = "pair_id" if stage == "dedup" else "id"
+            event["input_ids"] = [r[key] for r in inputs if isinstance(r, dict) and isinstance(r.get(key), str)]
+        except (ValueError, IndexError, TypeError):
+            event["input_ids"] = []
         atomic_json(path, event)
         try:
             request = urllib.request.Request(cfg["base_url"].rstrip("/") + "/chat/completions",
@@ -135,8 +157,10 @@ class Client:
                 records = parse_array(content)
                 validate(records)
                 event.update(status="success", records=records)
+                event["stage_contract"] = self.stage_contract(stage)
                 atomic_json(path, event)
-                self.results[stage].update({r["id"]: r for r in records})
+                key = "pair_id" if stage == "dedup" else "id"
+                self.results[stage].update({r[key]: r for r in records})
                 return records
             except (RetryableError, ValueError) as exc:
                 last = exc
@@ -150,10 +174,21 @@ class Client:
     def usage(self):
         totals = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
         unknown = 0
+        stages = {}
+        inputs_by_stage = {}
         for path in self.calls_dir.glob("*.json"):
             event = json.loads(path.read_text(encoding="utf-8"))
             usage = event.get("usage", {})
+            stage = stages.setdefault(event["stage"], {"requests": 0, "failed_or_unfinished": 0,
+                "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
+            stage["requests"] += 1
+            inputs_by_stage.setdefault(event["stage"], set()).update(event.get("input_ids", []))
+            stage["failed_or_unfinished"] += int(event.get("status") != "success")
             unknown += int(not bool(usage))
             for key in totals:
                 totals[key] += usage.get(key, 0) or 0
-        return {"requests": self.request_count, "reported_tokens": totals, "requests_without_usage": unknown}
+                stage[key] += usage.get(key, 0) or 0
+        for name in stages:
+            stages[name]["unique_inputs"] = len(inputs_by_stage[name])
+        return {"requests": self.request_count, "reported_tokens": totals, "requests_without_usage": unknown,
+                "stages": stages, "cache_hits_this_process": self.cache_hits}

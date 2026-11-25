@@ -1,192 +1,162 @@
-# 四个数据集各生成 250 条 Claim
+# Claim Construction V2：自动增量语义去重
 
-默认 ROCStories、SHARE、MSC、TeleAntiFraud-28k 各 **250 条通过 Constructor 与 Auditor 的 Claim**，共 1000 条。这里的 250 是最终合格数量，不是抽取 250 条原始样本。被拒绝或重复时继续抽样；原始来源耗尽或到达上限时明确报告不足，不用低质量结果补齐。
+默认生成 ROCStories、SHARE、MSC、TeleAntiFraud-28k **各 250 条最终接受的 Claim**，共 1000 条。每条依次经过 Constructor、Auditor、字面去重、Embedding 候选检索和 LLM 等价判断；重复或不合格时自动继续抽样。无需人工填写 semantic_decisions.jsonl，也无需反复 finalize 或手动提高目标来补语义去重缺额。
 
-独立目录，不覆盖旧实验。Python 3.10+，**主生成流程仅用标准库，无需 pip 安装依赖**。新增可选语义去重工具，Embedding 候选发现需要单独安装依赖；复核结果应用和最终导出仍只用标准库。
+DialFact-Personal 是显式选择的第五个候选来源，默认四源不变。先运行自动 Pilot，再自行决定是否将其纳入五源正式方案。
 
-## 2026-11-25 协议修订
+## 环境与开始运行
 
-采用 **source-inspired claim construction**：原始语料提供场景素材，允许选取局部情节、切换 A/B 视角和合理改编行为方向。`claim`、参与者、`relation`、`verification_basis`、`minimal_anchor` 必须在构造记录内部自洽，并与来源场景有合理联系；不要求逐字忠实或严格语义蕴含，也不要求保留所有时间、地点或情节。若声明为真，A 应有合理的相关知情机会，B 应有合理的核验依据。
-
-电话来源仍优先选取实际声称的职责、关系或行为，并保留说话者与动作方向。`evidence_quote` 是轻量溯源指针，不是 Claim 每个细节的证明；连续子串校验保持不变。所有构造结果都不能直接把未经调整的原故事/对话当作知情者真实记忆。完整元数据记录 `construction_protocol=source_inspired_v1` 和 `source_is_verified_claim_memory=false`。
-
-同一 LLM 分别执行 Constructor 和 Auditor，是两个提示阶段，不是统计意义上的独立专家验证。人工语义抽查后置；本次修改不涉及下游 Initialization、Decomposition、Search、Value Sampling 或 Challenge Generation。
-
-本次 Prompt、代码及来源规则已变化，**旧运行不能混合续跑**；开始新版请使用新的输出目录，例如 `--output-dir .\outputs_source_inspired_v1`。在同一版本下，仅提高 `--target` 可以继续 `--resume`。
-
-## 快速运行（PowerShell）
+Python 3.10+。HTTP 客户端使用标准库；**默认开启的本地语义去重需要安装 Embedding 依赖**：
 
 ```powershell
 cd 'C:\Users\chen\Desktop\第二篇-陷阱题自动生成\CFQG260916\claim_extraction\multi_dataset_250'
+python -m pip install -r .\requirements-semantic.txt
 
-# 只检查本地数据；不需要 API Key，也不会调用模型。
-python .\run_claims.py --dry-run --output-dir .\outputs_source_inspired_v1
+# 仅检查真实来源读取，不加载 Embedding，也不调用 LLM。
+python .\run_claims.py --dry-run --output-dir .\outputs_v2
 
-# 正式生成四套数据，各 250 条。
 $env:DASHSCOPE_API_KEY = '你的百炼 API Key'
-python .\run_claims.py --output-dir .\outputs_source_inspired_v1
-
-# 中断或请求失败后恢复；已成功的 Constructor/Auditor 结果不会重新请求。
-python .\run_claims.py --output-dir .\outputs_source_inspired_v1 --resume
+# 先验证小批次。此命令会调用自己的付费 API，并首次下载本地模型。
+python .\run_claims.py --target 20 --output-dir .\outputs_v2
+# 自动接着补到四源各 250 条；先消费已有审核储备。
+python .\run_claims.py --target 250 --output-dir .\outputs_v2 --resume
 ```
 
-也可用 `./run_250.ps1 -DryRun`、`./run_250.ps1`、`./run_250.ps1 -Resume`。
+旧 V1/上一轮 source-inspired 输出不能与 V2 混合续跑，必须用新目录。模型、Prompt、代码、来源规范化内容、语言或去重契约变化也必须新开目录。仅增加 target、来源上限、总请求上限和重试上限允许续跑；不允许减少 target 或这些上限。API Key 可更换，程序只读取环境变量，不读取配置文件中的密钥值。
 
-先运行小样本验证接口与质量：
+PowerShell 入口 `run_250.ps1` 也支持 `-DryRun`、`-Resume`、`-Target`、`-OutputDir`、`-Datasets`、`-PilotSourceLimit` 和 `-NoSemanticDedup`，默认输出目录为 outputs_v2。
 
-```powershell
-python .\run_claims.py --target 3 --output-dir .\smoke_outputs
-# 同一来源、Prompt、代码、模型下，可把小批次继续补到正式配额。
-python .\run_claims.py --target 250 --output-dir .\smoke_outputs --resume
-```
+缺依赖、模型不可用或模型 revision 无法确定时明确报错，不自动跳过去重。可用 `--no-semantic-dedup` 做诊断；这是不同契约，summary 明确注明未执行语义检查。不要将诊断结果称为完成了 V2 语义去重。
 
-只生成某个/某几个数据集：
+模型仍默认 `qwen3.7-flash`，Constructor thinking=true、Auditor thinking=false；等价判断默认同一模型、thinking=false。可通过 `CFQG_MODEL`、`DASHSCOPE_BASE_URL` 覆盖通用模型/地址，或在配置中指定独立 `dedup_model`。环境变量不进入 Prompt 或上传副本。
 
-```powershell
-python .\run_claims.py --datasets share msc
-python .\run_claims.py --datasets teleantifraud --resume
-```
+## 构造协议与下游边界
 
-## 模型与参数
+继续使用 **source_inspired_v1**。来源是场景素材，不是需要忠实还原的完整事实世界。普通故事/对话可选择局部场景、转换 A/B 视角和合理改编行为方向，但 Claim、参与者、关系、验证依据、minimal_anchor 必须内部自洽，并与素材有合理联系。B 应有合理核验依据；若 Claim 为真，A 应有相应知情机会。
 
-`config.json` 沿用旧 ROCStories pilot 的 **qwen3.7-flash**、同一个百炼工作区 endpoint、`temperature=0.2`、Constructor thinking 开、Auditor thinking 关。此次代码交付只做离线验证，没有调用付费模型；当前账号能否访问该模型/endpoint 需要实际小批次确认。
+电话数据优先实际声称，保留声称含义和说话者方向；声称出现不意味着诈骗者身份或行为真实。`evidence_quote` 仍只做原文连续子串校验，是轻量溯源指针，不是所有改编细节的证明。`source_is_verified_claim_memory=false` 明确禁止把未经调整的原故事直接作为改编 Claim 的知情者记忆。
 
-可直接修改配置，或用环境变量覆盖：
+Constructor、Auditor 仍是同一模型的不同提示阶段，不是统计意义上的独立专家验证。此目录不改下游 Initialization、Decomposition、ATOMIC Search、Family 或 Challenge Generation。
 
-```powershell
-$env:CFQG_MODEL = '你的模型名称'
-$env:DASHSCOPE_BASE_URL = '你的 OpenAI-compatible base URL（截至 /v1）'
-```
+## 自动增量去重
 
-换成不接受 `enable_thinking` 参数的服务时，将配置的 `constructor_thinking`、`auditor_thinking` 改成 `null`。代码直接通过 HTTPS 调用流式 Chat Completions，不依赖 OpenAI SDK；只保存最终输出，不保存 thinking 内容。配置文件不存 API Key。
+1. 保留固定 seed 和来源顺序；Constructor/Auditor 按批处理。
+2. Auditor KEEP 按该来源顺序逐条处理。空规范化文本直接拒绝；`text_key()` 字面重复不请求等价 LLM。
+3. 每个进程只加载一个本地模型，新候选批量编码。已接受样本和储备向量缓存，不逐条重编码历史集合。
+4. 与**同源已接受集合**做归一化余弦比较。所有超过 threshold 的邻居都要复核；`top_k_fallback` 可额外加入最近 K 个，不用于截断超过阈值的邻居。
+5. LLM 只有判定承诺等价才返回 DUPLICATE。方向、否定、模态、完成状态、事件/关系和实质限定不同应为 DISTINCT；同类主题/谓词不足以判重。不确定保留差异。
+6. 任一邻居 DUPLICATE 即拒绝当前样本；只有所有必要比较完成且无重复才接受。只与已接受样本比较，拒绝样本不能成为删除后续样本的依据，不做连通分量整簇删除。
+7. 自动消费储备并继续抽样，达到去重后目标才停止。认证、网络、格式错误或预算耗尽不是 DISTINCT，不得默认放行。
 
-接口依据：[百炼 OpenAI-compatible Chat](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)、[流式调用](https://www.alibabacloud.com/help/en/model-studio/stream)。直接 HTTP 请求中 `enable_thinking` 位于请求体顶层。
+threshold=0.85 是待校准的候选召回值，不是等价阈值，也不证明所有潜在重复都已排除。后续可用高/中/低相似度和难负例校准 0.80/0.85/0.90，Pilot 可比较 fallback=0/3。人工质量抽查后置，不阻塞流水线。
 
-常用配置：
+### semantic_dedup 配置
 
-| 参数 | 默认 | 含义 |
-|---|---:|---|
-| `target_per_dataset` | 250 | 每个数据集最终配额 |
-| `language` | `source` | ROCStories/SHARE/MSC 通常英文，TeleAntiFraud 通常中文；可改 `English` 或 `Simplified Chinese` |
-| `max_source_units` | 5000 | 每个数据集最多尝试的去重来源数量；修改后需新输出目录 |
-| `seed` | 42 | 按来源 ID 和 seed 的 SHA-256 确定可复现抽样顺序 |
-| `batch_size` | 5 | 每次最多输入数，长上下文自动缩小批次 |
-| `max_source_chars` | 18000 | 每条来源证据字符预算，按完整证据项/发言保留，不切断句子 |
-| `batch_chars` | 36000 | 批次字符预算；字符数不等于 Token 数，超限可调小 |
-| `request_attempts` | 3 | 网络/限流/JSON 格式错误重试次数；多条失败再拆分批次 |
-| `max_requests_per_dataset` | 3000 | 每套数据累计 API 请求上限（包括失败和中断请求）；提高后可续跑 |
-
-平均费用和最终接收率取决于实际输出。每次 API 请求保存使用量；未报告使用量的失败请求会单独计数，不推测其费用。401/403/404/参数类错误会立即停止，避免反复请求错误接口。
-
-## 四个数据源与构造规则
-
-路径相对于 `config.json` 所在目录解析，与 PowerShell 当前目录无关。
-
-| 来源 | 当前本地输入 | 原始单位与规则 |
+| 字段 | 默认 | 用途 |
 |---|---|---|
-| ROCStories | `../../datasets/ROCStories/train.txt` | 每篇故事最多一条，仅允许 `shared_history`；保留物理行号便于溯源 |
-| SHARE | `../../datasets/SHARE/SHARE.json` | 按 movie + character pair 聚合整段 trajectory；优先共同记忆、共同事件，再用必要对话 |
-| MSC | `../../datasets/msc/msc/msc_dialogue/session_*/train.txt` | 合并所有 train session 中相同 `initial_data_id`，去掉重复历史对话，每个 trajectory 最多一条 |
-| TeleAntiFraud | `../../../TeleAntiFraud-28k/TeleAntiFraud-28k/merged_result/*/*/config.json` | 直接读取原始 `audio_segments` 发言；混合正常及诈骗通话，不读取分类标签、assistant 思考/答案，也不混用另一个生成工具仓库 |
+| enabled | true | 默认自动增量语义检查 |
+| embedding_model | BAAI/bge-m3 | 多语言本地模型，可换小模型 |
+| embedding_revision | null | 可固定模型 commit；实际解析 revision 写入契约 |
+| device | cpu | 编码设备 |
+| embedding_batch_size | 32 | 新文本批量编码大小 |
+| local_files_only | false | 缓存后可设 true；该设置变化需新目录 |
+| threshold | 0.85 | 相似候选召回阈值 |
+| top_k_fallback | 0 | 与阈值邻居取并集的最近 K 个 |
+| dedup_batch_size | 16 | 一次等价判断最多多少对 |
+| dedup_thinking | false | 等价 LLM thinking；不支持时可设 null |
+| dedup_model | null | null 表示沿用主模型 |
+| cross_dataset_policy | report_only | 跨源只报告，不改变配额 |
 
-MSC 历史对话无 speaker ID 时按交替发言还原 Speaker 1/2，并在元数据声明推断方式；不将推断后的跨会话角色当作已验证个人身份。优先构造既往谈话/互动声明。“谈过某次旅行”不证明“一起旅行”；若合理改编为新场景，必须作为构造情景理解，不能把原对话当作其真实记忆。SHARE 的电影人物可作为模拟对话角色，不意味着真实世界人物。
+资源受限时可使用 `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`，其阈值也需校准。实际 revision/库版本/维度写入日志；本地模型目录还计算文件指纹。向量缓存绑定模型身份与文本，有校验和，损坏时用同一模型重算。阈值、fallback、等价 Prompt、去重开关和代码指纹均进入契约。
 
-所有数据集沿用三类验证依据：`shared_history`、`relationship`、`responsibility`；ROCStories 限制为第一类。TeleAntiFraud 中“原文支持”仅说明某人确实说过该声称，不代表诈骗者的身份、职责或行为真实。元数据明确记录 `assertion_in_transcript_not_independently_verified`。泛泛职业/机构头衔本身不够，优先涉及 B 的具体职责、办理行为或既往互动。
+主要原有参数仍有效：target_per_dataset=250、seed=42、max_source_units=5000、batch_size=5、max_source_chars=18000、batch_chars=36000、request_attempts=3、max_requests_per_dataset=3000。请求上限包含三阶段所有请求（成功、失败和中断），不会无限补抽。字符预算不等于 Token；等价 pair 也按 batch_chars 和 dedup_batch_size 切批。language 保持 source，电话多为中文而其他源多为英文；来源比较应注意语言混杂。
 
-每条候选带原文连续引用 `evidence_quote`，本地验证引用确实出现，Auditor 另以场景关联和构造自洽为标准筛选。超过来源字符预算时保留完整证据项，记录 `evidence_scope=excerpt` 及省略项数；不会把截取后的文本宣称为完整原文。完整原始文件保留在原位置，`source_files` 支持追溯。`REVERSED_FOCUS` 用于构造记录内部矛盾，不因选择另一方视角触发；普通素材的 `UNSUPPORTED_FACT` 指无关/无理改编，电话来源保留实际声称的较严格策略。
+## 数据源与 DialFact-Personal
 
-## 去重、恢复与输出
+配置路径相对 config.json 解析，与 shell 当前目录无关。
 
-主流程每个来源组最多一条；相同规范化来源证据去重；同一数据集的 Claim 按 Unicode 规范化、大小写及标点清理后进行字面去重。主流程完成不代表已完成语义去重，额外步骤见下文。为保持自然表达，不强制把相同意义的常见句改写成不同句。
+| 来源 | 本地输入 | 分组/约束 |
+|---|---|---|
+| ROCStories | ../../datasets/ROCStories/train.txt | 一篇故事一组，只允许 shared_history |
+| SHARE | ../../datasets/SHARE/SHARE.json | movie + character pair 的整个 trajectory |
+| MSC | ../../datasets/msc/msc/msc_dialogue/session_*/train.txt | 同 initial_data_id 合并，历史对话去重 |
+| TeleAntiFraud-28k | ../../../TeleAntiFraud-28k/TeleAntiFraud-28k/merged_result/*/*/config.json | 原始 audio_segments，不读取分类答案 |
+| DialFact-Personal | ../../datasets/dialfact/{valid,test}_split.jsonl | 仅 Personal，按上下文分组；显式启用 |
 
-每个成功 API 批次写入独立 JSON 文件后才推进；中断后从这些已校验输出恢复。输出文件原子替换；同一数据集有进程锁，避免两个进程同时写。若来源、代码、模型、Prompt、语言或抽样配置变化，拒绝混合恢复，需使用新的 `--output-dir`。不会自动删除旧数据。
+保留原来的完整证据项截取与 excerpt 标记。MSC 无 speaker ID 的历史仍使用交替发言约定并声明推断；不能把讨论旅行自动当作一起旅行。下游真实记忆需另建一致事实协议。
+
+### 下载与核实 DialFact
+
+```powershell
+python .\fetch_dialfact.py
+python .\run_claims.py --datasets dialfact --pilot-source-limit 100 --dry-run --output-dir .\outputs_dialfact_pilot
+```
+
+使用 [官方仓库](https://github.com/salesforce/DialFact) 固定提交 `386831c2c6dc01375a082fb08d159a3b04a8e073`，保存原始数据、README、LICENSE 和 dataset_manifest.json 的 SHA-256。官方仓库提供 BSD-3-Clause 许可；本仓库不重新分发原始语料，发布衍生语料前需保留署名并检查相应使用要求。[论文](https://aclanthology.org/2022.acl-long.263/)
+
+已实际读取该版本的 22,245 条记录：`type_label` 是 factual/personal（大小写归一化后筛选），Personal 为 valid 1,745、test 1,389，共 3,134；合并重复上下文后得到 **1,617 个来源组**，不是 3,134 个独立场景。源检查记录见 [DialFact 调查报告](docs/dialfact_source_survey.json)。这不是 LLM 接受率或质量 Pilot 结果。
+
+仅用 context 与候选 response 作素材，不用 evidence_list 或原 response_label 作为事实依据/真假标签。按 split+context_id 及规范化相同 context 分组；跨 split 原始 ID 重名本身不说明对话相同。组内多个 Personal response 作为独立备选，不拼成真实连续对话。原字段是有序字符串，不猜测真实说话者身份。标签、split、原 ID、data_type、原文件及行号只保留用于溯源，标签不进入构造输入。
+
+原 response 已有明确人际承诺时优先最小自包含改写；否则仅在 context 确有合理人际场景时适度改编。偏好、公共知识或缺少 B 核验依据的私人经历应拒绝，禁止机械将 I went to London 改为 We went to London。Constructor 必须显式给出 construction_mode=direct/adapted，拒绝时为 null；Auditor 还检查模式与来源场景的一致性，不根据文本猜测模式。其余来源 schema 不变。
+
+### 自动 Pilot 与第五源
+
+```powershell
+# 尝试 100 个去重来源组；不是要求接受 100 条。过程中无人逐条审核。
+python .\run_claims.py --datasets dialfact --pilot-source-limit 100 --output-dir .\outputs_dialfact_pilot
+# 若后续研究者判断 Pilot 合适，显式运行五源，各 250，共 1250：
+python .\run_claims.py --datasets rocstories share msc teleantifraud dialfact --target 250 --output-dir .\outputs_v2_five
+```
+
+Pilot 即使接受数先达到 --target，也会尝试完指定来源数（或可用来源耗尽），受到请求预算限制。`pilot_report.json` 记录原始 Personal 数、上下文组、实际尝试、各阶段通过/拒绝、语义重复、direct/adapted、basis 分布、储备与成本；`pilot_examples.jsonl` 供之后抽查。`pilot_complete` 仅表示本次自动尝试完成，`complete=false`，不代表正式配额完成，也不会自动启用第五源。Pilot 与正式运行必须用不同目录。
+
+四源合并前缀为 `all`；显式五源为 `all_five`；其他源集合使用明确名称，Pilot 再加 `pilot_` 前缀。DialFact 是否具有独立研究价值，应根据实际可用率、direct/adapted 比例和与 MSC/SHARE 的重合来判断，不以凑足 250 条为充分条件。
+
+## 持久化与输出
 
 ```text
-outputs/
-  rocstories/                    # share/、msc/、teleantifraud/ 同结构
-    preflight.json              # 离线检查、可用数量和两个来源示例
-    manifest.json               # 配置及来源/代码/Prompt 指纹
-    sources.jsonl               # 本次选定的规范化来源证据，含出处
-    calls/0000001.json           # 请求状态、最终输出、验证结果及已报告 Token 用量
-    claims.jsonl                # 最终最多 250 条，只有 claim_id 和 claim
-    claims.full.jsonl           # 同一批 Claim，另带构造、审核和完整溯源元数据
-    rejected.jsonl              # 构造、审核或重复拒绝原因
-    summary.json                # 接收数量、状态、拒绝原因、请求/Token 用量
-  all.claims.jsonl              # 四个数据集都运行完成后合并，正常共 1000 条
-  all.partial.claims.jsonl      # 有任一来源不足时，仅写此名称
-  all.summary.json
+outputs_v2/
+  rocstories/                         # 其他源同结构
+    manifest.json                     # V2 契约、实际模型身份、递增上限
+    sources.jsonl                     # 固定抽样顺序及来源元数据
+    calls/0000001.json                # constructor / auditor / dedup，usage、状态、成功结果
+    vectors/                          # 文本+模型绑定的向量与编码耗时
+    dedup_pairs/                      # pair 文本、分数、契约
+    dedup_events/                     # 每个来源的原子接受/拒绝日志，正式接受的唯一依据
+    dedup_state.json                  # 可重放快照、接受顺序、储备和已完成 pair
+    dedup_decisions.jsonl             # 自动 LLM 复核明细，非人工输入文件
+    dedup_rejected.jsonl              # 字面/语义/空规范化拒绝
+    rejected.jsonl                    # 已消费来源的全部拒绝
+    claims.jsonl                      # 当前最终接受集合，严格 claim_id/claim 两字段
+    claims.full.jsonl                 # 同一集合的构造、审核、去重溯源
+    summary.json                      # 状态、统计、阶段成本和失败原因
+  all.claims.jsonl                    # 仅四源全部达到目标时更新
+  all.partial.claims.jsonl            # 不足配额/预算/失败时的合并进度
+  all.summary.json                    # complete 与 active_claims_file 是消费入口
+  all.cross_dataset_candidates.jsonl  # 跨源候选，单独报告，不删除
+  all.cross_dataset_summary.json
 ```
 
-`claims.jsonl` 与当前 `CFQG-repair` 的严格双字段输入兼容；来源原文、审核标签等不会混入后续题目生成输入。完整信息查看 `claims.full.jsonl`。最后一个批次可能有少量额外合格候选，保存在调用记录中作为储备；最终导出严格截为配额数。
+只有日志已提交接受的 Claim 才导出。向量完成或 LLM 判断完成不等于已接受；崩溃后从成功请求和原子日志恢复，不重复已保存的判断/请求。Constructor/Auditor 超额 KEEP 保留为储备。目标增加先处理储备，再请求新来源；拒绝目标降低，避免破坏持久化接受顺序。
 
-成功退出码 0；来源不足退出码 2，状态 `insufficient_sources`；接口/校验失败退出码 1；用户中断退出码 130。**只有四套 summary 都为 complete 且 accepted=250 才算完成 1000 条。** Auditor 通过是模型筛选，正式实验仍需人工抽查其语义质量。
+运行前先拿 bundle 和全部选中数据源的锁，并通过全部 resume 契约检查，之后才写正式状态。忘记 --resume、契约不符、锁冲突或缺模型，不会覆盖旧 summary。运行中、失败/不足和旧完整结果均有明确状态；消费者必须读取最新 summary 的 complete 和 active_claims_file，而不是仅检查旧 complete 文件是否存在。每源 claims.jsonl 是当前接受进度，也须结合 summary 判断目标是否完成。
 
-合并 summary 现在是对象：`status`、`complete`、`active_claims_file`、`accepted`、`datasets`。消费者应读取 `active_claims_file` 并检查 `complete`，不要只查旧 `all.claims.jsonl` 是否存在。部分结果会写 `all.partial.claims.jsonl`（子集使用对应前缀）；旧完整文件保留，但最新 summary 不再将它标为有效输出。运行中/失败时 `active_claims_file=null`。各来源的 `claims.jsonl` 仍是可恢复的当前进度文件，必须配合各自 summary 判断配额是否完成。
+summary 包含来源尝试、Constructor 通过、Auditor 通过、字面/语义重复、最终接受、储备、basis/direct-adapted 分布、比较对/缓存命中、编码耗时、三阶段请求/Token/失败数。阶段已观察拒绝与已消费来源拒绝分开报告。服务商未报告的 usage 计为未知，不推测费用为零。跨源只报告字面相同或 Embedding 候选，不把高相似当作已确定语义重复。
 
-## 可选语义去重：候选发现、等价性复核、确定性保留
+退出码：0=所选正式源均达到目标，或 Pilot 尝试正常完成；2=来源/预算不足；1=接口、校验或配置错误；130=用户中断。语义检查只是检索到的同源 pair 已完成复核，不是完备无重复证明。
 
-语义去重是独立脚本，默认不会自动调用付费模型，也不会仅凭高相似度删除。跨数据集固定为 **report_only**：报告重复/跨语言同义，保留各来源配额；组内按原始抽样顺序保留最早非重复样本。只与已保留样本比较，不使用连通分量整簇删除，避免 A≈B、B≈C 造成 A、C 被错误合并。
+## 离线诊断与验证
 
-### 1. 本地 Embedding 找候选
+旧 `semantic_dedup.py discover/finalize` 保留为离线诊断/校准工具；其中人工决定文件只影响诊断快照，不改变 V2 正式接受日志，也不再是正式生成必经步骤。
 
 ```powershell
-python -m pip install -r .\requirements-semantic.txt
-python .\semantic_dedup.py discover --run-dir .\outputs_source_inspired_v1 --model BAAI/bge-m3 --threshold 0.85
+python -W error::ResourceWarning -m unittest discover -s tests -v
+python .\semantic_dedup.py --help
 ```
 
-可用 `--model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` 作为资源受限的选择。首次加载会下载模型；缓存后可加 `--local-files-only`。用 `--revision <模型提交SHA>` 固定版本；元数据记录模型、请求/解析 revision、库版本、设备、维度和阈值。`--device` 默认 CPU。接口依据：[SentenceTransformer 官方文档](https://sbert.net/docs/package_reference/sentence_transformer/model.html)、[BGE-M3 模型卡](https://huggingface.co/BAAI/bge-m3)。
+测试使用 FakeClient、可控向量、本地 HTTP 替身和临时数据，不付费、不下载真实模型。覆盖同批重复补抽、困难差异保留、全部邻居、fallback、链式误合并、空文本、错误响应、预算、编码/复核/提交边界中断、储备恢复、向量损坏、契约变化、summary 锁保护、四/五源区分及 DialFact 过滤/分组/模式/Pilot。
 
-0.85 只是未经校准的候选召回默认值，不能当作跨模型通用的等价阈值。建议后续从高/中/低相似度及难负例中抽约 100 对，校准 0.80/0.85/0.90。工具使用归一化余弦相似度，也保留字面重复候选；不按同一事件类别或同一谓词直接合并。
+本次代码验证不等于真实语义效果验证。真实小批次仍需要用户的有效 API 环境变量和本地模型；没有真实模型运行就不报告 DialFact 接受率、阈值有效性或正式 1000/1250 条完成。
 
-工具优先从 `sources.jsonl` 和成功 `calls/` 恢复全部已审核 KEEP，包含最终 250 条之外的储备，并恢复原始抽样顺序；缺少日志时可使用 `claims.full.jsonl`。它不会向生成接口发送原文，也不改写来源输出。
-
-### 2. 复核候选对
-
-`discover` 打印快照目录，例如 `outputs_source_inspired_v1/semantic_dedup/<快照ID>/`，包含：
-
-- `pool.jsonl`：该次全部已审核候选及溯源。
-- `semantic_candidates.jsonl`：相似候选对、原句、相似度和来源。
-- `semantic_review_queue.jsonl`：待复核副本，`decision=UNREVIEWED`。
-- `review_prompt.txt`：可用于人工或自行选择模型复核的提示词。
-- `semantic_decisions.jsonl`：初始为空，填写已复核决定。
-- `snapshot.json`：模型/阈值、原文及候选指纹。
-
-将真实复核结果逐行写进 `semantic_decisions.jsonl`，`pair_id` 从队列原样复制：
-
-```json
-{"pair_id":"队列中的pair_id","decision":"DUPLICATE","reason":"仅为同一承诺的近义改写"}
-{"pair_id":"另一候选pair_id","decision":"DISTINCT","reason":"赠送方向不同"}
-```
-
-`DUPLICATE` 要求核心事件/关系、参与者方向、否定、模态、完成状态及实质限定一致；不确定填 `DISTINCT`，保留两条。不要直接把 `UNREVIEWED` 改成重复，也不要仅按相似度判断。`I gave you a book` / `You gave me a book`、购买 / 想购买、去年夏天 / 去年冬天均应保留差异。跨语言同义对在跨源报告中保留。旧文本的 pair_id 不能用于改过的 Claim，冲突决定会报错。
-
-### 3. 应用决定并导出
-
-```powershell
-python .\semantic_dedup.py finalize --snapshot '快照目录的实际路径' --target 250
-```
-
-生成新的 `finalizations/<结果ID>/`，不覆盖原始 `claims.jsonl` 或先前去重结果。各来源输出严格双字段 `claims.dedup.jsonl`，附带 full 元数据；另有 `removed.jsonl`、`pending_review.jsonl`、`cross_dataset_report.jsonl`、复核决定副本及 `dedup_summary.json`。快照根目录的 summary 指向最新结果。
-
-仅当每个来源达到 250 且最终入选样本间无未复核的组内候选对，才标记 `complete`。未复核返回退出码 3、状态 `review_required`；数量不足返回 2、`insufficient_sources`。两种情况只导出带 `.partial` 的文件。高相似但未复核的样本会保留在临时结果中，不能将其当作已完成语义去重的正式集。跨源报告未复核项不阻塞各源配额，summary 会记录其数量。
-
-### 4. 配额不足时补抽
-
-先使用调用日志中已有储备。仍不足时，提高生成目标并续跑，例如：
-
-```powershell
-python .\run_claims.py --output-dir .\outputs_source_inspired_v1 --target 270 --resume
-python .\semantic_dedup.py discover --run-dir .\outputs_source_inspired_v1 --threshold 0.85
-```
-
-新的候选池会产生新快照。旧复核决定可通过 `--decisions` 指定，但只接受本快照仍存在且文本未变的 pair_id；包含已不适用的对会报错，应先筛选。重新复核必要候选并 `finalize --target 250`，按固定顺序截取；不降低 Constructor/Auditor 标准，也不修改原来的 250 配额定义。
-
-构建/去重报告应按来源分别看接受率、核验依据分布、语言与去重率。当前按来源语言生成，电话中文与其他源英文存在语言/来源混杂；不要将差异直接归因于场景。Embedding 候选发现及模拟测试不代表 LLM 语义审核效果已实测，正式人工抽查仍后置。
-
-## 离线测试
-
-```powershell
-python -m unittest discover -s tests -v
-```
-
-测试覆盖本地数据适配、目标配额、补抽/去重、断点恢复、失败记录、协议元数据、partial 合并、语义候选/显式复核、链式误合并防护、储备恢复、跨源报告、不可混用的快照及本地 HTTP SSE 接口。测试不请求外部模型；Embedding 测试使用可控向量和接口替身。
+技术参考：[SentenceTransformer](https://sbert.net/docs/package_reference/sentence_transformer/model.html)、[BGE-M3](https://huggingface.co/BAAI/bge-m3)、[百炼兼容接口](https://www.alibabacloud.com/help/en/model-studio/qwen-api-via-openai-chat-completions)。

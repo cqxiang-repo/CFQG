@@ -37,8 +37,11 @@ def validate(records, units, stage, dataset):
             if (row["decision"] == "KEEP") != (row["reason"] == "OK"):
                 raise ValueError("Audit decision/reason disagree")
             continue
-        if set(row) != FIELDS or type(row["eligible"]) is not bool:
+        expected_fields = FIELDS | {"construction_mode"} if dataset == "dialfact" else FIELDS
+        if set(row) != expected_fields or type(row["eligible"]) is not bool:
             raise ValueError("Invalid constructor schema")
+        if dataset == "dialfact" and (row["construction_mode"] not in ("direct", "adapted") if row["eligible"] else row["construction_mode"] is not None):
+            raise ValueError("DialFact construction_mode must be explicit direct/adapted, or null on rejection")
         if not row["eligible"]:
             if not isinstance(row["reject_reason"], str) or row["reject_reason"] not in REJECT or any(row[x] is not None for x in NULLABLE):
                 raise ValueError("Rejected constructor output must null all Claim fields")
@@ -100,30 +103,26 @@ def write_jsonl(path, rows):
     os.replace(temp, path)
 
 
-def contract(config, dataset, units, prompts):
-    # Limits, quota and batch sizes may be adjusted without invalidating completed stages.
+def contract(config, dataset, units, prompts, stats, embedding):
     behavior = {k: config[k] for k in ("model", "base_url", "seed", "language", "constructor_thinking",
-                "auditor_thinking", "temperature", "max_tokens", "max_source_chars", "max_source_units")}
-    sources = sorted({p for u in units for p in u["source_files"]})
-    source_hashes = []
-    import hashlib
-    for name in sources:
-        hasher = hashlib.sha256()
-        with Path(name).open("rb") as f:
-            for chunk in iter(lambda: f.read(1024 * 1024), b""):
-                hasher.update(chunk)
-        source_hashes.append([name, hasher.hexdigest()])
-    code = {name: digest((Path(__file__).parent / name).read_text(encoding="utf-8"))
-            for name in ("adapters.py", "pipeline.py", "llm.py", "run_claims.py")}
-    return digest(dumps({"behavior": behavior, "dataset_options": config["datasets"][dataset],
-        "prompts": prompts, "policy": POLICIES[dataset], "code": code,
-        "units": units, "source_files": source_hashes}))
+                "auditor_thinking", "temperature", "max_tokens", "max_source_chars")}
+    code_files = ("adapters.py", "pipeline.py", "llm.py", "run_claims.py", "dialfact.py",
+                  "embedding.py", "incremental_dedup.py", "semantic_dedup.py", "cross_dataset_report.py")
+    code = {name: digest((Path(__file__).parent / name).read_text(encoding="utf-8")) for name in code_files}
+    return digest(dumps({"version": "claim_construction_v2", "behavior": behavior,
+        "dataset_options": config["datasets"][dataset], "prompts": prompts, "policy": POLICIES[dataset],
+        "semantic_dedup": config["semantic_dedup"], "embedding": embedding,
+        "pilot_source_limit": config.get("pilot_source_limit"), "code": code,
+        "source_fingerprint": stats["source_fingerprint"]}))
 
 
 def payload(dataset, units, config, candidates=None):
     records = []
     for unit in units:
-        record = {"id": unit["source_unit_id"], "source_metadata": unit["metadata"],
+        metadata = unit["metadata"]
+        if dataset == "dialfact":
+            metadata = {k: v for k, v in metadata.items() if k != "source_records"}
+        record = {"id": unit["source_unit_id"], "source_metadata": metadata,
                   "evidence": unit["evidence"]}
         if candidates is not None:
             record["candidate"] = candidates[unit["source_unit_id"]]
@@ -147,6 +146,7 @@ def batches(units, config, candidates=None):
 
 def generate(client, dataset, stage, units, config, prompts):
     missing = [u for u in units if u["source_unit_id"] not in client.results[stage]]
+    client.cache_hits[stage] += len(units) - len(missing)
     if not missing:
         return
     candidates = client.results["constructor"] if stage == "auditor" else None
@@ -162,107 +162,174 @@ def generate(client, dataset, stage, units, config, prompts):
         generate(client, dataset, stage, missing[middle:], config, prompts)
 
 
-def export(directory, dataset, units, client, config, stats, status, error=None):
-    accepted, rejected, seen, seen_groups = [], [], set(), set()
-    reason_counts = Counter()
-    all_kept = 0
-    for unit in units:
-        uid = unit["source_unit_id"]
-        candidate = client.results["constructor"].get(uid)
-        if candidate is None:
-            continue
-        audit = client.results["auditor"].get(uid)
-        reason = None
-        if not candidate["eligible"]:
-            reason = "CONSTRUCTOR:" + candidate["reject_reason"]
-        elif audit and audit["decision"] == "REJECT":
-            reason = "AUDITOR:" + audit["reason"]
-        elif audit and audit["decision"] == "KEEP":
-            key = text_key(candidate["claim"])
-            if key in seen or unit["source_group_id"] in seen_groups:
-                reason = "DUPLICATE_CLAIM_OR_GROUP"
-            else:
-                seen.add(key)
-                seen_groups.add(unit["source_group_id"])
-                all_kept += 1
-                if len(accepted) < config["target_per_dataset"]:
-                    accepted.append({"claim_id": uid, "claim": candidate["claim"],
-                        "source_dataset": unit["source_dataset"], "source_unit_id": uid,
-                        "source_group_id": unit["source_group_id"], "source_key": unit["source_key"],
-                        "source_files": unit["source_files"], "metadata": {
-                            **unit["metadata"], "construction_protocol": CONSTRUCTION_PROTOCOL,
-                            "source_is_verified_claim_memory": False},
-                        "construction": candidate, "audit": audit})
-        if reason:
-            rejected.append({"source_unit_id": uid, "reason": reason})
-            reason_counts[reason] += 1
+def full_record(unit, candidate, audit, dataset):
+    return {"claim_id": unit["source_unit_id"], "claim": candidate.get("claim"), "dataset": dataset,
+        "source_dataset": unit["source_dataset"], "source_unit_id": unit["source_unit_id"],
+        "source_group_id": unit["source_group_id"], "source_key": unit["source_key"], "source_files": unit["source_files"],
+        "metadata": {**unit["metadata"], "construction_protocol": CONSTRUCTION_PROTOCOL,
+            "source_is_verified_claim_memory": False,
+            **({"construction_mode": candidate.get("construction_mode")} if dataset == "dialfact" else {})},
+        "construction": candidate, "audit": audit}
+
+
+def export(directory, dataset, units, client, config, stats, status, state, error=None):
+    accepted = state.accepted
+    state.snapshot()
     write_jsonl(directory / "claims.full.jsonl", accepted)
-    # The current CFQG-repair loader accepts ONLY these two keys.
     write_jsonl(directory / "claims.jsonl", ({"claim_id": r["claim_id"], "claim": r["claim"]} for r in accepted))
-    write_jsonl(directory / "rejected.jsonl", rejected)
-    summary = {"dataset": dataset, "status": status, "target": config["target_per_dataset"],
-        "accepted": len(accepted), "audited_unique_keep_including_reserve": all_kept,
-        "model": config["model"], "language": config["language"],
-        "construction_protocol": CONSTRUCTION_PROTOCOL,
+    reasons = Counter(r["reason"] for r in state.rejected)
+    rejections = [{"source_unit_id": r["source_unit_id"], "reason": r["reason"], "match": r["match"]} for r in state.rejected]
+    write_jsonl(directory / "rejected.jsonl", rejections)
+    write_jsonl(directory / "dedup_rejected.jsonl", [r for r in rejections if r["reason"] in
+        {"DUPLICATE_CLAIM_OR_GROUP", "SEMANTIC_DUPLICATE", "EMPTY_NORMALIZED_CLAIM"}])
+    constructor = list(client.results["constructor"].values())
+    auditor = list(client.results["auditor"].values())
+    observed_reasons = Counter({k: v for k, v in reasons.items() if not k.startswith(("CONSTRUCTOR:", "AUDITOR:"))})
+    observed_reasons.update("CONSTRUCTOR:" + r["reject_reason"] for r in constructor if not r["eligible"])
+    observed_reasons.update("AUDITOR:" + r["reason"] for r in auditor if r["decision"] == "REJECT")
+    audited_keep = sum(r["decision"] == "KEEP" for r in auditor)
+    reserve = sum(uid not in state.processed and client.results["auditor"].get(uid, {}).get("decision") == "KEEP"
+                  for uid in client.results["constructor"])
+    pilot = config.get("pilot_source_limit")
+    usage = client.usage()
+    summary = {"dataset": dataset, "status": status, "complete": status == "complete",
+        "run_version": "claim_construction_v2", "run_mode": "pilot" if pilot else "formal",
+        "target": None if pilot else config["target_per_dataset"], "accepted": len(accepted),
+        "source_attempts": max(len(constructor), usage["stages"].get("constructor", {}).get("unique_inputs", 0)),
+        "constructor_passed": sum(r["eligible"] for r in constructor),
+        "constructor_completed": len(constructor), "auditor_completed": len(auditor), "auditor_passed": audited_keep,
+        "audited_unique_keep_including_reserve": audited_keep, "reserve_count": reserve,
+        "literal_duplicates": reasons["DUPLICATE_CLAIM_OR_GROUP"], "semantic_duplicates": reasons["SEMANTIC_DUPLICATE"],
+        "empty_normalized_claims": reasons["EMPTY_NORMALIZED_CLAIM"],
+        "model": config["model"], "language": config["language"], "construction_protocol": CONSTRUCTION_PROTOCOL,
+        "semantic_dedup_enabled": config["semantic_dedup"]["enabled"],
+        "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness" if state.enabled else "not performed",
+        "cross_dataset_policy": "report_only", "source_stats": stats,
         "verification_basis_counts": dict(Counter(r["construction"]["verification_basis_type"] for r in accepted)),
-        "constructor_completed": len(client.results["constructor"]),
-        "auditor_completed": len(client.results["auditor"]), "source_stats": stats,
-        "rejection_counts": dict(reason_counts), "usage": client.usage(), "error": error}
+        "construction_mode_counts": dict(Counter(r["construction"].get("construction_mode", "not_applicable") for r in accepted)),
+        "rejection_counts": dict(observed_reasons), "consumed_rejection_counts": dict(reasons),
+        "usage": usage, "error": error,
+        "dedup": {"completed_comparisons": len(client.results["dedup"]),
+            "judgment_cache_hits_this_process": client.cache_hits["dedup"],
+            "embedding": state.vectors.encoder.metadata if state.enabled else None,
+            "encoding": state.vectors.metrics if state.enabled else None}}
+    if pilot:
+        summary.update(pilot_source_limit=pilot, pilot_source_groups_available=stats["available_unique_units"],
+            pilot_selected_sources=len(units), pilot_complete=status == "pilot_complete",
+            pilot_does_not_enable_formal_dataset=True)
     atomic_json(directory / "summary.json", summary)
+    if pilot:
+        atomic_json(directory / "pilot_report.json", summary)
+        write_jsonl(directory / "pilot_examples.jsonl", accepted[:10])
     return summary
 
 
-def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False, client_factory=Client):
+def prepare_run(dataset, config, config_dir, output, resume=False, embedding=None):
+    """Read-only admission check; caller holds locks before mutating any formal output."""
     options = config["datasets"][dataset]
     path = (config_dir / options["path"]).resolve()
     print(f"[{dataset}] Reading {path}", flush=True)
-    units, stats = prepare(dataset, path, options, config["seed"], config["max_source_units"], config["max_source_chars"])
-    prompts = {stage: (Path(__file__).parent / "prompts" / f"{stage}.txt").read_text(encoding="utf-8")
-               for stage in ("constructor", "auditor")}
+    limit = min(config["max_source_units"], config.get("pilot_source_limit") or config["max_source_units"])
+    units, stats = prepare(dataset, path, options, config["seed"], limit, config["max_source_chars"])
+    prompts_dir = Path(__file__).parent / "prompts"
+    prompts = {stage: (prompts_dir / name).read_text(encoding="utf-8") for stage, name in
+               (("constructor", "constructor.txt"), ("auditor", "auditor.txt"), ("dedup", "semantic_equivalence.txt"))}
+    if dataset == "dialfact":
+        prompts["constructor"] += "\n" + (prompts_dir / "dialfact_constructor.txt").read_text(encoding="utf-8")
+        prompts["auditor"] += "\n" + (prompts_dir / "dialfact_auditor.txt").read_text(encoding="utf-8")
     directory = output / dataset
-    with exclusive_lock(directory):
+    signature = contract(config, dataset, units, prompts, stats, embedding)
+    manifest_path = directory / "manifest.json"
+    old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else None
+    if old:
+        if not resume:
+            raise ValueError(f"Existing run: {directory}. Use --resume or a new --output-dir")
+        if old.get("version") != "claim_construction_v2" or old["signature"] != signature:
+            raise ValueError("Resume contract changed (V2/input/code/model/embedding/prompt/selection). Use a new output directory")
+        for key, value in (("target_high_water", config["target_per_dataset"]),
+                           ("max_source_units", config["max_source_units"]),
+                           ("max_requests_per_dataset", config["max_requests_per_dataset"]),
+                           ("request_attempts", config["request_attempts"])):
+            if value < old[key]:
+                raise ValueError(f"Cannot decrease {key} on resume")
+    elif (directory / "calls").exists() and any((directory / "calls").iterdir()):
+        raise ValueError("Calls exist without a manifest; use a new output directory")
+    return {"dataset": dataset, "path": path, "directory": directory, "units": units, "stats": stats,
+            "prompts": prompts, "signature": signature, "embedding": embedding}
+
+
+def initialize_run(prepared, config):
+    directory = prepared["directory"]
+    write_jsonl(directory / "sources.jsonl", prepared["units"])
+    atomic_json(directory / "manifest.json", {"version": "claim_construction_v2", "signature": prepared["signature"],
+        "dataset": prepared["dataset"], "model": config["model"], "input": str(prepared["path"]),
+        "seed": config["seed"], "source_stats": prepared["stats"], "embedding": prepared["embedding"],
+        "semantic_dedup": config["semantic_dedup"], "constructor_thinking": config["constructor_thinking"],
+        "auditor_thinking": config["auditor_thinking"], "language": config["language"],
+        "construction_protocol": CONSTRUCTION_PROTOCOL, "target_high_water": config["target_per_dataset"],
+        "max_source_units": config["max_source_units"], "max_requests_per_dataset": config["max_requests_per_dataset"],
+        "request_attempts": config["request_attempts"], "pilot_source_limit": config.get("pilot_source_limit")})
+
+
+def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False, client_factory=Client,
+                encoder=None, prepared=None, lock_held=False):
+    import contextlib
+    from embedding import LocalEncoder
+    from incremental_dedup import AcceptanceState
+    from llm import RequestLimitError
+    directory = output / dataset
+    with contextlib.nullcontext() if lock_held else exclusive_lock(directory):
         if dry_run:
-            # Do not touch an existing live manifest or API output in a preflight.
+            options = config["datasets"][dataset]
+            path = (config_dir / options["path"]).resolve()
+            limit = min(config["max_source_units"], config.get("pilot_source_limit") or config["max_source_units"])
+            units, stats = prepare(dataset, path, options, config["seed"], limit, config["max_source_chars"])
             report = {"dataset": dataset, "status": "dry_run", "target": config["target_per_dataset"],
-                      "source_stats": stats, "input": str(path), "sample": units[:2],
-                      "note": "No API requests. Available source count does not guarantee accepted quota."}
+                "source_stats": stats, "input": str(path), "sample": units[:2],
+                "semantic_dedup_enabled": config["semantic_dedup"]["enabled"], "embedding_model_loaded": False,
+                "pilot_source_limit": config.get("pilot_source_limit"), "note": "Source read check only; no LLM or embedding inference."}
             atomic_json(directory / "preflight.json", report)
-            print(f"[{dataset}] DRY RUN: {len(units)} unique sources selected, target={config['target_per_dataset']}", flush=True)
-            if len(units) < config["target_per_dataset"]:
-                raise ValueError(f"{dataset}: fewer source groups than the requested Claim quota")
+            print(f"[{dataset}] DRY RUN: {len(units)} source groups, target={config['target_per_dataset']}", flush=True)
             return report
-        signature = contract(config, dataset, units, prompts)
-        manifest_path = directory / "manifest.json"
-        if manifest_path.exists():
-            old = json.loads(manifest_path.read_text(encoding="utf-8"))
-            if not resume:
-                raise ValueError(f"Existing run: {directory}. Use --resume or a new --output-dir")
-            if old["signature"] != signature:
-                raise ValueError("Resume contract changed (input/code/model/prompt/selection). Use a new output directory")
-        else:
-            if (directory / "calls").exists() and any((directory / "calls").iterdir()):
-                raise ValueError("Calls exist without a manifest; use a new output directory")
-            write_jsonl(directory / "sources.jsonl", units)
-            atomic_json(manifest_path, {"signature": signature, "dataset": dataset, "model": config["model"],
-                        "input": str(path), "seed": config["seed"], "source_stats": stats,
-                        "constructor_thinking": config["constructor_thinking"],
-                        "auditor_thinking": config["auditor_thinking"], "language": config["language"],
-                        "construction_protocol": CONSTRUCTION_PROTOCOL})
-        client = client_factory(config, directory)
-        current = export(directory, dataset, units, client, config, stats, "running")
+        if config["semantic_dedup"]["enabled"] and encoder is None:
+            encoder = LocalEncoder(config["semantic_dedup"])
+        prepared = prepared or prepare_run(dataset, config, config_dir, output, resume,
+                                           encoder.metadata if encoder else None)
+        initialize_run(prepared, config)
+        units, stats, prompts = prepared["units"], prepared["stats"], prepared["prompts"]
+        cfg = {**config, "_run_signature": prepared["signature"]}
+        client = client_factory(cfg, directory)
+        state = AcceptanceState(directory, dataset, units, cfg, client, encoder)
+        current = export(directory, dataset, units, client, cfg, stats, "running", state)
+        pilot = cfg.get("pilot_source_limit")
+        target = len(units) + 1 if pilot else cfg["target_per_dataset"]
         try:
-            for group in batches(units, config):
-                if current["accepted"] >= config["target_per_dataset"]:
+            for group in batches(units, cfg):
+                if len(state.accepted) >= target:
                     break
-                generate(client, dataset, "constructor", group, config, prompts)
-                eligible = [u for u in group if client.results["constructor"][u["source_unit_id"]]["eligible"]]
-                for audit_group in batches(eligible, config, client.results["constructor"]):
-                    generate(client, dataset, "auditor", audit_group, config, prompts)
-                current = export(directory, dataset, units, client, config, stats, "running")
-                print(f"[{dataset}] accepted={current['accepted']}/{config['target_per_dataset']} "
-                      f"constructor={current['constructor_completed']} requests={client.request_count}", flush=True)
-            status = "complete" if current["accepted"] >= config["target_per_dataset"] else "insufficient_sources"
-            return export(directory, dataset, units, client, config, stats, status)
+                pending = [u for u in group if u["source_unit_id"] not in state.processed]
+                if not pending:
+                    continue
+                generate(client, dataset, "constructor", pending, cfg, prompts)
+                eligible = [u for u in pending if client.results["constructor"][u["source_unit_id"]]["eligible"]]
+                for audit_group in batches(eligible, cfg, client.results["constructor"]):
+                    generate(client, dataset, "auditor", audit_group, cfg, prompts)
+                rows = [full_record(u, client.results["constructor"][u["source_unit_id"]],
+                    client.results["auditor"].get(u["source_unit_id"]), dataset) for u in pending]
+                state.prime([r for r in rows if r["construction"]["eligible"] and r["audit"]["decision"] == "KEEP"])
+                for row in rows:
+                    if len(state.accepted) >= target:
+                        break
+                    rejection = ("CONSTRUCTOR:" + row["construction"]["reject_reason"] if not row["construction"]["eligible"] else
+                                 "AUDITOR:" + row["audit"]["reason"] if row["audit"]["decision"] == "REJECT" else None)
+                    state.process(row, rejection)
+                current = export(directory, dataset, units, client, cfg, stats, "running", state)
+                print(f"[{dataset}] final_accepted={len(state.accepted)}/{target if not pilot else 'pilot'} "
+                      f"attempted={current['source_attempts']} requests={client.request_count}", flush=True)
+            status = "pilot_complete" if pilot else "complete" if len(state.accepted) >= target else "insufficient_sources"
+            return export(directory, dataset, units, client, cfg, stats, status, state)
+        except RequestLimitError as exc:
+            return export(directory, dataset, units, client, cfg, stats, "budget_exhausted", state, str(exc))
         except BaseException as exc:
-            export(directory, dataset, units, client, config, stats, "interrupted" if isinstance(exc, KeyboardInterrupt) else "error", str(exc))
+            export(directory, dataset, units, client, cfg, stats, "interrupted" if isinstance(exc, KeyboardInterrupt) else "error", state, str(exc))
             raise

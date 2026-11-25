@@ -1,0 +1,11 @@
+DATASET-SPECIFIC SCHEMA EXTENSION (DialFact-Personal only):
+Add exactly one field to every Constructor object: construction_mode.
+For eligible Claims use "direct" when the response already makes the selected
+interpersonal commitment (self-contained minimal rewriting is allowed), or
+"adapted" when you construct a related interpersonal scenario from the context.
+For rejected items use null. All other fields and rejection rules are unchanged.
+Do not infer the mode just from wording; reason about the selected source scenario.
+The ordered context strings have no verified speaker identity. Candidate responses
+are separate alternatives associated with a context_variant, not consecutive turns.
+Personal does not mean verifier-linked or true. Reject unsupported shared episodes,
+generic preferences/opinions and private experiences lacking a plausible B basis.
