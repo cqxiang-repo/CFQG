@@ -8,6 +8,7 @@
   "constructor_thinking": true,
   "auditor_thinking": false,
   "temperature": 0.2,
+  "max_tokens": 16384,
   "timeout_seconds": 180,
   "request_attempts": 3,
   "max_requests_per_dataset": 3000,
