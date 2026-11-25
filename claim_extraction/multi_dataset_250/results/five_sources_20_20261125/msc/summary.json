@@ -1,0 +1,108 @@
+{
+  "dataset": "msc",
+  "status": "complete",
+  "complete": true,
+  "run_version": "claim_construction_v2",
+  "run_mode": "formal",
+  "target": 20,
+  "accepted": 20,
+  "source_attempts": 39,
+  "constructor_passed": 39,
+  "constructor_completed": 39,
+  "auditor_completed": 39,
+  "auditor_passed": 21,
+  "audited_unique_keep_including_reserve": 21,
+  "reserve_count": 1,
+  "literal_duplicates": 0,
+  "semantic_duplicates": 0,
+  "empty_normalized_claims": 0,
+  "provider_content_rejections": 0,
+  "source_failure_counts": {},
+  "model": "qwen3.7-flash",
+  "language": "source",
+  "construction_protocol": "source_inspired_v1",
+  "semantic_dedup_enabled": true,
+  "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+  "cross_dataset_policy": "report_only",
+  "source_stats": {
+    "raw_groups": 4000,
+    "duplicate_group_or_content": 0,
+    "empty_evidence": 0,
+    "excerpted_sources": 0,
+    "oversize_evidence_items_omitted": 0,
+    "source_fingerprint": "ef82df2c6e6bc5348ebeea2d700101897f41ec705ffea7121c4b783a09500cca",
+    "available_unique_units": 4000,
+    "selected_units": 4000
+  },
+  "verification_basis_counts": {
+    "shared_history": 20
+  },
+  "construction_mode_counts": {
+    "not_applicable": 20
+  },
+  "rejection_counts": {
+    "AUDITOR:ANCHOR_MISMATCH": 3,
+    "AUDITOR:UNSUPPORTED_FACT": 14,
+    "AUDITOR:REVERSED_FOCUS": 1
+  },
+  "consumed_rejection_counts": {
+    "AUDITOR:ANCHOR_MISMATCH": 3,
+    "AUDITOR:UNSUPPORTED_FACT": 12,
+    "AUDITOR:REVERSED_FOCUS": 1
+  },
+  "usage": {
+    "requests": 35,
+    "reported_tokens": {
+      "prompt_tokens": 303974,
+      "completion_tokens": 78767,
+      "total_tokens": 382741
+    },
+    "requests_without_usage": 0,
+    "stages": {
+      "constructor": {
+        "requests": 21,
+        "failed_or_unfinished": 10,
+        "prompt_tokens": 185864,
+        "completion_tokens": 76816,
+        "total_tokens": 262680,
+        "unique_inputs": 39
+      },
+      "auditor": {
+        "requests": 14,
+        "failed_or_unfinished": 0,
+        "prompt_tokens": 118110,
+        "completion_tokens": 1951,
+        "total_tokens": 120061,
+        "unique_inputs": 39
+      }
+    },
+    "cache_hits_this_process": {
+      "constructor": 0,
+      "auditor": 0,
+      "dedup": 0
+    },
+    "response_recoveries": 0
+  },
+  "error": null,
+  "dedup": {
+    "completed_comparisons": 0,
+    "judgment_cache_hits_this_process": 0,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "requested_revision": null,
+      "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "local_model_fingerprint": null,
+      "device": "cpu",
+      "sentence_transformers_version": "6.3.0",
+      "numpy_version": "2.4.6",
+      "dimensions": 1024,
+      "max_seq_length": 8192
+    },
+    "encoding": {
+      "encoded_texts": 21,
+      "encoding_seconds": 2.50670159998117,
+      "disk_cache_hits": 0,
+      "memory_cache_hits": 40
+    }
+  }
+}

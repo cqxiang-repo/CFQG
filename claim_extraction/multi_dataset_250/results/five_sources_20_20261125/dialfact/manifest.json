@@ -1,0 +1,83 @@
+{
+  "version": "claim_construction_v2",
+  "signature": "ac3ac60319650dde3a5c732f6229515205dcc6b6372231eff2575af9045d18ae",
+  "dataset": "dialfact",
+  "model": "qwen3.7-flash",
+  "input": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG260916\\datasets\\dialfact",
+  "seed": 42,
+  "source_stats": {
+    "raw_groups": 1617,
+    "duplicate_group_or_content": 0,
+    "empty_evidence": 0,
+    "excerpted_sources": 0,
+    "oversize_evidence_items_omitted": 0,
+    "dialfact_survey": {
+      "raw_records": 22245,
+      "label_counts": {
+        "valid:factual": 8691,
+        "valid:personal": 1745,
+        "test:factual": 10420,
+        "test:personal": 1389
+      },
+      "response_label_counts": {
+        "valid:SUPPORTS": 3342,
+        "valid:REFUTES": 3363,
+        "valid:NOT ENOUGH INFO": 3731,
+        "test:SUPPORTS": 3939,
+        "test:REFUTES": 3935,
+        "test:NOT ENOUGH INFO": 3935
+      },
+      "personal_records": 3134,
+      "personal_distinct_context_id_values": 1490,
+      "personal_context_groups": 1617,
+      "personal_distinct_split_context_ids": 1618,
+      "cross_split_context_id_overlap": 128,
+      "cross_split_normalized_context_overlap": 1,
+      "context_id_overlap_note": "Raw ID collision across splits does not imply the same dialogue; grouping also checks normalized context.",
+      "unknown_type_labels": [],
+      "file_sha256": {
+        "valid_split.jsonl": "bb70710942ef1b3db31509a1c5a460a94178422f47522dc076e68b28e5ead431",
+        "test_split.jsonl": "2dbe7e00453eecc3320b69a81ebd67562d71b4fb40c9405b2a3a7c68c102bf00"
+      },
+      "upstream_revision": "386831c2c6dc01375a082fb08d159a3b04a8e073",
+      "license_file": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG260916\\datasets\\dialfact\\LICENSE.txt"
+    },
+    "source_fingerprint": "301e899438a916113d10df3e9dde5bc729930799422055c868428edbcd62e61f",
+    "available_unique_units": 1617,
+    "selected_units": 1617
+  },
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "semantic_dedup": {
+    "enabled": true,
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": null,
+    "device": "cpu",
+    "embedding_batch_size": 32,
+    "local_files_only": false,
+    "threshold": 0.85,
+    "top_k_fallback": 0,
+    "dedup_batch_size": 16,
+    "dedup_thinking": false,
+    "dedup_model": null,
+    "cross_dataset_policy": "report_only"
+  },
+  "constructor_thinking": true,
+  "auditor_thinking": false,
+  "language": "source",
+  "construction_protocol": "source_inspired_v1",
+  "target_high_water": 20,
+  "max_source_units": 5000,
+  "max_requests_per_dataset": 3000,
+  "request_attempts": 3,
+  "pilot_source_limit": null
+}

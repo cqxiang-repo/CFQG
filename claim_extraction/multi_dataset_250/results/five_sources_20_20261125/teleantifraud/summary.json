@@ -1,0 +1,108 @@
+{
+  "dataset": "teleantifraud",
+  "status": "complete",
+  "complete": true,
+  "run_version": "claim_construction_v2",
+  "run_mode": "formal",
+  "target": 20,
+  "accepted": 20,
+  "source_attempts": 40,
+  "constructor_passed": 39,
+  "constructor_completed": 40,
+  "auditor_completed": 39,
+  "auditor_passed": 20,
+  "audited_unique_keep_including_reserve": 20,
+  "reserve_count": 0,
+  "literal_duplicates": 0,
+  "semantic_duplicates": 0,
+  "empty_normalized_claims": 0,
+  "provider_content_rejections": 0,
+  "source_failure_counts": {},
+  "model": "qwen3.7-flash",
+  "language": "source",
+  "construction_protocol": "source_inspired_v1",
+  "semantic_dedup_enabled": true,
+  "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness",
+  "cross_dataset_policy": "report_only",
+  "source_stats": {
+    "raw_groups": 9487,
+    "duplicate_group_or_content": 5,
+    "empty_evidence": 0,
+    "excerpted_sources": 0,
+    "oversize_evidence_items_omitted": 0,
+    "source_fingerprint": "3ce0c01f5dc389a30871b27a2e7a0a6985aa5c1192a18bc85fe215c495b7f136",
+    "available_unique_units": 9482,
+    "selected_units": 5000
+  },
+  "verification_basis_counts": {
+    "shared_history": 16,
+    "responsibility": 4
+  },
+  "construction_mode_counts": {
+    "not_applicable": 20
+  },
+  "rejection_counts": {
+    "CONSTRUCTOR:NO_SHARED_HISTORY_BASIS": 1,
+    "AUDITOR:UNSUPPORTED_FACT": 18,
+    "AUDITOR:ANCHOR_MISMATCH": 1
+  },
+  "consumed_rejection_counts": {
+    "AUDITOR:UNSUPPORTED_FACT": 18,
+    "AUDITOR:ANCHOR_MISMATCH": 1
+  },
+  "usage": {
+    "requests": 20,
+    "reported_tokens": {
+      "prompt_tokens": 60321,
+      "completion_tokens": 44476,
+      "total_tokens": 104797
+    },
+    "requests_without_usage": 0,
+    "stages": {
+      "constructor": {
+        "requests": 8,
+        "failed_or_unfinished": 0,
+        "prompt_tokens": 22154,
+        "completion_tokens": 41906,
+        "total_tokens": 64060,
+        "unique_inputs": 40
+      },
+      "auditor": {
+        "requests": 12,
+        "failed_or_unfinished": 4,
+        "prompt_tokens": 38167,
+        "completion_tokens": 2570,
+        "total_tokens": 40737,
+        "unique_inputs": 39
+      }
+    },
+    "cache_hits_this_process": {
+      "constructor": 0,
+      "auditor": 0,
+      "dedup": 0
+    },
+    "response_recoveries": 0
+  },
+  "error": null,
+  "dedup": {
+    "completed_comparisons": 0,
+    "judgment_cache_hits_this_process": 0,
+    "embedding": {
+      "model": "BAAI/bge-m3",
+      "requested_revision": null,
+      "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "local_model_fingerprint": null,
+      "device": "cpu",
+      "sentence_transformers_version": "6.3.0",
+      "numpy_version": "2.4.6",
+      "dimensions": 1024,
+      "max_seq_length": 8192
+    },
+    "encoding": {
+      "encoded_texts": 20,
+      "encoding_seconds": 1.783533299982082,
+      "disk_cache_hits": 0,
+      "memory_cache_hits": 40
+    }
+  }
+}

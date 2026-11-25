@@ -1,0 +1,52 @@
+{
+  "version": "claim_construction_v2",
+  "signature": "e42bf76552610844d1bce5cce384fa7f1933c1a758fe49349706b08a6dc7b9e0",
+  "dataset": "rocstories",
+  "model": "qwen3.7-flash",
+  "input": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG260916\\datasets\\ROCStories\\train.txt",
+  "seed": 42,
+  "source_stats": {
+    "raw_groups": 78528,
+    "duplicate_group_or_content": 4,
+    "empty_evidence": 0,
+    "excerpted_sources": 0,
+    "oversize_evidence_items_omitted": 0,
+    "source_fingerprint": "41755a5c546fe11144b0eae343c1507281581ce3d46270ff837cdff89bf44113",
+    "available_unique_units": 78524,
+    "selected_units": 5000
+  },
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "semantic_dedup": {
+    "enabled": true,
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": null,
+    "device": "cpu",
+    "embedding_batch_size": 32,
+    "local_files_only": false,
+    "threshold": 0.85,
+    "top_k_fallback": 0,
+    "dedup_batch_size": 16,
+    "dedup_thinking": false,
+    "dedup_model": null,
+    "cross_dataset_policy": "report_only"
+  },
+  "constructor_thinking": true,
+  "auditor_thinking": false,
+  "language": "source",
+  "construction_protocol": "source_inspired_v1",
+  "target_high_water": 20,
+  "max_source_units": 5000,
+  "max_requests_per_dataset": 3000,
+  "request_attempts": 3,
+  "pilot_source_limit": null
+}

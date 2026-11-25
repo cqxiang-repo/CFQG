@@ -1,0 +1,302 @@
+{
+  "snapshot": "five_sources_20_20261125",
+  "total_claims": 100,
+  "target_per_source": 20,
+  "datasets": [
+    {
+      "dataset": "rocstories",
+      "status": "complete",
+      "accepted": 20,
+      "source_attempts": 75,
+      "constructor_passed": 45,
+      "auditor_passed": 21,
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "source_failure_counts": {}
+    },
+    {
+      "dataset": "share",
+      "status": "complete",
+      "accepted": 20,
+      "source_attempts": 48,
+      "constructor_passed": 47,
+      "auditor_passed": 20,
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "source_failure_counts": {
+        "PROVIDER_CONTENT_REJECTED": 1
+      }
+    },
+    {
+      "dataset": "msc",
+      "status": "complete",
+      "accepted": 20,
+      "source_attempts": 39,
+      "constructor_passed": 39,
+      "auditor_passed": 21,
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "source_failure_counts": {}
+    },
+    {
+      "dataset": "teleantifraud",
+      "status": "complete",
+      "accepted": 20,
+      "source_attempts": 40,
+      "constructor_passed": 39,
+      "auditor_passed": 20,
+      "construction_mode_counts": {
+        "not_applicable": 20
+      },
+      "source_failure_counts": {}
+    },
+    {
+      "dataset": "dialfact",
+      "status": "complete",
+      "accepted": 20,
+      "source_attempts": 200,
+      "constructor_passed": 41,
+      "auditor_passed": 20,
+      "construction_mode_counts": {
+        "direct": 13,
+        "adapted": 7
+      },
+      "source_failure_counts": {}
+    }
+  ],
+  "files": [
+    {
+      "file": "all_five.claims.jsonl",
+      "bytes": 16093,
+      "sha256": "1f64bcb68326b184b52b669b367cf4a7c3a482ff10bef859b55f9c2f3e817c1b"
+    },
+    {
+      "file": "all_five.summary.json",
+      "bytes": 21196,
+      "sha256": "085a7166fa7ba299bfe9d40d193416c70db0475e5294921ba4a5970b103ce4e5"
+    },
+    {
+      "file": "all_five.cross_dataset_candidates.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "all_five.cross_dataset_summary.json",
+      "bytes": 1404,
+      "sha256": "f8daff4a38b4515c82432518dc54d07555ac812b3ec6d6dc2549b94254af8eaf"
+    },
+    {
+      "file": "rocstories/claims.jsonl",
+      "bytes": 3219,
+      "sha256": "bc76bb8b704ad7a99d8b11c4bd292c8384657c20de4d03c7bce4bb4c233908cd"
+    },
+    {
+      "file": "rocstories/claims.full.jsonl",
+      "bytes": 30493,
+      "sha256": "d1d0d865c466e3db3dab6d9827744dce1567292e6da6c6093dac203e5690874e"
+    },
+    {
+      "file": "rocstories/summary.json",
+      "bytes": 3381,
+      "sha256": "61b52317125e7ed8fe138df7ab4edd73e71377ac5d553e1cd28cbd89b546c13e"
+    },
+    {
+      "file": "rocstories/manifest.json",
+      "bytes": 1640,
+      "sha256": "87de450fa11ca340e17bf02f05fc68d685848d0bb937f1175c863accf86106f3"
+    },
+    {
+      "file": "rocstories/rejected.jsonl",
+      "bytes": 5445,
+      "sha256": "48ea1b5aa5848f576816a0cb9612d0a53a8bb85b51d0feeb454c28a6e2dab0ef"
+    },
+    {
+      "file": "rocstories/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "rocstories/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "rocstories/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "share/claims.jsonl",
+      "bytes": 3249,
+      "sha256": "49e08796d2bb098b1dfe0f609a1b8752493603c95e5f7224800e4729baa39f1c"
+    },
+    {
+      "file": "share/claims.full.jsonl",
+      "bytes": 31320,
+      "sha256": "87a44f9cd869acfa68424d48d3db8bd98fbd95c1aa4e276420df150bb0fa21de"
+    },
+    {
+      "file": "share/summary.json",
+      "bytes": 3145,
+      "sha256": "b9cdfd244ffa07e7dd398ebba6a4d05756013145f4b7d50328b81ebf68008007"
+    },
+    {
+      "file": "share/manifest.json",
+      "bytes": 1634,
+      "sha256": "a5ae1ad847c495740f54ef23e240ddc99e48b6144ece069bcfb20e710ecc6f79"
+    },
+    {
+      "file": "share/rejected.jsonl",
+      "bytes": 2712,
+      "sha256": "4a365b493a743fca690600fc63a8add2b26d125a33601859aced6697440afcaf"
+    },
+    {
+      "file": "share/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "share/skipped_sources.jsonl",
+      "bytes": 325,
+      "sha256": "bf4a28f11e0b4406b32a5ecf644a614f6059baccbd5e89dd5c233a22a62e6826"
+    },
+    {
+      "file": "share/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "msc/claims.jsonl",
+      "bytes": 2918,
+      "sha256": "f5e88ee54c091ad2071f4fa44c2e7e7f0d53444caa6e9241a4a51aceafcd83c3"
+    },
+    {
+      "file": "msc/claims.full.jsonl",
+      "bytes": 36325,
+      "sha256": "184d55658517981566f926a17d767ccc2c25bbba52d61fdbc2fed1c7d830d8cf"
+    },
+    {
+      "file": "msc/summary.json",
+      "bytes": 2935,
+      "sha256": "79e6f1295d1b857433e19998e465454a7613a7c7c05fbd10003be93e045ce6fc"
+    },
+    {
+      "file": "msc/manifest.json",
+      "bytes": 1632,
+      "sha256": "e7bac625f461524a821c54daca9ad0bd12cb0ff47838313fadd53d47e5570d19"
+    },
+    {
+      "file": "msc/rejected.jsonl",
+      "bytes": 1515,
+      "sha256": "0797a3eb838667e76c3497d0254a5170550ac1194e4b16d9d0f44bc6e6e84f35"
+    },
+    {
+      "file": "msc/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "msc/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "msc/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "teleantifraud/claims.jsonl",
+      "bytes": 3259,
+      "sha256": "9bcc9958e7e29c84fad37fff25a86e3823d9ce0c82c3a3e64f860f7097b4e0ec"
+    },
+    {
+      "file": "teleantifraud/claims.full.jsonl",
+      "bytes": 32958,
+      "sha256": "31896a8f0d64058c3103513d349783ad4def3608f822d37d4cd79e6fee3b8bac"
+    },
+    {
+      "file": "teleantifraud/summary.json",
+      "bytes": 2944,
+      "sha256": "d5f810f2f09aba0213cfe72c513b178c1fa1110a97578f2750db96c6d51fb5e2"
+    },
+    {
+      "file": "teleantifraud/manifest.json",
+      "bytes": 1649,
+      "sha256": "bc88bec6b57f9b16d4a02354312267fa27df95302d16665b64b76df43fb21b4b"
+    },
+    {
+      "file": "teleantifraud/rejected.jsonl",
+      "bytes": 2070,
+      "sha256": "58308fcbe8f579477a1a13e1e4c2dc76a36cfbbcc5666c26bb4cf4d4bc7af715"
+    },
+    {
+      "file": "teleantifraud/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "teleantifraud/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "teleantifraud/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "dialfact/claims.jsonl",
+      "bytes": 3448,
+      "sha256": "76b3456abe590e8f06f37deb702e0de2a82429dd80736e0f9491e72dec94ff92"
+    },
+    {
+      "file": "dialfact/claims.full.jsonl",
+      "bytes": 49042,
+      "sha256": "91ef77919382ee5f52e95ddf9ba96b660097c07188c25dde869f922fa21ac7b1"
+    },
+    {
+      "file": "dialfact/summary.json",
+      "bytes": 4617,
+      "sha256": "9af809e78037f57f6445b2a4980d594ed19ae8cfe0dd3cb9ba03fb67af22c0e0"
+    },
+    {
+      "file": "dialfact/manifest.json",
+      "bytes": 2948,
+      "sha256": "47e9648fcb53f743307b2647bf643d43280e5a55a9eb271de7cdd8ea64c6ee20"
+    },
+    {
+      "file": "dialfact/rejected.jsonl",
+      "bytes": 21350,
+      "sha256": "e8bce91d0f87458f322afa8a16ccf6f004b46742db7cdbd2e2165d79eff5f564"
+    },
+    {
+      "file": "dialfact/dedup_rejected.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "dialfact/skipped_sources.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "dialfact/dedup_decisions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "quality_status": "Original model-accepted outputs; not independently human-validated or manually curated.",
+  "cross_dataset_policy": "report_only",
+  "excluded": [
+    "API credentials",
+    "model/vector caches",
+    "full raw source corpora",
+    "stale partial bundle",
+    "bulk request logs"
+  ],
+  "note": "Final Claims and reports preserved; no new LLM calls or regeneration."
+}

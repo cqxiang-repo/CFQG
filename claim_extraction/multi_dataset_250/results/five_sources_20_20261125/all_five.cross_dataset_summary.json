@@ -1,0 +1,51 @@
+{
+  "policy": "report_only",
+  "candidate_pairs": 0,
+  "exact_surface_pairs": 0,
+  "threshold": 0.85,
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "file": "all_five.cross_dataset_candidates.jsonl",
+  "encoding_by_dataset": {
+    "rocstories": {
+      "encoded_texts": 21,
+      "encoding_seconds": 2.8322472998697776,
+      "disk_cache_hits": 20,
+      "memory_cache_hits": 40
+    },
+    "share": {
+      "encoded_texts": 20,
+      "encoding_seconds": 1.9455913999991026,
+      "disk_cache_hits": 20,
+      "memory_cache_hits": 40
+    },
+    "msc": {
+      "encoded_texts": 21,
+      "encoding_seconds": 2.50670159998117,
+      "disk_cache_hits": 20,
+      "memory_cache_hits": 40
+    },
+    "teleantifraud": {
+      "encoded_texts": 20,
+      "encoding_seconds": 1.783533299982082,
+      "disk_cache_hits": 20,
+      "memory_cache_hits": 40
+    },
+    "dialfact": {
+      "encoded_texts": 20,
+      "encoding_seconds": 2.5461049000150524,
+      "disk_cache_hits": 20,
+      "memory_cache_hits": 40
+    }
+  },
+  "note": "Candidate similarity is not a semantic equivalence decision; no cross-source deletion."
+}
