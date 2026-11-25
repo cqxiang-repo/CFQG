@@ -8,7 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 from adapters import POLICIES, digest, dumps, prepare, text_key
-from llm import Client, RetryableError, ProviderContentRejected, atomic_json
+from llm import Client, RetryableError, ProviderContentRejected, InvalidModelResponse, atomic_json
 
 BASIS = {"shared_history", "relationship", "responsibility"}
 CONSTRUCTION_PROTOCOL = "source_inspired_v1"
@@ -127,6 +127,9 @@ def payload(dataset, units, config, candidates=None):
         metadata = unit["metadata"]
         if dataset == "dialfact":
             metadata = {k: v for k, v in metadata.items() if k != "source_records"}
+        if dataset == "msc":
+            # Provenance stays in sources/full outputs; it must not compete with the response ID.
+            metadata = {k: v for k, v in metadata.items() if k not in {"initial_data_id", "locations"}}
         record = {"id": unit["source_unit_id"], "source_metadata": metadata,
                   "evidence": unit["evidence"]}
         if candidates is not None:
@@ -162,7 +165,7 @@ def generate(client, dataset, stage, units, config, prompts):
     except (RetryableError, ProviderContentRejected) as exc:
         # Smaller batches rescue oversized/invalid JSON without losing completed inputs.
         if len(missing) == 1:
-            if isinstance(exc, ProviderContentRejected):
+            if isinstance(exc, (ProviderContentRejected, InvalidModelResponse)):
                 client.skip_source(missing[0]["source_unit_id"], stage, exc)
                 return
             raise
@@ -211,7 +214,8 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
         "audited_unique_keep_including_reserve": audited_keep, "reserve_count": reserve,
         "literal_duplicates": reasons["DUPLICATE_CLAIM_OR_GROUP"], "semantic_duplicates": reasons["SEMANTIC_DUPLICATE"],
         "empty_normalized_claims": reasons["EMPTY_NORMALIZED_CLAIM"],
-        "provider_content_rejections": len(client.source_failures),
+        "provider_content_rejections": sum(x["reason"] == "PROVIDER_CONTENT_REJECTED" for x in client.source_failures.values()),
+        "source_failure_counts": dict(Counter(x["reason"] for x in client.source_failures.values())),
         "model": config["model"], "language": config["language"], "construction_protocol": CONSTRUCTION_PROTOCOL,
         "semantic_dedup_enabled": config["semantic_dedup"]["enabled"],
         "semantic_check_scope": "retrieved same-source pairs, not a proof of universal uniqueness" if state.enabled else "not performed",
@@ -334,7 +338,7 @@ def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False
                 for row in rows:
                     if len(state.accepted) >= target:
                         break
-                    rejection = ("PROVIDER_CONTENT_REJECTED" if row["claim_id"] in client.source_failures else
+                    rejection = (client.source_failures[row["claim_id"]]["reason"] if row["claim_id"] in client.source_failures else
                                  "CONSTRUCTOR:" + row["construction"]["reject_reason"] if not row["construction"]["eligible"] else
                                  "AUDITOR:" + row["audit"]["reason"] if row["audit"]["decision"] == "REJECT" else None)
                     state.process(row, rejection)

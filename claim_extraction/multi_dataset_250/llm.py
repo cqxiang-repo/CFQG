@@ -28,7 +28,16 @@ class RetryableError(RuntimeError):
 class ProviderContentRejected(RuntimeError):
     def __init__(self, provider, call_file=None):
         self.provider, self.call_file = provider, call_file
+        self.reason = "PROVIDER_CONTENT_REJECTED"
         super().__init__(f"Provider content rejection: {provider.get('code')}: {provider.get('message')}")
+
+
+class InvalidModelResponse(RetryableError):
+    def __init__(self, message, call_file=None):
+        self.provider = {"code": "invalid_model_response", "message": str(message)}
+        self.call_file = call_file
+        self.reason = "INVALID_MODEL_RESPONSE"
+        super().__init__(str(message))
 
 
 def provider_error(value):
@@ -69,7 +78,7 @@ def atomic_json(path, value):
     os.replace(temp, path)
 
 
-ARRAY_RULE = "Return one JSON array of objects for this request, even for one input. For one input use [{...}], never a bare object. Do not add prose."
+ARRAY_RULE = "Return one JSON array of objects for this request, even for one input. For one input use [{...}], never a bare object. Do not add prose. Copy each input object's TOP-LEVEL id exactly, character for character; provenance identifiers inside source_metadata/evidence are NOT output IDs. For pair judgments copy pair_id exactly."
 
 
 def parse_array(content, expected_count=None, normalizations=None):
@@ -171,7 +180,7 @@ class Client:
 
     def skip_source(self, uid, stage, error):
         failure = {"source_unit_id": uid, "stage": stage, "run_signature": self.config.get("_run_signature"),
-                   "reason": "PROVIDER_CONTENT_REJECTED", "provider": error.provider, "call_file": error.call_file}
+                   "reason": error.reason, "provider": error.provider, "call_file": error.call_file}
         atomic_json(self.calls_dir.parent / "source_failures" / (digest(uid) + ".json"), failure)
         self.source_failures[uid] = failure
         print(f"[skip] {stage} {uid}: {error.provider.get('code')} (continue with next source)", flush=True)
@@ -287,6 +296,7 @@ class Client:
             return recovered["records"]
         ids = input_ids(stage, user)
         last = None
+        last_path = None
         for attempt in range(self.config["request_attempts"]):
             path, event = None, None
             try:
@@ -304,11 +314,14 @@ class Client:
                 return records
             except (RetryableError, ValueError) as exc:
                 last = exc
+                last_path = path
                 if event is not None:
                     event.update(status="validation_error", error=str(exc))
                     atomic_json(path, event)
                 if attempt + 1 < self.config["request_attempts"]:
                     time.sleep(min(2 ** attempt, 8))
+        if isinstance(last, ValueError):
+            raise InvalidModelResponse(f"{stage} failed after retries: {last}", last_path.name if last_path else None)
         raise RetryableError(f"{stage} failed after retries: {last}")
 
     def usage(self):

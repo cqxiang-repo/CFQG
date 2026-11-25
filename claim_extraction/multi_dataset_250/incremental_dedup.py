@@ -4,7 +4,7 @@ from pathlib import Path
 
 from adapters import digest, dumps, text_key
 from embedding import VectorCache, similarities
-from llm import RetryableError, ProviderContentRejected, atomic_json
+from llm import RetryableError, ProviderContentRejected, InvalidModelResponse, atomic_json
 from semantic_dedup import make_pair
 
 
@@ -54,7 +54,7 @@ class AcceptanceState:
                 raise ValueError("Incompatible or unordered V2 acceptance journal")
             last = self.positions[uid]
             candidate = client.results["constructor"].get(uid)
-            provider_skip = event["reason"] == "PROVIDER_CONTENT_REJECTED" and event["action"] == "reject" and uid in client.source_failures
+            provider_skip = event["reason"] in {"PROVIDER_CONTENT_REJECTED", "INVALID_MODEL_RESPONSE"} and event["action"] == "reject" and uid in client.source_failures
             if (candidate is None and not provider_skip) or digest(dumps(candidate)) != event["constructor_sha256"]:
                 raise ValueError("Committed Claim does not match the saved Constructor result")
             if event["action"] == "accept":
@@ -167,9 +167,9 @@ class AcceptanceState:
             for batch in pair_batches(pairs, self.settings, self.config["batch_chars"]):
                 try:
                     self._judge(batch)
-                except ProviderContentRejected as exc:
+                except (ProviderContentRejected, InvalidModelResponse) as exc:
                     self.client.skip_source(uid, "dedup", exc)
-                    self._commit(row, "reject", "PROVIDER_CONTENT_REJECTED", {"provider": exc.provider}, pair_ids)
+                    self._commit(row, "reject", exc.reason, {"provider": exc.provider}, pair_ids)
                     return
                 for pair in batch:
                     decision = self.client.results["dedup"][pair["pair_id"]]

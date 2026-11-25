@@ -52,6 +52,8 @@ Constructor、Auditor 仍是同一模型的不同提示阶段，不是统计意�
 
 ## 自动增量去重
 
+输出 ID/JSON/字段等格式错误，在有限重试和拆批后若单条仍失败，会以 `INVALID_MODEL_RESPONSE` 记录在 skipped_sources.jsonl，继续下一来源，不改写错 ID 或伪造审核结果。MSC 的 initial_data_id、locations 仅保留在溯源输出，不送入模型以免与顶层响应 id 混淆；请求明确要求逐字复制顶层 id/pair_id。此兼容修复可直接续跑已有接受结果，网络/账号/请求预算问题仍独立处理。
+
 服务商明确返回 `data_inspection_failed` 等素材内容拒绝时，程序会拆分当前批次，单条仍被拒就写入 `skipped_sources.jsonl`，继续下一条并自动补抽。Constructor、Auditor 和等价判断均适用。被拒来源保留请求/原因，不伪造合格响应或 DISTINCT，也不反复重试同一条拒绝。账号、参数、网络等全局故障仍明确报错，避免把整批合法数据误当坏素材。此次精确登记的错误处理修复保持原有 Prompt、成功响应及接受标准，允许既有运行直接 `--resume`，已完成数据不重跑。
 
 1. 保留固定 seed 和来源顺序；Constructor/Auditor 按批处理。
