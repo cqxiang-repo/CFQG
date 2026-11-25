@@ -3,7 +3,7 @@ param(
     [switch]$Resume,
     [switch]$NoSemanticDedup,
     [int]$Target = 250,
-    [string]$OutputDir = (Join-Path $PSScriptRoot 'outputs_v2'),
+    [string]$OutputDir = (Join-Path $PSScriptRoot 'outputs_v3'),
     [string[]]$Datasets = @('rocstories', 'share', 'msc', 'teleantifraud'),
     [int]$PilotSourceLimit = 0
 )

@@ -7,20 +7,24 @@ import os
 from collections import Counter
 from pathlib import Path
 
-from adapters import POLICIES, digest, dumps, prepare, text_key
+from claim_coverage import (CLAIM_FORMS, KNOWLEDGE_BASES, SCENARIO_TAGS, COVERAGE_FIELDS,
+                            prepare_hints, coverage_report)
+from adapters import DEFAULT_DATASETS, POLICIES, digest, dumps, prepare, text_key
 from llm import Client, RetryableError, ProviderContentRejected, InvalidModelResponse, atomic_json
 
-BASIS = {"shared_history", "relationship", "responsibility"}
-CONSTRUCTION_PROTOCOL = "source_inspired_v1"
+RUN_VERSION = "claim_construction_v3"
+BASIS = {"shared_history", "relationship", "responsibility", "other"}
+CONSTRUCTION_PROTOCOL = "source_inspired_v2_knowledge_coverage"
 FIELDS = {"id", "eligible", "claimant", "verifier", "relation", "verification_basis_type",
           "verification_basis", "minimal_anchor", "claim", "evidence_quote", "reject_reason"}
+FIELDS |= COVERAGE_FIELDS
 NULLABLE = FIELDS - {"id", "eligible", "reject_reason"}
 REJECT = {"NO_VERIFIER", "NONVIABLE_VERIFIER", "NO_VERIFIER_LINKED_BASIS", "NO_SHARED_HISTORY_BASIS",
           "ANCHOR_TOO_GENERIC", "AMBIGUOUS_PARTICIPANTS", "REQUIRES_HALLUCINATED_RELATION",
-          "PUBLIC_ONLY_INFORMATION", "OTHER"}
+          "PUBLIC_ONLY_INFORMATION", "OTHER", "NO_PROPOSITION", "NO_CLAIMANT_KNOWLEDGE", "NO_UNSPECIFIED_INFORMATION"}
 AUDIT_REASONS = {"OK", "INVALID_VERIFIER", "NONVIABLE_VERIFIER", "NO_COMMITMENT", "ANCHOR_MISMATCH",
                  "UNSUPPORTED_FACT", "WRONG_BASIS_TYPE", "TOO_GENERIC", "OVERDETAILED", "UNNATURAL",
-                 "REVERSED_FOCUS", "WRONG_LANGUAGE", "OTHER"}
+                 "REVERSED_FOCUS", "WRONG_LANGUAGE", "OTHER", "NO_CLAIMANT_KNOWLEDGE", "NO_UNSPECIFIED_INFORMATION", "WRONG_COVERAGE_TAG"}
 
 
 def validate(records, units, stage, dataset):
@@ -37,20 +41,22 @@ def validate(records, units, stage, dataset):
             if (row["decision"] == "KEEP") != (row["reason"] == "OK"):
                 raise ValueError("Audit decision/reason disagree")
             continue
-        expected_fields = FIELDS | {"construction_mode"} if dataset == "dialfact" else FIELDS
-        if set(row) != expected_fields or type(row["eligible"]) is not bool:
+        if set(row) != FIELDS or type(row["eligible"]) is not bool:
             raise ValueError("Invalid constructor schema")
-        if dataset == "dialfact" and (row["construction_mode"] not in ("direct", "adapted") if row["eligible"] else row["construction_mode"] is not None):
-            raise ValueError("DialFact construction_mode must be explicit direct/adapted, or null on rejection")
         if not row["eligible"]:
             if not isinstance(row["reject_reason"], str) or row["reject_reason"] not in REJECT or any(row[x] is not None for x in NULLABLE):
                 raise ValueError("Rejected constructor output must null all Claim fields")
             continue
         if any(not isinstance(row[x], str) or not row[x].strip() for x in NULLABLE):
             raise ValueError("Eligible Claim requires nonempty string fields")
-        allowed = {"shared_history"} if dataset == "rocstories" else BASIS
-        if row["verification_basis_type"] not in allowed or row["reject_reason"] is not None:
+        if row["verification_basis_type"] not in BASIS or row["reject_reason"] is not None:
             raise ValueError("Invalid basis type/rejection state")
+        if row["claim_form"] not in CLAIM_FORMS:
+            raise ValueError("Invalid claim_form")
+        if row["knowledge_basis"] not in KNOWLEDGE_BASES:
+            raise ValueError("Invalid knowledge_basis")
+        if row["scenario_tag"] not in SCENARIO_TAGS:
+            raise ValueError("Invalid scenario_tag")
         if text_key(row["claimant"]) == text_key(row["verifier"]):
             raise ValueError("Claimant and verifier must be distinct")
         source_texts = [x["text"] for x in expected[row["id"]]["evidence"]]
@@ -107,21 +113,16 @@ def contract(config, dataset, units, prompts, stats, embedding):
     behavior = {k: config[k] for k in ("model", "base_url", "seed", "language", "constructor_thinking",
                 "auditor_thinking", "temperature", "max_tokens", "max_source_chars")}
     code_files = ("adapters.py", "pipeline.py", "llm.py", "run_claims.py", "dialfact.py",
-                  "embedding.py", "incremental_dedup.py", "semantic_dedup.py", "cross_dataset_report.py")
+                  "embedding.py", "incremental_dedup.py", "semantic_dedup.py", "cross_dataset_report.py", "claim_coverage.py")
     code = {name: digest((Path(__file__).parent / name).read_text(encoding="utf-8")) for name in code_files}
-    compatibility_path = Path(__file__).parent / "docs/provider_rejection_compatibility.json"
-    if compatibility_path.exists():
-        compatibility = json.loads(compatibility_path.read_text(encoding="utf-8"))
-        if code == compatibility.get("fixed_code_hashes"):
-            code = compatibility["prior_code_hashes"]
-    return digest(dumps({"version": "claim_construction_v2", "behavior": behavior,
+    return digest(dumps({"version": RUN_VERSION, "behavior": behavior,
         "dataset_options": config["datasets"][dataset], "prompts": prompts, "policy": POLICIES[dataset],
-        "semantic_dedup": config["semantic_dedup"], "embedding": embedding,
+        "semantic_dedup": config["semantic_dedup"], "coverage": config["coverage"], "embedding": embedding,
         "pilot_source_limit": config.get("pilot_source_limit"), "code": code,
         "source_fingerprint": stats["source_fingerprint"]}))
 
 
-def payload(dataset, units, config, candidates=None):
+def payload(dataset, units, config, candidates=None, coverage_hints=None):
     records = []
     for unit in units:
         metadata = unit["metadata"]
@@ -134,6 +135,8 @@ def payload(dataset, units, config, candidates=None):
                   "evidence": unit["evidence"]}
         if candidates is not None:
             record["candidate"] = candidates[unit["source_unit_id"]]
+        elif coverage_hints and unit["source_unit_id"] in coverage_hints:
+            record["coverage_hint"] = coverage_hints[unit["source_unit_id"]]
         records.append(record)
     return "DATASET POLICY: " + POLICIES[dataset] + "\nCLAIM LANGUAGE: " + config["language"] + "\n" + dumps(records)
 
@@ -152,15 +155,22 @@ def batches(units, config, candidates=None):
         yield batch
 
 
-def generate(client, dataset, stage, units, config, prompts):
+def generate(client, dataset, stage, units, config, prompts, coverage_hints=None):
     missing = [u for u in units if u["source_unit_id"] not in client.results[stage]
                and u["source_unit_id"] not in client.source_failures]
     client.cache_hits[stage] += len(units) - len(missing)
     if not missing:
         return
     candidates = client.results["constructor"] if stage == "auditor" else None
+    hints = coverage_hints if stage == "constructor" else None
+    user = payload(dataset, missing, config, candidates, coverage_hints=hints)
+    if stage == "constructor" and len(missing) > 1 and len(user) > config["batch_chars"]:
+        middle = len(missing) // 2
+        generate(client, dataset, stage, missing[:middle], config, prompts, coverage_hints=hints)
+        generate(client, dataset, stage, missing[middle:], config, prompts, coverage_hints=hints)
+        return
     try:
-        client.generate(stage, prompts[stage], payload(dataset, missing, config, candidates),
+        client.generate(stage, prompts[stage], user,
                         lambda records: validate(records, missing, stage, dataset))
     except (RetryableError, ProviderContentRejected) as exc:
         # Smaller batches rescue oversized/invalid JSON without losing completed inputs.
@@ -170,8 +180,8 @@ def generate(client, dataset, stage, units, config, prompts):
                 return
             raise
         middle = len(missing) // 2
-        generate(client, dataset, stage, missing[:middle], config, prompts)
-        generate(client, dataset, stage, missing[middle:], config, prompts)
+        generate(client, dataset, stage, missing[:middle], config, prompts, coverage_hints=hints)
+        generate(client, dataset, stage, missing[middle:], config, prompts, coverage_hints=hints)
 
 
 def full_record(unit, candidate, audit, dataset):
@@ -206,7 +216,7 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
     pilot = config.get("pilot_source_limit")
     usage = client.usage()
     summary = {"dataset": dataset, "status": status, "complete": status == "complete",
-        "run_version": "claim_construction_v2", "run_mode": "pilot" if pilot else "formal",
+        "run_version": RUN_VERSION, "run_mode": "pilot" if pilot else "formal",
         "target": None if pilot else config["target_per_dataset"], "accepted": len(accepted),
         "source_attempts": max(len(constructor), usage["stages"].get("constructor", {}).get("unique_inputs", 0)),
         "constructor_passed": sum(r["eligible"] for r in constructor),
@@ -228,6 +238,8 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
             "judgment_cache_hits_this_process": client.cache_hits["dedup"],
             "embedding": state.vectors.encoder.metadata if state.enabled else None,
             "encoding": state.vectors.metrics if state.enabled else None}}
+    summary["coverage"] = coverage_report(accepted, config["coverage"], dataset=dataset)
+    summary["constructor_claim_form_counts"] = dict(Counter(r["claim_form"] for r in constructor if r["eligible"]))
     if pilot:
         summary.update(pilot_source_limit=pilot, pilot_source_groups_available=stats["available_unique_units"],
             pilot_selected_sources=len(units), pilot_complete=status == "pilot_complete",
@@ -241,6 +253,8 @@ def export(directory, dataset, units, client, config, stats, status, state, erro
 
 def prepare_run(dataset, config, config_dir, output, resume=False, embedding=None):
     """Read-only admission check; caller holds locks before mutating any formal output."""
+    if dataset not in DEFAULT_DATASETS:
+        raise ValueError("V3 supports four sources; DialFact is for V2 historical analysis only")
     options = config["datasets"][dataset]
     path = (config_dir / options["path"]).resolve()
     print(f"[{dataset}] Reading {path}", flush=True)
@@ -249,9 +263,6 @@ def prepare_run(dataset, config, config_dir, output, resume=False, embedding=Non
     prompts_dir = Path(__file__).parent / "prompts"
     prompts = {stage: (prompts_dir / name).read_text(encoding="utf-8") for stage, name in
                (("constructor", "constructor.txt"), ("auditor", "auditor.txt"), ("dedup", "semantic_equivalence.txt"))}
-    if dataset == "dialfact":
-        prompts["constructor"] += "\n" + (prompts_dir / "dialfact_constructor.txt").read_text(encoding="utf-8")
-        prompts["auditor"] += "\n" + (prompts_dir / "dialfact_auditor.txt").read_text(encoding="utf-8")
     directory = output / dataset
     signature = contract(config, dataset, units, prompts, stats, embedding)
     manifest_path = directory / "manifest.json"
@@ -259,8 +270,8 @@ def prepare_run(dataset, config, config_dir, output, resume=False, embedding=Non
     if old:
         if not resume:
             raise ValueError(f"Existing run: {directory}. Use --resume or a new --output-dir")
-        if old.get("version") != "claim_construction_v2" or old["signature"] != signature:
-            raise ValueError("Resume contract changed (V2/input/code/model/embedding/prompt/selection). Use a new output directory")
+        if old.get("version") != RUN_VERSION or old["signature"] != signature:
+            raise ValueError("Resume contract changed (V3/input/code/model/embedding/prompt/coverage/selection); V2 logs cannot be reused. Use a new output directory")
         for key, value in (("target_high_water", config["target_per_dataset"]),
                            ("max_source_units", config["max_source_units"]),
                            ("max_requests_per_dataset", config["max_requests_per_dataset"]),
@@ -276,10 +287,10 @@ def prepare_run(dataset, config, config_dir, output, resume=False, embedding=Non
 def initialize_run(prepared, config):
     directory = prepared["directory"]
     write_jsonl(directory / "sources.jsonl", prepared["units"])
-    atomic_json(directory / "manifest.json", {"version": "claim_construction_v2", "signature": prepared["signature"],
+    atomic_json(directory / "manifest.json", {"version": RUN_VERSION, "signature": prepared["signature"],
         "dataset": prepared["dataset"], "model": config["model"], "input": str(prepared["path"]),
         "seed": config["seed"], "source_stats": prepared["stats"], "embedding": prepared["embedding"],
-        "semantic_dedup": config["semantic_dedup"], "constructor_thinking": config["constructor_thinking"],
+        "semantic_dedup": config["semantic_dedup"], "coverage": config["coverage"], "constructor_thinking": config["constructor_thinking"],
         "auditor_thinking": config["auditor_thinking"], "language": config["language"],
         "construction_protocol": CONSTRUCTION_PROTOCOL, "target_high_water": config["target_per_dataset"],
         "max_source_units": config["max_source_units"], "max_requests_per_dataset": config["max_requests_per_dataset"],
@@ -292,6 +303,8 @@ def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False
     from embedding import LocalEncoder
     from incremental_dedup import AcceptanceState
     from llm import RequestLimitError
+    if dataset not in DEFAULT_DATASETS:
+        raise ValueError("V3 supports four sources; DialFact is for V2 historical analysis only")
     directory = output / dataset
     with contextlib.nullcontext() if lock_held else exclusive_lock(directory):
         if dry_run:
@@ -325,7 +338,8 @@ def run_dataset(dataset, config, config_dir, output, resume=False, dry_run=False
                 pending = [u for u in group if u["source_unit_id"] not in state.processed]
                 if not pending:
                     continue
-                generate(client, dataset, "constructor", pending, cfg, prompts)
+                hints = prepare_hints(directory, pending, state.accepted, cfg, dataset, client)
+                generate(client, dataset, "constructor", pending, cfg, prompts, coverage_hints=hints)
                 eligible = [u for u in pending if u["source_unit_id"] not in client.source_failures
                             and client.results["constructor"][u["source_unit_id"]]["eligible"]]
                 for audit_group in batches(eligible, cfg, client.results["constructor"]):

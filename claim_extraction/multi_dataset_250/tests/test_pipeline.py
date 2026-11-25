@@ -26,7 +26,7 @@ def candidate(unit, claim=None):
         "relation": "direct interaction", "verification_basis_type": "shared_history",
         "verification_basis": "B gave A a book", "minimal_anchor": "B gave A a book",
         "claim": claim or "You gave me a book.", "evidence_quote": unit["evidence"][0]["text"],
-        "reject_reason": None}
+        "claim_form": "event", "knowledge_basis": "direct_participation", "scenario_tag": "personal_assistance", "reject_reason": None}
 
 
 class FakeClient(Client):
@@ -161,7 +161,7 @@ class WorkflowTests(unittest.TestCase):
         good = candidate(units[0])
         validate([good], units[:1], "constructor", "rocstories")
         for changed in ({"id": "wrong"}, {"evidence_quote": "not in source"},
-                        {"eligible": "true"}, {"verification_basis_type": "relationship"},
+                        {"eligible": "true"}, {"verification_basis_type": "unknown"},
                         {"claimant": "B"}, {"claim": ""}):
             with self.subTest(changed=changed), self.assertRaises(ValueError):
                 validate([{**good, **changed}], units[:1], "constructor", "rocstories")
@@ -181,7 +181,7 @@ class WorkflowTests(unittest.TestCase):
         self.run_it()
         directory = self.output / "rocstories"
         manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["construction_protocol"], "source_inspired_v1")
+        self.assertEqual(manifest["construction_protocol"], "source_inspired_v2_knowledge_coverage")
         row = json.loads((directory / "claims.full.jsonl").read_text(encoding="utf-8").splitlines()[0])
         self.assertFalse(row["metadata"]["source_is_verified_claim_memory"])
 
@@ -194,6 +194,9 @@ class WorkflowTests(unittest.TestCase):
         directory.mkdir(parents=True, exist_ok=True)
         write = [{"claim_id": str(i), "claim": f"Claim {i}"} for i in range(accepted)]
         (directory / "claims.jsonl").write_text("".join(json.dumps(r) + "\n" for r in write), encoding="utf-8")
+        full = [{**r, "dataset": "rocstories", "construction": {"claim_form": "event", "knowledge_basis": "direct_participation", "scenario_tag": "personal_assistance"}} for r in write]
+        (directory / "claims.full.jsonl").write_text("".join(json.dumps(r) + "\n" for r in full), encoding="utf-8")
+        atomic_json(directory / "summary.json", {"dataset": "rocstories", "status": status, "accepted": accepted})
         return path, {"dataset": "rocstories", "status": status, "accepted": accepted}
 
     def test_partial_merge_keeps_old_complete_file_and_marks_active_partial(self):

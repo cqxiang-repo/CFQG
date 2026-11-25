@@ -8,7 +8,6 @@
   "constructor_thinking": true,
   "auditor_thinking": false,
   "temperature": 0.2,
-  "max_tokens": 16384,
   "timeout_seconds": 180,
   "request_attempts": 3,
   "max_requests_per_dataset": 3000,
@@ -16,7 +15,7 @@
   "max_source_chars": 18000,
   "batch_size": 5,
   "batch_chars": 36000,
-  "output_dir": "outputs",
+  "output_dir": "outputs_v3",
   "datasets": {
     "rocstories": {
       "path": "../../datasets/ROCStories/train.txt",
@@ -53,5 +52,37 @@
     "dedup_thinking": false,
     "dedup_model": null,
     "cross_dataset_policy": "report_only"
+  },
+  "coverage": {
+    "enabled": true,
+    "reference_counts": {
+      "rocstories": {
+        "event": 170,
+        "relation": 55,
+        "commitment": 20,
+        "state_or_other": 5
+      },
+      "share": {
+        "event": 135,
+        "relation": 65,
+        "commitment": 35,
+        "state_or_other": 15
+      },
+      "msc": {
+        "event": 180,
+        "relation": 15,
+        "commitment": 50,
+        "state_or_other": 5
+      },
+      "teleantifraud": {
+        "event": 115,
+        "relation": 65,
+        "commitment": 45,
+        "state_or_other": 25
+      }
+    },
+    "concentration_min_count": 5,
+    "concentration_share": 0.5,
+    "hint_max_groups": 3
   }
 }

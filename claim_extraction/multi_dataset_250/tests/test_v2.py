@@ -61,7 +61,7 @@ class V2Client(Client):
                 record = {"id": source["id"], "eligible": True, "claimant": "A", "verifier": "B",
                     "relation": "B helped A", "verification_basis_type": "shared_history",
                     "verification_basis": "B helped A", "minimal_anchor": "B helped A", "claim": text,
-                    "evidence_quote": source["evidence"][0]["text"], "reject_reason": None}
+                    "evidence_quote": source["evidence"][0]["text"], "claim_form": "event", "knowledge_basis": "direct_participation", "scenario_tag": "personal_assistance", "reject_reason": None}
                 if source["id"].startswith("DialFact"):
                     record["construction_mode"] = "direct"
                 records.append(record)
@@ -405,17 +405,11 @@ class DialFactTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             load_units(self.root, {})
 
-    def test_explicit_construction_mode_and_verbatim_quote(self):
+    def test_dialfact_loader_retains_verbatim_evidence_for_historical_analysis(self):
         self.save([self.record("p1")])
         unit = load_units(self.root, {})[0][0]
-        candidate = {"id": unit["source_unit_id"], "eligible": True, "claimant": "A", "verifier": "B",
-            "relation": "shared movie night", "verification_basis_type": "shared_history", "verification_basis": "shared movie night",
-            "minimal_anchor": "A and B watched a movie", "claim": "We watched a movie together.",
-            "evidence_quote": unit["evidence"][0]["text"], "reject_reason": None, "construction_mode": "direct"}
-        validate([candidate], [unit], "constructor", "dialfact")
-        for mode in (None, "guessed"):
-            with self.assertRaises(ValueError):
-                validate([{**candidate, "construction_mode": mode}], [unit], "constructor", "dialfact")
+        self.assertTrue(unit["evidence"])
+        self.assertIn("We watched it together.", json.dumps(unit["evidence"]))
 
     def test_default_four_and_five_source_bundles_are_distinct(self):
         self.assertEqual(DEFAULT_DATASETS, ("rocstories", "share", "msc", "teleantifraud"))
@@ -424,20 +418,14 @@ class DialFactTests(unittest.TestCase):
         self.assertEqual(bundle_name(list(AVAILABLE_DATASETS)), "all_five")
         self.assertEqual(bundle_name(["dialfact"], True), "pilot_dialfact")
 
-    def test_dialfact_pilot_caps_unique_contexts_and_reports_declared_modes(self):
-        self.save([self.record(f"p{i}", context_id=f"context-{i}", context=[f"We discussed topic {i}."]) for i in range(8)])
+    def test_v3_rejects_dialfact_even_in_pilot(self):
         config = load_config(ROOT / "config.json")
-        config.update(target_per_dataset=1, max_source_units=20, pilot_source_limit=3, request_attempts=1)
-        config["datasets"] = {"dialfact": {"path": str(self.root), "splits": ["valid", "test"]}}
-        config["semantic_dedup"]["enabled"] = True
-        output = self.root / "pilot"
-        with patch.dict(os.environ, {"DASHSCOPE_API_KEY": "test-key"}):
-            result = run_dataset("dialfact", config, self.root, output, client_factory=V2Client, encoder=FakeEncoder())
-        self.assertEqual(result["source_attempts"], 3)
-        self.assertEqual(result["construction_mode_counts"], {"direct": 3})
-        self.assertTrue(result["pilot_complete"])
-        self.assertTrue((output / "dialfact/pilot_report.json").exists())
-        self.assertEqual(result["source_stats"]["dialfact_survey"]["personal_records"], 8)
+        with self.assertRaisesRegex(ValueError, "V2 historical"):
+            run_dataset("dialfact", config, self.root, self.root / "out", dry_run=True)
+        with self.assertRaises(SystemExit) as rejected:
+            main(["--datasets", "dialfact", "--dry-run"])
+        self.assertEqual(rejected.exception.code, 2)
+        self.assertFalse((self.root / "out").exists())
 
 
 if __name__ == "__main__":

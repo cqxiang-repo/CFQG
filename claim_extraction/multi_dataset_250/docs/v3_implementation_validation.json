@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-25",
+  "run_version": "claim_construction_v3",
+  "construction_protocol": "source_inspired_v2_knowledge_coverage",
+  "changed_files": [
+    "adapters.py",
+    "pipeline.py",
+    "run_claims.py",
+    "config.json",
+    "run_250.ps1",
+    "prompts/constructor.txt",
+    "prompts/auditor.txt",
+    "README.md",
+    "claim_coverage.py",
+    "tests/test_pipeline.py",
+    "tests/test_v2.py",
+    "tests/test_singleton_response.py",
+    "tests/test_v3.py",
+    "docs/v3_implementation_validation.json"
+  ],
+  "focused_tests": {
+    "command": "python -W error::ResourceWarning -m unittest discover -s tests -p test_v3.py -v",
+    "exit_code": 0,
+    "tests_passed": 5,
+    "tests_failed": 0,
+    "maximum_synthetic_source_groups_per_workflow": 5,
+    "notes": "Final focused run passed after correcting stream capture compatibility and explicit DialFact CLI error wording."
+  },
+  "dry_run": {
+    "command": "python .\\run_claims.py --dry-run --pilot-source-limit 1 --output-dir .\\outputs_v3_preflight",
+    "exit_code": 0,
+    "sources": {
+      "rocstories": {
+        "status": "dry_run",
+        "selected_groups": 1,
+        "embedding_model_loaded": false
+      },
+      "share": {
+        "status": "dry_run",
+        "selected_groups": 1,
+        "embedding_model_loaded": false
+      },
+      "msc": {
+        "status": "dry_run",
+        "selected_groups": 1,
+        "embedding_model_loaded": false
+      },
+      "teleantifraud": {
+        "status": "dry_run",
+        "selected_groups": 1,
+        "embedding_model_loaded": false
+      }
+    }
+  },
+  "syntax_check": {
+    "python_files": 20,
+    "result": "passed"
+  },
+  "v2_archived_output_files_verified_unchanged": 44,
+  "adapter_loader_ast_unchanged": true,
+  "not_executed": [
+    "full unittest suite",
+    "paid LLM API requests",
+    "real embedding inference",
+    "20-per-source or 250-per-source generation",
+    "independent semantic quality validation"
+  ],
+  "upload_performed": false,
+  "notes": [
+    "Mock tests verify mechanics, not real LLM semantic behavior.",
+    "Existing regression fixtures were updated; unexecuted regression tests are not claimed as passed.",
+    "Use a new outputs_v3 directory; V2 resumes are rejected.",
+    "Local API credential values are omitted from this record."
+  ]
+}

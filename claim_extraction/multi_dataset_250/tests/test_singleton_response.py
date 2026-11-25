@@ -163,28 +163,24 @@ class MigrationTests(unittest.TestCase):
             "content": dumps({"id": uid, "decision": "KEEP", "reason": "OK"}),
             "request_sha256": digest(dumps(client.request_body("auditor", self.prompts["auditor"], user, enforce_array=False)))})
 
-    def test_narrow_migration_preserves_cost_logs_and_is_idempotent(self):
-        before = {p: p.read_bytes() for p in (self.directory / "calls").glob("*.json")}
+    def test_v3_cannot_use_v2_transport_migration_or_modify_its_logs(self):
+        before = {p: p.read_bytes() for p in self.directory.rglob("*.json")}
         with patch.object(Client, "request", side_effect=AssertionError("No API allowed")):
-            result = recover_dataset("rocstories", self.config, self.root, self.output)
-            repeat = recover_dataset("rocstories", self.config, self.root, self.output)
-        self.assertEqual(result["paid_requests_added"], 0)
-        self.assertEqual(repeat["auditor_records_recovered"], 1)
+            with self.assertRaisesRegex(ValueError, "current code version"):
+                recover_dataset("rocstories", self.config, self.root, self.output)
         self.assertTrue(all(p.read_bytes() == raw for p, raw in before.items()))
-        prepared = prepare_run("rocstories", self.config, self.root, self.output, resume=True,
-                               embedding={"model": "test-embedding", "resolved_revision": "test", "dimensions": 3})
-        self.assertEqual(prepared["signature"], result["new_signature"])
-        client = Client({**self.config, "_run_signature": prepared["signature"]}, self.directory, require_key=False)
-        self.assertEqual(len(client.results["auditor"]), 1)
+        with self.assertRaisesRegex(ValueError, "contract changed"):
+            prepare_run("rocstories", self.config, self.root, self.output, resume=True,
+                        embedding={"model": "test-embedding", "resolved_revision": "test", "dimensions": 3})
 
     def test_changed_task_contract_cannot_use_transport_migration(self):
         original = (self.directory / "manifest.json").read_bytes()
         self.config["language"] = "English"
-        with self.assertRaisesRegex(ValueError, "exact known"):
+        with self.assertRaisesRegex(ValueError, "current code version"):
             recover_dataset("rocstories", self.config, self.root, self.output)
         self.assertEqual(original, (self.directory / "manifest.json").read_bytes())
 
     def test_existing_accepted_claims_prohibit_migration(self):
         write_jsonl(self.directory / "claims.jsonl", [{"claim_id": "accepted", "claim": "We met."}])
-        with self.assertRaisesRegex(ValueError, "Accepted Claims exist"):
+        with self.assertRaisesRegex(ValueError, "current code version"):
             recover_dataset("rocstories", self.config, self.root, self.output)
