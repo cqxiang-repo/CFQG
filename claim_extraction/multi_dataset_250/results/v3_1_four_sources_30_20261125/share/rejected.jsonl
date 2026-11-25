@@ -1,0 +1,19 @@
+{"match":null,"reason":"AUDITOR:INVALID_VERIFIER","source_unit_id":"SHARE-77e877945b40b13cedc6"}
+{"match":null,"reason":"AUDITOR:NO_COMMITMENT","source_unit_id":"SHARE-88e787332147ae631ac6"}
+{"match":null,"reason":"AUDITOR:NO_COMMITMENT","source_unit_id":"SHARE-20219489c67593245c21"}
+{"match":null,"reason":"AUDITOR:NO_COMMITMENT","source_unit_id":"SHARE-71ef15e147103e67b598"}
+{"match":null,"reason":"AUDITOR:NONVIABLE_VERIFIER","source_unit_id":"SHARE-ffc8758f3fc5e4bdaa51"}
+{"match":null,"reason":"AUDITOR:NO_COMMITMENT","source_unit_id":"SHARE-d2494c874ef7966b7c54"}
+{"match":null,"reason":"AUDITOR:TOO_GENERIC","source_unit_id":"SHARE-596bcfdde598016bb30b"}
+{"match":null,"reason":"AUDITOR:ANCHOR_MISMATCH","source_unit_id":"SHARE-9eeff3412bf2063993b2"}
+{"match":null,"reason":"AUDITOR:ANCHOR_MISMATCH","source_unit_id":"SHARE-ff87c37517f942a46a14"}
+{"match":null,"reason":"AUDITOR:ANCHOR_MISMATCH","source_unit_id":"SHARE-beef01d46b857b2273af"}
+{"match":null,"reason":"AUDITOR:ANCHOR_MISMATCH","source_unit_id":"SHARE-393bb5e5e5dcfc3e6eee"}
+{"match":null,"reason":"AUDITOR:UNSUPPORTED_FACT","source_unit_id":"SHARE-7ffdbf9a74fd1fc59f9e"}
+{"match":null,"reason":"AUDITOR:UNSUPPORTED_FACT","source_unit_id":"SHARE-ce9d3d05eaf69e128c36"}
+{"match":null,"reason":"AUDITOR:UNSUPPORTED_FACT","source_unit_id":"SHARE-68a5b39ac347c72c47b2"}
+{"match":null,"reason":"AUDITOR:UNSUPPORTED_FACT","source_unit_id":"SHARE-a121a8fb2e0c884f5635"}
+{"match":null,"reason":"AUDITOR:UNSUPPORTED_FACT","source_unit_id":"SHARE-2c65e5e34841278a889d"}
+{"match":{"claim1":"You proposed marriage to me.","claim2":"You proposed that we get married sometime.","claim_id":"SHARE-ddd590774af0bb24cb77","dataset1":"share","dataset2":"share","decision":"DUPLICATE","id1":"SHARE-ddd590774af0bb24cb77","id2":"SHARE-162f35aaea23b1377cb6","pair_id":"5e97bebdf028e5ae1fc8a4b2cbb5446a","reason":"Both claims assert that the recipient made a marriage proposal to the speaker, with 'proposed that we get married' being semantically equivalent to 'proposed marriage'. The core event and direction are identical.","scope":"within_dataset","similarity":0.8769317269325256},"reason":"SEMANTIC_DUPLICATE","source_unit_id":"SHARE-162f35aaea23b1377cb6"}
+{"match":null,"reason":"AUDITOR:WRONG_COVERAGE_TAG","source_unit_id":"SHARE-868f2e7bab3a9ab27805"}
+{"match":null,"reason":"AUDITOR:NO_COMMITMENT","source_unit_id":"SHARE-f1612f5e2bcdb2a6bfb3"}

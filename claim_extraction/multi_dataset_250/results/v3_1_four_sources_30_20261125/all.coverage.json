@@ -1,0 +1,510 @@
+{
+  "feedback_enabled": true,
+  "accepted": 120,
+  "reference_datasets": [
+    "rocstories",
+    "share",
+    "msc",
+    "teleantifraud"
+  ],
+  "claim_form_counts": {
+    "event": 79,
+    "relation": 5,
+    "commitment": 22,
+    "state": 14,
+    "other": 0
+  },
+  "knowledge_basis_counts": {
+    "direct_participation": 43,
+    "prior_communication": 55,
+    "direct_observation": 7,
+    "role_access": 5,
+    "shared_record": 10,
+    "other": 0
+  },
+  "scenario_tag_counts": {
+    "family": 12,
+    "education": 5,
+    "workplace": 5,
+    "collaboration": 7,
+    "professional_service": 6,
+    "commerce": 29,
+    "social_leisure": 47,
+    "personal_assistance": 4,
+    "general_conversation": 5,
+    "other": 0
+  },
+  "form_scenario_counts": [
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "collaboration",
+      "count": 2
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "commerce",
+      "count": 8
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "education",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "family",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "personal_assistance",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "professional_service",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "scenario_tag": "social_leisure",
+      "count": 8
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "collaboration",
+      "count": 5
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "commerce",
+      "count": 15
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "education",
+      "count": 4
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "family",
+      "count": 9
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "general_conversation",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "personal_assistance",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "professional_service",
+      "count": 5
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "social_leisure",
+      "count": 31
+    },
+    {
+      "claim_form": "event",
+      "scenario_tag": "workplace",
+      "count": 4
+    },
+    {
+      "claim_form": "relation",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "relation",
+      "scenario_tag": "general_conversation",
+      "count": 1
+    },
+    {
+      "claim_form": "relation",
+      "scenario_tag": "social_leisure",
+      "count": 3
+    },
+    {
+      "claim_form": "state",
+      "scenario_tag": "commerce",
+      "count": 5
+    },
+    {
+      "claim_form": "state",
+      "scenario_tag": "family",
+      "count": 2
+    },
+    {
+      "claim_form": "state",
+      "scenario_tag": "general_conversation",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "scenario_tag": "social_leisure",
+      "count": 5
+    },
+    {
+      "claim_form": "state",
+      "scenario_tag": "workplace",
+      "count": 1
+    }
+  ],
+  "form_basis_scenario_counts": [
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "family",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "social_leisure",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "collaboration",
+      "count": 2
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "education",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "personal_assistance",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "professional_service",
+      "count": 1
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "social_leisure",
+      "count": 7
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "role_access",
+      "scenario_tag": "commerce",
+      "count": 3
+    },
+    {
+      "claim_form": "commitment",
+      "knowledge_basis": "shared_record",
+      "scenario_tag": "commerce",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "education",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "family",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "collaboration",
+      "count": 2
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "commerce",
+      "count": 8
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "education",
+      "count": 2
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "family",
+      "count": 5
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "personal_assistance",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "professional_service",
+      "count": 4
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "social_leisure",
+      "count": 14
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "workplace",
+      "count": 2
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "collaboration",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "commerce",
+      "count": 2
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "education",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "family",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "general_conversation",
+      "count": 3
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "personal_assistance",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "professional_service",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "social_leisure",
+      "count": 17
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "workplace",
+      "count": 2
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "role_access",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "role_access",
+      "scenario_tag": "personal_assistance",
+      "count": 1
+    },
+    {
+      "claim_form": "event",
+      "knowledge_basis": "shared_record",
+      "scenario_tag": "commerce",
+      "count": 4
+    },
+    {
+      "claim_form": "relation",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "social_leisure",
+      "count": 1
+    },
+    {
+      "claim_form": "relation",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "relation",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "general_conversation",
+      "count": 1
+    },
+    {
+      "claim_form": "relation",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "social_leisure",
+      "count": 2
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "family",
+      "count": 2
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "social_leisure",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "direct_observation",
+      "scenario_tag": "workplace",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "direct_participation",
+      "scenario_tag": "commerce",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "general_conversation",
+      "count": 1
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "prior_communication",
+      "scenario_tag": "social_leisure",
+      "count": 4
+    },
+    {
+      "claim_form": "state",
+      "knowledge_basis": "shared_record",
+      "scenario_tag": "commerce",
+      "count": 3
+    }
+  ],
+  "reference_proportions": {
+    "event": 0.6,
+    "relation": 0.2,
+    "commitment": 0.15,
+    "state_or_other": 0.05
+  },
+  "observed_proportions": {
+    "event": 0.6583333333333333,
+    "relation": 0.041666666666666664,
+    "commitment": 0.18333333333333332,
+    "state_or_other": 0.11666666666666667
+  },
+  "under_reference": [
+    {
+      "bucket": "relation",
+      "count": 5,
+      "expected_at_current_n": 24.0
+    }
+  ],
+  "concentrated_groups": [],
+  "examples_by_form": {
+    "event": [
+      {
+        "claim_id": "ROCStories-417045c5cf18384872f9",
+        "claim": "You served me a donut that burned my tongue."
+      },
+      {
+        "claim_id": "ROCStories-92fc1c0c7d3ccf19ca92",
+        "claim": "You announced the exam coverage today."
+      }
+    ],
+    "relation": [
+      {
+        "claim_id": "SHARE-28a6f39ebe11bdb16a32",
+        "claim": "You and I share a deep connection as women."
+      },
+      {
+        "claim_id": "TeleAntiFraud-28k-50db9e1671ad25a28d7f",
+        "claim": "I am your acquaintance, Xiao Zhang."
+      }
+    ],
+    "commitment": [
+      {
+        "claim_id": "ROCStories-88ef54cac354628ac00e",
+        "claim": "You asked me to post those books on Amazon for your club."
+      },
+      {
+        "claim_id": "ROCStories-93f86e3c10d759a9fb49",
+        "claim": "I offered to help you pay for the red car you were looking at."
+      }
+    ],
+    "state": [
+      {
+        "claim_id": "ROCStories-5303b605df8dd205e3ae",
+        "claim": "Your headphones are only working on one side now."
+      },
+      {
+        "claim_id": "ROCStories-c51bdcfb84cee9aa7b7d",
+        "claim": "I am currently in a recovery program."
+      }
+    ],
+    "other": []
+  },
+  "note": "Soft reference only; not a taxonomy, representativeness guarantee, or hard quota. Model acceptance is not human validation.",
+  "selected_datasets": [
+    "rocstories",
+    "share",
+    "msc",
+    "teleantifraud"
+  ],
+  "missing_datasets": [],
+  "accepted_by_dataset": {
+    "rocstories": 30,
+    "share": 30,
+    "msc": 30,
+    "teleantifraud": 30
+  },
+  "partial": false,
+  "target_per_dataset": 30
+}

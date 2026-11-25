@@ -1,0 +1,84 @@
+{
+  "version": "claim_construction_v3",
+  "signature": "65bea287976c9e30c1736f65815d1bc489aabc3c3256a61e3d4894bf928934c0",
+  "dataset": "msc",
+  "model": "qwen3.7-flash",
+  "input": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG260916\\datasets\\msc\\msc\\msc_dialogue",
+  "seed": 42,
+  "source_stats": {
+    "raw_groups": 4000,
+    "duplicate_group_or_content": 0,
+    "empty_evidence": 0,
+    "excerpted_sources": 0,
+    "oversize_evidence_items_omitted": 0,
+    "source_fingerprint": "ef82df2c6e6bc5348ebeea2d700101897f41ec705ffea7121c4b783a09500cca",
+    "available_unique_units": 4000,
+    "selected_units": 4000
+  },
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "semantic_dedup": {
+    "enabled": true,
+    "embedding_model": "BAAI/bge-m3",
+    "embedding_revision": null,
+    "device": "cpu",
+    "embedding_batch_size": 32,
+    "local_files_only": false,
+    "threshold": 0.85,
+    "top_k_fallback": 0,
+    "dedup_batch_size": 16,
+    "dedup_thinking": false,
+    "dedup_model": null,
+    "cross_dataset_policy": "report_only"
+  },
+  "coverage": {
+    "enabled": true,
+    "reference_counts": {
+      "rocstories": {
+        "event": 170,
+        "relation": 55,
+        "commitment": 20,
+        "state_or_other": 5
+      },
+      "share": {
+        "event": 135,
+        "relation": 65,
+        "commitment": 35,
+        "state_or_other": 15
+      },
+      "msc": {
+        "event": 180,
+        "relation": 15,
+        "commitment": 50,
+        "state_or_other": 5
+      },
+      "teleantifraud": {
+        "event": 115,
+        "relation": 65,
+        "commitment": 45,
+        "state_or_other": 25
+      }
+    },
+    "concentration_min_count": 5,
+    "concentration_share": 0.5,
+    "hint_max_groups": 3
+  },
+  "constructor_thinking": true,
+  "auditor_thinking": false,
+  "language": "source",
+  "construction_protocol": "source_inspired_v2_knowledge_coverage",
+  "target_high_water": 30,
+  "max_source_units": 5000,
+  "max_requests_per_dataset": 3000,
+  "request_attempts": 3,
+  "pilot_source_limit": null
+}

@@ -1,0 +1,45 @@
+{
+  "policy": "report_only",
+  "candidate_pairs": 0,
+  "exact_surface_pairs": 0,
+  "threshold": 0.85,
+  "embedding": {
+    "model": "BAAI/bge-m3",
+    "requested_revision": null,
+    "resolved_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "local_model_fingerprint": null,
+    "device": "cpu",
+    "sentence_transformers_version": "6.3.0",
+    "numpy_version": "2.4.6",
+    "dimensions": 1024,
+    "max_seq_length": 8192
+  },
+  "file": "all.cross_dataset_candidates.jsonl",
+  "encoding_by_dataset": {
+    "rocstories": {
+      "encoded_texts": 34,
+      "encoding_seconds": 4.354114000016125,
+      "disk_cache_hits": 30,
+      "memory_cache_hits": 60
+    },
+    "share": {
+      "encoded_texts": 34,
+      "encoding_seconds": 2.8255161999550182,
+      "disk_cache_hits": 30,
+      "memory_cache_hits": 61
+    },
+    "msc": {
+      "encoded_texts": 33,
+      "encoding_seconds": 5.2733762999705505,
+      "disk_cache_hits": 30,
+      "memory_cache_hits": 60
+    },
+    "teleantifraud": {
+      "encoded_texts": 31,
+      "encoding_seconds": 5.411267499963287,
+      "disk_cache_hits": 31,
+      "memory_cache_hits": 62
+    }
+  },
+  "note": "Candidate similarity is not a semantic equivalence decision; no cross-source deletion."
+}
