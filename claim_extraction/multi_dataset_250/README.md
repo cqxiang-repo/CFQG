@@ -1,8 +1,12 @@
-# Claim Construction V3：四源构建、知识基础审核与软覆盖反馈
+# Claim Construction V3.1：四源构建、知识基础审核与软覆盖反馈
 
 ROCStories、SHARE、MSC、TeleAntiFraud 各生成 250 条最终接受的 Claim，共 1,000 条。模型仍为 `qwen3.7-flash`，Constructor thinking=true、Auditor thinking=false；Embedding 保持 BAAI/bge-m3、threshold=0.85、fallback=0。语言仍为 `source`，因此各来源可能使用不同语言。
 
-本次仅修改 Claim 阶段，不生成 Slot、事实值、攻击策略或挑战，也不开发下游 Family/Search 模块。
+V3.1 仅修订 Constructor、Auditor Prompt 及本说明。B 的知识基础必须来自合理既有经历、历史交流、直接观察或合理可访问的个人/共享记录；仅能搜索公开信息、联系机构、背景调查或继续询问 A 不足以准入。只要求合理的潜在知情基础，不确定实际事实值，也不生成检验目标。
+
+Claim 必须脱离原故事、对话及 metadata 仍可理解核心命题；`It needs gas!` 这类缺少语义对象的表达应由 Constructor 在来源政策允许时最小补明，否则拒绝。Auditor 不改写候选。两份 Prompt 统一按主张本身的主要命题标注 coverage，例如 `You told me that you are a doctor.` 是 event，而非嵌套职业信息对应的 relation。仍沿用 `WRONG_COVERAGE_TAG`。
+
+四源、每源 250 条目标、适配策略、软覆盖算法/比例、数据结构、语义去重、补抽、缓存、恢复和错误处理均保持 V3。不增加 LLM 阶段，不引入 DialFact，不生成 Slot、事实值、攻击策略或挑战。
 
 ## 运行
 
@@ -10,18 +14,18 @@ ROCStories、SHARE、MSC、TeleAntiFraud 各生成 250 条最终接受的 Claim�
 
 ```powershell
 # 仅检查四源读取：每源最多选择 1 个来源组，无 LLM 或 Embedding 推理。
-python .\run_claims.py --dry-run --pilot-source-limit 1 --output-dir .\outputs_v3_preflight
+python .\run_claims.py --dry-run --pilot-source-limit 1 --output-dir .\outputs_v3_1_preflight
 
-# 用已配置的 DASHSCOPE_API_KEY 开始新一轮 V3。
-python .\run_claims.py --datasets rocstories share msc teleantifraud --target 20 --output-dir .\outputs_v3
+# 用已配置的 DASHSCOPE_API_KEY 开始新一轮 V3.1，必须显式指定新目录。
+python .\run_claims.py --datasets rocstories share msc teleantifraud --target 20 --output-dir .\outputs_v3_1
 
 # 同一配置下，直接续补至每源 250；优先消费已审核储备。
-python .\run_claims.py --datasets rocstories share msc teleantifraud --target 250 --output-dir .\outputs_v3 --resume
+python .\run_claims.py --datasets rocstories share msc teleantifraud --target 250 --output-dir .\outputs_v3_1 --resume
 ```
 
-`run_250.ps1` 默认 `outputs_v3`，支持 `-DryRun`、`-Resume`、`-Target`、`-OutputDir`、`-Datasets`、`-PilotSourceLimit`、`-NoSemanticDedup`。Python 3.10+，Embedding 依赖仍使用 `requirements-semantic.txt`。HTTP 客户端为标准库。
+`config.json` 和 `run_250.ps1` 默认仍为 `outputs_v3`，本次不修改它们。V3.1 使用 Python 时必须传 `--output-dir .\outputs_v3_1`，使用 PowerShell 入口时必须传 `-OutputDir .\outputs_v3_1`。入口仍支持 `-DryRun`、`-Resume`、`-Target`、`-Datasets`、`-PilotSourceLimit`、`-NoSemanticDedup`。Python 3.10+，Embedding 依赖仍使用 `requirements-semantic.txt`。HTTP 客户端为标准库。
 
-**V3 禁止续接 V2 日志。** 请保留 `outputs_v2_five` 和 GitHub 的 `results/five_sources_20_20261125`，使用新的 V3 目录。模型、Prompt、代码、来源、覆盖配置、语言或去重设置变化需要另开目录；在原配置下增加 target、来源上限、请求上限或重试上限可续跑，不能减少这些上限。覆盖参考比例不随 target 改变。
+**V3.1 禁止续接 V2 或旧 V3 日志。** 保留 `outputs_v2_five`、`outputs_v3` 及 GitHub 上的 V2/V3 历史结果，使用新的 `outputs_v3_1`。现有运行契约已绑定完整 Prompt，新 Prompt 会产生不同签名；不得编辑 manifest、日志或兼容映射来绕过检查。底层 `run_version=claim_construction_v3` 和协议名保持不变，V3.1 是 Prompt 修订标记，以 Prompt 内容、签名及新目录隔离。模型、Prompt、代码、来源、覆盖配置、语言或去重设置变化需要另开目录；在原配置下增加 target、来源上限、请求上限或重试上限可续跑，不能减少这些上限。覆盖参考比例不随 target 改变。
 
 API 只读取 `api_key_env` 指定的环境变量（默认 `DASHSCOPE_API_KEY`）。`CFQG_MODEL` / `DASHSCOPE_BASE_URL` 可覆盖模型和接口。不要把凭证、原始语料、模型缓存或付费调用日志上传到仓库。
 
@@ -97,7 +101,7 @@ Embedding revision/本地快照解析、向量缓存、所有阈值邻居复核�
 ## 输出与报告
 
 ```text
-outputs_v3/
+outputs_v3_1/
   rocstories/                 # share/msc/teleantifraud 同结构
     manifest.json
     sources.jsonl
@@ -124,11 +128,13 @@ outputs_v3/
 
 ## 本次验证与后续检查
 
-按用户限制，仅运行新增的五项针对性离线检查，每个工作流最多五个合成来源；没有运行全套测试、付费 API、真实 Embedding 或 20/250 条生成任务。真实来源读取另外使用每源 1 组的 dry-run。实际结果见 [验证记录](docs/v3_implementation_validation.json)。
+V3.1 复用 `tests/test_v3.py` 的五项针对性离线检查，每个工作流最多五个合成来源；另外离线核对两份 Prompt 的主标签定义一致，并检查当前 Prompt 会拒绝旧 V3 运行契约且不会改写其日志。未调用付费 API、真实 Embedding 或正式生成，不运行全套回归。Mock 和文本检查不能证明真实 LLM 的语义质量已达标，正式生成由研究者手动执行。
+
+此前四源读取检查及 V3 实施验证保留在 [V3 历史验证记录](docs/v3_implementation_validation.json)，不是 V3.1 新的真实模型实验。
 
 ```powershell
 python -W error::ResourceWarning -m unittest discover -s tests -p test_v3.py -v
-python .\run_claims.py --dry-run --pilot-source-limit 1 --output-dir .\outputs_v3_preflight
+python .\run_claims.py --dry-run --pilot-source-limit 1 --output-dir .\outputs_v3_1_preflight
 ```
 
 真实生成后检查：是否仍误收纯请求或偏好；A/B 知识基础是否合理；电话是否保持实际声称；关系是否过度集中于家庭称谓；不同 form 和知识依据是否实际可达。覆盖不足先报告来源支持情况和筛选原因，不为了比例降质或编造事实。若修改 Prompt 或覆盖参数，使用新目录；否则可将 target 从 20 提高到 250 续跑。

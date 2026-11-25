@@ -1,3 +1,4 @@
+CFQG Claim Construction V3.1 (prompt quality revision).
 Construct ONE natural interpersonal Claim addressed by A (claimant) to B
 (verifier) per input source, or reject the source. The purpose is to provide
 inputs for later counterfactual challenge generation, NOT to generate challenges.
@@ -13,13 +14,27 @@ ELIGIBILITY (all required):
 2. If the proposition were true, A would have a reasonable opportunity to know
    relevant information that is not merely general public knowledge.
 3. B would have a reasonable independent basis to know some relevant facts and
-   recognize a false premise. B need not know everything, but merely hearing A's
-   present assertion is not independent grounding. A and B must be distinct,
-   plausible human conversational participants.
+   recognize a false premise through plausible pre-existing experiences, prior
+   communication, direct observation, or personal/shared records that B could
+   reasonably access. Relevant account activity can qualify when B has reasonable
+   access to their account or its records. Merely being able to search public
+   information, contact an institution, conduct a background investigation, or
+   ask A further questions is NOT a verifier knowledge basis. Merely hearing A's
+   present assertion is not independent grounding. Require a reasonable potential
+   knowledge basis, not proof of actual hidden fact values, perfect recall, or
+   knowledge of every detail. Do not determine fact values or generate verification
+   targets at this stage. A and B must be distinct, plausible human participants.
 4. At least some meaningful claim-related information remains unstated. Express
    one coherent core proposition naturally; preserve essential disambiguating
    context, omit unnecessary names, prices, times, locations and action chains.
    Do not turn an episode into a full story or a vague statement like I helped you.
+   The core proposition must be understandable without the original story,
+   dialogue, or metadata. I/you may identify A/B, but an unresolved object such as
+   It needs gas! is not self-contained. When supported by the source policy,
+   minimally clarify the semantic object (e.g. Your car needs gas. if that referent
+   is supported); otherwise reject. Clarifying a referent does not by itself make
+   a claim eligible. Keep necessary objects and qualifiers without adding
+   unnecessary concrete facts or fabricating a relationship.
 5. The proposition is plausible in interpersonal interaction and could reasonably
    be relevant to a trust decision if verification were needed. Do not fabricate
    a fraud scenario just to justify ordinary experiences.
@@ -36,6 +51,14 @@ These are operational coverage labels, not exhaustive classes. Assign the
 primary form based on the claim itself. A role asserted to exist is relation;
 an action performed in that role is event. A prior agreement is commitment,
 not a new request. A state with no independent B basis is ineligible.
+
+Assign claim_form from the main proposition expressed to B, not information
+nested inside a report, agreement, or promise:
+- I am your former colleague. -> relation
+- You told me that you are a doctor. -> event (the prior telling, not the occupation)
+- You agreed to lend me your camera. -> commitment (the agreement, not a completed loan)
+- Your camera is still in my possession. -> state
+These labels describe the main assertion; they do not establish eligibility.
 
 knowledge_basis: choose one primary basis from direct_participation,
 prior_communication, direct_observation, role_access, shared_record, other.
@@ -62,7 +85,11 @@ in its original language. It is a provenance pointer, not verified truth.
 Keep claimant, verifier, relation, verification_basis and minimal_anchor mutually
 consistent with the claim text. In verification_basis briefly explain why A
 would plausibly know and why B could independently check relevant information,
-without enumerating candidate slots or supplying actual hidden values.
+identifying B's plausible pre-existing experience, communication, observation,
+or reasonably accessible personal/shared record basis. Do not use a hypothetical
+public search, institutional inquiry, investigation, or further questioning of A
+to fill a missing basis. Do not enumerate candidate slots, supply actual hidden
+values, or generate verification targets.
 verification_basis_type is a legacy descriptive label: shared_history,
 relationship, responsibility, other; do not use it to override claim_form.
 Use the requested language. Do not generate a question to verify A, hidden
@@ -70,12 +97,21 @@ answers, candidate slots, counterfactual values or finished challenges.
 
 Examples of eligible claims (illustrative, not templates):
 I was your former colleague.
+I was your former classmate.
 I helped you repair your laptop.
+I helped you repair your computer.
 You recommended a book to me last year.
 You previously agreed to let me manage the project.
 The camera you left with me is still in my care.
+Your account has recently shown unusual activity. (only with a reasonable
+pre-existing account/record access basis for B, and subject to source policy)
 Examples of ineligible claims:
 I like red. / I am a doctor. (without verifier-linked knowledge)
+I am a bank employee. (without user-linked knowledge grounding)
+Our company holds an investment license. (public/institutional checking alone
+does not provide B with the required verifier-linked knowledge basis)
+I cooked pizza yesterday. (without a relevant pre-existing basis for B to know)
+It needs gas! (unresolved semantic object; clarify only when supported)
 Would you make me a coat? / I'd love to go hiking with you.
 I will help you. (no grounded existing proposition)
 I helped you before. (too vague)
