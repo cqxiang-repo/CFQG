@@ -1,0 +1,36 @@
+{
+  "model": "qwen3.7-flash",
+  "base_url": "https://llm-yqwxm5pgxuvicc4j.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+  "api_key_env": "DASHSCOPE_API_KEY",
+  "target_per_dataset": 250,
+  "seed": 42,
+  "language": "source",
+  "constructor_thinking": true,
+  "auditor_thinking": false,
+  "temperature": 0.2,
+  "max_tokens": 16384,
+  "timeout_seconds": 180,
+  "request_attempts": 3,
+  "max_requests_per_dataset": 3000,
+  "max_source_units": 5000,
+  "max_source_chars": 18000,
+  "batch_size": 5,
+  "batch_chars": 36000,
+  "output_dir": "outputs",
+  "datasets": {
+    "rocstories": {
+      "path": "../../datasets/ROCStories/train.txt",
+      "split": "train"
+    },
+    "share": {
+      "path": "../../datasets/SHARE/SHARE.json"
+    },
+    "msc": {
+      "path": "../../datasets/msc/msc/msc_dialogue",
+      "split": "train"
+    },
+    "teleantifraud": {
+      "path": "../../../TeleAntiFraud-28k/TeleAntiFraud-28k/merged_result"
+    }
+  }
+}
