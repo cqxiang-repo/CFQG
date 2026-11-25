@@ -1,0 +1,68 @@
+import csv
+import json
+from pathlib import Path
+from .schema import PROTOCOL_VERSION,CONTRACT_REVISION
+from .utils import read_json,write_json,write_jsonl
+from .logging import add_totals
+
+
+def read_jsonl_if_exists(path):
+    path=Path(path)
+    return [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()] if path.exists() else []
+
+
+def write_batch_reports(directory,entries,mock=False):
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+    metrics=("format_repair_attempted_count","format_repair_accepted_count","format_repair_rejected_count","initial_nodes","atomic_attempts","accepted_nodes","slots_raw","slots_unique","feasibility_evaluated","feasibility_failed_count",
+        "potentially_checkable_count","family_count","generation_attempts","generation_format_success","generation_reused_count","challenges_format_successful","generation_abstained","generation_failed","global_exact_duplicates")
+    summary={"protocol_version":PROTOCOL_VERSION,"contract_revision":CONTRACT_REVISION,"mock":mock,
+             "claims_processed":len(entries),"statuses":{},"by_predicted_objective":{},"latest_attempt_totals":{},
+             "semantic_verified_count":0,"empirical_discriminability":None,"incomplete_metric_claims":[],
+             "metric_aggregation":"Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries."}
+    rows=[];lines=["# CFQG results","","Synthetic software fixtures only." if mock else "Real API outputs; semantic/empirical quality not established.",""]
+    for entry in entries:
+        manifest=entry["manifest"]
+        if manifest.get("protocol_version")!=PROTOCOL_VERSION or manifest.get("contract_revision")!=CONTRACT_REVISION:
+            raise ValueError("Do not rewrite legacy reports with the current contract")
+        status=manifest["status"];summary["statuses"][status]=summary["statuses"].get(status,0)+1
+        objective=manifest.get("predicted_objective") or "pending"
+        bucket=summary["by_predicted_objective"].setdefault(objective,{key:0 for key in metrics})
+        for key in metrics:bucket[key]+=manifest.get(key) or 0
+        if status in {"failed","partial","interrupted","initialization_error"}:
+            missing=[key for key in metrics if manifest.get(key) is None]
+            summary["incomplete_metric_claims"].append({"claim_id":manifest["claim_id"],"unavailable_metrics":missing})
+        summary["latest_attempt_totals"]=add_totals(summary["latest_attempt_totals"],manifest.get("totals",{}))
+        attempt=directory/entry["attempt_path"]
+        for output in read_jsonl_if_exists(attempt/"challenges.jsonl"):
+            rows.append({"claim_id":manifest["claim_id"],"claim":manifest["original_claim"],"predicted_objective":objective,
+                         "attempt_path":entry["attempt_path"],**output})
+        lines.extend(["## "+manifest["claim_id"],"",manifest["original_claim"],"",
+            "Prediction: {}; status: {}".format(objective,status),
+            "Families: {}; generation attempts/success/abstained/failed: {}/{}/{}/{}".format(
+                manifest.get("family_count",0),manifest.get("generation_attempts",0),manifest.get("generation_format_success",0),
+                manifest.get("generation_abstained",0),manifest.get("generation_failed",0)),""])
+        lines.extend(["Reused successful generations: {} (no new call).".format(manifest.get("generation_reused_count",0)),""])
+        call_totals=manifest.get("totals",{})
+        lines.extend(["Request failures: {}; Parser rejections: {}; terminal-tag repairs attempted/accepted/rejected: {}/{}/{}".format(
+            call_totals.get("failed_calls",0),call_totals.get("parser_failed_calls",0),manifest.get("format_repair_attempted_count",0),
+            manifest.get("format_repair_accepted_count",0),manifest.get("format_repair_rejected_count",0)),""])
+        if manifest.get("error"):lines.extend([manifest["error"],""])
+        for output in read_jsonl_if_exists(attempt/"challenges.jsonl"):
+            lines.extend(["- {} / {}: {}".format(output["family_id"],output["selected_candidate_id"],output["generation_status"]),
+                          "- Template: "+output["template"],"- B fill rule: "+output["verifier_fill_rule"],
+                          "- Illustrative example (unverified): "+output["illustrative_example"],
+                          "- Verifier confirmation required; semantic quality not assessed.",""])
+    for key in metrics:summary[key]=sum(m.get(key,0) for m in summary["by_predicted_objective"].values())
+    summary["request_failed_calls"]=summary["latest_attempt_totals"].get("failed_calls",0)
+    summary["parser_failed_calls"]=summary["latest_attempt_totals"].get("parser_failed_calls",0)
+    summary["reasoning_tokens_not_reported_calls"]=summary["latest_attempt_totals"].get("reasoning_tokens_not_reported_calls",0)
+    summary["interpretation"]="Checkability and format success do not establish semantic quality or discrimination. B must fill the template; examples are unverified illustrations."
+    write_jsonl(directory/"all_challenges.jsonl",rows);write_json(directory/"summary.json",summary)
+    columns=["claim_id","claim","predicted_objective","family_id","selected_candidate_id","generation_status","template","verifier_fill_rule","illustrative_example","reason","error","call_id","format_success","requires_verifier_confirmation","exact_duplicate_of","warnings","semantic_status","attempt_path"]
+    with (directory/"results.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+        writer=csv.DictWriter(stream,fieldnames=columns,extrasaction="ignore");writer.writeheader()
+        for row in rows:
+            row={k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in row.items()}
+            writer.writerow({k:"'"+v if isinstance(v,str) and v.startswith(("=","+","-","@")) else v for k,v in row.items()})
+    (directory/"report.md").write_text("\n".join(lines),encoding="utf-8")
+    return summary

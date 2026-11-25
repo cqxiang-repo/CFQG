@@ -1,0 +1,14 @@
+{
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4",
+  "registry_digest": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+  "prompt_digests": {
+    "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+    "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+    "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+    "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+    "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+    "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+  },
+  "source_zip_sha256": "69fad460694f399db21bd7ea1c33a04f1bd6fb6d2ef8f02fe8901ef42a39b705"
+}

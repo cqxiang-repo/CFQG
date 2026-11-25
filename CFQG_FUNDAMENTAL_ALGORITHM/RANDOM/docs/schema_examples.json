@@ -1,0 +1,141 @@
+{
+  "Node": {
+    "id": "N1",
+    "text": "A helped B revise B's paper.",
+    "kind": "situation",
+    "predicate": "synthetic_claim",
+    "roles": {
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "semantic_roles": {
+        "A": "helper",
+        "B": "beneficiary"
+      }
+    },
+    "epistemic_status": "asserted",
+    "atomic_depth": 0,
+    "created_at_step": 0,
+    "creation_ref": "initialization:L00001",
+    "decomposition_status": "completed"
+  },
+  "Edge": {
+    "source_id": "N1",
+    "target_id": "N3",
+    "relation": "oWant",
+    "edge_type": "atomic",
+    "created_at_step": 1
+  },
+  "FrameDefinition": {
+    "local_id": "F1",
+    "name": "assistance",
+    "evoking_span": "helped",
+    "meaning": "Helping with an expressed activity"
+  },
+  "FrameElement": {
+    "frame_id": "F1",
+    "role": "helper",
+    "value": "A",
+    "meaning": "Person helping"
+  },
+  "OpenSlotSpec": {
+    "anchor_frame_id": "F1",
+    "anchor_role": "assisted_activity",
+    "origin": "anchored_refinement",
+    "target": "specific way A helped with the revision",
+    "known_constraint": "A helped B revise B's paper"
+  },
+  "EntityMention": {
+    "text": "B's paper"
+  },
+  "Slot": {
+    "id": "S1",
+    "source_node_id": "N1",
+    "frame_id": "F1",
+    "anchor_role": "assisted_activity",
+    "origin": "anchored_refinement",
+    "target": "specific way A helped with the revision",
+    "known_constraint": "A helped B revise B's paper",
+    "created_at_step": 0
+  },
+  "InitializationResult": {
+    "objective": "veracity",
+    "nodes": [
+      {
+        "predicate": "synthetic_claim",
+        "text": "A helped B revise B's paper.",
+        "kind": "situation",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "helper",
+            "B": "beneficiary"
+          }
+        }
+      }
+    ]
+  },
+  "Candidate": {
+    "id": "C1",
+    "slot_id": "S1",
+    "source_node_id": "N1",
+    "frame_id": "F1",
+    "anchor_role": "assisted_activity",
+    "target": "specific way A helped with the revision",
+    "known_constraint": "A helped B revise B's paper",
+    "source_type": "anchored_refinement",
+    "discovery_path": [
+      {
+        "node_id": "N1",
+        "text": "A helped B revise B's paper.",
+        "relation": null
+      }
+    ],
+    "epistemic_status": "asserted",
+    "discovered_at_step": 0,
+    "original_candidate_ids": [
+      "C1"
+    ],
+    "source_slot_ids": [
+      "S1"
+    ]
+  },
+  "FeasibilityResult": {
+    "candidate_id": "C1",
+    "target": "specific way A helped with the revision",
+    "relevant": true,
+    "checkable": true,
+    "counterfactual_usable": true,
+    "reason": "Synthetic software fixture; B must independently establish a false detail.",
+    "potentially_checkable": true
+  },
+  "ChallengeFamily": {
+    "id": "F1",
+    "description": "Contrast one B-verifiable detail of the stated claim using a B-confirmed false value",
+    "members": [
+      "C1",
+      "C2"
+    ]
+  },
+  "Challenge": {
+    "claim_id": "revision",
+    "family_id": "F1",
+    "generation_status": "success",
+    "selected_candidate_id": "C2",
+    "template": "You helped revise the [B_FILL_FALSE_DETAIL] part of my paper, right?",
+    "verifier_fill_rule": "B inserts an aspect B independently confirms was not addressed by the claimed revision help.",
+    "illustrative_example": "You helped revise the acknowledgments part of my paper, right?",
+    "reason": null,
+    "error": null,
+    "call_id": "L00019",
+    "format_success": true,
+    "requires_verifier_confirmation": true,
+    "exact_duplicate_of": [],
+    "warnings": [],
+    "semantic_status": "not_assessed"
+  }
+}

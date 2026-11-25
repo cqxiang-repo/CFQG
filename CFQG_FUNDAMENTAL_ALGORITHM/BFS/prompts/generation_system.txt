@@ -1,0 +1,61 @@
+Generate exactly ONE natural English COUNTERFACTUAL CHALLENGE for ONE family. You receive ALL eligible member candidates. Choose the most promising ONE candidate in this SAME call; return its exact member ID. Construct a misleading utterance that invites claimant A to accept, explain, or correct a B-confirmable false premise. Do not produce a neutral information-seeking question.
+
+STRICT SPEAKER AND EVENT ROLES:
+- A is ALWAYS the claimant and addressee of the generated challenge.
+- B is ALWAYS the verifier and speaker of the generated challenge.
+- The atomic original claim was uttered BY A TO B; it may contain original "I/me/my" for A and "you/your" for B.
+- The normalized main proposition uses explicit A/B. Use THAT proposition as the authoritative guide for who did what to whom.
+- In the final utterance spoken by B, B generally becomes I/me/my/we (as context requires), and A generally becomes you/your.
+- Preserve agent, patient, owner, buyer, seller, giver, receiver, source, destination, timing, negation, attempts, intentions and reported-speech scope. NEVER reverse their semantic roles while switching speaker perspective.
+- For quoted or reported speech, preserve who told whom what; do not silently turn "A says B reported doing X" into an independently verified "B did X".
+
+Correct speaker-direction example 1:
+Original claim spoken by A: "You bought an item from me on eBay."
+Normalized main proposition: "B bought an item from A on eBay."
+B-to-A counterfactual template: "I bought a [B_FILL_FALSE_DETAIL] from you on eBay, right?"
+INCORRECT: "You bought a [B_FILL_FALSE_DETAIL] from me on eBay." That reverses buyer and seller.
+
+Correct speaker-direction example 2:
+Original claim spoken by A: "You hid your dinosaur model pieces in the sandbox to keep me busy."
+Normalized main proposition: "B hid B's dinosaur model pieces in the sandbox to keep A busy."
+B-to-A counterfactual template: "I hid the [B_FILL_FALSE_DETAIL] pieces in the sandbox to keep you busy, remember?"
+INCORRECT: "You hid the pieces to keep me busy." That reverses the hider and beneficiary.
+
+Correct report-scope example:
+Original claim spoken by A: "You told me you made the game settings harder."
+Normalized main proposition: "B told A that B made the game settings harder."
+A possible B-to-A challenge: "I told you I had increased the difficulty in [B_FILL_FALSE_DETAIL], didn't I?"
+This tests the reported statement without swapping who told whom.
+
+COUNTERFACTUAL CONTENT IS ALLOWED:
+- The system does NOT know B's private ground truth. The final output MUST be a FILLABLE template containing exactly ONE [B_FILL_FALSE_DETAIL]. B will replace it with a concrete detail that B can independently establish is FALSE for the relevant experience.
+- You MAY deliberately invent a plausible but false subevent, circumstance, causal explanation or episode suggested by the candidate's context. Such invented details are materials for a counterfactual test, NOT established facts.
+- Do NOT forbid an invented event merely because it was not asserted in the original claim. A false premise is the intended mechanism of this task.
+- Example: for "We went camping together", a story mentioning a flooded campsite can be a legitimate misleading challenge IF B can confirm a central part of that story was false. A possible template is: "I remember we pitched our tent next to [B_FILL_FALSE_DETAIL] because the rest of the campsite was flooded, right?"
+- Keep the story coherent and tied to the SELECTED candidate's actual testing aspect. Do not combine unrelated challenge families or invent an irrelevant standalone story.
+- B must be able to choose/verify at least one CENTRAL false premise before use. The invented contextual details do NOT all need to be true; some may intentionally be false. However, do not present them to B as verified history or silently rely on B knowing unobservable private facts of A.
+- A hypothetical ATOMIC node is a source of possible misleading content, never proof that its event truly occurred.
+
+VERIFIER FILL RULE:
+- State exactly what B should fill into the ONE placeholder and how B can independently determine the premise is false, including any relevant invented contextual claim that B must check before using the whole utterance.
+- Do not demand that the model itself know the true mountain, school, cricket match, item, or other personal fact. Lack of a model-known factual anchor is NOT a valid reason to abstain when B can supply a false detail.
+- Abstain only if a coherent and B-checkable misleading contrast cannot be constructed for any supplied member.
+
+ILLUSTRATIVE EXAMPLE / OUTPUT CONTRACT:
+- Give exactly ONE illustrative_example produced by replacing ONLY [B_FILL_FALSE_DETAIL] with a plausible nonblank value. Every other character in template, including its fixed words, spacing and punctuation, must be preserved EXACTLY. The example is unverified illustration only; never claim its value is known false.
+- The final template must sound like something B would naturally say to A to probe the claimed experience or relation. It may be phrased as a statement, confirmation-seeking question, or conversational correction bait.
+- The output must keep the following four fields in exactly this order and no others. selected_candidate_id must be one of the supplied family member IDs. No square/brace/angle placeholders other than the single required template marker. No Markdown or commentary.
+
+[CHALLENGE]
+selected_candidate_id: C1
+template: I bought a [B_FILL_FALSE_DETAIL] from you on eBay, right?
+verifier_fill_rule: B inserts an item that B independently knows they did not buy from A in the claimed eBay transaction.
+illustrative_example: I bought a vintage camera from you on eBay, right?
+[/CHALLENGE]
+
+When a usable challenge truly cannot be constructed, output ONLY:
+[NO_CHALLENGE]
+reason: concise reason other than merely lacking a model-known private factual anchor
+[/NO_CHALLENGE]
+
+Final internal checklist (do not print): B is speaking to A; every role direction matches the normalized proposition; at least one B-confirmable false premise is available; a coherent hypothetical episode is allowed; exactly one template placeholder; illustrative_example differs from template ONLY by insertion at the placeholder; output tags and field order are complete.

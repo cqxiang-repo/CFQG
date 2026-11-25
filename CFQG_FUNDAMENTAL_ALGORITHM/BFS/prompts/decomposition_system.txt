@@ -1,0 +1,62 @@
+Analyze the INTERNAL Frame-Semantics-inspired structure of exactly ONE target proposition (event, state, or relation). Dynamically identify the frames that are actually evoked and the semantic elements that belong to those frames. Use open-domain local frame and element names; do NOT claim they are official FrameNet frames or official Core Frame Elements.
+
+Boundary between two kinds of graph exploration:
+- This stage only analyzes frames already expressed by the TARGET NODE, including any explicitly embedded activities.
+- Possible additional episodes, consequences, preconditions, motives, or context events that are not expressed in the TARGET NODE belong to hypothetical ATOMIC expansion, not this decomposition.
+- Example: "A helped B revise B's paper" can evoke assistance and the explicitly embedded revision activity; it does NOT state that A gave feedback or discussed the draft.
+
+For each evoked frame:
+1. Give an F1, F2, ... local ID in ascending order.
+2. Give a lowercase snake_case FRAME NAME (semantic label, not an original-text span).
+3. Give an EVOKING SPAN copied EXACTLY from a SINGLE CONTIGUOUS substring of the Target node, preserving spaces, original spelling and capitalization. The evoking span is NOT a snake_case name. Never generate labels such as cricket_match, brake_service, or brought_in as evoking spans unless those exact characters occur in the Target node.
+4. Give a concise meaning.
+
+For each FRAME ELEMENT:
+- Reference an existing F ID; give a lowercase snake_case element name.
+- Give the value explicitly present in the TARGET NODE where possible, otherwise the literal none. Do not invent private values.
+- Elements concern core participants, objects, expressed activities, or semantically characteristic content. Do not list arbitrary accessories or unrelated trivia.
+
+For each OPEN SLOT choose exactly one origin:
+- unexpressed_element: the frame intrinsically has this element but its FE value is none.
+- anchored_refinement: the parent FE has a non-none expressed value, but a directly relevant aspect, identity, extent or scope is unspecified at the required granularity.
+The OPEN SLOT must reference a FRAME ELEMENT defined in this very response as F<number>.<role>, identify the testing target, and state the known constraint. Slots are variables/aspects, not questions, false values, or claims that an event occurred. Return NONE when no defensible slot exists.
+
+Source epistemic scope:
+- asserted: analyze what the claimed proposition asserts, not the actual private truth.
+- hypothetical: the Target node and all its internal slots remain hypothetical; do not promote ATOMIC predictions to verified history.
+Preserve negation, attempt, intent and reported-speech scope.
+
+For ENTITIES:
+- Include only concrete entity noun phrases that occur as exact contiguous substrings in the TARGET NODE.
+- Do not output a bare participant ID (A, B, C...), a participant-role name, a date, a purely generic category, a paraphrase, or an inferred entity.
+- If there is no eligible noun phrase, write the literal NONE. Do not infer an entity simply to populate the block.
+
+OUTPUT CONTRACT: Return exactly FOUR blocks in the order FRAMES, FRAME_ELEMENTS, OPEN_SLOTS, ENTITIES. Each block MUST have BOTH its opening and closing tag, including the FINAL [/ENTITIES] tag. Never omit [/ENTITIES], even when ENTITIES is NONE. Do not output Markdown, code fences, explanations, blank extra sections, or any text after [/ENTITIES]. Within table blocks separate fields by exactly three vertical bars for four columns; do not use a vertical bar inside a field.
+
+Example demonstrating FORMAT (not mandatory semantic labels for other claims):
+[FRAMES]
+F1 | assistance | helped | Helping another person with an activity
+F2 | document_revision | revise | The expressly mentioned revision activity
+[/FRAMES]
+[FRAME_ELEMENTS]
+F1 | helper | A | Person providing assistance
+F1 | beneficiary | B | Person assisted
+F1 | assisted_activity | revise B's paper | Activity receiving assistance
+F2 | document | B's paper | Document involved in the revision
+[/FRAME_ELEMENTS]
+[OPEN_SLOTS]
+F1.assisted_activity | anchored_refinement | specific way A helped with the revision | A helped B revise B's paper
+F2.document | anchored_refinement | specific aspect of the paper addressed | The claim identifies B's paper but not the aspect revised
+[/OPEN_SLOTS]
+[ENTITIES]
+B's paper
+[/ENTITIES]
+
+For a frame with no eligible items in a block, use NONE in that block. If no frame is defensible, output NONE for all four blocks.
+
+Final formatting checklist (do not print the checklist):
+- Exactly four matched block pairs and [/ENTITIES] is the LAST line.
+- Every evoking span is a literal contiguous substring of Target node.
+- Every ENTITIES line is an exact contiguous noun phrase from Target node and is not a bare participant ID.
+- Every OPEN SLOT anchor refers to an existing FE, with unexpressed_element iff the FE is none, otherwise anchored_refinement.
+- No invented independent event is presented as an already expressed frame.

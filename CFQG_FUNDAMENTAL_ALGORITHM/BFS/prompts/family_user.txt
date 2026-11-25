@@ -1,0 +1,6 @@
+Original claim: {original_claim}
+Verification objective: {verification_objective}
+Existing families (ID and description; NONE if empty):
+{existing_family_blocks}
+New eligible candidates in this batch:
+{candidate_blocks}

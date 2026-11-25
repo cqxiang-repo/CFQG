@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-25",
+  "real_api_calls": 0,
+  "variants": {
+    "RANDOM": {
+      "policy": "random",
+      "check_config": "passed",
+      "cli_mock": "passed",
+      "mock_status": "success",
+      "expansion_calls": 12,
+      "decomposition_calls": 3,
+      "max_atomic_depth_observed": 1,
+      "api_requests": 0,
+      "offline_tests": {
+        "passed": 20,
+        "failed": 0,
+        "seconds": 15.886
+      }
+    },
+    "BFS": {
+      "policy": "bfs",
+      "check_config": "passed",
+      "cli_mock": "passed",
+      "mock_status": "success",
+      "expansion_calls": 12,
+      "decomposition_calls": 3,
+      "max_atomic_depth_observed": 1,
+      "api_requests": 0,
+      "offline_tests": {
+        "passed": 20,
+        "failed": 0,
+        "seconds": 15.824
+      }
+    },
+    "DFS": {
+      "policy": "dfs",
+      "check_config": "passed",
+      "cli_mock": "passed",
+      "mock_status": "success",
+      "expansion_calls": 12,
+      "decomposition_calls": 3,
+      "max_atomic_depth_observed": 1,
+      "api_requests": 0,
+      "offline_tests": {
+        "passed": 20,
+        "failed": 0,
+        "seconds": 15.416
+      }
+    }
+  },
+  "identical_models_prompts_inputs_budgets": true,
+  "publication": {
+    "credentials_excluded": true,
+    "private_data_excluded": true,
+    "caches_and_execution_logs_excluded": true,
+    "pilot_claim_files_included_as_test_fixtures": true
+  }
+}

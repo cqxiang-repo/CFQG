@@ -1,0 +1,108 @@
+{
+  "project": "CFQG",
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "api_key_env": "CFQG_API_KEY",
+    "base_url_env": "CFQG_BASE_URL",
+    "timeout_seconds": 120,
+    "max_transport_retries": 0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "extra_body": {},
+    "extra_headers": {},
+    "allow_insecure_http": false
+  },
+  "model": {
+    "initialization": "SET_MODEL_ID",
+    "decomposition": "SET_MODEL_ID",
+    "expansion": "SET_MODEL_ID",
+    "feasibility": "SET_MODEL_ID",
+    "family": "SET_MODEL_ID",
+    "generation": "SET_MODEL_ID"
+  },
+  "random_seed": 42,
+  "llm_sampling": {
+    "initialization_temperature": 0.2,
+    "decomposition_temperature": 0.2,
+    "expansion_temperature": 0.7,
+    "feasibility_temperature": 0.0,
+    "family_temperature": 0.0,
+    "generation_temperature": 0.7,
+    "max_output_tokens": {
+      "initialization": 2500,
+      "decomposition": 2500,
+      "expansion": 1000,
+      "feasibility": 6000,
+      "family": 9000,
+      "generation": 1500
+    }
+  },
+  "logging": {
+    "record_full_prompts": true,
+    "record_raw_responses": true,
+    "record_usage": true,
+    "replayable_event_log": true
+  },
+  "pricing": {
+    "input_per_million": 0.0,
+    "output_per_million": 0.0,
+    "currency": "USD"
+  },
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4",
+  "target_language": "English",
+  "dataset": {
+    "input_path": "examples/claims.jsonl",
+    "sample_size": 3,
+    "sampling_seed": 42,
+    "claim_field": "claim",
+    "id_field": "claim_id"
+  },
+  "search": {
+    "max_expansion_calls": 12,
+    "max_atomic_depth": 2,
+    "targets_per_expansion": 1,
+    "max_attempts_per_action": 1,
+    "action_sampling": "lifo_by_node",
+    "semantic_node_merge": false,
+    "online_feasibility": false,
+    "checkpoints": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "policy": "dfs"
+  },
+  "decomposition": {
+    "max_calls_per_claim": 16,
+    "max_calls_per_node": 1,
+    "process_on_admission": true
+  },
+  "candidates": {
+    "include_filled_anchors": false,
+    "exact_evaluation_dedup": true
+  },
+  "feasibility": {
+    "batch_size": 10,
+    "use_cache": true,
+    "cache_path": "cache/feasibility",
+    "max_batch_retries": 1,
+    "split_on_failure": true
+  },
+  "family": {
+    "max_input_characters": 180000,
+    "batch_size": 10
+  },
+  "generation": {
+    "max_format_retries": 0
+  },
+  "output": {
+    "root": "runs"
+  },
+  "registry_path": "config/atomic_registry.json",
+  "prompts_path": "prompts",
+  "assets_manifest_path": "config/assets.json"
+}
