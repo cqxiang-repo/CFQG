@@ -1,6 +1,6 @@
 {
   "protocol_version": "auto_objective_v4",
-  "contract_revision": "frame_guided_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
   "dataclasses": {
     "Node": {
       "fields": [
@@ -650,6 +650,66 @@
         "warnings": [],
         "semantic_status": "not_assessed"
       }
+    }
+  },
+  "search_trace_outputs": {
+    "action_outcomes.jsonl": {
+      "rows": "step0 plus completed executed actions",
+      "required": [
+        "claim_id",
+        "search_policy",
+        "seed",
+        "step",
+        "action",
+        "source_atomic_depth",
+        "source_graph_depth",
+        "source_path",
+        "new_node_ids",
+        "new_slot_ids",
+        "new_candidate_ids",
+        "unevaluated_candidate_ids",
+        "marginal_family_gain_observed",
+        "marginal_family_gain",
+        "reward_complete",
+        "cost",
+        "actual_cost",
+        "reward_protocol"
+      ],
+      "nullable": [
+        "marginal_family_gain",
+        "cumulative_family_count"
+      ],
+      "reward_protocol": "retrospective_final_partition_v1"
+    },
+    "search_curve.jsonl": {
+      "rows": "actual observed prefixes only",
+      "required": [
+        "step",
+        "expansion_attempts",
+        "unique_candidates",
+        "cumulative_family_count_observed",
+        "cumulative_family_count",
+        "search_logical_calls",
+        "search_logical_tokens",
+        "usage_missing_calls",
+        "carried_forward"
+      ]
+    },
+    "initial_state.json": {
+      "required": [
+        "claim_id",
+        "claim",
+        "objective",
+        "graph",
+        "initial_usage",
+        "source_run",
+        "shared_contract",
+        "state_hash"
+      ],
+      "hash_excludes": [
+        "source_run",
+        "state_hash"
+      ]
     }
   }
 }

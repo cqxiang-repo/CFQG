@@ -28,9 +28,9 @@ class SearchPolicyTests(unittest.TestCase):
                    "right": ("a",), "grandchild": ("a",), "terminal": ()}
         children = {("root", "a"): ("left", "terminal"),
                     ("root", "b"): ("right",), ("left", "a"): ("grandchild",)}
-        class NoRandom:
+        class FirstChoice:
             def choice(self, pool):
-                raise AssertionError("BFS/DFS must not consume search RNG")
+                return pool[0]
         for name in ("bfs", "dfs"):
             with self.subTest(policy=name):
                 graph = GraphStore()
@@ -44,7 +44,7 @@ class SearchPolicyTests(unittest.TestCase):
                                   for relation in actions[node.text] if not counts.get((node.id, relation)))
                     if not pool:
                         break
-                    action = policy.select_action(graph, pool, history, NoRandom())
+                    action = policy.select_action(graph, pool, history, FirstChoice())
                     counts[action] = 1
                     label = (graph.nodes[action[0]].text, action[1])
                     selected.append(label)
@@ -54,17 +54,25 @@ class SearchPolicyTests(unittest.TestCase):
                         graph.add_edge(action[0], child.id, action[1], "atomic", len(history))
                 self.assertEqual(selected, expected[name])
                 with self.assertRaises(ValueError):
-                    policy.select_action(graph, [], history, NoRandom())
+                    policy.select_action(graph, [], history, FirstChoice())
                 # Failure/NONE do not discard a source or its other relations.
                 graph = GraphStore()
                 node = graph.add_node(text="root", kind="situation")
                 policy, counts, selected = make_policy(name), {}, []
                 for _ in range(4):
                     pool = [(node.id, r) for r in ("a", "b") if counts.get(r, 0) < 2]
-                    action = policy.select_action(graph, pool, [], NoRandom())
+                    action = policy.select_action(graph, pool, [], FirstChoice())
                     counts[action[1]] = counts.get(action[1], 0) + 1
                     selected.append(action[1])
                 self.assertEqual(selected, ["a", "a", "b", "b"])
+        for name in ("bfs", "dfs"):
+            graph = GraphStore()
+            graph.add_node(text="root", kind="situation")
+            pool = [("N1", "a"), ("N1", "b"), ("N1", "c")]
+            chosen = [make_policy(name).select_action(graph, pool, [], random.Random(seed)) for seed in range(12)]
+            self.assertGreater(len(set(chosen)), 1)
+            self.assertEqual(make_policy(name).select_action(graph,pool,[],random.Random(42)),
+                             make_policy(name).select_action(graph,pool,[],random.Random(42)))
         pool = [("N1", "a"), ("N1", "b"), ("N2", "a")]
         actual, reference = random.Random(42), random.Random(42)
         self.assertEqual(make_policy("random").select_action(None, pool, [], actual), reference.choice(pool))
@@ -109,7 +117,7 @@ class SearchPolicyTests(unittest.TestCase):
                     if name == "bfs":
                         self.assertEqual(sources, ["N1"] * 7)
                     elif name == "dfs":
-                        self.assertEqual(sources, ["N1", "N2"] + ["N3"] * 5)
+                        self.assertIn("N2", sources[1:])
                     if name != "random":
                         initial = json.loads((output / "graph_initial.json").read_text(encoding="utf-8"))
-                        self.assertEqual(state["rng_state"], initial["rng_state"])
+                        self.assertNotEqual(state["rng_state"], initial["rng_state"])

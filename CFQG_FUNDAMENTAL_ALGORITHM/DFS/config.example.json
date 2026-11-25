@@ -50,7 +50,7 @@
     "currency": "USD"
   },
   "protocol_version": "auto_objective_v4",
-  "contract_revision": "frame_guided_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
   "target_language": "English",
   "dataset": {
     "input_path": "examples/claims.jsonl",
@@ -64,7 +64,7 @@
     "max_atomic_depth": 2,
     "targets_per_expansion": 1,
     "max_attempts_per_action": 1,
-    "action_sampling": "lifo_by_node",
+    "action_sampling": "lifo_by_node_uniform_relation",
     "semantic_node_merge": false,
     "online_feasibility": false,
     "checkpoints": [
@@ -97,12 +97,16 @@
     "batch_size": 10
   },
   "generation": {
-    "max_format_retries": 0
+    "max_format_retries": 0,
+    "enabled": true
   },
   "output": {
     "root": "runs"
   },
   "registry_path": "config/atomic_registry.json",
   "prompts_path": "prompts",
-  "assets_manifest_path": "config/assets.json"
+  "assets_manifest_path": "config/assets.json",
+  "limits": {
+    "max_logical_calls_per_claim": null
+  }
 }

@@ -25,4 +25,8 @@ def search_metrics(graph,state,cfg):
         "slots_raw":len(graph.slots),"slots_unique":len(unique),
         "decomposition_failures":sum(n.decomposition_status=="failed" for n in graph.nodes.values()),
         "by_relation":dict(Counter(h["action"][1] for h in history)),
-        "by_depth":dict(Counter(str(h["source_depth"]) for h in history))}
+        "by_depth":dict(Counter(str(h["source_depth"]) for h in history)),
+        "by_graph_depth":dict(Counter(str(h.get("source_graph_depth")) for h in history)),
+        "nodes_by_atomic_depth":dict(Counter(str(n.atomic_depth) for n in graph.nodes.values())),
+        "nodes_by_graph_depth":dict(Counter(str(len(graph.path(n.id))-1) for n in graph.nodes.values())),
+        "first_deep_source_step":next((h["step"] for h in history if h["source_depth"]>0),None)}

@@ -1,58 +1,203 @@
 {
   "date": "2026-11-25",
-  "real_api_calls": 0,
+  "software_version": "4.1.0",
+  "baseline_commit": "40f86dedb754e7f100776c863fd4a7672c901412",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "core_code_digest": "ad35cc7bd09a63fff8d0a38a54165776c51ad18b04b146d7cf0d4efd1436eb7d",
+  "core_file_sha256": {
+    "src/cfqg/__init__.py": "ec13aaabe6db4544fd7282d233ac6c25e29b60f80aa37439a5001d26637d5a20",
+    "src/cfqg/__main__.py": "482b8693e2fe6dbd732e3d7961e03827d3efa187bad11d29da188be580ebbeea",
+    "src/cfqg/action_outcomes.py": "72e448ddbcd9367a0440d5b7ede03ee2b249cc47f638ee2ad58c44dc73c9fffb",
+    "src/cfqg/admission.py": "eac0303c0f61bd87e63be00538a835a9a92d656e66d46e4bd4d01e113bc476ef",
+    "src/cfqg/analyze_search.py": "4db5a12782b378a12c581204468740f8e2e1008ad0173ac78f636b70739950a8",
+    "src/cfqg/candidate_pool.py": "ef750ed357a3f0230c479079ecf82b7825dd923aab3698753f050fcbf2723f4d",
+    "src/cfqg/claim_splits.py": "f2de2377e7d1c40db4fa90ed1de5442223591b8ee2199f3acd9f9dfde072d67f",
+    "src/cfqg/cli.py": "ff620d51e7aab64565777f4cbed279bb37c0f80a0f44bb7847f8c9cd812384ae",
+    "src/cfqg/config.py": "770b711c9b76812533f6d547f046b98f3a55313d676448c8a0c5147bf184926f",
+    "src/cfqg/costs.py": "7795dc2eff62444668e134cfd43e3880d0a80e54e613e09934510fd15867b66f",
+    "src/cfqg/dataset.py": "5894ce0064bbc819e89b700322b7b7dadac0119d58c848efff6db6777902e174",
+    "src/cfqg/decompose.py": "221d2e130698d75f28a4bc893d07fc2fb895651958856839795545bc92b86412",
+    "src/cfqg/entities.py": "eac00c0cb576170ddb6fb257f8d8f6b870ac089e2c87e962a8132295201d1dc6",
+    "src/cfqg/expand.py": "d48fc5221e96faa391ad61dfdc5a1ba34ef887ff3a19d0c3809be4d0fcf714c2",
+    "src/cfqg/families.py": "f0e3955215a429447edc6112b0127805042420b1ec8fa07ed34cdfdaacdacc2d",
+    "src/cfqg/feasibility.py": "3f5016ef4b8b193ed2f46d4dd989b52a76f21c12f1764ae9b92580c79b3f5df9",
+    "src/cfqg/generate.py": "d5dbfa0d70b4e69f9ecb91b77b87e84fe058a3cef8679dc8d85aecf27ad90b15",
+    "src/cfqg/graph_store.py": "38a1e6534edb21346f6cfe3d60b132b5d4e030c65828a2a2c5bb72937be11a9b",
+    "src/cfqg/initialize.py": "e0ffabfbef71554d231a2a3f6517996ce8bb855e2e4fa3499f329eb179da0166",
+    "src/cfqg/llm_client.py": "d6c9b8cf30c20227afa8203dcfce90a5e9b02d4b9f6d427f18ddeafba7a29251",
+    "src/cfqg/logging.py": "59965954aa9deb89d62a072b25fb9a2b875133f41f8cda3456ca5918adf1717b",
+    "src/cfqg/metrics.py": "2db7d2734a27bd9b4147f6273725804e625c590d42d12906bc618b8c6e90de2c",
+    "src/cfqg/mock.py": "8e9ed7e10b4ca15c13d236b5128bb00d25e4cfd02aca9cdfe71622b394942351",
+    "src/cfqg/objectives.py": "e7865966643d6937b97242e4dcda4f79a948696f0eb021127b425d8de7d7af51",
+    "src/cfqg/parsers.py": "c92615b64e47f08e9a3e75aa1acad086d64f297a4fb3d1f082150227effe5e12",
+    "src/cfqg/pipeline.py": "56c230829ae48498fb2185442ed319af9978c38934e0b4b513b3038a501636c6",
+    "src/cfqg/policies.py": "7497bdd87c384438d3032c4a5edd373760984a901a14e212851ff60ecb4ec570",
+    "src/cfqg/prompts.py": "4ed3a835bf44448576dd644483336b8bfb6a3ed07f5a67c2f62fc7a37def9707",
+    "src/cfqg/recover.py": "d3891b9af8005f6e4cbb3b02c31c5b70402258502c80c990a06a1bcad4532f5a",
+    "src/cfqg/registry.py": "bb1de24e044bb6b02332a42681a776c38e1bbc0933d040c7e4611673c86ee37b",
+    "src/cfqg/replay.py": "93e4f8f2b6263285756c5716a2f43a47db32be85db4d0974e3f089978502fd93",
+    "src/cfqg/report.py": "1965d4e7908a5feb6cf0a6c57de20821129e96e674ab6043a2ef1288b2801f7b",
+    "src/cfqg/schema.py": "721a220e7579b04f566dd8d673d56a4bb8e539a2bdad17fbbea9398a9850fdee",
+    "src/cfqg/search.py": "e5421b3f5268bc3f2aa86d58cd8d78dc974a806cad710f63fbf8e8fd778f0282",
+    "src/cfqg/shared_initial.py": "7a1a8e953da9e442981456ee49c6cd4320ecd0fc36e59d51e389353e9d37e64b",
+    "src/cfqg/source_metrics.py": "7a4c131e0dddb04fc589f7b1d98a3bdb0c300842f80e04f4cada5278c1670e41",
+    "src/cfqg/target_context.py": "2adb4b846324ed7759f8aa0b30ef027465c37eea1518b65b7ae88ccd15198d78",
+    "src/cfqg/utils.py": "ee1e1ca7806e4b853cf8062a32b159377fd6ad068a411b503f93b25f0a95cace",
+    "scripts/analyze_search.py": "8e273fdc1db877d7ad14c2fd25f5e6db50d56eafa473bb82c21024b749d6c0bb",
+    "scripts/freeze_claim_splits.py": "af6d17f46f7628844d4a062c6ec45de966359f2df4d68318cd3586dc1e72a39d",
+    "scripts/prepare_initial_states.py": "359d2057de3c40c9bebc5137ebd8ee08b3b39847b5ac93c5f6b87b27605b1849",
+    "scripts/recover_postprocess.py": "0385394dbe0e523565cf307ce923ee84d7a9784f563ea5a0a6989ccb9f619b32",
+    "scripts/replay_prefix.py": "6786ff2f6bd5705154620d0d56a8ed7811991c1d3789f528da67eaedcfb348e1",
+    "scripts/run_claims.py": "2802376a68b8af20f6b6f8905329a86e2fce93c09a084abacdea9c7c8eef9e28",
+    "scripts/run_search_revision_tests.py": "ae0b8f9108075ff6888ade7c82b2ef61fb6c53317e94e5f22f6216751978ac7c",
+    "scripts/run_tests.py": "54bc0778c1dbcfd45404731bd4595fab699183dd84602b0d3cbb5e6357b6d0f9",
+    "tests/test_pipeline.py": "f435dabd292aafc5d94f372e9b7643d584a4785fc904b3553a0722095a29c3bb",
+    "tests/test_search_policies.py": "207f3f450f774cc47a59f130e1b9419f8a521ade3ed2d95c796ccddb383b169e",
+    "revision_tests/search_revision_checks.py": "b4fb86589ea6b1fc7299bb89d969bfae077938478b7e5ccb04588974849220fe"
+  },
   "variants": {
     "RANDOM": {
       "policy": "random",
-      "check_config": "passed",
-      "cli_mock": "passed",
-      "mock_status": "success",
-      "expansion_calls": 12,
-      "decomposition_calls": 3,
-      "max_atomic_depth_observed": 1,
-      "api_requests": 0,
-      "offline_tests": {
-        "passed": 20,
-        "failed": 0,
-        "seconds": 15.886
-      }
+      "regression": {
+        "variant": "RANDOM",
+        "script": "run_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 21.294
+      },
+      "revision": {
+        "variant": "RANDOM",
+        "script": "run_search_revision_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 7.606
+      },
+      "mock_cli_search": "passed",
+      "shared_start_pairing": "passed",
+      "generation_calls": 0,
+      "clean_export_suites": [
+        {
+          "variant": "RANDOM",
+          "script": "run_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 32.35
+        },
+        {
+          "variant": "RANDOM",
+          "script": "run_search_revision_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 7.702
+        }
+      ]
     },
     "BFS": {
       "policy": "bfs",
-      "check_config": "passed",
-      "cli_mock": "passed",
-      "mock_status": "success",
-      "expansion_calls": 12,
-      "decomposition_calls": 3,
-      "max_atomic_depth_observed": 1,
-      "api_requests": 0,
-      "offline_tests": {
-        "passed": 20,
-        "failed": 0,
-        "seconds": 15.824
-      }
+      "regression": {
+        "variant": "BFS",
+        "script": "run_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 21.533
+      },
+      "revision": {
+        "variant": "BFS",
+        "script": "run_search_revision_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 7.598
+      },
+      "mock_cli_search": "passed",
+      "shared_start_pairing": "passed",
+      "generation_calls": 0,
+      "clean_export_suites": [
+        {
+          "variant": "BFS",
+          "script": "run_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 32.862
+        },
+        {
+          "variant": "BFS",
+          "script": "run_search_revision_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 7.748
+        }
+      ]
     },
     "DFS": {
       "policy": "dfs",
-      "check_config": "passed",
-      "cli_mock": "passed",
-      "mock_status": "success",
-      "expansion_calls": 12,
-      "decomposition_calls": 3,
-      "max_atomic_depth_observed": 1,
-      "api_requests": 0,
-      "offline_tests": {
-        "passed": 20,
-        "failed": 0,
-        "seconds": 15.416
-      }
+      "regression": {
+        "variant": "DFS",
+        "script": "run_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 21.269
+      },
+      "revision": {
+        "variant": "DFS",
+        "script": "run_search_revision_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 7.423
+      },
+      "mock_cli_search": "passed",
+      "shared_start_pairing": "passed",
+      "generation_calls": 0,
+      "clean_export_suites": [
+        {
+          "variant": "DFS",
+          "script": "run_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 32.358
+        },
+        {
+          "variant": "DFS",
+          "script": "run_search_revision_tests.py",
+          "exit_code": 0,
+          "tests": 20,
+          "seconds": 7.705
+        }
+      ]
     }
   },
-  "identical_models_prompts_inputs_budgets": true,
+  "real_api_requests": 0,
+  "mock_cli": {
+    "synthetic_claims": 3,
+    "policy_trajectories": 9,
+    "paired_claims": 3,
+    "diagnostics": 0,
+    "candidate_budget": [
+      30,
+      3,
+      31
+    ],
+    "shared_initial_simulated_calls": 6,
+    "actual_simulated_calls_including_shared_once": 312,
+    "generation_calls": 0
+  },
+  "unchanged_historical_files": 1103,
+  "prompt_and_registry_semantics_changed": false,
+  "existing_api_model_data_settings_preserved": true,
+  "not_run": [
+    "real 8-Claim cost pilot",
+    "formal 120/880 searches",
+    "Claim Construction continuation",
+    "production 120/880 input freeze",
+    "human semantic/empirical evaluation",
+    "cross-policy union Family evaluation",
+    "step-level online resume"
+  ],
+  "development_check_failures_resolved": [
+    "T17 initially used a Causes mock returning NONE; replaced the test fixture with an accepted expansion to exercise decomposition/postprocessing cap boundaries. Final checks passed."
+  ],
   "publication": {
     "credentials_excluded": true,
     "private_data_excluded": true,
-    "caches_and_execution_logs_excluded": true,
-    "pilot_claim_files_included_as_test_fixtures": true
+    "caches_and_execution_logs_excluded": true
   }
 }

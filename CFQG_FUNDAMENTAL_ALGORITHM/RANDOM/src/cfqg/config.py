@@ -27,6 +27,8 @@ def resolve_path(cfg, value):
 def load_config(path):
     path = Path(path).resolve()
     cfg = read_json(path)
+    cfg.setdefault("limits", {"max_logical_calls_per_claim": None})
+    cfg.get("generation", {}).setdefault("enabled", True)
     cfg.update(_base_dir=str(path.parent), _config_path=str(path))
     validate(cfg)
     return cfg
@@ -39,8 +41,8 @@ def validate(cfg):
         "decomposition": {"max_calls_per_claim", "max_calls_per_node", "process_on_admission"},
         "candidates": {"include_filled_anchors", "exact_evaluation_dedup"},
         "feasibility": {"batch_size", "use_cache", "cache_path", "max_batch_retries", "split_on_failure"},
-        "family": {"batch_size", "max_input_characters"}, "generation": {"max_format_retries"}}
-    required = {"protocol_version", "contract_revision", "project", "target_language", "api", "model", "dataset", "search", "decomposition", "candidates", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "pricing", "registry_path", "prompts_path", "assets_manifest_path"}
+        "family": {"batch_size", "max_input_characters"}, "generation": {"enabled", "max_format_retries"}, "limits": {"max_logical_calls_per_claim"}}
+    required = {"protocol_version", "contract_revision", "project", "target_language", "api", "model", "dataset", "search", "decomposition", "candidates", "feasibility", "family", "generation", "llm_sampling", "logging", "output", "random_seed", "pricing", "registry_path", "prompts_path", "assets_manifest_path", "limits"}
     if set(k for k in cfg if not k.startswith("_")) != required:
         raise ConfigError("Current config keys must match config.example.json; create a separate Current config")
     if cfg["protocol_version"] != PROTOCOL_VERSION or cfg["contract_revision"] != CONTRACT_REVISION:
@@ -61,8 +63,24 @@ def validate(cfg):
             raise ConfigError("Search policy must be random, bfs or dfs")
         if search["action_sampling"] != ACTION_SAMPLING[search["policy"]]:
             raise ConfigError("action_sampling does not match search.policy")
-        for step in search["checkpoints"]:
+        checkpoints = search["checkpoints"]
+        if not isinstance(checkpoints, list):
+            raise ConfigError("checkpoints must be an ordered list")
+        for step in checkpoints:
             positive_int(step, "checkpoint", True)
+        if checkpoints != sorted(set(checkpoints)) or any(step > search["max_expansion_calls"] for step in checkpoints):
+            raise ConfigError("checkpoints must be sorted, unique and within the expansion budget")
+        if type(cfg["generation"]["enabled"]) is not bool:
+            raise ConfigError("generation.enabled must be a boolean")
+        cap = cfg["limits"]["max_logical_calls_per_claim"]
+        if cap is not None:
+            positive_int(cap, "logical call safety limit")
+        if not cfg["generation"]["enabled"]:
+            if cfg["decomposition"]["max_calls_per_claim"] < search["max_expansion_calls"] + 1:
+                raise ConfigError("Search-only requires decomposition budget >= expansion budget + 1")
+            for key in ("record_full_prompts", "record_raw_responses", "record_usage", "replayable_event_log"):
+                if cfg["logging"].get(key) is not True:
+                    raise ConfigError("Search-only requires complete logging: " + key)
         positive_int(cfg["decomposition"]["max_calls_per_claim"], "decomposition budget", True)
         if cfg["decomposition"]["max_calls_per_node"] != 1 or cfg["decomposition"]["process_on_admission"] is not True:
             raise ConfigError("Decompose each admitted proposition at most once")
@@ -117,6 +135,8 @@ def api_settings(cfg, require_key=True):
         raise ConfigError("Fill api.api_key in config.json or set the CFQG_API_KEY environment variable")
     if require_key:
         for stage in STAGES:
+            if stage == "generation" and not cfg["generation"].get("enabled", True):
+                continue
             if cfg["model"][stage].startswith("SET_"):
                 raise ConfigError(f"Fill model.{stage} in config.json")
     return api

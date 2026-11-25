@@ -18,7 +18,9 @@ def write_batch_reports(directory,entries,mock=False):
     summary={"protocol_version":PROTOCOL_VERSION,"contract_revision":CONTRACT_REVISION,"mock":mock,
              "claims_processed":len(entries),"statuses":{},"by_predicted_objective":{},"latest_attempt_totals":{},
              "semantic_verified_count":0,"empirical_discriminability":None,"incomplete_metric_claims":[],
+             "metric_coverage":{key:0 for key in metrics}, "generation_not_run_claims":0,
              "metric_aggregation":"Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries."}
+    action_rows=[];curve_rows=[];logical_totals={}
     rows=[];lines=["# CFQG results","","Synthetic software fixtures only." if mock else "Real API outputs; semantic/empirical quality not established.",""]
     for entry in entries:
         manifest=entry["manifest"]
@@ -26,13 +28,24 @@ def write_batch_reports(directory,entries,mock=False):
             raise ValueError("Do not rewrite legacy reports with the current contract")
         status=manifest["status"];summary["statuses"][status]=summary["statuses"].get(status,0)+1
         objective=manifest.get("predicted_objective") or "pending"
-        bucket=summary["by_predicted_objective"].setdefault(objective,{key:0 for key in metrics})
-        for key in metrics:bucket[key]+=manifest.get(key) or 0
-        if status in {"failed","partial","interrupted","initialization_error"}:
+        bucket=summary["by_predicted_objective"].setdefault(objective,{key:None for key in metrics})
+        for key in metrics:
+            value=manifest.get(key)
+            if value is not None:
+                bucket[key]=(bucket[key] or 0)+value
+                summary["metric_coverage"][key]+=1
+        summary["generation_not_run_claims"]+=int(manifest.get("generation_enabled") is False)
+        if status in {"failed","partial","interrupted","initialization_error","budget_exhausted"}:
             missing=[key for key in metrics if manifest.get(key) is None]
             summary["incomplete_metric_claims"].append({"claim_id":manifest["claim_id"],"unavailable_metrics":missing})
         summary["latest_attempt_totals"]=add_totals(summary["latest_attempt_totals"],manifest.get("totals",{}))
         attempt=directory/entry["attempt_path"]
+        action_rows.extend({**row,"attempt_path":entry["attempt_path"]} for row in read_jsonl_if_exists(attempt/"action_outcomes.jsonl"))
+        curve_rows.extend({**row,"attempt_path":entry["attempt_path"]} for row in read_jsonl_if_exists(attempt/"search_curve.jsonl"))
+        logical_totals=add_totals(logical_totals,manifest.get("logical_totals",manifest.get("totals",{})))
+        if manifest.get("generation_enabled") is False:
+            lines.extend(["Search-only: Generation was not run; quality metrics are unavailable.",
+                          "Observed families: {}; outcome attribution complete: {}".format(manifest.get("family_count"),manifest.get("action_outcomes_complete")),""])
         for output in read_jsonl_if_exists(attempt/"challenges.jsonl"):
             rows.append({"claim_id":manifest["claim_id"],"claim":manifest["original_claim"],"predicted_objective":objective,
                          "attempt_path":entry["attempt_path"],**output})
@@ -52,11 +65,15 @@ def write_batch_reports(directory,entries,mock=False):
                           "- Template: "+output["template"],"- B fill rule: "+output["verifier_fill_rule"],
                           "- Illustrative example (unverified): "+output["illustrative_example"],
                           "- Verifier confirmation required; semantic quality not assessed.",""])
-    for key in metrics:summary[key]=sum(m.get(key,0) for m in summary["by_predicted_objective"].values())
+    for key in metrics:summary[key]=sum(m.get(key) or 0 for m in summary["by_predicted_objective"].values()) if summary["metric_coverage"][key] else None
     summary["request_failed_calls"]=summary["latest_attempt_totals"].get("failed_calls",0)
     summary["parser_failed_calls"]=summary["latest_attempt_totals"].get("parser_failed_calls",0)
     summary["reasoning_tokens_not_reported_calls"]=summary["latest_attempt_totals"].get("reasoning_tokens_not_reported_calls",0)
     summary["interpretation"]="Checkability and format success do not establish semantic quality or discrimination. B must fill the template; examples are unverified illustrations."
+    summary["latest_attempt_logical_totals"]=logical_totals
+    summary["cost_semantics"]="latest_attempt_totals are new actual calls; logical totals include reused shared initialization per trajectory, and must not be summed as actual spend."
+    write_jsonl(directory/"all_action_outcomes.jsonl",action_rows)
+    write_jsonl(directory/"all_search_curves.jsonl",curve_rows)
     write_jsonl(directory/"all_challenges.jsonl",rows);write_json(directory/"summary.json",summary)
     columns=["claim_id","claim","predicted_objective","family_id","selected_candidate_id","generation_status","template","verifier_fill_rule","illustrative_example","reason","error","call_id","format_success","requires_verifier_confirmation","exact_duplicate_of","warnings","semantic_status","attempt_path"]
     with (directory/"results.csv").open("w",newline="",encoding="utf-8-sig") as stream:

@@ -13,6 +13,12 @@ class LLMError(RuntimeError):
         self.call_id = call_id
 
 
+class BudgetExhausted(RuntimeError):
+    def __init__(self, stage, limit):
+        self.stage, self.limit = stage, limit
+        super().__init__("Logical call limit {} reached before {}".format(limit, stage))
+
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise LLMError("API redirect refused; configure the final base_url explicitly")
@@ -33,6 +39,7 @@ class LLMClient:
         self.console_progress = cfg["logging"].get("console_progress", True)
 
     def call(self, stage, system, user):
+        self.trace.check_call_budget(stage)
         sampling = {"temperature": self.cfg["llm_sampling"][f"{stage}_temperature"],
                     "max_output_tokens": self.cfg["llm_sampling"]["max_output_tokens"][stage],
                     "send_temperature": self.api["send_temperature"], "token_limit_field": self.api["token_limit_field"]}

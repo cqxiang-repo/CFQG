@@ -16,7 +16,3 @@ repair_backups/
 
 # Private derived datasets for the claim-only contract.
 data_local/
-
-# Local source corpus and execution artifacts
-data/source_records.jsonl
-verification_tests.log

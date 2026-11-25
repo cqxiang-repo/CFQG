@@ -6,14 +6,14 @@ from .graph_store import GraphStore
 from .prompts import PromptLibrary
 from .registry import Registry
 from .logging import TraceRecorder,add_totals
-from .llm_client import LLMClient
-from .pipeline import postprocess
+from .llm_client import LLMClient,BudgetExhausted
+from .pipeline import postprocess,export_safely
 from .dataset import normalize_record
 from .candidate_pool import exact_evaluation_pool
 from .feasibility import validate_saved_result
 from .report import read_jsonl_if_exists
 from .replay import require_current,nested_tuple
-from .utils import read_json
+from .utils import read_json,core_code_digest
 from .metrics import search_metrics
 
 
@@ -25,9 +25,10 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
     if registry.hash!=original["registry_hash"] or prompts.versions!=original["prompt_versions"]:raise ValueError("Recovery assets changed")
     incomplete_generation=(original["status"]=="partial" and original.get("generation_abstained",0)>0
                            and not original.get("decomposition_failed_count",0))
-    if require_failure and (original["status"] not in {"failed","partial"} or
+    if require_failure and (original["status"] not in {"failed","partial","budget_exhausted"} or
             (original.get("failed_stage") not in {"feasibility","family","generation"} and not incomplete_generation)):
         raise ValueError("Recovery applies to failed/partial postprocessing")
+    if original.get("core_code_digest") != core_code_digest():raise ValueError("Recovery core source digest changed")
     graph=GraphStore.from_snapshot(state["graph"])
     candidates=graph.candidates(cfg["candidates"])
     if cfg["candidates"]["exact_evaluation_dedup"]:candidates=exact_evaluation_pool(candidates)
@@ -46,10 +47,14 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
             "challenges":read_jsonl_if_exists(directory/"challenges.jsonl")}
     record={"claim_id":original["claim_id"],"claim":original["original_claim"]}
     trace=TraceRecorder(output,record,cfg,original["seed"],registry,prompts,mock);trace.set_prediction(original["predicted_objective"])
+    for key in ("shared_initial_hash","shared_initial_source","shared_initial_totals"):
+        if key in original:trace.manifest[key]=original[key]
+    trace.manifest["reused_search_actual_totals"]=state["cumulative_totals"]
     trace.recovered_evaluations=validated
     if require_failure and not original.get("feasibility_failed_ids") and (directory/"family_state.json").exists():
         trace.recovered_family_state=read_json(directory/"family_state.json")
     trace.manifest.update(source_run=str(directory),new_search_calls=0,historical_search_totals=state["cumulative_totals"],
+        historical_logical_search_totals=state.get("logical_cumulative_totals",state["cumulative_totals"]),
         historical_lineage_totals=add_totals(original.get("historical_lineage_totals"),original["totals"]),
         cost_note="totals are new calls; historical_lineage_totals includes source calls. historical_search_totals is overlapping, not additive.")
     trace.manifest.update(search_metrics(graph,state,cfg))
@@ -60,7 +65,9 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
         result=postprocess(record,graph,cfg,LLMClient(cfg,trace,mock),prompts,trace,saved_generation=saved_generation)
         trace.finish(**result,completed_steps=state["step"])
     except Exception as exc:
-        trace.dump("graph_final.json",state);trace.finish("failed",failed_stage=trace.manifest.get("postprocessing_stage","postprocessing"),error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))
+        trace.dump("graph_final.json",state);trace.finish("budget_exhausted" if isinstance(exc,BudgetExhausted) else "failed",failed_stage=trace.manifest.get("postprocessing_stage","postprocessing"),error=trace.scrub("{}: {}".format(type(exc).__name__,exc)))
+    export_safely(trace)
+    trace.dump("run_manifest.json",trace.manifest)
     return trace.manifest
 
 

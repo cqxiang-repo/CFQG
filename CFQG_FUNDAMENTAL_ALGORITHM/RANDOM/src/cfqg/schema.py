@@ -2,7 +2,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 PROTOCOL_VERSION = "auto_objective_v4"
-CONTRACT_REVISION = "frame_guided_v4"
+CONTRACT_REVISION = "frame_guided_v4_search_trace_v1"
 OBJECTIVES = {"identity", "veracity"}
 
 

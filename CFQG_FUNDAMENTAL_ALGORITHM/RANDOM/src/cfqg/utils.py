@@ -45,8 +45,17 @@ def write_json(path, value):
 def write_jsonl(path, records):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(plain(x), ensure_ascii=False) + "\n" for x in records), encoding="utf-8")
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text("".join(json.dumps(plain(x), ensure_ascii=False) + "\n" for x in records), encoding="utf-8")
+    temp.replace(path)
 
 
 def safe_slug(value):
     return re.sub(r"[^a-zA-Z0-9_.-]", "_", str(value))[:80] or "claim"
+
+
+def core_code_digest():
+    root = Path(__file__).resolve().parents[2]
+    paths = list((root / "src/cfqg").glob("*.py")) + list((root / "scripts").glob("*.py"))
+    return digest({p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                   for p in sorted(paths)})

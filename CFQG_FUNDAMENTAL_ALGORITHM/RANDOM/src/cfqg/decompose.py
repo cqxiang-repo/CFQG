@@ -7,7 +7,7 @@ from .parsers import ParseError,parse_decomposition,repair_terminal_entities_clo
 def decompose_node(claim,node,graph,llm,prompts,trace,cfg,step):
     if node.kind=="entity":node.decomposition_status="not_applicable";return
     if node.decomposition_status!="pending":return
-    if trace.totals["calls_by_stage"].get("decomposition",0)>=cfg["decomposition"]["max_calls_per_claim"]:
+    if trace.logical_calls_by_stage().get("decomposition",0)>=cfg["decomposition"]["max_calls_per_claim"]:
         node.decomposition_status="skipped_budget";trace.event("decomposition_skipped_budget",node_id=node.id,step=step);return
     system,user=prompts.render("decomposition",original_claim=claim,predicate=node.predicate or "none",text=node.text,
         kind=node.kind,source_status=node.epistemic_status,optional_discovery_path="Discovery path: "+path_text(graph.path(node.id),graph))

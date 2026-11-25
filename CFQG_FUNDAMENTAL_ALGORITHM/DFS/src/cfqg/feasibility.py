@@ -73,6 +73,7 @@ def evaluate_in_batches(claim,candidates,objective,cfg,llm,prompts,trace):
             trace.event("feasibility_batch_failed",**failure)
             return False
 
+    trace.jsonl("feasibility.jsonl",[results[c.id] for c in candidates if c.id in results])
     size=cfg["feasibility"]["batch_size"]
     for start in range(0,len(pending),size):
         batch=pending[start:start+size]

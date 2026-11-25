@@ -1,54 +1,67 @@
 {
   "project": "CFQG",
-  "software_version": "4.0.0",
+  "software_version": "4.1.0",
   "protocol_version": "auto_objective_v4",
-  "contract_revision": "frame_guided_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "search_variant": "random",
   "prompts": "prompts",
   "registry": "config/atomic_registry.json",
   "assets": "config/assets.json",
   "schema": "docs/schema.json",
-  "schema_examples": "docs/schema_examples.json",
-  "protocol": "docs/protocol.md",
-  "verification": "docs/verification_report.md",
-  "mock": "examples/mock_complete.json",
+  "protocol": "docs/search_revision.md",
   "tests": 20,
   "test_limit": 20,
-  "mock_claims": 3,
-  "mock_simulated_calls": 58,
-  "real_api_experiments_performed": true,
-  "human_evaluation_performed": false,
-  "current_only_tree": true,
-  "real_experiment_directories_preserved": 5,
-  "real_experiment_files_verified": 292,
-  "mock_real_api_requests": 0,
-  "latest_real_pilot": {
-    "analysis": "results/pilot_20/analysis.md",
-    "summary": "results/pilot_20/summary.json",
-    "sample_size": 20,
-    "complete_success": 0,
-    "partial": 14,
-    "failed": 6,
-    "canonical_api_requests": 515,
-    "format_successful_templates": 31,
-    "semantic_verified_count": 0,
-    "empirical_discriminability": null
-  },
-  "latest_fix": {
-    "implementation": "docs/pilot20_fix_implementation.md",
-    "atomic_input": "data/claims_atomic_pilot20.jsonl",
-    "prompt_digest_comparison": "docs/prompt_digest_changes.json",
-    "software_checks": "results/pilot20_fix_validation/software_checks.json",
-    "historical_replay": {
-      "cases": 69,
-      "accepted": 60,
-      "rejected": 9,
-      "summary": "results/pilot20_fix_validation/replay_summary.json"
+  "revision_tests": 20,
+  "revision_test_limit": 20,
+  "tests_total": 40,
+  "core_code_digest": "ad35cc7bd09a63fff8d0a38a54165776c51ad18b04b146d7cf0d4efd1436eb7d",
+  "revision_validation": {
+    "policy": "random",
+    "regression": {
+      "variant": "RANDOM",
+      "script": "run_tests.py",
+      "exit_code": 0,
+      "tests": 20,
+      "seconds": 21.294
     },
-    "tests_passed": 18,
-    "new_real_api_requests": 0,
-    "real_model_semantic_validation_performed": false,
-    "human_evaluation_performed": false
+    "revision": {
+      "variant": "RANDOM",
+      "script": "run_search_revision_tests.py",
+      "exit_code": 0,
+      "tests": 20,
+      "seconds": 7.606
+    },
+    "mock_cli_search": "passed",
+    "shared_start_pairing": "passed",
+    "generation_calls": 0,
+    "clean_export_suites": [
+      {
+        "variant": "RANDOM",
+        "script": "run_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 32.35
+      },
+      {
+        "variant": "RANDOM",
+        "script": "run_search_revision_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 7.702
+      }
+    ]
   },
-  "search_variant": "random",
-  "search_comparison_note": "Historical results/docs/examples originate from the original Random version; see parent README and verification.json for new checks."
+  "real_api_experiments_performed": false,
+  "human_evaluation_performed": false,
+  "history_preserved": true,
+  "historical_examples_are_legacy_read_only": true,
+  "not_run": [
+    "real 8-Claim cost pilot",
+    "formal 120/880 searches",
+    "Claim Construction continuation",
+    "production 120/880 input freeze",
+    "human semantic/empirical evaluation",
+    "cross-policy union Family evaluation",
+    "step-level online resume"
+  ]
 }

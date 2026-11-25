@@ -1,6 +1,6 @@
 {
   "protocol_version": "auto_objective_v4",
-  "contract_revision": "frame_guided_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
   "registry_digest": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
   "prompt_digests": {
     "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",

@@ -1,4 +1,4 @@
-> **固定预算搜索算法版本（2026-11-25）**：请使用 [CFQG_FUNDAMENTAL_ALGORITHM](CFQG_FUNDAMENTAL_ALGORITHM/)，包含 RANDOM、BFS、DFS 三个独立实现、配置模板和测试。下文保留历史 V1 说明。
+> **基础搜索实验修订（2026-11-25，v4.1.0）**：请使用 [CFQG_FUNDAMENTAL_ALGORITHM](CFQG_FUNDAMENTAL_ALGORITHM/)，包含 Random/BFS/DFS、共享初始化、仅搜索模式、逐动作收益与成本分析、120/880 清单工具。下文保留历史 V1 说明。
 
 # CFQG V1 反事实挑战自动生成
 

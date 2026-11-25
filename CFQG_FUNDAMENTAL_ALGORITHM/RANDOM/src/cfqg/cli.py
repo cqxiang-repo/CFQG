@@ -13,7 +13,8 @@ from .logging import add_totals
 from .prompts import PromptLibrary
 from .registry import Registry
 from .report import read_jsonl_if_exists, write_batch_reports
-from .utils import digest, read_json, safe_slug, utc_now, write_json, write_jsonl
+from .utils import digest, read_json, safe_slug, utc_now, write_json, write_jsonl, core_code_digest
+from .shared_initial import load_shared_states
 
 
 def parser():
@@ -27,6 +28,7 @@ def parser():
     result.add_argument("--model", help="Use this model ID for all six stages")
     result.add_argument("--output", help="Explicit run directory; must be new/empty unless --resume")
     result.add_argument("--mock", action="store_true", help="No network/API charges; synthetic software-test fixtures only")
+    result.add_argument("--shared-init-dir", help="Read-only shared initialization directory; no independent fallback")
     result.add_argument("--check-config", action="store_true", help="Validate configuration, assets, input and credentials without API calls")
     result.add_argument("--resume", action="store_true", help="Continue the exact saved sample, preserving previous attempts")
     result.add_argument("--retry-failed", action="store_true", help="With --resume, start new attempts for failed/partial/interrupted claims")
@@ -86,7 +88,16 @@ def execute(args):
     validate_assets(cfg,registry,prompts)
     source_hash = hashlib.sha256(input_path.read_bytes()).hexdigest()
     selected = sample_claims(records, cfg["dataset"]["sample_size"], cfg["dataset"]["sampling_seed"])
+    shared_states = {}
+    shared_dir = args.shared_init_dir or (saved.get("shared_init_dir") if saved else None)
+    shared_hash = None
+    if shared_dir:
+        shared_states, shared_hash = load_shared_states(shared_dir, selected, cfg, registry, prompts, args.mock)
     if saved:
+        if saved.get("shared_manifest_hash") != shared_hash:
+            raise ConfigError("Resume requires the original shared initial manifest")
+        if saved.get("core_code_digest") != core_code_digest():
+            raise ConfigError("Resume requires the original core source digest")
         if saved["config_hash"] != config_hash(cfg) or saved["source_file_sha256"] != source_hash:
             raise ConfigError("Resume requires the original dataset and configuration; only API key changes are allowed")
         if saved["registry_hash"] != registry.hash or saved["prompt_versions"] != prompts.versions or saved["effective_api_base_url"] != api["base_url"]:
@@ -106,13 +117,15 @@ def execute(args):
     if not saved and batch_dir.exists() and any(batch_dir.iterdir()):
         raise ValueError("Output directory is not empty; use a new directory or --resume")
     batch_dir.mkdir(parents=True, exist_ok=True)
-    batch = saved or {"version": "4.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
+    batch = saved or {"version": "4.1.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
                       "source_file": str(input_path), "source_file_sha256": source_hash,
                       "sample_size": len(selected), "sampling_seed": cfg["dataset"]["sampling_seed"],
                       "selected_claim_ids": [r["claim_id"] for r in selected], "config": redact_config(cfg),
                       "config_file_models": load_config(args.config)["model"], "config_hash": config_hash(cfg),
                       "registry_hash": registry.hash, "prompt_versions": prompts.versions,
-                      "effective_api_base_url": api["base_url"], "entries": [], "history": []}
+                      "effective_api_base_url": api["base_url"], "entries": [], "history": [],
+                      "shared_init_dir":str(Path(shared_dir).resolve()) if shared_dir else None,
+                      "shared_manifest_hash":shared_hash, "core_code_digest":core_code_digest()}
     batch["status"] = "running"
     write_jsonl(batch_dir / "selected_claims.jsonl", selected)
     write_json(batch_dir / "batch_manifest.json", batch)
@@ -123,7 +136,7 @@ def execute(args):
             old = next((e for e in batch["entries"] if e["manifest"]["claim_id"] == record["claim_id"]), None)
             if old:
                 status = old["manifest"]["status"]
-                if status in {"success", "no_feasible_family", "no_candidate_slots", "all_abstained"} or not args.retry_failed:
+                if status in {"success", "search_complete", "no_feasible_family", "no_candidate_slots", "all_abstained"} or not args.retry_failed:
                     print(f"[{index}/{len(selected)}] SKIP {record['claim_id']} ({status})", flush=True)
                     continue
             folder = batch_dir / "claims" / f"{index:03d}_{safe_slug(record['claim_id'])}_{digest(record['claim_id'])[:8]}"
@@ -135,7 +148,7 @@ def execute(args):
             seed = int(digest([cfg["random_seed"], record["claim_id"]])[:16], 16)
             print(f"[{index}/{len(selected)}] RUN {record['claim_id']} (attempt {attempt})", flush=True)
             try:
-                manifest = run_claim(record, cfg, attempt_dir, seed, args.mock)
+                manifest = run_claim(record, cfg, attempt_dir, seed, args.mock, shared_initial=shared_states.get(record["claim_id"]))
             except KeyboardInterrupt:
                 manifest = read_json(attempt_dir / "run_manifest.json")
                 interrupted = True
@@ -149,6 +162,8 @@ def execute(args):
             write_batch_reports(batch_dir, batch["entries"], args.mock)
             call_label = "simulated calls" if args.mock else "API calls"
             print(f"  {manifest['status']}: {manifest.get('generation_format_success', 0)} challenges; {manifest.get('totals', {}).get('calls', 0)} {call_label}", flush=True)
+            if manifest.get("generation_enabled") is False:
+                print("  Search-only: {} observed families; generation not run".format(manifest.get("family_count")), flush=True)
             if manifest.get("error"):
                 print("  " + manifest["error"], flush=True)
             if interrupted:
@@ -162,7 +177,7 @@ def execute(args):
         summary["all_attempts_totals"] = combined
         summary["cost_note"] = "All attempts retained; simulated calls are not API requests. Missing usage/pricing is unknown."
         write_json(batch_dir / "summary.json", summary)
-        has_errors = any(e["manifest"]["status"] in {"failed", "partial", "interrupted", "initialization_error"} for e in batch["entries"])
+        has_errors = any(e["manifest"]["status"] in {"failed", "partial", "interrupted", "initialization_error", "budget_exhausted"} for e in batch["entries"])
         batch.update(status="interrupted" if interrupted else "completed_with_errors" if has_errors else "completed", finished_at=utc_now())
         write_json(batch_dir / "batch_manifest.json", batch)
     print(f"Results: {batch_dir / 'report.md'}", flush=True)
