@@ -1,0 +1,9 @@
+{
+  "stage": "auditor",
+  "response": "{\n\"id\": \"ROCStories-417045c5cf18384872f9\",\n\"decision\": \"KEEP\",\n\"reason\": \"OK\"\n}",
+  "expected_input_ids": [
+    "ROCStories-417045c5cf18384872f9"
+  ],
+  "response_sha256": "a0d468719c31625771410e19b17f901647d67425b52443068cc53563031c589e",
+  "provenance": "Saved real API response from the reported singleton-array failure; source text and request data excluded."
+}

@@ -36,6 +36,12 @@ PowerShell 入口 `run_250.ps1` 也支持 `-DryRun`、`-Resume`、`-Target`、`-
 
 模型仍默认 `qwen3.7-flash`，Constructor thinking=true、Auditor thinking=false；等价判断默认同一模型、thinking=false。可通过 `CFQG_MODEL`、`DASHSCOPE_BASE_URL` 覆盖通用模型/地址，或在配置中指定独立 `dedup_model`。环境变量不进入 Prompt 或上传副本。
 
+### 已修复：Auditor 单条结果返回 JSON 对象
+
+当一个批次只有一个待审核候选时，模型可能返回单个对象而非数组。现在仅在实际输入恰为一条时，将该对象机械包装为单元素数组，随后仍完整校验 ID、字段、枚举和证据；多条输入不能使用此兼容处理。原始响应保持不变，包装操作写入 normalizations。请求也明确要求单条时仍返回数组。
+
+本地这次失败已执行零 API 恢复：保留 4 次历史请求原文件及费用，复用 5 个来源的 Constructor 记录，并从已保存响应恢复 1 条有效审核。现在请在原命令末尾加 `--resume` 继续。通用旧运行不自动跨契约恢复；`recover_response_format.py` 仅支持精确登记的旧/新版本、尚无已提交接受或去重判断的这类启动失败，并备份旧 manifest、校验原请求摘要与完整响应 schema。不会通过改 ID、改决定或跳过语义审核凑结果。
+
 ## 构造协议与下游边界
 
 继续使用 **source_inspired_v1**。来源是场景素材，不是需要忠实还原的完整事实世界。普通故事/对话可选择局部场景、转换 A/B 视角和合理改编行为方向，但 Claim、参与者、关系、验证依据、minimal_anchor 必须内部自洽，并与素材有合理联系。B 应有合理核验依据；若 Claim 为真，A 应有相应知情机会。
