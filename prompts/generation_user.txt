@@ -1,17 +1,8 @@
-Original Claim:
+Atomic original claim (spoken BY claimant A TO verifier B):
 {original_claim}
-
-Selected Candidate:
-{candidate_text}
-
-Checkable Aspect:
-{checkable_aspect}
-
-Family Tested Relation:
-{family_tested_relation}
-
-Family False-Premise Pattern:
-{family_false_premise_pattern}
-
-Target Language:
-{target_language}
+Normalized main proposition (A = claimant, B = verifier):
+{normalized_main_claim}
+Verification objective: {verification_objective}
+Family description: {family_description}
+All eligible member candidates (choose exactly ONE member ID):
+{member_candidate_blocks}

@@ -1,6 +1,18 @@
 {
-  "project": "CFQG_V1",
-  "target_language": "Simplified Chinese",
+  "project": "CFQG",
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "api_key_env": "CFQG_API_KEY",
+    "base_url_env": "CFQG_BASE_URL",
+    "timeout_seconds": 120,
+    "max_transport_retries": 0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "extra_body": {},
+    "extra_headers": {},
+    "allow_insecure_http": false
+  },
   "model": {
     "initialization": "SET_MODEL_ID",
     "decomposition": "SET_MODEL_ID",
@@ -8,46 +20,6 @@
     "feasibility": "SET_MODEL_ID",
     "family": "SET_MODEL_ID",
     "generation": "SET_MODEL_ID"
-  },
-  "search": {
-    "max_expansion_calls": 12,
-    "max_atomic_depth": 2,
-    "targets_per_expansion": 1,
-    "max_attempts_per_action": 1,
-    "action_sampling": "uniform_over_legal_actions",
-    "semantic_node_merge": false,
-    "online_feasibility": false,
-    "checkpoints": [
-      0,
-      3,
-      6,
-      9,
-      12
-    ]
-  },
-  "decomposition": {
-    "max_calls_per_claim": 16,
-    "max_calls_per_node": 1,
-    "process_on_admission": true
-  },
-  "feasibility": {
-    "batch_size": 10,
-    "checkable_aspect_required": true,
-    "compute_valid_in_program": true,
-    "use_cache": true,
-    "cache_path": "cache/feasibility"
-  },
-  "family": {
-    "clustering": "global_after_search",
-    "require_exactly_one_group_per_valid_candidate": true,
-    "max_input_characters": 180000
-  },
-  "generation": {
-    "target_k": 3,
-    "cover_distinct_families_first": true,
-    "reuse_family_if_needed": true,
-    "previous_premises_context_if_reusing": true,
-    "max_format_retries": 0
   },
   "random_seed": 42,
   "llm_sampling": {
@@ -72,38 +44,65 @@
     "record_usage": true,
     "replayable_event_log": true
   },
-  "api": {
-    "base_url": "https://api.openai.com/v1",
-    "api_key": "",
-    "api_key_env": "CFQG_API_KEY",
-    "base_url_env": "CFQG_BASE_URL",
-    "timeout_seconds": 120,
-    "max_transport_retries": 0,
-    "send_temperature": true,
-    "token_limit_field": "max_tokens",
-    "extra_body": {},
-    "extra_headers": {},
-    "allow_insecure_http": false
-  },
-  "dataset": {
-    "input_path": "rocstories_silver_v2.jsonl",
-    "sample_size": 3,
-    "sampling_seed": 42,
-    "claim_field": "claim",
-    "id_field": "claim_id"
-  },
-  "output": {
-    "root": "runs"
-  },
-  "candidates": {
-    "exclude_primary_root": true,
-    "include_other_initial_roots": true
-  },
   "pricing": {
     "input_per_million": 0.0,
     "output_per_million": 0.0,
     "currency": "USD"
   },
-  "registry_path": "config/atomic_registry_v1_1.json",
-  "prompts_path": "prompts"
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4",
+  "target_language": "English",
+  "dataset": {
+    "input_path": "examples/claims.jsonl",
+    "sample_size": 3,
+    "sampling_seed": 42,
+    "claim_field": "claim",
+    "id_field": "claim_id"
+  },
+  "search": {
+    "max_expansion_calls": 12,
+    "max_atomic_depth": 2,
+    "targets_per_expansion": 1,
+    "max_attempts_per_action": 1,
+    "action_sampling": "uniform_over_legal_actions",
+    "semantic_node_merge": false,
+    "online_feasibility": false,
+    "checkpoints": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "policy": "random"
+  },
+  "decomposition": {
+    "max_calls_per_claim": 16,
+    "max_calls_per_node": 1,
+    "process_on_admission": true
+  },
+  "candidates": {
+    "include_filled_anchors": false,
+    "exact_evaluation_dedup": true
+  },
+  "feasibility": {
+    "batch_size": 10,
+    "use_cache": true,
+    "cache_path": "cache/feasibility",
+    "max_batch_retries": 1,
+    "split_on_failure": true
+  },
+  "family": {
+    "max_input_characters": 180000,
+    "batch_size": 10
+  },
+  "generation": {
+    "max_format_retries": 0
+  },
+  "output": {
+    "root": "runs"
+  },
+  "registry_path": "config/atomic_registry.json",
+  "prompts_path": "prompts",
+  "assets_manifest_path": "config/assets.json"
 }

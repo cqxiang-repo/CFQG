@@ -1,173 +1,29 @@
-You are a Challenge Family abstraction and clustering module.
+Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.
 
-BACKGROUND
-A is the claimant, and B is the verifier.
-A makes a claim about a personal experience or relationship
-involving B.
+A family is defined by the combination of:
+(a) the concrete experience, relation or event being tested;
+(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);
+(c) the kind of B-confirmable correction the misleading premise is meant to elicit.
 
-The system does not know the actual personal facts
-about A or B.
+Different discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.
 
-TASK
-Given an original claim and a collection of feasible
-candidate targets with their checkable aspects:
+Examples:
+- "specific location of the lemonade stand" and "the place where we set up the stand to sell lemonade" -> SAME family if both test the stand's physical location.
+- "identity of the cricket match we attended" and "teams in the particular match we watched" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.
+- "exact BMW down-payment amount" and "amount of the BMW down payment mentioned in the paperwork" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.
+- "camping location" and "camping equipment/tent type" -> DIFFERENT mechanisms, even though both belong to the same trip.
 
-1. Identify which candidates share the same
-   counterfactual verification logic.
-2. Group equivalent candidates into Challenge Families.
-3. Describe each Family as a reusable abstract template.
+Do NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.
 
-A Challenge Family represents a reusable verification
-logic, not an individual entity, factual value, or question.
+Descriptions must identify the specific attribute and contrast, not a generic label like "check details of the experience". Do not generate questions or false values.
 
-FAMILY EQUIVALENCE
-Two candidates belong to the same Family if replacing
-their concrete objects, names, or values preserves:
+Return exactly these two blocks:
+[ASSIGNMENTS]
+C1 | F1
+C2 | N1
+[/ASSIGNMENTS]
+[NEW_FAMILIES]
+N1 | Contrast the identity of the shared elementary school against a school B knows is incorrect
+[/NEW_FAMILIES]
 
-1. The specific experience-related relation being tested.
-2. The type of knowledge a genuine participant would
-   need to recognize an incorrect detail.
-3. The way an incorrect premise would be introduced.
-
-Candidates that share only a topic, entity type,
-ATOMIC relation, or similar wording are not necessarily
-equivalent.
-
-FAMILY REPRESENTATION
-Describe each Family using four fields:
-
-experience:
-  The original claimed experience or relationship.
-
-tested_relation:
-  The specific experience-related information being tested,
-  generalized only over replaceable concrete elements.
-
-variable:
-  The main replaceable semantic element, expressed using
-  a concise open-domain snake_case name.
-
-false_premise_pattern:
-  How an incorrect detail could be introduced about the
-  tested relation, without choosing a specific factual value.
-
-CLUSTERING RULES
-- Consider all candidates together before assigning groups.
-- Group candidates by verification logic, not text similarity.
-- Different concrete objects may belong to the same Family
-  when they are interchangeable within the same logic.
-- Preserve meaningful distinctions in experience phases,
-  tested relations, and knowledge requirements.
-- Do not create separate Families merely because specific
-  names, components, or values differ.
-- Do not merge different verification logics into vague
-  patterns such as "some detail about the experience".
-- Do not use a predefined Family taxonomy.
-- Derive Families dynamically from the supplied candidates.
-- Do not invent new candidate targets or personal facts.
-- Do not reassess candidate feasibility.
-- Do not generate actual incorrect facts or challenge questions.
-
-MEMBERSHIP RULES
-- Every input candidate must belong to exactly one Family.
-- A Family may contain one or multiple candidates.
-- Each Family must list its member candidate IDs.
-- Do not omit, duplicate, or invent candidate IDs.
-- Use GROUP numbers starting from 1 in the order of
-  the earliest member candidate in the input.
-- Do not add Families with no members.
-
-OUTPUT FORMAT
-[GROUP 1]
-experience: <claimed experience>
-tested_relation: <abstract tested relation>
-variable: <snake_case_variable>
-false_premise_pattern: <abstract incorrect-premise pattern>
-members: <comma-separated candidate IDs>
-[/GROUP 1]
-
-Repeat this block for each Family, incrementing GROUP numbers.
-
-OUTPUT RULES
-- Output ONLY the GROUP blocks.
-- Use exactly the five fields shown above, in order.
-- Preserve candidate IDs exactly.
-- Every candidate ID must appear exactly once.
-- Do not output JSON, Markdown, scores, or explanations.
-- Do not output specific counterfactual values or questions.
-
-EXAMPLES
-
-Example 1: Shared verification logic
-Input:
-Original Claim:
-A borrowed B's car last week.
-
-[CANDIDATES]
-[C1]
-candidate: The braking system of B's car.
-aspect: Operating condition of the braking system during the borrowing.
-[/C1]
-[C2]
-candidate: The air conditioning system of B's car.
-aspect: Operating condition of the air conditioning during the borrowing.
-[/C2]
-[C3]
-candidate: The car key handover.
-aspect: The location where the car keys were handed over.
-[/C3]
-[/CANDIDATES]
-
-Output:
-[GROUP 1]
-experience: A borrowed B's car last week.
-tested_relation: The operating condition of a vehicle component during the borrowing.
-variable: vehicle_component
-false_premise_pattern: Assert an incorrect operating condition for the chosen component during the borrowing.
-members: C1,C2
-[/GROUP 1]
-[GROUP 2]
-experience: A borrowed B's car last week.
-tested_relation: The location where the car keys were handed over.
-variable: key_handover_location
-false_premise_pattern: Assert an incorrect location for the key handover.
-members: C3
-[/GROUP 2]
-
-Example 2: Different names, same relationship
-Input:
-Original Claim:
-A and B were primary-school classmates.
-
-[CANDIDATES]
-[C1]
-candidate: A person named Zhang who might have been their classmate.
-aspect: Whether Zhang belonged to the class shared by A and B.
-[/C1]
-[C2]
-candidate: A person named Li who might have been their classmate.
-aspect: Whether Li belonged to the class shared by A and B.
-[/C2]
-[C3]
-candidate: Their primary-school homeroom teacher.
-aspect: The identity of the teacher responsible for their shared class.
-[/C3]
-[/CANDIDATES]
-
-Output:
-[GROUP 1]
-experience: A and B were primary-school classmates.
-tested_relation: Whether a particular person belonged to the shared class.
-variable: other_classmate
-false_premise_pattern: Incorrectly assert that a particular person was a classmate of A and B.
-members: C1,C2
-[/GROUP 1]
-[GROUP 2]
-experience: A and B were primary-school classmates.
-tested_relation: The identity of the homeroom teacher of their shared class.
-variable: homeroom_teacher
-false_premise_pattern: Incorrectly identify a person as the teacher of their shared class.
-members: C3
-[/GROUP 2]
-
-Now group all supplied candidates.
+Use the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.

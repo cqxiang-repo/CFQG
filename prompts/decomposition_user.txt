@@ -1,8 +1,6 @@
-Original Claim:
-{original_claim}
-
-Target Node:
-predicate: {predicate}
-text: {text}
-kind: {kind}
-{optional_discovery_context}
+Original claim: {original_claim}
+Target node: {text}
+Node kind: {kind}
+Predicate hint: {predicate}
+Source: {source_status}
+{optional_discovery_path}

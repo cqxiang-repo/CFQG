@@ -5,9 +5,11 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .config import ConfigError, api_settings, config_hash, load_config, redact_config, resolve_path, validate
+from .config import ConfigError, api_settings, config_hash, load_config, redact_config, resolve_path, validate, validate_assets
 from .dataset import load_claims, sample_claims
+from .schema import CONTRACT_REVISION, PROTOCOL_VERSION
 from .pipeline import run_claim
+from .logging import add_totals
 from .prompts import PromptLibrary
 from .registry import Registry
 from .report import read_jsonl_if_exists, write_batch_reports
@@ -15,7 +17,7 @@ from .utils import digest, read_json, safe_slug, utc_now, write_json, write_json
 
 
 def parser():
-    result = argparse.ArgumentParser(description="CFQG V1: randomly sample claims and generate counterfactual challenges")
+    result = argparse.ArgumentParser(description="CFQG: auto-predict objective, discover slots, generate one B-fillable English template per family")
     result.add_argument("--config", default="config.json", help="Configuration JSON (paths inside resolve relative to this file)")
     result.add_argument("--input", help="Override input claims file")
     group = result.add_mutually_exclusive_group()
@@ -49,6 +51,8 @@ def execute(args):
         raise ConfigError("--resume requires --output pointing to the existing batch directory")
     batch_dir = Path(args.output).resolve() if args.output else None
     saved = read_json(batch_dir / "batch_manifest.json") if args.resume else None
+    if saved and (saved.get("contract_revision") != CONTRACT_REVISION or saved.get("protocol_version") != PROTOCOL_VERSION):
+        raise ConfigError("Resume requires matching contract_revision; use the original commit for older runs")
     if saved and bool(saved["mock"]) != args.mock:
         raise ConfigError("--mock must match the original batch")
     if args.input:
@@ -79,6 +83,7 @@ def execute(args):
     api = api_settings(cfg, require_key=not args.mock)
     registry = Registry(resolve_path(cfg, cfg["registry_path"]))
     prompts = PromptLibrary(resolve_path(cfg, cfg["prompts_path"]))
+    validate_assets(cfg,registry,prompts)
     source_hash = hashlib.sha256(input_path.read_bytes()).hexdigest()
     selected = sample_claims(records, cfg["dataset"]["sample_size"], cfg["dataset"]["sampling_seed"])
     if saved:
@@ -101,7 +106,7 @@ def execute(args):
     if not saved and batch_dir.exists() and any(batch_dir.iterdir()):
         raise ValueError("Output directory is not empty; use a new directory or --resume")
     batch_dir.mkdir(parents=True, exist_ok=True)
-    batch = saved or {"version": "1.0.0", "started_at": utc_now(), "mock": args.mock, "status": "running",
+    batch = saved or {"version": "4.0.0", "protocol_version":PROTOCOL_VERSION, "contract_revision":CONTRACT_REVISION, "started_at": utc_now(), "mock": args.mock, "status": "running",
                       "source_file": str(input_path), "source_file_sha256": source_hash,
                       "sample_size": len(selected), "sampling_seed": cfg["dataset"]["sampling_seed"],
                       "selected_claim_ids": [r["claim_id"] for r in selected], "config": redact_config(cfg),
@@ -118,7 +123,7 @@ def execute(args):
             old = next((e for e in batch["entries"] if e["manifest"]["claim_id"] == record["claim_id"]), None)
             if old:
                 status = old["manifest"]["status"]
-                if status in {"success", "no_feasible_family"} or not args.retry_failed:
+                if status in {"success", "no_feasible_family", "no_candidate_slots", "all_abstained"} or not args.retry_failed:
                     print(f"[{index}/{len(selected)}] SKIP {record['claim_id']} ({status})", flush=True)
                     continue
             folder = batch_dir / "claims" / f"{index:03d}_{safe_slug(record['claim_id'])}_{digest(record['claim_id'])[:8]}"
@@ -143,7 +148,7 @@ def execute(args):
             write_json(batch_dir / "batch_manifest.json", batch)
             write_batch_reports(batch_dir, batch["entries"], args.mock)
             call_label = "simulated calls" if args.mock else "API calls"
-            print(f"  {manifest['status']}: {manifest.get('successful_challenges', 0)} challenges; {manifest.get('totals', {}).get('calls', 0)} {call_label}", flush=True)
+            print(f"  {manifest['status']}: {manifest.get('generation_format_success', 0)} challenges; {manifest.get('totals', {}).get('calls', 0)} {call_label}", flush=True)
             if manifest.get("error"):
                 print("  " + manifest["error"], flush=True)
             if interrupted:
@@ -151,13 +156,13 @@ def execute(args):
     finally:
         summary = write_batch_reports(batch_dir, batch["entries"], args.mock)
         all_entries = batch["history"] + batch["entries"]
-        summary["all_attempts_totals"] = {key: sum(e["manifest"].get("totals", {}).get(key, 0) for e in all_entries)
-                                          for key in ("calls", "failed_calls", "input_tokens", "output_tokens", "total_tokens", "usage_missing_calls", "latency_seconds")}
-        estimates = [e["manifest"].get("totals", {}).get("estimated_cost") for e in all_entries]
-        summary["all_attempts_totals"]["estimated_cost"] = sum(x for x in estimates if x is not None) if any(x is not None for x in estimates) else None
-        summary["cost_note"] = "latest_attempt_totals excludes earlier failed attempts; all_attempts_totals includes every completed recorded attempt in history. Missing usage is unknown, not zero actual cost."
+        combined = {}
+        for entry in all_entries:
+            combined = add_totals(combined, entry["manifest"].get("totals", {}))
+        summary["all_attempts_totals"] = combined
+        summary["cost_note"] = "All attempts retained; simulated calls are not API requests. Missing usage/pricing is unknown."
         write_json(batch_dir / "summary.json", summary)
-        has_errors = any(e["manifest"]["status"] in {"failed", "partial", "interrupted"} for e in batch["entries"])
+        has_errors = any(e["manifest"]["status"] in {"failed", "partial", "interrupted", "initialization_error"} for e in batch["entries"])
         batch.update(status="interrupted" if interrupted else "completed_with_errors" if has_errors else "completed", finished_at=utc_now())
         write_json(batch_dir / "batch_manifest.json", batch)
     print(f"Results: {batch_dir / 'report.md'}", flush=True)

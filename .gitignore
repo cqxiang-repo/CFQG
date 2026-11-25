@@ -8,3 +8,11 @@ build/
 dist/
 runs/
 cache/
+
+*.baiduyun.uploading.cfg
+config.*.local.json
+repair_backups/
+*.pre_repair.local.json
+
+# Private derived datasets for the claim-only contract.
+data_local/

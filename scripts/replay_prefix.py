@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--config", default=str(ROOT / "config.json"))
     parser.add_argument("--steps", nargs="+", type=int, default=[3, 6, 9, 12])
     parser.add_argument("--output", help="New/empty output directory")
-    parser.add_argument("--postprocess", action="store_true", help="Fresh feasibility/family/allocation/generation; charges API calls unless --mock")
+    parser.add_argument("--postprocess", action="store_true", help="Fresh feasibility/family/generation; charges API calls unless --mock")
     parser.add_argument("--mock", action="store_true")
     args = parser.parse_args()
     try:

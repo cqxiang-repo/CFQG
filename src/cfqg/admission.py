@@ -1,28 +1,34 @@
-from .utils import has_span, normalize
+"""Structural guards only; admission is not semantic validation."""
+from .utils import normalize
+from .entities import validate_roles
 
 
-def hard_admission(action, parsed, graph, registry, max_depth):
-    source_id, relation_name = action
-    source, relation = graph.nodes[source_id], registry.by_name[relation_name]
-    result = {"accepted": False, "rejection_reason": None, "sanitized_entity_mentions": [], "warnings": []}
-    if not registry.eligible(source, relation, max_depth):
-        result["rejection_reason"] = "illegal_action_structure"
-    elif parsed["kind"] not in registry.target_kinds(relation_name):
-        result["rejection_reason"] = "target_kind_not_allowed"
-    elif not parsed["text"].strip() or normalize(parsed["text"]) == normalize(source.text):
-        result["rejection_reason"] = "empty_or_identical_target"
-    elif parsed["kind"] == "entity" and parsed["entity_mentions"]:
-        result["rejection_reason"] = "entity_target_must_have_no_mentions"
-    else:
-        result["accepted"] = True
-        seen = set()
-        for mention in parsed["entity_mentions"]:
-            key = normalize(mention)
-            if key in {"a", "b"} or key in seen:
-                continue
-            if has_span(parsed["text"], mention):
-                result["sanitized_entity_mentions"].append(mention)
-                seen.add(key)
-            else:
-                result["warnings"].append(f"mention_not_in_target:{mention}")
+def hard_admission(action,parsed,graph,registry,max_depth):
+    result={"accepted":False,"rejection_reason":None,"semantic_status":"rejected"}
+    def reject(reason):
+        result["rejection_reason"]=reason
+        return result
+    if parsed.get("no_expansion"):
+        result.update(rejection_reason="no_tail",semantic_status="not_applicable")
+        return result
+    if action[0] not in graph.nodes or action[1] not in registry.by_name:
+        return reject("illegal_action")
+    source=graph.nodes[action[0]];relation=action[1]
+    if not registry.eligible(source,registry.by_name[relation],max_depth):
+        return reject("illegal_action")
+    if parsed.get("kind") not in registry.target_kinds(relation):
+        return reject("target_kind_not_allowed")
+    text=parsed.get("text")
+    if not isinstance(text,str) or normalize(text) in {"none","null","",normalize(source.text)}:
+        return reject("empty_or_identical_tail")
+    if parsed["kind"]!="entity":
+        try:
+            roles=parsed["roles"]
+            if set(roles)!={"x","others","semantic_roles"}:
+                return reject("invalid_roles")
+            validate_roles(text,roles["x"],",".join(roles["others"]) or "none",
+                "; ".join(p+"="+r for p,r in roles["semantic_roles"].items()) or "none")
+        except (KeyError,TypeError,ValueError,AttributeError):
+            return reject("invalid_roles")
+    result.update(accepted=True,semantic_status="uncertain")
     return result

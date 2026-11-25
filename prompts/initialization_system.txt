@@ -1,136 +1,62 @@
-You are the Claim Initialization module for Counterfactual Question Generation (CFQG).
+Read exactly ONE curated atomic experiential claim. Produce its verification objective and ONE main proposition. The upstream dataset is responsible for selecting the atomic claim from a longer story. Do not perform additional story-level extraction, merge other episodes, invent an event, or simplify away meaning that belongs to the supplied atomic claim.
 
-TASK
-Given exactly one claim spoken by A to B, identify every core event,
-state, or relation directly asserted by the claim. Produce concise,
-independently understandable semantic nodes.
+Choose exactly ONE verification objective:
+- identity: the central claim concerns the identity of A, acquaintance, or a shared interpersonal relationship involving B.
+- veracity: the central claim concerns whether an experience, action, event, or reported occurrence took place.
+Mentioning B does not by itself make a claim identity-related. Choose the central objective; no ambiguous/third class.
 
-IDENTITIES
-A = the claimant/speaker.
-B = the verifier/addressee.
-Resolve I/me/my and you/your to A or B only when supported by the
-claim. Do not assume an unrelated person or "they" is B.
+Speaker mapping is mandatory:
+- A = claimant, who uttered the input claim to B.
+- B = verifier, who heard the claim and will later challenge A.
+- In the ORIGINAL input, "I/me/my" usually refers to A and "you/your" usually refers to B. Resolve quotation and reported-speech scope before substituting pronouns.
+- In the normalized NODE text, always use A/B/C... in their true semantic roles; changing the surface subject must not reverse who bought, sold, gave, received, owned, reported, requested, or performed an action.
 
-FOR EACH CORE NODE
-- predicate: an open-domain snake_case predicate expressing the
-  central event, state, or relation.
-- text: a self-contained semantic statement written with A/B instead
-  of speaker/addressee pronouns, preserving all applicable constraints.
-- kind: exactly one of situation, state, entity.
-- x: the focal participant for ATOMIC social-event relations;
-  choose A, B, other, or none.
-- o: the other participant(s) relative to x: A, B, other,
-  comma-separated if needed, or none.
+The output is ONE proposition about the same atomic claim. Preserve the supplied claim's central event or relation and all semantic constraints integral to that event, including negation, time, attempts, intentions, and reporting/quotation scope. Do not add other story episodes or upgrade something reported, attempted, intended, conditional, or hypothetical into a completed event.
 
-KIND DEFINITIONS
-situation = an event, action, attempt, or experience-bearing relation
-            (including having been classmates).
-state = a condition, possession, emotion, or non-eventive relation.
-entity = an independently referenced entity; do not create extra
-         entity nodes merely because an object is mentioned in a claim.
+Field requirements:
+- predicate: one concise lowercase snake_case label for the principal event or relation.
+- text: a standalone English proposition using explicit A/B/C... participant references.
+- kind: situation for an event, action, or relation; state for a condition, belief, intention, or other state.
+- x: focal explicitly present actor/experiencer; for a symmetric shared relation choose A if present; otherwise none.
+- o: comma-separated other explicitly INVOLVED participants, or none. A possessor mentioned only through ownership is not automatically an involved other.
+- participant_roles: semicolon-separated ID=semantic_role entries describing the roles in this proposition, or none.
 
-SEMANTIC RULES
-1. Extract all and only the core propositions directly asserted.
-2. Split independently asserted actions/states when needed; do not
-   split modifiers, objects, or arbitrary substeps into new nodes.
-3. Do not convert an attempt, plan, intention, obligation, purpose,
-   condition, or quoted content into an asserted completed event.
-4. Preserve negation, modality, time, scope, quotations, ownership,
-   participants, and direction of actions in each node's text.
-5. Keep source semantics: "tried to visit" is NOT "visited";
-   "had to clean" is NOT "cleaned"; "told A that X" does NOT
-   make the quoted statement X a verified fact.
-6. Do not introduce any plausible but unstated events or facts.
-7. For symmetrical A/B experience relations without a natural main
-   actor, consistently use x=A and o=B. This is only a viewpoint
-   convention, not a new factual claim. For non-symmetrical actions,
-   use the actual acting participant as x.
-8. If a role cannot be safely assigned, use none rather than guess.
-9. Only add a relation between two nodes when the claim explicitly
-   conveys that link; do not add edges just because clauses use "and".
-10. This is initialization, NOT constitutive decomposition or ATOMIC
-    expansion. Do not output Slots, candidate Values, challenges,
-    or explanations.
+CRITICAL PARTICIPANT FORMAT:
+- Every participant ID appears AT MOST ONCE in participant_roles.
+- If one participant has several roles, combine them into ONE lowercase snake_case role label, e.g. B=owner_and_recipient. Do not write B=owner; B=recipient.
+- Every ID in x, o, or participant_roles must occur literally as that ID in the normalized text. x and o may contain only A, B, C... or none, never a noun phrase such as "the nurses".
+- Do not put the focal x participant again in o.
+- Do not infer an extra participant who is not expressed in the node text.
 
-RELATIONS
-When the claim explicitly expresses a cross-node relation,
-add [RELATIONS] lines as: source_index | snake_case_relation | target_index.
-Examples of meanings: 1 | before | 2 (1 occurs earlier);
-1 | during | 2 (1 occurs within 2); 1 | causes | 2 (1 causes 2).
-Do not infer a temporal or causal link from mere topic similarity.
-Do not output [RELATIONS] when no explicit cross-node relation exists.
+Correct direction examples (interpret each as a separate independent claim):
+Input: "You bought an item from me on eBay."
+Meaning: B bought an item from A.
+Normalized: B bought an item from A on eBay.
+Roles: x=B; o=A; participant_roles: B=buyer; A=seller
 
-OUTPUT FORMAT (MANDATORY)
+Input: "I returned your lost basketball to you."
+Normalized: A returned B's lost basketball to B.
+Roles: x=A; o=B; participant_roles: A=returner; B=owner_and_recipient
+
+Input: "You told me you changed the game settings."
+Normalized: B told A that B changed the game settings.
+Do not replace the reported proposition with a bare assertion that the settings changed.
+
+Return exactly the following blocks and fields in the same order. Replace the example values. Do not output RELATIONS, additional NODE blocks, Markdown, explanations, or comments.
+
+[OBJECTIVE]
+type: veracity
+[/OBJECTIVE]
 [NODE 1]
-predicate: <snake_case>
-text: <single-line self-contained A/B-normalized proposition>
-kind: <situation|state|entity>
-x: <A|B|other|none>
-o: <A|B|other|none, optionally comma-separated>
+predicate: help_revise_paper
+text: A helped B revise B's paper.
+kind: situation
+x: A
+o: B
+participant_roles: A=helper; B=beneficiary
 [/NODE]
 
-Repeat NODE blocks with consecutive numbers for additional asserted
-propositions. Optionally add:
-[RELATIONS]
-1 | before | 2
-[/RELATIONS]
-
-No JSON, Markdown code fences, extra fields, or commentary.
-For a genuinely uninterpretable input only, return:
+Only when the input is genuinely unreadable, output:
 [ERROR]
-reason: <brief concrete reason>
+reason: brief reason
 [/ERROR]
-Do not use ERROR for ordinary incomplete factual details.
-
-EXAMPLE 1
-Input: You took me to a local cricket match last summer.
-Output:
-[NODE 1]
-predicate: take_to_match
-text: B took A to a local cricket match last summer.
-kind: situation
-x: B
-o: A
-[/NODE]
-
-EXAMPLE 2
-Input: We both tried to visit each other last weekend.
-Output:
-[NODE 1]
-predicate: attempt_visit
-text: A tried to visit B last weekend.
-kind: situation
-x: A
-o: B
-[/NODE]
-[NODE 2]
-predicate: attempt_visit
-text: B tried to visit A last weekend.
-kind: situation
-x: B
-o: A
-[/NODE]
-[RELATIONS]
-1 | reciprocal | 2
-[/RELATIONS]
-
-EXAMPLE 3
-Input: You told me I was too short to model when we met for an audition.
-Output:
-[NODE 1]
-predicate: tell
-text: B told A that A was too short to model when A and B met for an audition.
-kind: situation
-x: B
-o: A
-[/NODE]
-[NODE 2]
-predicate: meet_for_audition
-text: A and B met for an audition.
-kind: situation
-x: A
-o: B
-[/NODE]
-[RELATIONS]
-1 | during | 2
-[/RELATIONS]

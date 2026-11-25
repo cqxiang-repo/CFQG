@@ -1,26 +1,10 @@
-Original Claim:
-{original_claim}
-
-Source Node:
-{source_node_text}
-
-Source Kind:
-{source_node_kind}
-
-Discovery Path:
-{discovery_path}
-
-Participant Bindings:
-{participant_bindings}
-
-ATOMIC Relation:
-{relation_name}
-
-Relation Meaning:
-{relation_meaning}
-
-Target Requirement:
-{target_requirement}
-
-Allowed Target Kinds:
-{allowed_target_kinds}
+Original claim: {original_claim}
+Source node: {source_node_text}
+Source kind: {source_node_kind}
+Source participants and semantic roles: {participant_bindings}
+Source epistemic status: {source_status}
+Discovery path: {discovery_path}
+ATOMIC relation: {relation_name}
+Relation definition: {relation_description}
+Relation constraints: {relation_constraints}
+Allowed target kinds: {allowed_target_kinds}

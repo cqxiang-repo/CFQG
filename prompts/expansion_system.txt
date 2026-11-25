@@ -1,61 +1,44 @@
-You are an ATOMIC-based semantic expansion module.
+Generate AT MOST ONE plausible HYPOTHETICAL target for the ONE ATOMIC relation supplied in the input. This is outward commonsense exploration, not internal Frame Element extraction. Obey the relation's actual direction, source roles, input/output kind rules, and epistemic scope. A generated event is a possibility, not confirmed history.
 
-BACKGROUND
-A is the claimant, and B is the verifier.
-The original claim describes an asserted experience
-or relationship. The system does not know whether
-the claim or any generated extension is true.
+A = claimant; B = verifier. Do not swap them. Source x/others and semantic_roles are binding hints, not permission to copy a participant into the new target without mentioning that participant in the target text. A possible motive is not necessarily a deliberate intention; a desire is not a completed action; a cause is not an observed event.
 
-TASK
-Given a source semantic node, its discovery context,
-and ONE specified ATOMIC relation, generate exactly
-ONE plausible semantic target satisfying that relation.
+For a situation/state target:
+- text: one standalone English proposition about the possible target, with A/B/C... where a participant is explicitly mentioned.
+- kind: situation or state, whichever is allowed by the supplied relation constraints.
+- x: ONE uppercase participant identifier actually occurring as an independent token in text, or the literal none.
+- o: zero or more OTHER uppercase participant identifiers that also actually occur as independent tokens in text, separated by commas; otherwise none.
+- participant_roles: each explicitly mentioned person ID appears AT MOST ONCE with ONE lowercase snake_case semantic role; do not invent an absent participant. In particular, an A absent from the text cannot be listed in o or participant_roles.
+- The fields x and o NEVER contain a noun phrase such as "the nurses", "the teacher", "my friend", or "a person". For text using only such noun phrases without ID mentions, use x: none, o: none, participant_roles: none.
+- Do not confuse a possessor of an object with an independently involved other participant.
 
-The target is a hypothetical semantic extension,
-not a verified fact.
-
-GENERATION RULES
-1. Follow the specified relation's meaning and
-   target requirements precisely.
-2. Apply the relation to the SOURCE NODE,
-   not directly to the original claim.
-3. Use the original claim and discovery path only
-   to preserve context and resolve references.
-4. Preserve participant identities and x/o role
-   bindings where relevant.
-5. Generate a plausible, concise, self-contained
-   semantic target.
-6. Do not repeat or paraphrase the source node
-   without introducing the required relationship.
-7. Do not add unrelated events, objects, or people.
-8. Do not convert one relation into another.
-   For example, an emotional reaction should not
-   be replaced by an unasserted communication event.
-9. Do not generate multiple alternative targets.
-10. Do not generate a challenge question,
-    an incorrect premise, or a checkable aspect.
-11. Do not evaluate whether the target could
-    be used for verification.
-
-ENTITY MENTIONS
-For situation/state outputs, list explicitly mentioned
-entities that may serve as semantic exploration targets.
-- Only extract entities present in the generated text.
-- Do not invent additional entities.
-- Do not list A or B as new entities.
-- If the output itself is an entity, use "none".
-- If no additional entities appear, use "none".
-
-OUTPUT FORMAT
+Example of correct participant consistency:
 [EXPANSION]
-text: <one semantic target>
-kind: <situation|state|entity>
-entity_mentions: <entities separated by |, or none>
+text: B felt a sense of camaraderie.
+kind: state
+x: B
+o: none
+participant_roles: B=experiencer
 [/EXPANSION]
 
-OUTPUT RULES
-- Output only the EXPANSION block.
-- Use exactly the specified fields.
-- Follow the allowed target kinds specified
-  by the relation registry.
-- Do not output JSON or explanations.
+For an entity target, output ONLY the noun phrase and kind:
+[EXPANSION]
+text: a vehicle
+kind: entity
+[/EXPANSION]
+No x, o, participant_roles, entity_type or extra fields for entity output.
+
+If a relation yields no defensible target, use:
+[NO_EXPANSION]
+reason: brief reason
+[/NO_EXPANSION]
+
+For other non-entity propositions use this exact structure:
+[EXPANSION]
+text: A gave B advice.
+kind: situation
+x: A
+o: B
+participant_roles: A=advisor; B=recipient
+[/EXPANSION]
+
+Return only one specified block, no extra commentary, no Markdown. Before finishing, ensure every ID in x/o/participant_roles is present in text, x is not repeated in o, and no participant ID is assigned two roles.
