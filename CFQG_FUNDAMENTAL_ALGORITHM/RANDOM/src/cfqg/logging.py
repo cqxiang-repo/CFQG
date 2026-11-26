@@ -3,7 +3,7 @@ from pathlib import Path
 
 from .config import api_settings, config_hash, redact_config
 from .schema import plain, CONTRACT_REVISION, PROTOCOL_VERSION
-from .utils import utc_now, write_json, write_jsonl, core_code_digest, digest
+from .utils import utc_now, write_json, write_jsonl, core_code_digest, digest, append_jsonl
 from .costs import usage_numbers, cost_view
 
 
@@ -78,9 +78,7 @@ class TraceRecorder:
 
     def event(self, event_type, **data):
         event = self.scrub({"event_type": event_type, "timestamp": utc_now(), **data})
-        with (self.directory / "events.jsonl").open("a", encoding="utf-8") as stream:
-            stream.write(json.dumps(event, ensure_ascii=False) + "\n")
-            stream.flush()
+        append_jsonl(self.directory / "events.jsonl", event)
 
     def logical_totals(self):
         return add_totals(self.manifest.get("shared_initial_totals", {}), add_totals(self.manifest.get("reused_search_actual_totals", {}), self.totals))

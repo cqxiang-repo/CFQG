@@ -1,6 +1,10 @@
 import hashlib
+import errno
 import json
 import re
+import os
+import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -34,20 +38,58 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
-def write_json(path, value):
+WINDOWS_IO_RETRY_DELAYS = (0.05, 0.1, 0.2, 0.4, 0.8, 1.0, 1.0, 1.0, 1.0)
+
+
+def _retry_windows_io(operation):
+    """Retry only local access/share/lock conflicts, never model requests."""
+    for attempt in range(len(WINDOWS_IO_RETRY_DELAYS) + 1):
+        try:
+            return operation()
+        except OSError as exc:
+            native = getattr(exc, "winerror", None)
+            # CPython's CRT-backed open() can expose only errno=EACCES/EPERM,
+            # without winerror, even for transient Windows file sharing locks.
+            transient = native in {5, 32, 33} or (
+                os.name == "nt" and native is None and exc.errno in {errno.EACCES, errno.EPERM})
+            if not transient or attempt == len(WINDOWS_IO_RETRY_DELAYS):
+                raise
+            time.sleep(WINDOWS_IO_RETRY_DELAYS[attempt])
+
+
+def _atomic_text(path, text):
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text(json.dumps(plain(value), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    _retry_windows_io(lambda: path.parent.mkdir(parents=True, exist_ok=True))
+    descriptor, name = _retry_windows_io(lambda: tempfile.mkstemp(
+        prefix="." + path.name + ".", suffix=".tmp", dir=str(path.parent)))
+    temp = Path(name)
+    # Each write owns a different same-directory temp. On permanent failure,
+    # retain its complete contents and preserve the original target for audit.
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(text)
+        stream.flush()
+        os.fsync(stream.fileno())
+    _retry_windows_io(lambda: temp.replace(path))
+
+
+def write_json(path, value):
+    _atomic_text(path, json.dumps(plain(value), ensure_ascii=False, indent=2) + "\n")
 
 
 def write_jsonl(path, records):
+    _atomic_text(path, "".join(json.dumps(plain(record), ensure_ascii=False) + "\n" for record in records))
+
+
+def append_jsonl(path, record):
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_suffix(path.suffix + ".tmp")
-    temp.write_text("".join(json.dumps(plain(x), ensure_ascii=False) + "\n" for x in records), encoding="utf-8")
-    temp.replace(path)
+    _retry_windows_io(lambda: path.parent.mkdir(parents=True, exist_ok=True))
+    line = json.dumps(plain(record), ensure_ascii=False) + "\n"
+    # Only opening is retried: once writing starts, replaying a partial append
+    # could duplicate or corrupt an event, so write/flush errors propagate.
+    stream = _retry_windows_io(lambda: path.open("a", encoding="utf-8"))
+    with stream:
+        stream.write(line)
+        stream.flush()
 
 
 def safe_slug(value):

@@ -1,0 +1,22 @@
+{
+  "current_core_code_digest": "e8ff194adcd625d2f6c1b7a7c3b3a3381d21bc3f1a7d5c46693c756a4920f256",
+  "main_tests_passed": 120,
+  "injected_failure_scenarios_per_variant": 7,
+  "diagnostic_redaction_checked": true,
+  "fix_scope": [
+    "register active attempt before running claim",
+    "recover readable pending attempt without model request",
+    "retain fatal traceback in stderr and independent local diagnostics",
+    "preserve primary and secondary errors",
+    "never mark incomplete batch completed",
+    "print decomposition parser errors"
+  ],
+  "remaining_limitations": [
+    "historical blocking process is unknown",
+    "BFS and DFS original terminal exception traces were not saved",
+    "moving output directory does not prove every future OS write will succeed",
+    "partial and failed search trajectories are preserved and have not been rerun",
+    "no real model search was launched during this repair"
+  ],
+  "test_mode": "Offline Mock and fault injection; zero model API requests for software checks. The experiment status is recorded separately in run_status.json."
+}

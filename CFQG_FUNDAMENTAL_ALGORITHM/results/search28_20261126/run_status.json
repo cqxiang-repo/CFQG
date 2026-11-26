@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-26",
+  "original_claim_count": 30,
+  "shared_initialization_success_count": 28,
+  "excluded_initialization_count": 2,
+  "original_claims_sha256": "7cd33a7c1f0412fa1f3c6e7c9ed73090203908badc72c7c044b2b8a28aa6db0e",
+  "selected_claims_sha256": "92216e31771318aa205f78f45cea6d51a492c215c8dff7329c8c81058a2b3b67",
+  "sampling_seed": 42,
+  "expansion_budget": 30,
+  "max_atomic_depth": 3,
+  "decomposition_budget": 31,
+  "generation_enabled": false,
+  "current_core_code_digest": "e8ff194adcd625d2f6c1b7a7c3b3a3381d21bc3f1a7d5c46693c756a4920f256",
+  "interpretation": "All three policies attempted the same 28 shared-initialization-success Claims. Batch traversal finished; partial/failed attempts are retained. These are not 28 technically complete trajectories per policy.",
+  "policies": {
+    "random": {
+      "batch_status": "completed_with_errors",
+      "attempted_claims": 28,
+      "unattempted_claims": 0,
+      "attempt_statuses": {
+        "partial": 16,
+        "failed": 3,
+        "search_complete": 9
+      },
+      "batch_manifest_sha256": "5bbfca979a8ea0b25676cb7786dc59cd7e1d4d7cb241bbac6e5a144da2374821"
+    },
+    "bfs": {
+      "batch_status": "completed_with_errors",
+      "attempted_claims": 28,
+      "unattempted_claims": 0,
+      "attempt_statuses": {
+        "partial": 17,
+        "search_complete": 11
+      },
+      "batch_manifest_sha256": "e39f27be1ddd23708e810aa9e807b0fc5ef81cad4d60955371c707fac2734332"
+    },
+    "dfs": {
+      "batch_status": "completed_with_errors",
+      "attempted_claims": 28,
+      "unattempted_claims": 0,
+      "attempt_statuses": {
+        "search_complete": 13,
+        "partial": 14,
+        "failed": 1
+      },
+      "batch_manifest_sha256": "15010a3732332932ee134cae18ea07388d26bed7d9a1e8714747325a53d51fd8"
+    }
+  }
+}

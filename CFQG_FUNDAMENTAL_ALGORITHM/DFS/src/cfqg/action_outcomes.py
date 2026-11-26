@@ -6,6 +6,8 @@ from datetime import datetime
 
 from .costs import cost_view, totals_delta, usage_numbers
 from .graph_store import GraphStore
+from .metrics import local_observation_stats
+from .analysis_compatibility import ANALYSIS_REVISION, OUTCOME_SCHEMA_REVISION
 from .utils import digest, plain, read_json, write_json, write_jsonl
 
 REWARD_PROTOCOL = "retrospective_final_partition_v1"
@@ -157,7 +159,7 @@ def export_action_outcomes(directory, trace=None, output=None):
         raise ValueError("Candidate discovered after the last complete step")
     evaluation_complete = set(evaluated) == {c["id"] for c in candidates}
     nodes = final["graph"]["nodes"]
-    technical_unknown = bool(problems or any(n["decomposition_status"] in {"failed", "skipped_budget", "pending"} for n in nodes)
+    technical_unknown = bool(problems or manifest.get("action_outcomes_error") or manifest.get("completion_evidence_error") or any(n["decomposition_status"] in {"failed", "skipped_budget", "pending"} for n in nodes)
                              or any(h["outcome"] == "failed" or h.get("outcome_incomplete") for h in final["action_history"]))
     graph = GraphStore.from_snapshot(final["graph"])
     rows, curves = [], []
@@ -166,6 +168,7 @@ def export_action_outcomes(directory, trace=None, output=None):
         raw_by_step[candidate["discovered_at_step"]].append(candidate["id"])
     all_candidates = {c["id"]: c for c in candidates}
     for t, state in sorted(states.items()):
+        problem_start = len(problems)
         before = states.get(t - 1, {"graph": {"nodes": [], "slots": [], "edges": []},
                                     "cumulative_totals": {}, "logical_cumulative_totals": {}})
         old_nodes = {n["id"] for n in before["graph"]["nodes"]}
@@ -201,6 +204,14 @@ def export_action_outcomes(directory, trace=None, output=None):
             record = read_json(path)
             if record.get("call_id") != cid:
                 raise ValueError("Call filename/ID mismatch")
+            if record.get("status") not in {"success","failed"} or not record.get("finished_at"):
+                problems.append("unfinished_call:"+cid)
+            expected_stage = "expansion" if t and cid == history.get("expansion_call_id",history.get("call_id")) else "decomposition" if t else None
+            if expected_stage and record.get("stage") != expected_stage:
+                problems.append("call_stage_mismatch:"+cid)
+            required = {"usage", "raw_response", "response_text", "system_prompt", "user_prompt"}
+            if not required <= set(record):
+                problems.append("call_record_incomplete:"+cid)
             records.append(record)
         if len(call_ids) != len(set(call_ids)):
             raise ValueError("Duplicate call ID in a search step")
@@ -253,9 +264,32 @@ def export_action_outcomes(directory, trace=None, output=None):
                     branch.add(fid)
         row["branch_first_family_ids_observed"] = sorted(branch)
         row["branch_future_unknown"] = True
-        row["local_output_complete"] = bool(not history.get("outcome_incomplete") and row["outcome"] != "failed"
+        if t:
+            event = completed[t]
+            if history.get("outcome") != row["outcome"]:
+                problems.append("history_outcome_mismatch:step_"+str(t))
+            if "created_node_ids" in history and set(history["created_node_ids"]) != set(new_nodes):
+                problems.append("node_delta_mismatch:step_"+str(t))
+            if "created_slot_ids" in history and set(history["created_slot_ids"]) != set(new_slots):
+                problems.append("slot_delta_mismatch:step_"+str(t))
+            if (row["outcome"] == "accepted") != bool(row["new_atomic_node_ids"]):
+                problems.append("admission_delta_mismatch:step_"+str(t))
+            if event.get("admission_result",{}).get("accepted") is not (row["outcome"] == "accepted"):
+                problems.append("admission_outcome_mismatch:step_"+str(t))
+        step_candidates = [c for c in raw if c["discovered_at_step"] == t]
+        recorded_slots = {sid for candidate in step_candidates for sid in candidate.get("source_slot_ids", [])}
+        if recorded_slots != set(new_slots):
+            problems.append("candidate_slot_delta_mismatch:step_"+str(t))
+        local_problems = problems[problem_start:]
+        row["local_output_complete"] = bool(not local_problems and not history.get("outcome_incomplete")
+            and row["outcome"] in {"accepted", "no_tail", "rejected", "initial_decomposition"}
             and all(graph.nodes[n].decomposition_status not in {"failed", "skipped_budget", "pending"} for n in new_nodes)
             and not row["unevaluated_candidate_ids"] and not row["unassigned_valid_candidate_ids"])
+        row["local_observed_gain"] = row["marginal_family_gain_observed"] if row["local_output_complete"] else None
+        row["action_technical_failure"] = not row["local_output_complete"]
+        row["local_observation_problems"] = local_problems
+        row["outcome_schema_revision"] = OUTCOME_SCHEMA_REVISION
+        row["analysis_revision"] = ANALYSIS_REVISION
         rows.append(row)
         prefix_ids = {cid for step, ids in by_step.items() if step <= t for cid in ids}
         cumulative = cost_view(logical)
@@ -283,7 +317,16 @@ def export_action_outcomes(directory, trace=None, output=None):
     initial_pool = selected.get(1, {}).get("pre_step_action_pool", [])
     initial_nodes = {n["id"] for n in states[0]["graph"]["nodes"]}
     root_ids = set(final["graph"]["initial_roots"])
-    summary = {"claim_id": manifest["claim_id"], "search_policy": manifest["search_policy"],
+    logical_run_totals = trace.logical_totals() if trace is not None else manifest.get("logical_totals", manifest.get("totals", {}))
+    executed_count = max(final["step"], logical_run_totals.get("calls_by_stage", {}).get("expansion", 0))
+    local_stats = local_observation_stats(rows, executed_count)
+    summary = {**local_stats, "recorded_action_steps":final["step"],
+        "uncommitted_action_count":max(0,executed_count-final["step"]),
+        "initial_local_output_complete":rows[0]["local_output_complete"],
+        "initial_local_observed_gain":rows[0]["local_observed_gain"],
+        "analysis_revision":ANALYSIS_REVISION, "outcome_schema_revision":OUTCOME_SCHEMA_REVISION,
+        "local_gain_interpretation":"Observed final-partition gain conditional on this step's complete outputs; not missing-data ground truth. Step0 is separate; uncommitted executed Actions count as technically incomplete, with no invented gain labels.",
+        "claim_id": manifest["claim_id"], "search_policy": manifest["search_policy"],
         "steps": final["step"], "family_count_observed": len(first_step),
         "new_families_after_step0": sum(step > 0 for step in first_step.values()),
         "evaluation_complete": evaluation_complete, "family_complete": family_complete,

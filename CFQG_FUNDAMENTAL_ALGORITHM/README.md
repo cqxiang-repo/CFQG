@@ -10,6 +10,12 @@
 
 随机种子仍由 `digest([random_seed, claim_id])` 派生。相同 seed 和相同模型响应可重放动作选择；真实模型响应本身不保证可复现。
 
+## 技术状态与局部观测修订
+
+当前附加分析版本为 `technical_status_local_gain_v1`，局部输出字段版本为 `local_observed_v1`。技术完整性统一用于最终状态、重试与报告；`--resume --retry-failed` 会补跑技术不完整 Claim，正常 NONE、拒绝、无候选/无 Family 不会因收益低而重跑。新增 `local_observed_gain` 及 Claim/Relation/Depth 局部统计，严格全局收益标准保持不变，step0 单列。
+
+旧 6406ef6 批次只在已审计搜索/语义模块哈希保持不变且其他检查通过时兼容；升级历史、原始和有效指纹均明确记录，旧 attempt/共享状态只读。完整文件清单、公式、实测验证、兼容限制及真实 Pilot 命令见 [本轮交付报告](STATUS_LOCAL_GAIN_REVISION.md)。
+
 ## 配置与预算
 
 - `config.example.json`：完整生成模式，默认 12 次 Expansion、ATOMIC 深度 2、16 次 Decomposition，Generation 开启。
@@ -96,6 +102,16 @@ python BFS/scripts/freeze_claim_splits.py --sources experiments/sources.json --o
 
 旧完整生成模式保留。新配置默认补齐 generation.enabled=true 和 limits；旧契约不会自动迁移为新运行，新 revision 拒绝旧 run 的 resume/recovery。若手动迁移旧配置，请使用新的示例字段和契约标识，并启动新目录；本机原 API 设置已保留。历史 Prompt、Registry、运行结果和旧示例保留只读。
 
-`--resume` 是 Claim 级，`--resume --retry-failed` 为失败/部分/安全耗尽 Claim 新建 attempt；已完成的 search_complete 跳过。必须保持输入文件 hash、有效配置、公共状态清单、源码和资产指纹一致。保留 prefix 离线还原及后处理恢复；prefix 的历史搜索成本只取所选 prefix，原 run 全部实际费用另存 lineage，不能重复相加。中断轨迹仍可离线导出最后完整步骤的前缀，并显式标记缺失终态及未完成选择；不补造未完成动作的收益。尚未实现搜索中途同轨迹联网续跑。
+`--resume` 是 Claim 级，`--resume --retry-failed` 为失败/部分/安全耗尽 Claim 新建 attempt；已完成的 search_complete 跳过。必须保持输入文件 hash、有效配置、公共状态清单、源码和资产指纹一致；只有上述显式审计的分析版本升级例外。保留 prefix 离线还原及后处理恢复；prefix 的历史搜索成本只取所选 prefix，原 run 全部实际费用另存 lineage，不能重复相加。中断轨迹仍可离线导出最后完整步骤的前缀，并显式标记缺失终态及未完成选择；不补造未完成动作的收益。尚未实现搜索中途同轨迹联网续跑。
 
 跨策略统一 Family 评价、FGSE、Predictor、Beam/MCTS 以及 step-level resume 均不在本次实现范围。
+
+## Windows 文件占用修复
+
+本地写入增加有限文件锁重试，HTTP/模型请求仍不自动重试。既有 7064… 指纹的共享初始化可在显式 I/O 补丁兼容检查下继续复用；原始状态不被改写。中断恢复记录与续跑命令见 [WINDOWS_IO_FIX.md](WINDOWS_IO_FIX.md)。
+
+## 批次中断修复与本轮运行记录（2026-11-26）
+
+运行前先登记当前 Attempt 路径；异常发生时输出堆栈，并尝试在 `%LOCALAPPDATA%/CFQG/diagnostics` 独立保存诊断。恢复时登记已有、可读取的 Attempt，避免默认重复调用模型；无法读取待登记 Manifest 时先停止，要求离线恢复。批次尚有未处理 Claim 或运行中记录时标为 `interrupted`，不再误标 `completed`。终端同时展示分解校验错误。Windows 文件写入保留有界重试；历史访问拒绝的具体占用进程尚未确定。
+
+本轮三种策略均已处理同一组 28 条共享初始化成功的 Claim（原始 30 条中 2 条初始化未通过协议校验）。RANDOM 完整/部分/失败为 9/16/3，BFS 为 11/17/0，DFS 为 13/14/1。三批均为 `completed_with_errors`，表示样本已遍历但存在不完整轨迹。此记录不作为三种策略效果优劣的结论。详情见 [运行状态](results/search28_20261126/run_status.json) 与 [软件检查](results/search28_20261126/software_verification.json)。本地 API 配置、原始运行目录和完整模型响应不随代码提交。

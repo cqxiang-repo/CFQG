@@ -15,6 +15,7 @@ from .report import read_jsonl_if_exists
 from .replay import require_current,nested_tuple
 from .utils import read_json,core_code_digest
 from .metrics import search_metrics
+from .analysis_compatibility import compatible_core
 
 
 def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
@@ -23,12 +24,12 @@ def finish_saved_graph(directory,cfg,output,mock,state,require_failure):
     if bool(original["mock"])!=bool(mock) or config_hash(cfg)!=original["config_hash"]:raise ValueError("Recovery requires original effective config/mode")
     registry=Registry(resolve_path(cfg,cfg["registry_path"]));prompts=PromptLibrary(resolve_path(cfg,cfg["prompts_path"]));validate_assets(cfg,registry,prompts)
     if registry.hash!=original["registry_hash"] or prompts.versions!=original["prompt_versions"]:raise ValueError("Recovery assets changed")
-    incomplete_generation=(original["status"]=="partial" and original.get("generation_abstained",0)>0
+    incomplete_generation=(original["status"]=="partial" and (original.get("generation_abstained") or 0)>0
                            and not original.get("decomposition_failed_count",0))
     if require_failure and (original["status"] not in {"failed","partial","budget_exhausted"} or
             (original.get("failed_stage") not in {"feasibility","family","generation"} and not incomplete_generation)):
         raise ValueError("Recovery applies to failed/partial postprocessing")
-    if original.get("core_code_digest") != core_code_digest():raise ValueError("Recovery core source digest changed")
+    if not compatible_core(original.get("core_code_digest")):raise ValueError("Recovery core source digest changed")
     graph=GraphStore.from_snapshot(state["graph"])
     candidates=graph.candidates(cfg["candidates"])
     if cfg["candidates"]["exact_evaluation_dedup"]:candidates=exact_evaluation_pool(candidates)

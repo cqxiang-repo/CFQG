@@ -7,6 +7,8 @@ from pathlib import Path
 
 from .action_outcomes import export_action_outcomes, read_jsonl
 from .logging import add_totals
+from .metrics import local_observation_stats, technical_integrity
+from .analysis_compatibility import analysis_experiment_contract, ANALYSIS_REVISION, OUTCOME_SCHEMA_REVISION
 from .schema import CONTRACT_REVISION
 from .utils import digest, read_json, write_json, write_jsonl
 
@@ -38,6 +40,7 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
     sources = sources.get("claim_sources", sources)
     errors, inputs, paths, history_paths = [], set(), {}, set()
     history_cost, policy_cost, shared_cost = {}, {}, {}
+    historical_statuses = Counter()
     shared_seen, attempts_seen = {}, {}
     def diagnostic(kind, path, message, fatal=True):
         errors.append({"kind": kind, "run": str(path), "message": str(message), "fatal": fatal})
@@ -55,6 +58,7 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
                         raise ValueError("History path escapes batch directory")
                     if historical_path not in history_paths:
                         history_paths.add(historical_path)
+                        historical_statuses[entry["manifest"]["status"]] += 1
                         history_cost = add_totals(history_cost, entry["manifest"].get("totals", {}))
                         for_hash = entry["manifest"].get("shared_initial_hash")
                         if for_hash:
@@ -98,6 +102,7 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
             else:
                 failed_preparation_cost = add_totals(failed_preparation_cost, prepared.get("totals", {}))
     all_rows, all_curves, claim_rows, accepted_runs = [], [], [], []
+    stat_rows = []
     texts, pool_counts, exposure_steps = {}, Counter(), Counter()
     depth_pool_counts, depth_exposure_steps = Counter(), Counter()
     for index, (path, manifest) in enumerate(sorted(paths.items(), key=lambda item: str(item[0]))):
@@ -107,8 +112,9 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
         try:
             if manifest["contract_revision"] != CONTRACT_REVISION:
                 raise ValueError("Mixed/legacy experiment contract")
+            effective_contract = analysis_experiment_contract(manifest)
             identity = (manifest["claim_id"], manifest["search_policy"], manifest["seed"],
-                        manifest["experiment_contract"], path.name)
+                        effective_contract, path.name)
             data_digest = digest({"manifest": manifest,
                                   "events": (path / "events.jsonl").read_text(encoding="utf-8-sig"),
                                   "graph": read_json(path / ("graph_final.json" if (path / "graph_final.json").exists() else "graph_at_failure.json"))})
@@ -127,12 +133,17 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
             summary = export_action_outcomes(path, output=derived)
             source = sources.get(manifest["claim_id"])
             common = {"attempt_id": path.name, "run_path": str(path),
-                      "experiment_contract": manifest["experiment_contract"], "data_source": source}
+                      "experiment_contract": effective_contract, "recorded_experiment_contract":manifest["experiment_contract"],
+                      "recorded_core_digest":manifest.get("core_code_digest"),
+                      "analysis_compatibility_applied":effective_contract != manifest["experiment_contract"], "data_source": source}
             rows = [{**row, **common} for row in read_jsonl(derived / "action_outcomes.jsonl")]
             curves = [{**row, **common} for row in read_jsonl(derived / "search_curve.jsonl")]
             all_rows.extend(rows)
             all_curves.extend(curves)
             claim_rows.append({"claim_id": manifest["claim_id"], "policy": manifest["search_policy"],
+                **{key:summary[key] for key in local_observation_stats([])},
+                "initial_local_output_complete":summary["initial_local_output_complete"],
+                "initial_local_observed_gain":summary["initial_local_observed_gain"],
                 "seed": manifest["seed"], "attempt_id": path.name, "status": manifest["status"],
                 "data_source": source, "steps": summary["steps"],
                 "families_observed": summary["family_count_observed"],
@@ -160,6 +171,21 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
             node_by_id = {n["id"]: n for n in final["graph"]["nodes"]}
             from .graph_store import GraphStore
             final_graph = GraphStore.from_snapshot(final["graph"])
+            stat_rows.extend(rows)
+            pending_count = summary["uncommitted_action_count"]
+            for pending_step,event in sorted(selected.items()):
+                if pending_step <= final["step"] or pending_count <= 0:
+                    continue
+                node_id,relation = event["selected_action"]
+                node = final_graph.nodes[node_id]
+                # Statistics only: an executed but uncommitted request has no invented outcome/gain row.
+                stat_rows.append({"step":pending_step,"action":{"node_id":node_id,"relation":relation},
+                    "search_policy":manifest["search_policy"],"data_source":source,"source_node_kind":node.kind,
+                    "source_atomic_depth":node.atomic_depth,"source_graph_depth":len(final_graph.path(node_id))-1,
+                    "outcome":"uncommitted","local_output_complete":False,"local_observed_gain":None,
+                    "reward_complete":False,"marginal_family_gain":None,"marginal_family_gain_observed":None,
+                    "valid_candidate_ids":[],"repeated_family_ids_observed":[]})
+                pending_count -= 1
             for event in selected.values():
                 exposed = set()
                 exposed_depths = set()
@@ -183,15 +209,17 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
                 "seed":manifest.get("seed"), "attempt_id":path.name, "status":manifest.get("status", "unavailable"),
                 "data_source":sources.get(manifest.get("claim_id")), "steps":manifest.get("atomic_attempts"),
                 "reward_complete":False, "families_observed":manifest.get("family_count"),
+                **local_observation_stats([],manifest.get("logical_totals",manifest.get("totals",{})).get("calls_by_stage",{}).get("expansion",0)),
+                "initial_local_output_complete":None,"initial_local_observed_gain":None,
                 "actual_calls":manifest.get("totals",{}).get("calls",0), "run_path":str(path)})
     for totals in shared_seen.values():
         shared_cost = add_totals(shared_cost, totals)
-    contracts = {manifest["experiment_contract"] for manifest, _, _ in accepted_runs}
+    contracts = {common["experiment_contract"] for _, _, common in accepted_runs}
     if len(contracts) > 1:
         diagnostic("incompatible_experiments", "all", "Models, assets, runtime, budgets or source fingerprints differ")
     paired, groups = [], defaultdict(list)
     for manifest, summary, common in accepted_runs:
-        groups[(manifest["claim_id"], manifest["seed"], manifest["experiment_contract"])].append((manifest, summary))
+        groups[(manifest["claim_id"], manifest["seed"], common["experiment_contract"])].append((manifest, summary))
     for key, group in groups.items():
         policies = [manifest["search_policy"] for manifest, _ in group]
         hashes = {manifest.get("shared_initial_hash") for manifest, _ in group}
@@ -212,20 +240,20 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
                        "new_families_after_step0": {m["search_policy"]: s["new_families_after_step0"] for m, s in group}})
     def aggregates(keys):
         grouped = defaultdict(list)
-        for row in all_rows:
+        for row in stat_rows:
             if row["action"] is not None:
                 grouped[keys(row)].append(row)
         result = []
         for group, rows in sorted(grouped.items(), key=lambda item: str(item[0])):
             complete = [row for row in rows if row["reward_complete"]]
-            result.append({"group": group, "attempts": len(rows), "selected_count": len(rows),
+            result.append({**local_observation_stats(rows), "group": group, "attempts": len(rows), "selected_count": len(rows),
                 "outcomes": dict(Counter(row["outcome"] for row in rows)),
                 "accepted": sum(row["outcome"] == "accepted" for row in rows),
                 "no_tail": sum(row["outcome"] == "no_tail" for row in rows),
                 "failed": sum(row["outcome"] == "failed" for row in rows),
                 "rejected": sum(row["outcome"] == "rejected" for row in rows),
                 "valid_targets_observed": sum(len(row["valid_candidate_ids"]) for row in rows),
-                "new_families_observed": sum(row["marginal_family_gain_observed"] for row in rows),
+                "new_families_observed": sum(row["marginal_family_gain_observed"] or 0 for row in rows),
                 "complete_steps": len(complete),
                 "mean_complete_family_gain": sum(row["marginal_family_gain"] for row in complete) / len(complete) if complete else None,
                 "zero_gain_rate_complete_steps": sum(row["marginal_family_gain"] == 0 for row in complete) / len(complete) if complete else None,
@@ -235,7 +263,7 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
     # Include relations exposed in a pool even when never selected; no outcome label is invented.
     selected_keys = {tuple(row["group"]) for row in relations}
     for key in set(pool_counts) - selected_keys:
-        relations.append({"group": key, "attempts": 0, "selected_count": 0, "complete_steps": 0,
+        relations.append({**local_observation_stats([]), "group": key, "attempts": 0, "selected_count": 0, "complete_steps": 0,
                           "mean_complete_family_gain": None, "zero_gain_rate_complete_steps": None})
     for row in relations:
         row["legal_pool_action_occurrences"] = pool_counts[tuple(row["group"])]
@@ -247,7 +275,13 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
         key = tuple(row["group"])
         row.update(dict(zip(("policy", "data_source", "source_atomic_depth", "source_graph_depth"), key)))
         row.update(legal_pool_action_occurrences=depth_pool_counts[key], legal_pool_steps_exposed=depth_exposure_steps[key])
-    summary = {"input_claim_count": len(inputs), "input_claim_ids": sorted(inputs),
+    summary = {"analysis_revision":ANALYSIS_REVISION,"outcome_schema_revision":OUTCOME_SCHEMA_REVISION,
+        "historical_attempt_statuses":dict(historical_statuses),
+        "analysis_compatible_core_upgrades":[{"claim_id":m["claim_id"],"policy":m["search_policy"],
+             "recorded_core":m["core_code_digest"],"recorded_experiment_contract":m["experiment_contract"],
+             "effective_experiment_contract":c["experiment_contract"]} for m,_,c in accepted_runs if c["analysis_compatibility_applied"]],
+        "local_observation_semantics":"Local means/zero rates use locally complete executed Actions only. Step0 is separate; uncommitted executed requests are technically incomplete without invented gain labels. Global pairing remains strict.",
+        "input_claim_count": len(inputs), "input_claim_ids": sorted(inputs),
         "analyzed_attempts": len(claim_rows), "history_attempts_retained": len(history_paths),
         "statuses": dict(Counter(row["status"] for row in claim_rows)),
         "shared_initial_failure_ids": shared_failures, "paired_claim_count": len(paired),
@@ -267,11 +301,11 @@ def analyze_search(runs, output, source_manifest=None, shared_init_dir=None):
     write_jsonl(output / "all_search_curves.jsonl", all_curves)
     write_jsonl(output / "analysis_errors.jsonl", errors)
     write_json(output / "summary.json", summary)
-    claim_columns = list(claim_rows[0]) if claim_rows else ["claim_id", "policy", "status", "reward_complete"]
+    claim_columns = list(dict.fromkeys(["claim_id","policy","status","reward_complete",*local_observation_stats([]),"initial_local_output_complete","initial_local_observed_gain",*[key for row in claim_rows for key in row]]))
     write_csv(output / "claim_summary.csv", claim_rows, claim_columns)
     columns = ["group", "policy", "data_source", "relation", "node_kind", "source_atomic_depth", "source_graph_depth", "attempts", "selected_count", "legal_pool_action_occurrences", "legal_pool_steps_exposed",
                "accepted", "no_tail", "failed", "rejected", "valid_targets_observed", "new_families_observed",
-               "complete_steps", "mean_complete_family_gain", "zero_gain_rate_complete_steps", "target_but_repeated_family_steps"]
+               "complete_steps", "mean_complete_family_gain", "zero_gain_rate_complete_steps", "target_but_repeated_family_steps", *local_observation_stats([])]
     write_csv(output / "relation_stats.csv", relations, columns)
     write_csv(output / "depth_stats.csv", depth, columns)
     return summary

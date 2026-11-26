@@ -14,42 +14,30 @@
   "revision_tests": 20,
   "revision_test_limit": 20,
   "tests_total": 40,
-  "core_code_digest": "ad35cc7bd09a63fff8d0a38a54165776c51ad18b04b146d7cf0d4efd1436eb7d",
+  "core_code_digest": "908f01a3e2c34c099f46e15fbf49fa42f148610a9f083729bc89a797544106dd",
   "revision_validation": {
-    "policy": "random",
-    "regression": {
-      "variant": "RANDOM",
-      "script": "run_tests.py",
-      "exit_code": 0,
-      "tests": 20,
-      "seconds": 21.294
-    },
-    "revision": {
-      "variant": "RANDOM",
-      "script": "run_search_revision_tests.py",
-      "exit_code": 0,
-      "tests": 20,
-      "seconds": 7.606
-    },
-    "mock_cli_search": "passed",
-    "shared_start_pairing": "passed",
-    "generation_calls": 0,
-    "clean_export_suites": [
+    "analysis_revision": "technical_status_local_gain_v1",
+    "test_results": [
       {
         "variant": "RANDOM",
-        "script": "run_tests.py",
-        "exit_code": 0,
+        "suite": "regression",
+        "command": "python scripts/run_tests.py",
         "tests": 20,
-        "seconds": 32.35
+        "seconds": 27.891,
+        "exit_code": 0
       },
       {
         "variant": "RANDOM",
-        "script": "run_search_revision_tests.py",
-        "exit_code": 0,
+        "suite": "revision",
+        "command": "python scripts/run_search_revision_tests.py",
         "tests": 20,
-        "seconds": 7.702
+        "seconds": 22.919,
+        "exit_code": 0
       }
-    ]
+    ],
+    "new_checks_as_subtests": true,
+    "real_model_api_requests": 0,
+    "semantic_assets_unchanged": true
   },
   "real_api_experiments_performed": false,
   "human_evaluation_performed": false,
@@ -63,5 +51,69 @@
     "human semantic/empirical evaluation",
     "cross-policy union Family evaluation",
     "step-level online resume"
-  ]
+  ],
+  "analysis_revision": "technical_status_local_gain_v1",
+  "outcome_schema_revision": "local_observed_v1",
+  "current_scope": [
+    "technical status and Claim retry",
+    "local observed action gains"
+  ],
+  "storage_revision": "windows_atomic_io_retry_v2",
+  "windows_io_fix": {
+    "revision": "windows_atomic_io_retry_v1",
+    "previous_core": "706401c97295995dbc9e15788ee9e4375b89e1fbe7488c2b0ffa0516f6d1feec",
+    "current_core": "024490c48e30f651b78803bdd6ced19da96ad1a55ca1a7c192d785679868a05d",
+    "local_retry_attempts_max": 10,
+    "local_retry_wait_seconds_max": 5.55,
+    "model_transport_retry_changes": false,
+    "test_methods_passed": 120,
+    "real_model_api_requests_by_agent": 0,
+    "existing_shared_states_available": 3,
+    "user_run_total_claims": 30,
+    "offline_recovery_new_model_requests": 0,
+    "original_attempt_files_unchanged": true,
+    "receipt_scope": "Recovery view attributes original completed request usage once; recovery itself made no model requests.",
+    "test_results": [
+      {
+        "variant": "RANDOM",
+        "script": "run_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 34.684
+      },
+      {
+        "variant": "RANDOM",
+        "script": "run_search_revision_tests.py",
+        "exit_code": 0,
+        "tests": 20,
+        "seconds": 26.76
+      }
+    ]
+  },
+  "windows_io_crt_fix": {
+    "revision": "windows_atomic_io_retry_v2",
+    "core_code_digest": "908f01a3e2c34c099f46e15fbf49fa42f148610a9f083729bc89a797544106dd",
+    "errno_without_winerror_supported": true,
+    "targeted_tests": [
+      {
+        "variant": "RANDOM",
+        "tests": 3,
+        "exit_code": 0
+      },
+      {
+        "variant": "BFS",
+        "tests": 3,
+        "exit_code": 0
+      },
+      {
+        "variant": "DFS",
+        "tests": 3,
+        "exit_code": 0
+      }
+    ],
+    "shared_states_ready": 26,
+    "remaining_failed": 4,
+    "offline_recovery_new_model_requests": 0,
+    "old_attempt_files_unchanged": true
+  }
 }

@@ -28,10 +28,12 @@ from cfqg.replay import reconstruct, replay_prefix
 from cfqg.shared_initial import load_shared_states, prepare_initial_states, verify_shared_state
 from cfqg.utils import core_code_digest, digest, read_json, write_json, write_jsonl
 
+from status_local_checks import StatusLocalChecks
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class SearchRevisionChecks(unittest.TestCase):
+class SearchRevisionChecks(StatusLocalChecks, unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="cfqg-revision-")
         self.addCleanup(self.temp.cleanup)
@@ -97,6 +99,7 @@ class SearchRevisionChecks(unittest.TestCase):
         self.assertEqual(policy.snapshot()["frontier"], ["N1"])
 
     def test_T04_failures_none_count_without_fake_nodes(self):
+        self.check_status_and_local_matrix()
         count = 0
         def fixture(stage, user, cid):
             nonlocal count
@@ -247,6 +250,8 @@ class SearchRevisionChecks(unittest.TestCase):
         self.assertEqual(metrics[2]["repeated_family_ids_observed"], ["F2"])
 
     def test_T13_incomplete_observation_is_not_zero_reward(self):
+        self.check_export_failure_and_local_data_integrity()
+        self.check_local_csv_and_empty_samples()
         candidates, evaluations, families = self.attribution_fixture()
         evaluations = [e for e in evaluations if e["candidate_id"] != "C5"]
         families[-1]["members"] = ["C6"]
@@ -314,6 +319,8 @@ class SearchRevisionChecks(unittest.TestCase):
         self.assertEqual(recovered["historical_search_totals"]["calls"], reconstruct(run, 1)["cumulative_totals"]["calls"])
 
     def test_T16_usage_missing_fields_and_unknown_cost(self):
+        from io_retry_checks import check_io_retries
+        check_io_retries(self)
         self.cfg["pricing"].update(input_per_million=1, output_per_million=2)
         trace = TraceRecorder(self.work / "cost", self.record, self.cfg, 42, self.registry, self.prompts, True)
         for usage in ({"prompt_tokens": 10, "completion_tokens": 5}, {"input_tokens": 7}):
@@ -358,6 +365,10 @@ class SearchRevisionChecks(unittest.TestCase):
                     self.assertTrue(all(row["marginal_family_gain"] is None for row in read_jsonl(self.work / "cap5/action_outcomes.jsonl")))
 
     def test_T18_search_only_cli_resume_and_input_hash(self):
+        from batch_failure_checks import check_batch_failures
+        check_batch_failures(self, ROOT)
+        self.check_shared_retry_and_normal_skip()
+        self.check_baseline_analysis_upgrade()
         cfg = copy.deepcopy(self.cfg)
         for key in ("registry_path", "prompts_path", "assets_manifest_path"):
             cfg[key] = str(ROOT / cfg[key])

@@ -14,6 +14,7 @@ from .metrics import decomposition_metrics
 from .prompts import PromptLibrary
 from .registry import Registry
 from .schema import CONTRACT_REVISION, PROTOCOL_VERSION, plain
+from .analysis_compatibility import shared_contracts_match
 from .utils import core_code_digest, digest, read_json, safe_slug, write_json
 
 
@@ -60,7 +61,7 @@ def verify_shared_state(saved, record, cfg, registry, prompts, mock):
         raise ValueError("Shared initial Claim does not match")
     if saved.get("state_hash") != state_digest(saved):
         raise ValueError("Shared initial state hash mismatch")
-    if saved["shared_contract"] != shared_contract(cfg, registry, prompts, mock):
+    if not shared_contracts_match(saved["shared_contract"], shared_contract(cfg, registry, prompts, mock)):
         raise ValueError("Shared initialization contract mismatch; no independent fallback")
     graph = GraphStore.from_snapshot(saved["graph"])
     if len(graph.initial_roots) != 1 or saved["objective"] not in {"identity", "veracity"}:
@@ -87,7 +88,7 @@ def verify_shared_state(saved, record, cfg, registry, prompts, mock):
 def load_shared_states(directory, records, cfg, registry, prompts, mock):
     directory = Path(directory).resolve()
     manifest = read_json(directory / "manifest.json")
-    if manifest.get("shared_contract") != shared_contract(cfg, registry, prompts, mock):
+    if not shared_contracts_match(manifest.get("shared_contract", {}), shared_contract(cfg, registry, prompts, mock)):
         raise ValueError("Shared manifest contract mismatch")
     entries = {entry["claim_id"]: entry for entry in manifest["entries"]}
     if len(entries) != len(manifest["entries"]):
@@ -122,7 +123,7 @@ def prepare_initial_states(cfg, input_path, output, mock=False):
     manifest = read_json(manifest_path) if manifest_path.exists() else {
         "shared_contract": contract, "source_file_sha256": source_hash,
         "claim_ids": [r["claim_id"] for r in records], "entries": [], "history": []}
-    if (manifest["shared_contract"] != contract or manifest["source_file_sha256"] != source_hash
+    if (not shared_contracts_match(manifest["shared_contract"], contract) or manifest["source_file_sha256"] != source_hash
             or manifest["claim_ids"] != [r["claim_id"] for r in records]):
         raise ValueError("Shared preparation reuse requires the exact original input/contract")
     for record in records:

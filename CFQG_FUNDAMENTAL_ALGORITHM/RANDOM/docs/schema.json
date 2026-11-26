@@ -679,7 +679,14 @@
         "marginal_family_gain",
         "cumulative_family_count"
       ],
-      "reward_protocol": "retrospective_final_partition_v1"
+      "reward_protocol": "retrospective_final_partition_v1",
+      "additive_fields": {
+        "local_observed_gain": "integer or null; observed final-partition gain only when local_output_complete",
+        "action_technical_failure": "boolean; technical incompleteness of this executed step",
+        "local_observation_problems": "list of local log/delta diagnostics",
+        "analysis_revision": "technical_status_local_gain_v1",
+        "outcome_schema_revision": "local_observed_v1"
+      }
     },
     "search_curve.jsonl": {
       "rows": "actual observed prefixes only",
@@ -711,5 +718,21 @@
         "state_hash"
       ]
     }
+  },
+  "analysis_revision": "technical_status_local_gain_v1",
+  "outcome_schema_revision": "local_observed_v1",
+  "local_observation_statistics": {
+    "action_scope": "executed Expansion requests; step0 separate; uncommitted requests counted as technically incomplete without gain labels",
+    "fields": [
+      "executed_action_count",
+      "local_complete_steps",
+      "local_complete_rate",
+      "mean_local_observed_gain",
+      "local_zero_gain_rate",
+      "technical_failure_count",
+      "technical_failure_rate"
+    ],
+    "empty_samples": "means/zero-rate null without locally complete samples; execution rates null without executed Actions",
+    "global_reward": "strict retrospective reward and pairing unchanged"
   }
 }

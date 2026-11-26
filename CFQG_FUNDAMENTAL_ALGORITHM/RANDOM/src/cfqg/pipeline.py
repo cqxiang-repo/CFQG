@@ -13,15 +13,16 @@ from .prompts import PromptLibrary
 from .registry import Registry
 from .search import search_claim
 from .candidate_pool import exact_evaluation_pool
-from .metrics import search_metrics,decomposition_metrics
+from .metrics import search_metrics,decomposition_metrics,search_only_status
 from .source_metrics import source_counts
 from .parsers import InitializationError
 from .objectives import require_prediction
 from .shared_initial import build_initial_state, verify_shared_state, InitialDecompositionError
-from .action_outcomes import export_action_outcomes
+from .action_outcomes import export_action_outcomes, read_jsonl
 from .schema import plain
 from .utils import read_json
 from .costs import cost_view
+from .analysis_compatibility import ANALYSIS_REVISION, OUTCOME_SCHEMA_REVISION
 
 
 def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
@@ -34,9 +35,11 @@ def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
     raw=graph.candidates(cfg["candidates"])
     candidates=exact_evaluation_pool(raw) if cfg["candidates"]["exact_evaluation_dedup"] else raw
     trace.jsonl("candidates_raw.jsonl",raw);trace.jsonl("candidates.jsonl",candidates)
+    trace.manifest.update(candidate_count=len(candidates), feasibility_complete=False, family_complete=False)
     trace.manifest["postprocessing_stage"]="feasibility"
     evaluations=evaluate_in_batches(record["claim"],candidates,objective,cfg,llm,prompts,trace)
-    trace.manifest.update(feasibility_evaluated=len(evaluations),potentially_checkable_count=sum(e.potentially_checkable for e in evaluations))
+    trace.manifest.update(feasibility_evaluated=len(evaluations),potentially_checkable_count=sum(e.potentially_checkable for e in evaluations),
+                          feasibility_complete={e.candidate_id for e in evaluations} == {c.id for c in candidates})
     trace.manifest["postprocessing_stage"]="family"
     families=incremental_cluster(record["claim"],candidates,evaluations,objective,cfg,llm,prompts,trace)
     trace.manifest.update(family_count=len(families), family_complete=True)
@@ -91,12 +94,13 @@ def postprocess(record,graph,cfg,llm,prompts,trace,saved_generation=None):
 def export_safely(trace):
     try:
         summary = export_action_outcomes(trace.directory, trace=trace)
-        trace.manifest.update(action_outcomes_complete=summary["reward_complete"],
+        trace.manifest.update(action_outcomes_exported=True, analysis_revision=ANALYSIS_REVISION, outcome_schema_revision=OUTCOME_SCHEMA_REVISION,
+                              action_outcomes_complete=summary["reward_complete"],
                               action_outcomes_problems=summary["analysis_problems"])
         return summary
-    except (ValueError, OSError, KeyError, TypeError) as exc:
+    except Exception as exc:
         # Analysis diagnostics must not replace the original request failure.
-        trace.manifest.update(action_outcomes_complete=False, action_outcomes_error=trace.scrub(str(exc)))
+        trace.manifest.update(action_outcomes_exported=False, action_outcomes_complete=False, action_outcomes_error=trace.scrub(str(exc)))
         trace.dump("action_outcomes_error.json", {"error":trace.scrub(str(exc)), "complete":False})
         trace.event("action_outcomes_failed", error=trace.scrub(str(exc)))
         return None
@@ -107,20 +111,16 @@ def search_only_result(record, decomposition, raw, candidates, evaluations, fami
     trace.jsonl("generation_reuse.jsonl", [])
     trace.manifest["postprocessing_stage"] = "completed"
     failed_ids = trace.manifest["feasibility_failed_ids"]
-    if failed_ids or decomposition["decomposition_failed_count"]:
-        status = "failed" if (candidates and len(failed_ids) == len(candidates)) else "partial"
-    elif not candidates:
-        status = "no_candidate_slots"
-    elif not families:
-        status = "no_feasible_family"
-    else:
-        status = "search_complete"
+    status_info = search_only_status({**trace.manifest, **decomposition, "candidate_count":len(candidates),
+        "feasibility_evaluated":len(evaluations), "feasibility_failed_ids":failed_ids,
+        "family_count":len(families)})
+    status = status_info["status"]
     contributions = source_counts(raw, candidates, evaluations, families, [])
     contributions.update(generation_enabled=False, generation_status="not_run")
     for bucket in contributions["by_source_type"].values():
         bucket["format_success"] = None
     trace.dump("candidate_source_metrics.json", contributions)
-    result = {**decomposition, "status":status, "generation_enabled":False, "generation_status":"not_run",
+    result = {**decomposition, **status_info, "status":status, "generation_enabled":False, "generation_status":"not_run",
         "feasibility_failed_ids":failed_ids, "feasibility_failed_count":len(failed_ids),
         "feasibility_evaluated":len(evaluations), "potentially_checkable_count":sum(e.potentially_checkable for e in evaluations),
         "family_count":len(families), "families_discovered":len(families),
@@ -129,11 +129,40 @@ def search_only_result(record, decomposition, raw, candidates, evaluations, fami
         "generation_failed":None, "challenges_abstained":None, "challenges_failed":None,
         "global_exact_duplicates":None, "semantic_verified_count":0, "empirical_discriminability":None,
         "candidate_source_metrics":contributions}
-    if failed_ids:
-        result.update(failed_stage="feasibility", error="Unevaluated candidates: " + ",".join(failed_ids))
-    elif decomposition["decomposition_failed_count"]:
-        result.update(failed_stage="decomposition", error="Failed decomposition nodes: " + ",".join(decomposition["decomposition_failed_node_ids"]))
+    if not status_info["technical_complete"]:
+        result.update(failed_stage=status_info["technical_failure_stages"][0],
+                      failed_stages=status_info["technical_failure_stages"],
+                      error="Technical incompleteness: " + ",".join(status_info["technical_failure_reasons"]))
     return result
+
+
+def refresh_completion_evidence(trace, graph):
+    """Read only completed artifacts, including partial postprocessing saved on failure."""
+    trace.manifest.update(decomposition_metrics(graph), analysis_revision=ANALYSIS_REVISION,
+                          outcome_schema_revision=OUTCOME_SCHEMA_REVISION)
+    try:
+        candidates = read_jsonl(trace.directory/"candidates.jsonl", optional=True)
+        evaluations = read_jsonl(trace.directory/"feasibility.jsonl", optional=True)
+        candidate_ids = {c["id"] for c in candidates}
+        evaluated_ids = {e["candidate_id"] for e in evaluations}
+        valid_ids = {e["candidate_id"] for e in evaluations if e["potentially_checkable"]}
+        candidate_file = (trace.directory/"candidates.jsonl").exists()
+        trace.manifest.update(candidate_count=len(candidates) if candidate_file else None,
+            feasibility_evaluated=len(evaluations), feasibility_complete=candidate_file and candidate_ids == evaluated_ids,
+            feasibility_failed_ids=sorted(candidate_ids-evaluated_ids),
+            feasibility_failed_count=len(candidate_ids-evaluated_ids))
+        family_path = trace.directory/"family_state.json"
+        family_state = read_json(family_path) if family_path.exists() else None
+        families = read_json(trace.directory/"families.json") if (trace.directory/"families.json").exists() else []
+        processed = family_state["processed_candidate_ids"] if family_state else []
+        members = [cid for family in families for cid in family["members"]]
+        complete = bool(family_state is not None and family_state["families"] == families
+            and len(processed) == len(set(processed)) and set(processed) == valid_ids
+            and len(members) == len(set(members)) and set(members) == valid_ids)
+        trace.manifest.update(family_complete=complete, family_count=len(families))
+    except (ValueError,OSError,KeyError,TypeError) as exc:
+        trace.manifest.update(feasibility_complete=False,family_complete=False,
+                              action_outcomes_complete=False, completion_evidence_error=trace.scrub(str(exc)))
 
 
 def run_claim(claim_record, cfg, directory, seed, mock=False, client_factory=None, *, shared_initial=None):
@@ -149,13 +178,16 @@ def run_claim(claim_record, cfg, directory, seed, mock=False, client_factory=Non
     trace = TraceRecorder(directory, record, cfg, seed, registry, prompts, mock)
     llm = client_factory(cfg, trace, mock) if client_factory else LLMClient(cfg, trace, mock)
     graph, rng, stage = GraphStore(), random.Random(seed), "initialization"
+    finish_data = {"status":"failed"}
     try:
         if saved is None:
             build_initial_state(record, graph, cfg, llm, prompts, trace)
         else:
             graph = GraphStore.from_snapshot(saved["graph"])
             trace.set_prediction(saved["objective"])
-            trace.manifest.update(shared_initial_hash=saved["state_hash"], shared_initial_source=saved["source_run"],
+            trace.manifest.update(shared_initial_compatibility={"recorded_core":saved["shared_contract"]["core_code_digest"],
+                                  "current_core":trace.manifest["core_code_digest"], "analysis_revision":ANALYSIS_REVISION},
+                                  shared_initial_hash=saved["state_hash"], shared_initial_source=saved["source_run"],
                                   shared_initial_totals=saved["initial_usage"])
             trace.event("shared_initial_reused", state_hash=saved["state_hash"], charged_new_call=False)
             trace.dump("initialization_shared.json", saved)
@@ -171,10 +203,10 @@ def run_claim(claim_record, cfg, directory, seed, mock=False, client_factory=Non
         metrics = search_metrics(graph, state, cfg)
         metrics.update(result)
         trace.dump("metrics.json", metrics)
-        trace.finish(**metrics, completed_steps=state["step"], search_stop_reason=stop)
+        finish_data = {**metrics, "completed_steps":state["step"], "search_stop_reason":stop}
     except KeyboardInterrupt:
         trace.dump("graph_at_failure.json", graph.snapshot())
-        trace.finish("interrupted", failed_stage=stage, error="Interrupted; original attempt retained")
+        finish_data = {"status":"interrupted", "failed_stage":stage, "error":"Interrupted; original attempt retained"}
         raise
     except Exception as exc:
         error = trace.scrub("{}: {}".format(type(exc).__name__, exc))
@@ -183,16 +215,35 @@ def run_claim(claim_record, cfg, directory, seed, mock=False, client_factory=Non
         failed_stage = (exc.stage if isinstance(exc, BudgetExhausted) else "decomposition" if isinstance(exc, InitialDecompositionError)
                         else trace.manifest.get("postprocessing_stage", stage) if stage == "postprocessing" else stage)
         extra = {"budget_exhausted_stage":failed_stage} if isinstance(exc, BudgetExhausted) else {}
-        trace.finish("budget_exhausted" if isinstance(exc, BudgetExhausted) else "initialization_error" if isinstance(exc, InitializationError) else "failed",
-                     failed_stage=failed_stage, error=error, **decomposition_metrics(graph), **extra)
+        finish_data = {"status":"budget_exhausted" if isinstance(exc,BudgetExhausted) else "initialization_error" if isinstance(exc,InitializationError) else "failed",
+                       "failed_stage":failed_stage,"error":error, **decomposition_metrics(graph), **extra}
     finally:
+        trace.manifest.update(finish_data)
         if (trace.directory / "graph_final.json").exists() or trace.manifest.get("status") == "interrupted":
-            if not (trace.directory / "action_outcomes.jsonl").exists():
+            if not (trace.directory / "action_outcomes.jsonl").exists() and not trace.manifest.get("action_outcomes_error"):
                 export_safely(trace)
             path = trace.directory / "action_outcomes_summary.json"
             if path.exists():
-                summary = read_json(path)
-                summary.update(end_to_end_actual_cost=cost_view(trace.totals), end_to_end_logical_cost=cost_view(trace.logical_totals()))
-                trace.dump("action_outcomes_summary.json", summary)
-            trace.dump("run_manifest.json", trace.manifest)
+                try:
+                    summary = read_json(path)
+                    summary.update(end_to_end_actual_cost=cost_view(trace.totals), end_to_end_logical_cost=cost_view(trace.logical_totals()))
+                    trace.dump("action_outcomes_summary.json", summary)
+                except Exception as exc:
+                    trace.manifest.update(action_outcomes_complete=False, action_outcomes_error=trace.scrub(str(exc)))
+                    trace.event("action_outcomes_failed", error=trace.scrub(str(exc)))
+        if not cfg["generation"]["enabled"]:
+            refresh_completion_evidence(trace, graph)
+            integrity = search_only_status(trace.manifest)
+            trace.manifest.update(integrity)
+            finish_data.update(integrity)
+            if not integrity["technical_complete"] and finish_data["status"] not in {"budget_exhausted","interrupted","initialization_error"}:
+                stages = integrity["technical_failure_stages"]
+                finish_data.update(failed_stage=finish_data.get("failed_stage") or stages[0], failed_stages=stages)
+                finish_data.setdefault("error", "Technical incompleteness: " + ",".join(integrity["technical_failure_reasons"]))
+        finish_data.update({key:trace.manifest[key] for key in ("analysis_revision","outcome_schema_revision") if key in trace.manifest})
+        trace.finish(**finish_data)
+        if (trace.directory/"metrics.json").exists():
+            saved_metrics = read_json(trace.directory/"metrics.json")
+            saved_metrics.update(finish_data)
+            trace.dump("metrics.json",saved_metrics)
     return trace.manifest
