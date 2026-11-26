@@ -1,0 +1,33 @@
+{
+  "original_sample_size": 30,
+  "search_sample_size": 28,
+  "policy_attempt_count": 84,
+  "source_run_status": "../run_status.json",
+  "archive_format": "zip (DEFLATE)",
+  "archives": {
+    "random_28.zip": {
+      "sha256": "1e7a61d2261336125116e425db1b012f805f78f1ea7093bfe94833fab313eca5",
+      "files": 2149,
+      "archive_bytes": 14218138,
+      "uncompressed_bytes": 73743032
+    },
+    "bfs_28.zip": {
+      "sha256": "f849ede41f51776f926e22035bd4b48ff1492e68b1a3c61eaaa6b4975a15e722",
+      "files": 2322,
+      "archive_bytes": 15560535,
+      "uncompressed_bytes": 80155452
+    },
+    "dfs_28.zip": {
+      "sha256": "07a9bd6ad31bcc42c9de8c7aaacdc7bc9ea5b4459ea804fd3fe7cfa9a110430e",
+      "files": 2255,
+      "archive_bytes": 14549268,
+      "uncompressed_bytes": 74954227
+    },
+    "shared.zip": {
+      "sha256": "cdc06ba2bba7a891b806c80a53c4b98b495399f12cad5a5579126a6d5bf12630",
+      "files": 280,
+      "archive_bytes": 541963,
+      "uncompressed_bytes": 1550962
+    }
+  }
+}
