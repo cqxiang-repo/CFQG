@@ -1,0 +1,135 @@
+{
+  "format_repair_attempted_count": 0,
+  "format_repair_accepted_count": 0,
+  "format_repair_rejected_count": 0,
+  "decomposition_completed_count": 20,
+  "decomposition_failed_count": 1,
+  "decomposition_failed_node_ids": [
+    "N12"
+  ],
+  "decomposition_pending_count": 0,
+  "decomposition_skipped_budget_count": 0,
+  "decomposition_skipped_budget_node_ids": [],
+  "decomposition_errors": [
+    {
+      "node_id": "N12",
+      "call_id": "L00013",
+      "error": "Unknown slot anchor"
+    }
+  ],
+  "initial_nodes": 1,
+  "atomic_attempts": 30,
+  "accepted_nodes": 24,
+  "no_tail": 4,
+  "atomic_failed": 2,
+  "atomic_rejected": 0,
+  "slots_raw": 23,
+  "slots_unique": 23,
+  "decomposition_failures": 1,
+  "by_relation": {
+    "Causes": 3,
+    "HinderedBy": 1,
+    "isBefore": 1,
+    "xAttr": 1,
+    "xIntent": 1,
+    "HasSubEvent": 1,
+    "isAfter": 1,
+    "xWant": 1,
+    "xReason": 2,
+    "xNeed": 2,
+    "xReact": 1,
+    "xEffect": 1,
+    "AtLocation": 2,
+    "HasProperty": 2,
+    "MadeUpOf": 2,
+    "CapableOf": 2,
+    "Desires": 2,
+    "NotDesires": 2,
+    "ObjectUse": 2
+  },
+  "by_depth": {
+    "0": 19,
+    "1": 11
+  },
+  "by_graph_depth": {
+    "0": 12,
+    "1": 11,
+    "2": 7
+  },
+  "nodes_by_atomic_depth": {
+    "0": 2,
+    "1": 29,
+    "2": 17
+  },
+  "nodes_by_graph_depth": {
+    "0": 1,
+    "1": 12,
+    "2": 15,
+    "3": 16,
+    "4": 4
+  },
+  "first_deep_source_step": 20,
+  "technical_complete": false,
+  "technical_failure_reasons": [
+    "expansion_technical_failure",
+    "decomposition_failed",
+    "action_outcomes_incomplete"
+  ],
+  "technical_failure_stages": [
+    "expansion",
+    "decomposition",
+    "action_outcomes"
+  ],
+  "status": "partial",
+  "generation_enabled": false,
+  "generation_status": "not_run",
+  "feasibility_failed_ids": [],
+  "feasibility_failed_count": 0,
+  "feasibility_evaluated": 23,
+  "potentially_checkable_count": 11,
+  "family_count": 4,
+  "families_discovered": 4,
+  "families_attempted": 0,
+  "families_with_results": 0,
+  "generation_attempts": 0,
+  "generation_reused_count": 0,
+  "challenges_format_successful": null,
+  "generation_format_success": null,
+  "generation_abstained": null,
+  "generation_failed": null,
+  "challenges_abstained": null,
+  "challenges_failed": null,
+  "global_exact_duplicates": null,
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "candidate_source_metrics": {
+    "by_source_type": {
+      "anchored_refinement": {
+        "raw": 23,
+        "unique": 23,
+        "evaluated": 23,
+        "failed": 0,
+        "potentially_checkable": 11,
+        "checkable_rate": 0.4782608695652174,
+        "families_contributed": 4,
+        "generation_attempts": 0,
+        "reused_success": 0,
+        "format_success": null
+      }
+    },
+    "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains.",
+    "generation_enabled": false,
+    "generation_status": "not_run"
+  },
+  "failed_stage": "expansion",
+  "failed_stages": [
+    "expansion",
+    "decomposition",
+    "action_outcomes"
+  ],
+  "error": "Technical incompleteness: expansion_technical_failure,decomposition_failed,action_outcomes_incomplete",
+  "completed_steps": 30,
+  "search_stop_reason": "budget_exhausted",
+  "analysis_revision": "technical_status_local_gain_v1",
+  "outcome_schema_revision": "local_observed_v1"
+}

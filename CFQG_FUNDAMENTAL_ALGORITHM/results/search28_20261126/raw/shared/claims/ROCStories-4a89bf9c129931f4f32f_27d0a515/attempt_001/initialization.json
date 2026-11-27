@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "witness_sneaking_attempt",
+      "text": "B saw A trying to sneak out with coffee in a water bottle.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "witness",
+          "A": "actor"
+        }
+      }
+    }
+  ]
+}

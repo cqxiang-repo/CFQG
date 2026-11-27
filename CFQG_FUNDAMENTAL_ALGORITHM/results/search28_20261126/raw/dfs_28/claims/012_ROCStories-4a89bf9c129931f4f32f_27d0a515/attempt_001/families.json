@@ -1,0 +1,91 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific physical actions or method used to sneak out against a method B knows is incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific brand, size, or type of the water bottle used against a container B knows is incorrect",
+    "members": [
+      "C2",
+      "C21"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific physical location or identity of the exit that was blocked against an exit B knows is incorrect",
+    "members": [
+      "C3",
+      "C10"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the identity of the person who escorted A against a person B knows is incorrect",
+    "members": [
+      "C4",
+      "C13"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific reason or content of the reprimand given by the manager against a violation or scolding B knows is incorrect",
+    "members": [
+      "C5",
+      "C11"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific content or details of the explanation A prepared against an explanation B knows is incorrect",
+    "members": [
+      "C7"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific manner or route of leaving the building against a method B knows is incorrect",
+    "members": [
+      "C9",
+      "C14"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific procedural details or scope of the disciplinary meeting against a meeting format B knows is incorrect",
+    "members": [
+      "C12"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific liquid or substance intended for drinking against a substance B knows is incorrect",
+    "members": [
+      "C17"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific building name or type where the event occurred against a location B knows is incorrect",
+    "members": [
+      "C19"
+    ]
+  },
+  {
+    "id": "F11",
+    "description": "Contrast the specific context or action being concealed against a context B knows is incorrect",
+    "members": [
+      "C20"
+    ]
+  },
+  {
+    "id": "F12",
+    "description": "Contrast the specific nature of the transgression or context of the catch against a violation B knows is incorrect",
+    "members": [
+      "C22"
+    ]
+  }
+]

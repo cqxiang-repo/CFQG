@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B studied with A and helped improve A's math grades.",
+      "kind": "situation",
+      "predicate": "help_improve_math_grades",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "helper_and_study_partner",
+          "A": "beneficiary"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

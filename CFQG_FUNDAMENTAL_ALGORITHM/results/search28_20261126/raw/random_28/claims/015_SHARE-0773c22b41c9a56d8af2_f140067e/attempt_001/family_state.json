@@ -1,0 +1,62 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific make, model, or identity of the car against a vehicle B knows is incorrect",
+      "members": [
+        "C1",
+        "C3",
+        "C5",
+        "C6",
+        "C9",
+        "C14",
+        "C18",
+        "C19",
+        "C21",
+        "C22",
+        "C24"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific brand or type of the 22-inch tires against a tire specification B knows is incorrect",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific context, destination, or purpose of driving the car against a scenario B knows is incorrect",
+      "members": [
+        "C11",
+        "C13",
+        "C17"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific features of the car that caused the impression against a set of attributes B knows is incorrect",
+      "members": [
+        "C16"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C9",
+    "C11",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C21",
+    "C22",
+    "C24"
+  ]
+}

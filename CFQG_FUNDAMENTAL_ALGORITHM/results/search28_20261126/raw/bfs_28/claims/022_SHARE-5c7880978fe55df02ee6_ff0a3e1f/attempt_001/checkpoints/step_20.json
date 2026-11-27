@@ -1,0 +1,3705 @@
+{
+  "step": 20,
+  "expansion_calls": 20,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B agreed to meet with A so that A could learn from B's real estate experience.",
+        "kind": "situation",
+        "predicate": "agree_to_meet",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agreement_party",
+            "A": "meeting_counterpart_and_learner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's real estate experience",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "A attended the meeting with B.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "attendee",
+            "B": "attendee"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "the meeting",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N3",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "B needed to prepare a summary of his real estate transactions.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "a summary",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "his real estate transactions",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B wanted to share professional insights with A.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "A wanted to gain practical insights from B's real estate career.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "source_of_insight"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "B's real estate career",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "practical insights",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B is knowledgeable about real estate.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "possessor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "real estate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "A gained practical insights into the real estate market.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "beneficiary"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "real estate market",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "A asked B to meet.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "requester",
+            "B": "requested_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "B had a sudden work emergency.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "work emergency",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "B intended to share real estate knowledge with A.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agent",
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:xIntent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "real estate knowledge",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "B felt a sense of responsibility.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "B felt a sense of responsibility to share knowledge.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "A felt excitement about the upcoming meeting.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "the upcoming meeting",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "entity:N23",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "B wanted to share real estate insights with A.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "real estate insights",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "A felt inspired by B's insights.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "source_of_inspiration"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N1:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N28",
+        "text": "B's insights",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N27",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "A learned from B's real estate experience.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "learner",
+            "B": "source_of_knowledge"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N30",
+        "text": "real estate experience",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "entity:N29",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "B's real estate experience can guide A through a property purchase.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "beneficiary"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N2:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N32",
+        "text": "B's real estate experience",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 16,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "property",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 16,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "a real estate office",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "B used the real estate experience to advise clients.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "the real estate experience",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "clients",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N5",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N9",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N14",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N16",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N17",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N19",
+        "relation": "xIntent",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N21",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N22",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N23",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N23",
+        "target_id": "N24",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N25",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N27",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N27",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N29",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N29",
+        "target_id": "N30",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N31",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N34",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N35",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N37",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "beneficiary",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "The claim identifies A as a participant but not their specific name or role",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "source",
+        "origin": "anchored_refinement",
+        "target": "specific details of the experience",
+        "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "meeting",
+        "origin": "anchored_refinement",
+        "target": "specific topic or agenda of the meeting",
+        "known_constraint": "The target node identifies the meeting but not its specific content",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N5",
+        "frame_id": "F2",
+        "anchor_role": "document",
+        "origin": "anchored_refinement",
+        "target": "specific format or medium of the summary",
+        "known_constraint": "The claim specifies a summary but not its format (e.g., written, digital)",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N5",
+        "frame_id": "F2",
+        "anchor_role": "content",
+        "origin": "anchored_refinement",
+        "target": "specific scope or time period of the transactions",
+        "known_constraint": "The claim mentions real estate transactions generally but not which specific ones or time frame",
+        "created_at_step": 2
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N8",
+        "frame_id": "F2",
+        "anchor_role": "shared_content",
+        "origin": "anchored_refinement",
+        "target": "specific domain of the professional insights",
+        "known_constraint": "The claim specifies professional insights but not the specific real estate topics",
+        "created_at_step": 3
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N9",
+        "frame_id": "F2",
+        "anchor_role": "acquired_content",
+        "origin": "anchored_refinement",
+        "target": "specific types of practical insights",
+        "known_constraint": "The claim specifies \"practical insights\" but not the specific topics or skills",
+        "created_at_step": 4
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N9",
+        "frame_id": "F2",
+        "anchor_role": "source",
+        "origin": "anchored_refinement",
+        "target": "specific aspects of the real estate career",
+        "known_constraint": "The claim specifies \"real estate career\" but not which specific experiences or roles",
+        "created_at_step": 4
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "knower",
+        "origin": "anchored_refinement",
+        "target": "specific nature or extent of B's expertise",
+        "known_constraint": "The claim states B is knowledgeable but does not specify the depth or particular sub-fields of real estate knowledge",
+        "created_at_step": 5
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "knowledge_content",
+        "origin": "anchored_refinement",
+        "target": "specific aspects of the real estate market",
+        "known_constraint": "The target node specifies the domain but not the particular insights",
+        "created_at_step": 6
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N16",
+        "frame_id": "F2",
+        "anchor_role": "participant_1",
+        "origin": "anchored_refinement",
+        "target": "specific identity or role of A",
+        "known_constraint": "A is identified only as a participant",
+        "created_at_step": 7
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N16",
+        "frame_id": "F2",
+        "anchor_role": "participant_2",
+        "origin": "anchored_refinement",
+        "target": "specific identity or role of B",
+        "known_constraint": "B is identified only as a participant",
+        "created_at_step": 7
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "emergency_type",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the work emergency",
+        "known_constraint": "The claim specifies it is a work emergency but not the specific task or issue",
+        "created_at_step": 8
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N19",
+        "frame_id": "F1",
+        "anchor_role": "shared_content",
+        "origin": "anchored_refinement",
+        "target": "specific topics or details within real estate knowledge",
+        "known_constraint": "The claim specifies the domain but not the exact content",
+        "created_at_step": 9
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific source or trigger of the responsibility",
+        "known_constraint": "The claim identifies the feeling but not the specific aspect of the agreement causing it",
+        "created_at_step": 10
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N22",
+        "frame_id": "F2",
+        "anchor_role": "shared_content",
+        "origin": "anchored_refinement",
+        "target": "specific domain of the knowledge",
+        "known_constraint": "The node specifies knowledge generally but not the specific real estate details",
+        "created_at_step": 11
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the meeting triggering excitement",
+        "known_constraint": "The claim identifies the meeting but not the specific feature (e.g., the person, the topic) causing the excitement",
+        "created_at_step": 12
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N25",
+        "frame_id": "F2",
+        "anchor_role": "shared_content",
+        "origin": "anchored_refinement",
+        "target": "specific aspects of real estate insights",
+        "known_constraint": "The target node specifies the domain but not the particular insights",
+        "created_at_step": 13
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the inspiration",
+        "known_constraint": "The claim states A felt inspired but not the degree or how long it lasted",
+        "created_at_step": 14
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N27",
+        "frame_id": "F2",
+        "anchor_role": "content",
+        "origin": "anchored_refinement",
+        "target": "specific domain or topic of the insights",
+        "known_constraint": "The claim identifies B's insights but not their specific subject matter",
+        "created_at_step": 14
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N29",
+        "frame_id": "F1",
+        "anchor_role": "source",
+        "origin": "anchored_refinement",
+        "target": "specific aspects of the real estate experience",
+        "known_constraint": "The claim identifies the domain but not the specific lessons or details",
+        "created_at_step": 15
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N31",
+        "frame_id": "F1",
+        "anchor_role": "guided_activity",
+        "origin": "anchored_refinement",
+        "target": "specific steps or decisions in the purchase process",
+        "known_constraint": "The target node specifies the general activity but not the specific aspects of the purchase being guided",
+        "created_at_step": 16
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N31",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or location of the property",
+        "known_constraint": "The target node mentions property generally but does not specify the kind of real estate",
+        "created_at_step": 16
+      },
+      {
+        "id": "S24",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific domain or scope of the real estate experience",
+        "known_constraint": "The claim specifies \"real estate experience\" but not the specific type (e.g., residential, commercial) or duration",
+        "created_at_step": 19
+      },
+      {
+        "id": "S25",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "purpose",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the advice or clients",
+        "known_constraint": "The claim states \"advise clients\" but does not specify the type of advice or the client demographic",
+        "created_at_step": 19
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "agreement_to_meet",
+            "evoking_span": "agreed to meet",
+            "meaning": "The act of consenting to a meeting"
+          },
+          {
+            "local_id": "F2",
+            "name": "learning",
+            "evoking_span": "learn from",
+            "meaning": "The act of acquiring knowledge or skills"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person who agreed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "beneficiary",
+            "value": "A",
+            "meaning": "The person with whom the meeting is to occur"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "so that A could learn from B's real estate experience",
+            "meaning": "The stated reason for the agreement"
+          },
+          {
+            "frame_id": "F2",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The person acquiring knowledge"
+          },
+          {
+            "frame_id": "F2",
+            "role": "source",
+            "value": "B's real estate experience",
+            "meaning": "The origin of the knowledge"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "beneficiary",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "The claim identifies A as a participant but not their specific name or role"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "source",
+            "origin": "anchored_refinement",
+            "target": "specific details of the experience",
+            "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's real estate experience"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "meeting_attendance",
+            "evoking_span": "attended the meeting",
+            "meaning": "The act of being present at a scheduled gathering"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "attendee",
+            "value": "A",
+            "meaning": "The person who attended"
+          },
+          {
+            "frame_id": "F1",
+            "role": "meeting",
+            "value": "the meeting",
+            "meaning": "The event attended"
+          },
+          {
+            "frame_id": "F1",
+            "role": "co_participant",
+            "value": "B",
+            "meaning": "The other person present at the meeting"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "meeting",
+            "origin": "anchored_refinement",
+            "target": "specific topic or agenda of the meeting",
+            "known_constraint": "The target node identifies the meeting but not its specific content"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the meeting"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "obligation",
+            "evoking_span": "needed to",
+            "meaning": "A state of necessity or requirement to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "document_creation",
+            "evoking_span": "prepare a summary",
+            "meaning": "The activity of creating a summary document"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "obligee",
+            "value": "B",
+            "meaning": "The person who has the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "required_action",
+            "value": "prepare a summary of his real estate transactions",
+            "meaning": "The action that is necessary"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person performing the preparation"
+          },
+          {
+            "frame_id": "F2",
+            "role": "document",
+            "value": "a summary",
+            "meaning": "The type of document being created"
+          },
+          {
+            "frame_id": "F2",
+            "role": "content",
+            "value": "his real estate transactions",
+            "meaning": "The subject matter of the summary"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "document",
+            "origin": "anchored_refinement",
+            "target": "specific format or medium of the summary",
+            "known_constraint": "The claim specifies a summary but not its format (e.g., written, digital)"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "content",
+            "origin": "anchored_refinement",
+            "target": "specific scope or time period of the transactions",
+            "known_constraint": "The claim mentions real estate transactions generally but not which specific ones or time frame"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a summary"
+          },
+          {
+            "text": "his real estate transactions"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "information_sharing",
+            "evoking_span": "share professional insights",
+            "meaning": "The act of communicating knowledge or expertise"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "share professional insights with A",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "sharer",
+            "value": "B",
+            "meaning": "The person providing the information"
+          },
+          {
+            "frame_id": "F2",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person receiving the information"
+          },
+          {
+            "frame_id": "F2",
+            "role": "shared_content",
+            "value": "professional insights",
+            "meaning": "The specific information being shared"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "shared_content",
+            "origin": "anchored_refinement",
+            "target": "specific domain of the professional insights",
+            "known_constraint": "The claim specifies professional insights but not the specific real estate topics"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00006"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "knowledge_acquisition",
+            "evoking_span": "gain practical insights",
+            "meaning": "The activity of acquiring knowledge or insights"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who holds the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_state",
+            "value": "gain practical insights from B's real estate career",
+            "meaning": "The state or activity A wants to achieve"
+          },
+          {
+            "frame_id": "F2",
+            "role": "acquirer",
+            "value": "A",
+            "meaning": "The person acquiring the insights"
+          },
+          {
+            "frame_id": "F2",
+            "role": "acquired_content",
+            "value": "practical insights",
+            "meaning": "The specific knowledge or insights being gained"
+          },
+          {
+            "frame_id": "F2",
+            "role": "source",
+            "value": "B's real estate career",
+            "meaning": "The origin or domain from which insights are drawn"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "acquired_content",
+            "origin": "anchored_refinement",
+            "target": "specific types of practical insights",
+            "known_constraint": "The claim specifies \"practical insights\" but not the specific topics or skills"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "source",
+            "origin": "anchored_refinement",
+            "target": "specific aspects of the real estate career",
+            "known_constraint": "The claim specifies \"real estate career\" but not which specific experiences or roles"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's real estate career"
+          },
+          {
+            "text": "practical insights"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "domain_knowledge",
+            "evoking_span": "knowledgeable about real estate",
+            "meaning": "Possession of expertise or knowledge in a specific field"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "knower",
+            "value": "B",
+            "meaning": "The person possessing the knowledge"
+          },
+          {
+            "frame_id": "F1",
+            "role": "domain",
+            "value": "real estate",
+            "meaning": "The specific field of knowledge"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "knower",
+            "origin": "anchored_refinement",
+            "target": "specific nature or extent of B's expertise",
+            "known_constraint": "The claim states B is knowledgeable but does not specify the depth or particular sub-fields of real estate knowledge"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "real estate"
+          }
+        ],
+        "call_id": "L00010"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "knowledge_acquisition",
+            "evoking_span": "gained practical insights",
+            "meaning": "The act of acquiring understanding or knowledge"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "knower",
+            "value": "A",
+            "meaning": "The person who acquired the insights"
+          },
+          {
+            "frame_id": "F1",
+            "role": "knowledge_content",
+            "value": "practical insights into the real estate market",
+            "meaning": "The specific knowledge gained"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "knowledge_content",
+            "origin": "anchored_refinement",
+            "target": "specific aspects of the real estate market",
+            "known_constraint": "The target node specifies the domain but not the particular insights"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "real estate market"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "request",
+            "evoking_span": "asked",
+            "meaning": "A requesting B to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "meeting",
+            "evoking_span": "to meet",
+            "meaning": "The proposed social interaction"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "requester",
+            "value": "A",
+            "meaning": "The person making the request"
+          },
+          {
+            "frame_id": "F1",
+            "role": "addressee",
+            "value": "B",
+            "meaning": "The person being asked"
+          },
+          {
+            "frame_id": "F1",
+            "role": "requested_action",
+            "value": "to meet",
+            "meaning": "The action requested of B"
+          },
+          {
+            "frame_id": "F2",
+            "role": "participant_1",
+            "value": "A",
+            "meaning": "One participant in the meeting"
+          },
+          {
+            "frame_id": "F2",
+            "role": "participant_2",
+            "value": "B",
+            "meaning": "The other participant in the meeting"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "participant_1",
+            "origin": "anchored_refinement",
+            "target": "specific identity or role of A",
+            "known_constraint": "A is identified only as a participant"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "participant_2",
+            "origin": "anchored_refinement",
+            "target": "specific identity or role of B",
+            "known_constraint": "B is identified only as a participant"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00014"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "work_emergency",
+            "evoking_span": "had a sudden work emergency",
+            "meaning": "An unexpected urgent situation arising from work"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the emergency"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emergency_type",
+            "value": "work emergency",
+            "meaning": "The nature of the emergency"
+          },
+          {
+            "frame_id": "F1",
+            "role": "temporal_characteristic",
+            "value": "sudden",
+            "meaning": "The unexpectedness of the event"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emergency_type",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the work emergency",
+            "known_constraint": "The claim specifies it is a work emergency but not the specific task or issue"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "work emergency"
+          }
+        ],
+        "call_id": "L00016"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "knowledge_sharing_intent",
+            "evoking_span": "intended to share real estate knowledge",
+            "meaning": "The intention to transfer specific knowledge"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "sharer",
+            "value": "B",
+            "meaning": "The person intending to share"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person intended to receive"
+          },
+          {
+            "frame_id": "F1",
+            "role": "shared_content",
+            "value": "real estate knowledge",
+            "meaning": "The specific knowledge domain"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "shared_content",
+            "origin": "anchored_refinement",
+            "target": "specific topics or details within real estate knowledge",
+            "known_constraint": "The claim specifies the domain but not the exact content"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "real estate knowledge"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of responsibility",
+            "meaning": "The internal feeling of obligation experienced by the subject"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of responsibility",
+            "meaning": "The specific feeling or state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific source or trigger of the responsibility",
+            "known_constraint": "The claim identifies the feeling but not the specific aspect of the agreement causing it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00020"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of responsibility",
+            "meaning": "Experiencing an internal feeling of obligation"
+          },
+          {
+            "local_id": "F2",
+            "name": "knowledge_sharing",
+            "evoking_span": "share knowledge",
+            "meaning": "The activity of disseminating information"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "feeling",
+            "value": "a sense of responsibility",
+            "meaning": "The specific emotion or obligation felt"
+          },
+          {
+            "frame_id": "F2",
+            "role": "sharer",
+            "value": "B",
+            "meaning": "The person performing the sharing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "shared_content",
+            "value": "knowledge",
+            "meaning": "The information being shared"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "shared_content",
+            "origin": "anchored_refinement",
+            "target": "specific domain of the knowledge",
+            "known_constraint": "The node specifies knowledge generally but not the specific real estate details"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00022"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt excitement",
+            "meaning": "The experience of a positive emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excitement",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the upcoming meeting",
+            "meaning": "The event causing the emotion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the meeting triggering excitement",
+            "known_constraint": "The claim identifies the meeting but not the specific feature (e.g., the person, the topic) causing the excitement"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the upcoming meeting"
+          }
+        ],
+        "call_id": "L00024"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "information_sharing",
+            "evoking_span": "share real estate insights",
+            "meaning": "The act of communicating specific knowledge"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_activity",
+            "value": "share real estate insights with A",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "sharer",
+            "value": "B",
+            "meaning": "The entity providing the information"
+          },
+          {
+            "frame_id": "F2",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The entity receiving the information"
+          },
+          {
+            "frame_id": "F2",
+            "role": "shared_content",
+            "value": "real estate insights",
+            "meaning": "The specific information being shared"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "shared_content",
+            "origin": "anchored_refinement",
+            "target": "specific aspects of real estate insights",
+            "known_constraint": "The target node specifies the domain but not the particular insights"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "real estate insights"
+          }
+        ],
+        "call_id": "L00026"
+      },
+      "N27": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_response",
+            "evoking_span": "felt inspired",
+            "meaning": "The state of feeling inspired"
+          },
+          {
+            "local_id": "F2",
+            "name": "cognitive_input",
+            "evoking_span": "insights",
+            "meaning": "The specific content that triggered the inspiration"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "inspired",
+            "meaning": "The specific emotional state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "B's insights",
+            "meaning": "The cause of the emotion"
+          },
+          {
+            "frame_id": "F2",
+            "role": "content",
+            "value": "insights",
+            "meaning": "The abstract knowledge or observations"
+          },
+          {
+            "frame_id": "F2",
+            "role": "source",
+            "value": "B",
+            "meaning": "The origin of the insights"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the inspiration",
+            "known_constraint": "The claim states A felt inspired but not the degree or how long it lasted"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "content",
+            "origin": "anchored_refinement",
+            "target": "specific domain or topic of the insights",
+            "known_constraint": "The claim identifies B's insights but not their specific subject matter"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's insights"
+          }
+        ],
+        "call_id": "L00028"
+      },
+      "N29": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "knowledge_transfer",
+            "evoking_span": "learned from",
+            "meaning": "Acquiring knowledge or skills from a source"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The entity acquiring knowledge"
+          },
+          {
+            "frame_id": "F1",
+            "role": "source",
+            "value": "B's real estate experience",
+            "meaning": "The domain or entity from which knowledge is acquired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "source",
+            "origin": "anchored_refinement",
+            "target": "specific aspects of the real estate experience",
+            "known_constraint": "The claim identifies the domain but not the specific lessons or details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "real estate experience"
+          }
+        ],
+        "call_id": "L00030"
+      },
+      "N31": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "guidance",
+            "evoking_span": "guide",
+            "meaning": "The act of providing direction or instruction"
+          },
+          {
+            "local_id": "F2",
+            "name": "transaction",
+            "evoking_span": "purchase",
+            "meaning": "The acquisition of a property"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "guide",
+            "value": "B's real estate experience",
+            "meaning": "The source of the guidance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "guided",
+            "value": "A",
+            "meaning": "The person receiving guidance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "guided_activity",
+            "value": "property purchase",
+            "meaning": "The activity being guided"
+          },
+          {
+            "frame_id": "F2",
+            "role": "buyer",
+            "value": "A",
+            "meaning": "The person acquiring the property"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "property",
+            "meaning": "The item being purchased"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "guided_activity",
+            "origin": "anchored_refinement",
+            "target": "specific steps or decisions in the purchase process",
+            "known_constraint": "The target node specifies the general activity but not the specific aspects of the purchase being guided"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or location of the property",
+            "known_constraint": "The target node mentions property generally but does not specify the kind of real estate"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's real estate experience"
+          },
+          {
+            "text": "property"
+          }
+        ],
+        "call_id": "L00032"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "resource_utilization",
+            "evoking_span": "used the real estate experience to advise clients",
+            "meaning": "Utilizing a specific resource or knowledge base to perform an action"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "B",
+            "meaning": "The agent utilizing the resource"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "the real estate experience",
+            "meaning": "The knowledge or experience being used"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "to advise clients",
+            "meaning": "The goal or activity enabled by the resource"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific domain or scope of the real estate experience",
+            "known_constraint": "The claim specifies \"real estate experience\" but not the specific type (e.g., residential, commercial) or duration"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "purpose",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the advice or clients",
+            "known_constraint": "The claim states \"advise clients\" but does not specify the type of advice or the client demographic"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the real estate experience"
+          },
+          {
+            "text": "clients"
+          }
+        ],
+        "call_id": "L00036"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "oEffect"
+    ],
+    [
+      "N1",
+      "oReact"
+    ],
+    [
+      "N1",
+      "oWant"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3",
+        "N4"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9",
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14",
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [
+        "L00020"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S15"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [
+        "L00022"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [
+        "L00024"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23",
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [
+        "L00026"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [
+        "L00028"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27",
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [
+        "L00030"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29",
+        "N30"
+      ],
+      "created_slot_ids": [
+        "S21"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [
+        "L00032"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31",
+        "N32",
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S22",
+        "S23"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36",
+        "N37"
+      ],
+      "created_slot_ids": [
+        "S24",
+        "S25"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      2117445552,
+      423299532,
+      337239321,
+      1912538610,
+      1771575837,
+      3160441747,
+      144985411,
+      728620696,
+      3416235925,
+      2114918313,
+      4195860099,
+      3770077680,
+      3626768958,
+      57464447,
+      3858662237,
+      3415908146,
+      3484431448,
+      4120821759,
+      422660834,
+      4186467099,
+      2451723714,
+      3914178793,
+      4199474360,
+      2602995794,
+      637330060,
+      223419614,
+      3725806542,
+      4217343889,
+      2782549719,
+      3120148416,
+      3294402698,
+      1419042697,
+      2700461687,
+      1101598070,
+      434758384,
+      4147410716,
+      1658796755,
+      1496153652,
+      1611987409,
+      3669527421,
+      1190647819,
+      872569404,
+      420680462,
+      993400123,
+      1763811785,
+      3336389336,
+      1291522684,
+      472348099,
+      1100170895,
+      1014788567,
+      1991307423,
+      4053317761,
+      4140889331,
+      3273306406,
+      3010291609,
+      589929645,
+      432421708,
+      4288322046,
+      279200518,
+      513377975,
+      3170561777,
+      588462766,
+      1870152308,
+      172638491,
+      3580737793,
+      944828236,
+      4047035243,
+      3892851070,
+      1184096480,
+      2249698169,
+      598166995,
+      326573918,
+      2762392766,
+      3743360719,
+      3728563944,
+      2260053854,
+      3859878307,
+      2058286466,
+      3996030537,
+      3238586196,
+      2927154530,
+      3917973638,
+      2065323248,
+      1730919124,
+      3773951175,
+      1588840238,
+      281077056,
+      2219959515,
+      1886916888,
+      1962156227,
+      2640162880,
+      2182333090,
+      3899732363,
+      505594975,
+      2061912601,
+      1242635458,
+      1960347861,
+      1055025750,
+      2699576396,
+      1859325478,
+      2327588367,
+      2145456690,
+      3671358180,
+      1915061166,
+      1313164644,
+      3681043144,
+      451827443,
+      1758939526,
+      3663831873,
+      1680309164,
+      1868981421,
+      3299426404,
+      1464313047,
+      4162141961,
+      3352777787,
+      3930102130,
+      3619930536,
+      3122457893,
+      1566938699,
+      848874586,
+      2011793592,
+      881954402,
+      2908718991,
+      228562108,
+      310181630,
+      3489397136,
+      2976229806,
+      186283533,
+      1199331860,
+      2765232092,
+      2998901920,
+      2750948586,
+      1809159913,
+      1546779358,
+      943153453,
+      2980112891,
+      1503329815,
+      1563226788,
+      2878831292,
+      1016096796,
+      2034782733,
+      2396623815,
+      1114735740,
+      2411814428,
+      4190570825,
+      978683968,
+      778379009,
+      3883502640,
+      925609353,
+      3521106737,
+      3915740879,
+      1687367181,
+      885081526,
+      556249910,
+      4094308191,
+      2354505421,
+      3270049891,
+      2530159912,
+      1543587832,
+      921250631,
+      3149432148,
+      2907132140,
+      4041300937,
+      3962819912,
+      3503380943,
+      2682162694,
+      3315004606,
+      793510846,
+      2890025990,
+      2839251693,
+      170962921,
+      79103903,
+      3829856832,
+      2780794526,
+      86067743,
+      2517589415,
+      3831955918,
+      3514813909,
+      1835819234,
+      1412142447,
+      1811656668,
+      3274571846,
+      3515621638,
+      1157296469,
+      1253277512,
+      3987944214,
+      2911246380,
+      392072351,
+      1098495334,
+      861037898,
+      901681365,
+      4119206835,
+      20488674,
+      1128976895,
+      848373560,
+      779474333,
+      143123760,
+      285469380,
+      2593833888,
+      4010307914,
+      3457766494,
+      1013134778,
+      689580533,
+      2595949487,
+      4039720943,
+      2927861931,
+      4182191487,
+      3327948656,
+      1041682854,
+      3261896172,
+      3367877983,
+      4032107283,
+      4277259187,
+      3234569686,
+      3551236031,
+      2688265199,
+      70154627,
+      2933092241,
+      1989724732,
+      3023207829,
+      3898063329,
+      2867142718,
+      3798622879,
+      1602405247,
+      2838296134,
+      925413905,
+      1765240812,
+      3673619012,
+      4051629854,
+      2252086724,
+      98513175,
+      1019728782,
+      2287211670,
+      3687847544,
+      808579007,
+      4161562324,
+      1888328964,
+      3415650895,
+      3601286489,
+      487785837,
+      2668530722,
+      3775492131,
+      2747857785,
+      1428805573,
+      3283918339,
+      3699272937,
+      3841443057,
+      3485540007,
+      2096353965,
+      448852315,
+      3881573640,
+      2548551448,
+      1071876398,
+      838616105,
+      698281558,
+      1838131630,
+      1408897770,
+      972494749,
+      1169199377,
+      1608807092,
+      966056669,
+      2999006213,
+      1016136961,
+      569616360,
+      2055898500,
+      1760096984,
+      3786673968,
+      2719095107,
+      2001300071,
+      1730661272,
+      3170930607,
+      3276564788,
+      2239730331,
+      822333833,
+      3104425775,
+      2002577237,
+      341311174,
+      1803715518,
+      3850330468,
+      1295783771,
+      3960167709,
+      78227269,
+      4286203154,
+      3548228032,
+      560579903,
+      1259599119,
+      1744078756,
+      3971240598,
+      1879968251,
+      1414930352,
+      1325991709,
+      2919527217,
+      4194275468,
+      2660098282,
+      2102572452,
+      3606095877,
+      2618012302,
+      2141645453,
+      3861074497,
+      332394479,
+      2838456784,
+      1568462684,
+      4157415699,
+      2023502503,
+      4144693173,
+      1004600773,
+      4038250914,
+      3237256222,
+      1494722299,
+      1230811246,
+      2832018864,
+      809434522,
+      1955540050,
+      2428710212,
+      785840868,
+      1343967941,
+      995978703,
+      2886422760,
+      922694078,
+      2131813543,
+      3750506934,
+      1633799879,
+      440368868,
+      3643508582,
+      1232968231,
+      4255298929,
+      1076558713,
+      1617109361,
+      2585033017,
+      1161344066,
+      759747161,
+      2440220000,
+      1249272495,
+      656005185,
+      1655806616,
+      4126107134,
+      3081009940,
+      1982332663,
+      940657763,
+      1276953552,
+      2295799687,
+      3321890974,
+      3800938022,
+      406992349,
+      413267857,
+      1123611289,
+      3038753006,
+      1811308649,
+      3565909362,
+      2888108856,
+      2112695142,
+      255161189,
+      447036639,
+      2447844491,
+      4140943163,
+      294155638,
+      3280750554,
+      654038205,
+      286148205,
+      2869271514,
+      2840002723,
+      1087518760,
+      606005264,
+      3318233338,
+      3790119322,
+      1796872311,
+      3324102799,
+      488596853,
+      103871589,
+      2854730095,
+      818929681,
+      2236460586,
+      384937287,
+      208323072,
+      4022064657,
+      2797399036,
+      2407997539,
+      2530254941,
+      2547977242,
+      28715196,
+      652304862,
+      1396930898,
+      61484969,
+      1415770097,
+      1101524062,
+      2012238813,
+      2999966033,
+      598842571,
+      1511695774,
+      3296293700,
+      1179402915,
+      1677161154,
+      2591090003,
+      1975614598,
+      1182866823,
+      3495505112,
+      4019585237,
+      2724568474,
+      3697582029,
+      1612589778,
+      979554908,
+      2124691072,
+      474200512,
+      799738265,
+      166444069,
+      1103218705,
+      3596690345,
+      1296579110,
+      2696698583,
+      2751693937,
+      1447142410,
+      1913828975,
+      981956170,
+      1622375402,
+      3833090495,
+      1660612148,
+      3982600710,
+      2598718619,
+      1771636911,
+      128144379,
+      1130186918,
+      1754424313,
+      2184488947,
+      3362386188,
+      937270774,
+      3433571745,
+      237285732,
+      638582924,
+      115097643,
+      577804799,
+      2736776755,
+      1784159985,
+      3716617217,
+      2394640048,
+      616357703,
+      3332760401,
+      3337376277,
+      668836734,
+      4193323859,
+      3870253267,
+      4144709031,
+      309891143,
+      4154883824,
+      3266748548,
+      2420648716,
+      2335094943,
+      3094728360,
+      2529958640,
+      488846861,
+      764598451,
+      3138208544,
+      1895278613,
+      2082095779,
+      1856573375,
+      3313938213,
+      2420329441,
+      813083420,
+      564196050,
+      4187217649,
+      2684123928,
+      3584319510,
+      3037397484,
+      3559141951,
+      1599690268,
+      1238048061,
+      2499890739,
+      3271883323,
+      1651663523,
+      3015423112,
+      2778127737,
+      349156308,
+      3304976949,
+      516345439,
+      11114603,
+      2349718193,
+      92171268,
+      3248741517,
+      4154244688,
+      68766154,
+      3677503693,
+      891636125,
+      2763960016,
+      1392058847,
+      15266470,
+      1256415744,
+      3744332247,
+      2514665005,
+      1848622994,
+      2659849870,
+      896226363,
+      3708502834,
+      2712837888,
+      3322353157,
+      2474766961,
+      1242188502,
+      270379786,
+      2472097394,
+      2407357914,
+      2178383297,
+      529473459,
+      4162337536,
+      134292469,
+      3022221725,
+      185341595,
+      1351155401,
+      2336593180,
+      3342679520,
+      3379133167,
+      3273904862,
+      3098853452,
+      1297039135,
+      2320533636,
+      2733388616,
+      1059903178,
+      4150570869,
+      196366163,
+      1447998752,
+      1899793229,
+      2977281600,
+      3485706044,
+      3330720470,
+      487570642,
+      2292206072,
+      2690524800,
+      560310619,
+      1834296495,
+      3242221962,
+      3971178925,
+      2248958593,
+      829739086,
+      2672982158,
+      455724199,
+      2214771998,
+      856392274,
+      1081019601,
+      408516195,
+      2593779508,
+      178677939,
+      209024534,
+      1848280647,
+      439613739,
+      2639803624,
+      1945092831,
+      3115977140,
+      2804810261,
+      3512221833,
+      537823175,
+      1730292994,
+      2483750886,
+      511195694,
+      3561455563,
+      460958134,
+      2591107482,
+      3460908512,
+      938636571,
+      3899693926,
+      458531652,
+      3643381577,
+      2950333391,
+      26596848,
+      279154747,
+      1270934154,
+      2724451002,
+      1210334119,
+      3217227259,
+      2057598328,
+      2448038615,
+      2382143186,
+      3608427780,
+      1258537351,
+      4014772991,
+      497306314,
+      2274887161,
+      3908526776,
+      640631689,
+      2137401876,
+      4147752482,
+      1367752630,
+      1538884147,
+      2633423008,
+      3186880873,
+      3642715295,
+      2205613616,
+      3858761301,
+      1073855871,
+      671484579,
+      3655378333,
+      808214543,
+      2581318205,
+      1047365720,
+      274926579,
+      3057089216,
+      1426288816,
+      3908663682,
+      1998896051,
+      4101233776,
+      1200598721,
+      3560355816,
+      1086870570,
+      101755360,
+      3750212249,
+      3364707277,
+      2992363542,
+      1477806186,
+      239224106,
+      1316563406,
+      1346947675,
+      294605140,
+      1120223339,
+      1376842989,
+      2580085359,
+      4098439741,
+      356422356,
+      2474267944,
+      744107718,
+      3544110079,
+      3035109801,
+      1803858090,
+      2578320007,
+      738228662,
+      2706765334,
+      107057907,
+      2110544686,
+      3498889997,
+      30
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 37,
+    "api_requests": 37,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 20,
+      "decomposition": 17
+    },
+    "input_tokens": 35639,
+    "output_tokens": 3873,
+    "total_tokens": 39512,
+    "usage_missing_calls": 0,
+    "latency_seconds": 93.19388590010931,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 15518,
+        "output_tokens": 950,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 20121,
+        "output_tokens": 2923,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 17,
+        "accepted": 17,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 37,
+    "complete_total_tokens": 39512
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 938,
+        "usage_missing_calls": 0,
+        "output_tokens": 83
+      },
+      "expansion": {
+        "input_tokens": 15518,
+        "usage_missing_calls": 0,
+        "output_tokens": 950
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3148,
+        "input_tokens": 21302
+      }
+    },
+    "complete_total_tokens": 41939,
+    "input_tokens": 37758,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 20,
+        "attempted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 18,
+        "rejected": 0,
+        "attempted": 18
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 4181,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 20,
+      "decomposition": 18
+    },
+    "latency_seconds": 98.3400637001032,
+    "failed_calls": 0,
+    "total_tokens": 41939,
+    "api_requests": 39,
+    "reasoning_tokens_not_reported_calls": 39,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 39
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

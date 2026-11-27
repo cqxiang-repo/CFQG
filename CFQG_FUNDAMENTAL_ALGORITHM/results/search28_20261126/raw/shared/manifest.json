@@ -1,0 +1,345 @@
+{
+  "shared_contract": {
+    "protocol_version": "auto_objective_v4",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "core_code_digest": "706401c97295995dbc9e15788ee9e4375b89e1fbe7488c2b0ffa0516f6d1feec",
+    "mock": false,
+    "models": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1"
+    },
+    "sampling": {
+      "initialization": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      },
+      "decomposition": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      }
+    },
+    "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+    "extra_body_digest": "220b99e47feb82851cab428f86b8fe977ae7c605400d421a91e99d4a35ec9c26",
+    "extra_headers_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "target_language": "English",
+    "prompt_digests": {
+      "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+      "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+      "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+      "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+      "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+      "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+    },
+    "registry_digest": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+    "root_decomposition_enabled": true
+  },
+  "source_file_sha256": "7cd33a7c1f0412fa1f3c6e7c9ed73090203908badc72c7c044b2b8a28aa6db0e",
+  "claim_ids": [
+    "MSC-085307f1b05fc4da1644",
+    "ROCStories-5303b605df8dd205e3ae",
+    "ROCStories-afb9c2784191aff73b54",
+    "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+    "SHARE-d5f0bc06b75e24b5691c",
+    "SHARE-5c7880978fe55df02ee6",
+    "ROCStories-12b96ad03563d9be100f",
+    "ROCStories-616d07acaecbd0d0b0de",
+    "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+    "ROCStories-d0d6cd342d356b6c4464",
+    "MSC-83ecc133019790989ceb",
+    "TeleAntiFraud-28k-460ffbd028ed4bf1842d",
+    "MSC-ebd4418ca7d5be948284",
+    "ROCStories-4a89bf9c129931f4f32f",
+    "MSC-ffebac16fb5a3c78ec65",
+    "SHARE-0773c22b41c9a56d8af2",
+    "ROCStories-1eaf1f228a7af7a3e210",
+    "TeleAntiFraud-28k-5d6a265991c183678d2c",
+    "TeleAntiFraud-28k-d42941740e50c798f971",
+    "ROCStories-8649f8c2a9edc2b0dca2",
+    "ROCStories-596ee812b65e40b52a88",
+    "MSC-fb081b278046b3bb7a4e",
+    "MSC-2c5789290a139d4f335a",
+    "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+    "MSC-f3269a38eee6abbcd743",
+    "ROCStories-e1a0a4bb9d91a3998589",
+    "TeleAntiFraud-28k-317d2f5707ca365a161b",
+    "MSC-46ad0144129d26d44873",
+    "MSC-a138ebb191bee4297832",
+    "TeleAntiFraud-28k-0573c35c939894f5ceab"
+  ],
+  "entries": [
+    {
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-085307f1b05fc4da1644_4f2c6708\\attempt_001",
+      "state_path": "claims\\MSC-085307f1b05fc4da1644_4f2c6708\\initial_state.json",
+      "state_hash": "e85b0eaf7c10e72f4d7f7611e5a5fa40c31ac4aba9eec7a88a48d5b1f8147eda"
+    },
+    {
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-5303b605df8dd205e3ae_e727d6df\\attempt_001",
+      "state_path": "claims\\ROCStories-5303b605df8dd205e3ae_e727d6df\\initial_state.json",
+      "state_hash": "324f0ff4fd48d6fe6dcd82e2c6495004b114619ba50aca5b8eb27ca42b326e91"
+    },
+    {
+      "claim_id": "ROCStories-afb9c2784191aff73b54",
+      "status": "shared_initial_complete",
+      "state_path": "claims\\ROCStories-afb9c2784191aff73b54_00316982\\initial_state.json",
+      "state_hash": "1a6aced7e24899836a9fbf795010230b9659d01869cfa8bc32115a0a963f382d",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-afb9c2784191aff73b54_00316982\\attempt_001_recovered_offline",
+      "original_source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-afb9c2784191aff73b54_00316982\\attempt_001",
+      "recovery_method": "offline_saved_successful_responses"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-9678a459b015d40cb9eb_48a6a527\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-9678a459b015d40cb9eb_48a6a527\\initial_state.json",
+      "state_hash": "850b5b8efeba2dd5d5ae9f0427ecfef3ee280489a60b77febfeb99fba17cab56"
+    },
+    {
+      "claim_id": "SHARE-d5f0bc06b75e24b5691c",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\SHARE-d5f0bc06b75e24b5691c_5f13b449\\attempt_001",
+      "state_path": "claims\\SHARE-d5f0bc06b75e24b5691c_5f13b449\\initial_state.json",
+      "state_hash": "f568f5005dae6fd7611afdca1835dd2b600bb9eabe58ede4cd97486c518b591f"
+    },
+    {
+      "claim_id": "SHARE-5c7880978fe55df02ee6",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\SHARE-5c7880978fe55df02ee6_ff0a3e1f\\attempt_001",
+      "state_path": "claims\\SHARE-5c7880978fe55df02ee6_ff0a3e1f\\initial_state.json",
+      "state_hash": "aa6e7c7becb22d2031e66ac4176133d10e514afccbad46328fad7dcaa4956c9f"
+    },
+    {
+      "claim_id": "ROCStories-616d07acaecbd0d0b0de",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-616d07acaecbd0d0b0de_367c5185\\attempt_001",
+      "state_path": "claims\\ROCStories-616d07acaecbd0d0b0de_367c5185\\initial_state.json",
+      "state_hash": "811581170e2b0bbd8ce54601fc422f2b099d64cd8fe6c8b3f8f8bd50295ab722"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-f0e953c0b5cfeba48291_c7f9490f\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-f0e953c0b5cfeba48291_c7f9490f\\initial_state.json",
+      "state_hash": "7c22c76aa8acd6f561fca620392cd964d084cbca3f2317d9f75b2055a1e8852d"
+    },
+    {
+      "claim_id": "ROCStories-d0d6cd342d356b6c4464",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-d0d6cd342d356b6c4464_3ff85aac\\attempt_001",
+      "state_path": "claims\\ROCStories-d0d6cd342d356b6c4464_3ff85aac\\initial_state.json",
+      "state_hash": "faa5774bd33df7c71654bdf7b15ed848bd6738fcbfe04ff2276bc9286f14a25a"
+    },
+    {
+      "claim_id": "MSC-83ecc133019790989ceb",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-83ecc133019790989ceb_6a7ce049\\attempt_001",
+      "state_path": "claims\\MSC-83ecc133019790989ceb_6a7ce049\\initial_state.json",
+      "state_hash": "2b400624dc43e66bf8abd088e95a7e22d7553d7d54fdc2df37f6e78f70fc4dc5"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-460ffbd028ed4bf1842d",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-460ffbd028ed4bf1842d_306d427a\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-460ffbd028ed4bf1842d_306d427a\\initial_state.json",
+      "state_hash": "ef089b770a65db03e0c3f853b2ea898401eb68b46ad3b7c7d2d7a5a1573ef93b"
+    },
+    {
+      "claim_id": "MSC-ebd4418ca7d5be948284",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-ebd4418ca7d5be948284_4533661d\\attempt_001",
+      "state_path": "claims\\MSC-ebd4418ca7d5be948284_4533661d\\initial_state.json",
+      "state_hash": "7addc41990efed5b93dc017dea8697923b1b85df285834b3de078661bd2d5f26"
+    },
+    {
+      "claim_id": "ROCStories-4a89bf9c129931f4f32f",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-4a89bf9c129931f4f32f_27d0a515\\attempt_001",
+      "state_path": "claims\\ROCStories-4a89bf9c129931f4f32f_27d0a515\\initial_state.json",
+      "state_hash": "b8e1449f48b317e69f1c00f4a4f2d2fdf1f3de47d5bf07ce7e17d1106b93bbe1"
+    },
+    {
+      "claim_id": "MSC-ffebac16fb5a3c78ec65",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-ffebac16fb5a3c78ec65_f4aa33e7\\attempt_001",
+      "state_path": "claims\\MSC-ffebac16fb5a3c78ec65_f4aa33e7\\initial_state.json",
+      "state_hash": "a374a226887b364a984fe2934e53926661388fc3b14589c301198e66c3ae1e94"
+    },
+    {
+      "claim_id": "SHARE-0773c22b41c9a56d8af2",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\SHARE-0773c22b41c9a56d8af2_f140067e\\attempt_001",
+      "state_path": "claims\\SHARE-0773c22b41c9a56d8af2_f140067e\\initial_state.json",
+      "state_hash": "313dbb42fb05b7d0c2628c31706e833b2735f8d1c96a4d6b8c53534fd883dc37"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5d6a265991c183678d2c",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-5d6a265991c183678d2c_04eb7718\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-5d6a265991c183678d2c_04eb7718\\initial_state.json",
+      "state_hash": "aba05dcb42ea349ab43159869816a821b5c8b4d291369c86c37c907572201c92"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-d42941740e50c798f971",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-d42941740e50c798f971_25383a1a\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-d42941740e50c798f971_25383a1a\\initial_state.json",
+      "state_hash": "7824bc0851bdd0d2e974aecc5eeca1da74cbe79b07bb01111c5745ad5b46f7c4"
+    },
+    {
+      "claim_id": "ROCStories-8649f8c2a9edc2b0dca2",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-8649f8c2a9edc2b0dca2_c3a42125\\attempt_001",
+      "state_path": "claims\\ROCStories-8649f8c2a9edc2b0dca2_c3a42125\\initial_state.json",
+      "state_hash": "87775a6cac90096e9f47b5e7b3ec350e258f6a2e4549ed58a65531202d084675"
+    },
+    {
+      "claim_id": "ROCStories-596ee812b65e40b52a88",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-596ee812b65e40b52a88_afa3128c\\attempt_001",
+      "state_path": "claims\\ROCStories-596ee812b65e40b52a88_afa3128c\\initial_state.json",
+      "state_hash": "773742709b5e07d1270cd517c75ca8ad320a820403b2d2525f18c9cdba9e4e71"
+    },
+    {
+      "claim_id": "MSC-2c5789290a139d4f335a",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-2c5789290a139d4f335a_d6aa9528\\attempt_001",
+      "state_path": "claims\\MSC-2c5789290a139d4f335a_d6aa9528\\initial_state.json",
+      "state_hash": "06ba208802908fcfce28f8df932587fdce71a9d1c2462b18a358cf1ebec30648"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-5ff2bbae1d7b5aec4388_2557f22b\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-5ff2bbae1d7b5aec4388_2557f22b\\initial_state.json",
+      "state_hash": "ec5adba519343acbb027a1edfde24e87e7891b4fa4606818bd7e1a883d5eb1f3"
+    },
+    {
+      "claim_id": "MSC-f3269a38eee6abbcd743",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-f3269a38eee6abbcd743_269fdecd\\attempt_001",
+      "state_path": "claims\\MSC-f3269a38eee6abbcd743_269fdecd\\initial_state.json",
+      "state_hash": "82403df628a467bca6b5382f87539a350797ab1c8faf5f9f09b3a0bbf81484db"
+    },
+    {
+      "claim_id": "ROCStories-e1a0a4bb9d91a3998589",
+      "status": "shared_initial_complete",
+      "state_path": "claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\initial_state.json",
+      "state_hash": "27cf9bb9fc206b5ec8101f35878d293719b85f2624a8baec349f80b75681b8eb",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\attempt_001_recovered_offline",
+      "original_source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\attempt_001",
+      "recovery_method": "offline_saved_successful_responses"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-317d2f5707ca365a161b",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-317d2f5707ca365a161b_eaab2a8e\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-317d2f5707ca365a161b_eaab2a8e\\initial_state.json",
+      "state_hash": "8673823b4c4c291da5febe9c9d8ed1a7fde94f32a6ce3fae3001ff3292dcd015"
+    },
+    {
+      "claim_id": "MSC-a138ebb191bee4297832",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-a138ebb191bee4297832_8b871110\\attempt_001",
+      "state_path": "claims\\MSC-a138ebb191bee4297832_8b871110\\initial_state.json",
+      "state_hash": "58146ca24a7e16a518fb9343d66f93ca0816d775d97a154ea62dab4fddd8ccb0"
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-0573c35c939894f5ceab",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\TeleAntiFraud-28k-0573c35c939894f5ceab_70d86ab7\\attempt_001",
+      "state_path": "claims\\TeleAntiFraud-28k-0573c35c939894f5ceab_70d86ab7\\initial_state.json",
+      "state_hash": "7766c8b1fc252fd3ba85d4c562c5f8da400b20f26f90587b7bcfa4a3f265f43e"
+    },
+    {
+      "claim_id": "ROCStories-12b96ad03563d9be100f",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-12b96ad03563d9be100f_51d236b2\\attempt_002",
+      "state_path": "claims\\ROCStories-12b96ad03563d9be100f_51d236b2\\initial_state.json",
+      "state_hash": "4a06c5ed45938d8b07e9c2309fbd76798113c8edd2cb998496f2210f766768ca"
+    },
+    {
+      "claim_id": "ROCStories-1eaf1f228a7af7a3e210",
+      "status": "shared_initial_complete",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-1eaf1f228a7af7a3e210_73fcb375\\attempt_002",
+      "state_path": "claims\\ROCStories-1eaf1f228a7af7a3e210_73fcb375\\initial_state.json",
+      "state_hash": "7289b3b4cfd71681f24414f91c5851bf48bcf0feefc6175caebf3c20e533bd91"
+    },
+    {
+      "claim_id": "MSC-fb081b278046b3bb7a4e",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-fb081b278046b3bb7a4e_124295d6\\attempt_002",
+      "error": "Initial root decomposition failed"
+    },
+    {
+      "claim_id": "MSC-46ad0144129d26d44873",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-46ad0144129d26d44873_372c446a\\attempt_002",
+      "error": "unanchored_other"
+    }
+  ],
+  "history": [
+    {
+      "claim_id": "ROCStories-12b96ad03563d9be100f",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-12b96ad03563d9be100f_51d236b2\\attempt_001",
+      "error": "Initial root decomposition failed"
+    },
+    {
+      "claim_id": "ROCStories-1eaf1f228a7af7a3e210",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-1eaf1f228a7af7a3e210_73fcb375\\attempt_001",
+      "error": "Initial root decomposition failed"
+    },
+    {
+      "claim_id": "MSC-fb081b278046b3bb7a4e",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-fb081b278046b3bb7a4e_124295d6\\attempt_001",
+      "error": "Initial root decomposition failed"
+    },
+    {
+      "claim_id": "MSC-46ad0144129d26d44873",
+      "status": "failed",
+      "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\MSC-46ad0144129d26d44873_372c446a\\attempt_001",
+      "error": "unanchored_other"
+    }
+  ],
+  "status": "completed_with_errors",
+  "offline_recoveries": [
+    {
+      "claim_id": "ROCStories-afb9c2784191aff73b54",
+      "source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-afb9c2784191aff73b54_00316982\\attempt_001",
+      "recovered_view": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-afb9c2784191aff73b54_00316982\\attempt_001_recovered_offline",
+      "reused_call_ids": [
+        "L00001",
+        "L00002"
+      ],
+      "new_api_requests": 0,
+      "timestamp": "2026-11-25T15:00:21.125541+00:00"
+    },
+    {
+      "claim_id": "ROCStories-e1a0a4bb9d91a3998589",
+      "previous_entry": {
+        "claim_id": "ROCStories-e1a0a4bb9d91a3998589",
+        "status": "failed",
+        "source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\attempt_001",
+        "error": "[Errno 13] Permission denied: 'C:\\\\Users\\\\chen\\\\Desktop\\\\第二篇-陷阱题自动生成\\\\CFQG_FUNDAMENTAL_ALGORITHM\\\\experiments\\\\search30_20261125\\\\shared\\\\claims\\\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\\\attempt_001\\\\events.jsonl'"
+      },
+      "original_source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\attempt_001",
+      "recovered_view": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\ROCStories-e1a0a4bb9d91a3998589_04f458c0\\attempt_001_recovered_offline",
+      "new_api_requests": 0,
+      "cost_note": "Same original two completed calls; recovery is not a new paid attempt and must not double-count the prior entry.",
+      "timestamp": "2026-11-25T15:10:45.549359+00:00"
+    }
+  ],
+  "storage_relocation": {
+    "copied_from": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared",
+    "relocated_at": "2026-11-26T00:23:50.235932+00:00",
+    "original_manifest_hash": "2fd2f20b0bcbb2dcf8b5100b4b434e4114e52dbd9403f5dd926a4b7499fc7911",
+    "initial_state_hashes_unchanged": true
+  }
+}

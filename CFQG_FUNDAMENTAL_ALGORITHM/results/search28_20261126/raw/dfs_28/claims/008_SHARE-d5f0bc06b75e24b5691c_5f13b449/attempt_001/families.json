@@ -1,0 +1,33 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific brand or type of perfume sold against a variety B knows is incorrect",
+    "members": [
+      "C1",
+      "C16",
+      "C21"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific date or time of joining the Fraternity against a timing B knows is incorrect",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or name of the Fraternity against a group B knows is incorrect",
+    "members": [
+      "C3",
+      "C7"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific method or context of joining the Fraternity against a means B knows is incorrect",
+    "members": [
+      "C10"
+    ]
+  }
+]

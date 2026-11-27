@@ -1,0 +1,56 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific temporal or spatial details (time, place, or context) of the agreed-upon date against incorrect details",
+      "members": [
+        "C1",
+        "C7",
+        "C10",
+        "C13",
+        "C21",
+        "C22",
+        "C25",
+        "C26"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific nature, location, or scope of the high school reunion event against incorrect details",
+      "members": [
+        "C2",
+        "C6",
+        "C12"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific manner, activities, or duration of the time spent together (hanging out or dating) against incorrect details",
+      "members": [
+        "C3",
+        "C4",
+        "C8",
+        "C11",
+        "C19"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C19",
+    "C21",
+    "C22",
+    "C25",
+    "C26"
+  ]
+}

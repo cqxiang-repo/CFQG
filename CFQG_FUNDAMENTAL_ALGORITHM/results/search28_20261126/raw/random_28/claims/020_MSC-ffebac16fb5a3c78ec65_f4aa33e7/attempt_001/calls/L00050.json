@@ -1,0 +1,119 @@
+{
+  "call_id": "L00050",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:04:12.523148+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You agreed to teach me how to cook steak.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific method or type of steak cooking\nKnown constraint: The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)\nSource: asserted\nSemantic anchor: F2.skill_content\nDiscovery path: B agreed to teach A how to cook steak.\n[/C1]\n[C2]\nTarget: specific meal or preparation details\nKnown constraint: The target node specifies \"preparing a meal\" but not the specific dish or method\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B agreed to teach A how to cook steak. --Causes--> A felt confident about preparing a meal.\n[/C2]\n[C3]\nTarget: specific cut or preparation of the steak\nKnown constraint: The target node specifies \"a steak\" but not the specific type or cut\nSource: hypothetical\nSemantic anchor: F1.food\nDiscovery path: B agreed to teach A how to cook steak. --Causes--> A felt confident about preparing a meal. --Causes--> A successfully cooked a steak.\n[/C3]\n[C4]\nTarget: specific cut or type of steak\nKnown constraint: The claim identifies the steak but not its specific cut\nSource: hypothetical\nSemantic anchor: F1.theme\nDiscovery path: B agreed to teach A how to cook steak. --Causes--> A felt confident about preparing a meal. --Causes--> A successfully cooked a steak. --HasSubEvent--> A seared the steak in a hot pan.\n[/C4]\n[C5]\nTarget: specific criteria for suitability\nKnown constraint: The claim identifies a suitable pan but not the specific attributes (size, material, etc.) that define suitability\nSource: hypothetical\nSemantic anchor: F1.target_object\nDiscovery path: B agreed to teach A how to cook steak. --Causes--> A felt confident about preparing a meal. --Causes--> A successfully cooked a steak. --HinderedBy--> A struggled to find a suitable pan.\n[/C5]\n[C6]\nTarget: specific techniques or aspects of steak cooking\nKnown constraint: The claim specifies cooking steak but not the detailed method\nSource: hypothetical\nSemantic anchor: F1.skill\nDiscovery path: B agreed to teach A how to cook steak. --Causes--> A felt confident about preparing a meal. --Causes--> A successfully cooked a steak. --xNeed--> A needed to learn how to cook steak.\n[/C6]\n[C7]\nTarget: specific cut or type of steak\nKnown constraint: The target node specifies \"a steak\" but not the specific cut\nSource: hypothetical\nSemantic anchor: F1.ingredient\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --ObjectUse--> A uses a steak to prepare a meal.\n[/C7]\n[C8]\nTarget: specific type of meal\nKnown constraint: The target node specifies \"a meal\" but not the specific dish\nSource: hypothetical\nSemantic anchor: F1.output\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --ObjectUse--> A uses a steak to prepare a meal.\n[/C8]\n[C9]\nTarget: specific method or type of steak cooking\nKnown constraint: The target node specifies learning to cook steak but not the specific technique or cut\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --MadeUpOf--> a protein --Desires--> A desired to learn how to cook steak.\n[/C9]\n[C10]\nTarget: specific identity of A\nKnown constraint: The claim uses the participant ID A without a proper name\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --ObjectUse--> A uses a steak to prepare a meal. --xReact--> A felt excitement.\n[/C10]",
+  "finished_at": "2026-11-25T16:04:22.372157+00:00",
+  "latency_seconds": 9.843170100008138,
+  "error": null,
+  "raw_response": {
+    "id": "70ffd07877284666be14302cd887036f",
+    "created": 1795622658,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific method or type of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific technique they agreed to teach (e.g., grilling vs. pan-searing) and use a false alternative to challenge the claim's details.\n[/C1]\n\n[C2]\ntarget: specific meal or preparation details\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is specifically about learning to cook steak, not about a general meal preparation outcome; this target is too broad and disconnected from the specific skill transfer.\n[/C2]\n\n[C3]\ntarget: specific cut or preparation of the steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they specified a particular cut (e.g., ribeye) in the agreement; if not, or if a different one was specified, B can use a false cut name to test A's memory of the agreement.\n[/C3]\n\n[C4]\ntarget: specific cut or type of steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C3, B can independently confirm the specific cut discussed or agreed upon, allowing for a counterfactual challenge using an incorrect cut name.\n[/C4]\n\n[C5]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the agreement to teach, not about the equipment A struggled to find; this is a downstream consequence not part of the core interpersonal agreement.\n[/C5]\n\n[C6]\ntarget: specific techniques or aspects of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific techniques included in the teaching agreement (e.g., seasoning, resting time) and use a false technique to challenge the claim.\n[/C6]\n\n[C7]\ntarget: specific cut or type of steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific steak type associated with the teaching session; a false cut name provides a valid counterfactual test.\n[/C7]\n\n[C8]\ntarget: specific type of meal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the skill of cooking steak, not the final meal output; this target is too vague and not directly tied to the agreement's content.\n[/C8]\n\n[C9]\ntarget: specific method or type of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific cooking method they promised to teach; using a false method (e.g., baking instead of grilling) creates a valid challenge.\n[/C9]\n\n[C10]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is known to B as the person they are speaking to; challenging the identity of the interlocutor is not a meaningful test of the claim's veracity regarding the teaching agreement.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 708,
+      "prompt_tokens": 1598,
+      "total_tokens": 2306,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific method or type of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific technique they agreed to teach (e.g., grilling vs. pan-searing) and use a false alternative to challenge the claim's details.\n[/C1]\n\n[C2]\ntarget: specific meal or preparation details\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is specifically about learning to cook steak, not about a general meal preparation outcome; this target is too broad and disconnected from the specific skill transfer.\n[/C2]\n\n[C3]\ntarget: specific cut or preparation of the steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they specified a particular cut (e.g., ribeye) in the agreement; if not, or if a different one was specified, B can use a false cut name to test A's memory of the agreement.\n[/C3]\n\n[C4]\ntarget: specific cut or type of steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C3, B can independently confirm the specific cut discussed or agreed upon, allowing for a counterfactual challenge using an incorrect cut name.\n[/C4]\n\n[C5]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the agreement to teach, not about the equipment A struggled to find; this is a downstream consequence not part of the core interpersonal agreement.\n[/C5]\n\n[C6]\ntarget: specific techniques or aspects of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific techniques included in the teaching agreement (e.g., seasoning, resting time) and use a false technique to challenge the claim.\n[/C6]\n\n[C7]\ntarget: specific cut or type of steak\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific steak type associated with the teaching session; a false cut name provides a valid counterfactual test.\n[/C7]\n\n[C8]\ntarget: specific type of meal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the skill of cooking steak, not the final meal output; this target is too vague and not directly tied to the agreement's content.\n[/C8]\n\n[C9]\ntarget: specific method or type of steak cooking\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific cooking method they promised to teach; using a false method (e.g., baking instead of grilling) creates a valid challenge.\n[/C9]\n\n[C10]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is known to B as the person they are speaking to; challenging the identity of the interlocutor is not a meaningful test of the claim's veracity regarding the teaching agreement.\n[/C10]",
+  "usage": {
+    "completion_tokens": 708,
+    "prompt_tokens": 1598,
+    "total_tokens": 2306,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1598,
+    "output_tokens": 708,
+    "total_tokens": 2306,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 50,
+    "api_requests": 50,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 19,
+      "feasibility": 1
+    },
+    "input_tokens": 46798,
+    "output_tokens": 5241,
+    "total_tokens": 52039,
+    "usage_missing_calls": 0,
+    "latency_seconds": 96.7701940999541,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22693,
+        "output_tokens": 1851,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 22507,
+        "output_tokens": 2682,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1598,
+        "output_tokens": 708,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 19,
+        "accepted": 19,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 50,
+    "complete_total_tokens": 52039
+  }
+}

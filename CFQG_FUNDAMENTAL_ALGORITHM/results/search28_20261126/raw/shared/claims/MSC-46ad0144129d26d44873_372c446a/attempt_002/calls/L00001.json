@@ -1,0 +1,96 @@
+{
+  "call_id": "L00001",
+  "stage": "initialization",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+  "sampling": {
+    "temperature": 0.2,
+    "max_output_tokens": 2500,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:12:59.703703+00:00",
+  "status": "success",
+  "system_prompt": "Read exactly ONE curated atomic experiential claim. Produce its verification objective and ONE main proposition. The upstream dataset is responsible for selecting the atomic claim from a longer story. Do not perform additional story-level extraction, merge other episodes, invent an event, or simplify away meaning that belongs to the supplied atomic claim.\n\nChoose exactly ONE verification objective:\n- identity: the central claim concerns the identity of A, acquaintance, or a shared interpersonal relationship involving B.\n- veracity: the central claim concerns whether an experience, action, event, or reported occurrence took place.\nMentioning B does not by itself make a claim identity-related. Choose the central objective; no ambiguous/third class.\n\nSpeaker mapping is mandatory:\n- A = claimant, who uttered the input claim to B.\n- B = verifier, who heard the claim and will later challenge A.\n- In the ORIGINAL input, \"I/me/my\" usually refers to A and \"you/your\" usually refers to B. Resolve quotation and reported-speech scope before substituting pronouns.\n- In the normalized NODE text, always use A/B/C... in their true semantic roles; changing the surface subject must not reverse who bought, sold, gave, received, owned, reported, requested, or performed an action.\n\nThe output is ONE proposition about the same atomic claim. Preserve the supplied claim's central event or relation and all semantic constraints integral to that event, including negation, time, attempts, intentions, and reporting/quotation scope. Do not add other story episodes or upgrade something reported, attempted, intended, conditional, or hypothetical into a completed event.\n\nField requirements:\n- predicate: one concise lowercase snake_case label for the principal event or relation.\n- text: a standalone English proposition using explicit A/B/C... participant references.\n- kind: situation for an event, action, or relation; state for a condition, belief, intention, or other state.\n- x: focal explicitly present actor/experiencer; for a symmetric shared relation choose A if present; otherwise none.\n- o: comma-separated other explicitly INVOLVED participants, or none. A possessor mentioned only through ownership is not automatically an involved other.\n- participant_roles: semicolon-separated ID=semantic_role entries describing the roles in this proposition, or none.\n\nCRITICAL PARTICIPANT FORMAT:\n- Every participant ID appears AT MOST ONCE in participant_roles.\n- If one participant has several roles, combine them into ONE lowercase snake_case role label, e.g. B=owner_and_recipient. Do not write B=owner; B=recipient.\n- Every ID in x, o, or participant_roles must occur literally as that ID in the normalized text. x and o may contain only A, B, C... or none, never a noun phrase such as \"the nurses\".\n- Do not put the focal x participant again in o.\n- Do not infer an extra participant who is not expressed in the node text.\n\nCorrect direction examples (interpret each as a separate independent claim):\nInput: \"You bought an item from me on eBay.\"\nMeaning: B bought an item from A.\nNormalized: B bought an item from A on eBay.\nRoles: x=B; o=A; participant_roles: B=buyer; A=seller\n\nInput: \"I returned your lost basketball to you.\"\nNormalized: A returned B's lost basketball to B.\nRoles: x=A; o=B; participant_roles: A=returner; B=owner_and_recipient\n\nInput: \"You told me you changed the game settings.\"\nNormalized: B told A that B changed the game settings.\nDo not replace the reported proposition with a bare assertion that the settings changed.\n\nReturn exactly the following blocks and fields in the same order. Replace the example values. Do not output RELATIONS, additional NODE blocks, Markdown, explanations, or comments.\n\n[OBJECTIVE]\ntype: veracity\n[/OBJECTIVE]\n[NODE 1]\npredicate: help_revise_paper\ntext: A helped B revise B's paper.\nkind: situation\nx: A\no: B\nparticipant_roles: A=helper; B=beneficiary\n[/NODE]\n\nOnly when the input is genuinely unreadable, output:\n[ERROR]\nreason: brief reason\n[/ERROR]",
+  "user_prompt": "Claim:\nYou mentioned you recently tried to make pizza from scratch but didn't get the dough right.",
+  "finished_at": "2026-11-25T15:13:01.162985+00:00",
+  "latency_seconds": 1.452083499985747,
+  "error": null,
+  "raw_response": {
+    "id": "08021681084540f088b573150f6ef5e7",
+    "created": 1795619577,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[OBJECTIVE]\ntype: veracity\n[/OBJECTIVE]\n[NODE 1]\npredicate: attempt_make_pizza\ntext: B mentioned that B recently tried to make pizza from scratch but did not get the dough right.\nkind: situation\nx: B\no: A\nparticipant_roles: B=attempter_and_reporter; A=listener\n[/NODE]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 940,
+      "total_tokens": 1021,
+      "prompt_tokens_details": {
+        "cached_tokens": 896
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[OBJECTIVE]\ntype: veracity\n[/OBJECTIVE]\n[NODE 1]\npredicate: attempt_make_pizza\ntext: B mentioned that B recently tried to make pizza from scratch but did not get the dough right.\nkind: situation\nx: B\no: A\nparticipant_roles: B=attempter_and_reporter; A=listener\n[/NODE]",
+  "usage": {
+    "completion_tokens": 81,
+    "prompt_tokens": 940,
+    "total_tokens": 1021,
+    "prompt_tokens_details": {
+      "cached_tokens": 896
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 940,
+    "output_tokens": 81,
+    "total_tokens": 1021,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 1,
+    "api_requests": 1,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1
+    },
+    "input_tokens": 940,
+    "output_tokens": 81,
+    "total_tokens": 1021,
+    "usage_missing_calls": 0,
+    "latency_seconds": 1.452083499985747,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 940,
+        "output_tokens": 81,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {},
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 1,
+    "complete_total_tokens": 1021
+  }
+}

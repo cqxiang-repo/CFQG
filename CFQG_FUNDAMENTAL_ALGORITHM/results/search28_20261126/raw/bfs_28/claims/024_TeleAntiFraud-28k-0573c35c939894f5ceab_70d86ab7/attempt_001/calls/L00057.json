@@ -1,0 +1,135 @@
+{
+  "call_id": "L00057",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:31:49.740335+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: I booked a car on your website yesterday.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific make, model, or class of the car booked against a vehicle B knows was not selected\nF2 | Contrast the specific URL or domain of the booking platform against an incorrect web address\nF3 | Contrast the specific content or details of the booking notification/confirmation email against incorrect information\nF4 | Contrast the specific mode of transportation or vehicle type needed against an incorrect vehicle class\nF5 | Contrast the specific nature or type of the technical glitch experienced against an incorrect error manifestation\nNew eligible candidates in this batch:\n[C15]\nTarget: specific aspect of the booking details\nKnown constraint: The claim identifies the booking details but not which specific field (e.g., date, price) is to be verified\nSource: hypothetical\nSemantic anchor: F1.verification_target\nDiscovery path: A booked a car on B's website yesterday. --oWant--> B wanted to verify the booking details.\n[/C15]\n[C16]\nTarget: specific make or model of the car\nKnown constraint: The target node specifies \"the car\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: A booked a car on B's website yesterday. --isBefore--> A picked up the car from the rental office.\n[/C16]\n[C18]\nTarget: specific identity or model of the car\nKnown constraint: The claim identifies the car but not its specific make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> a car --ObjectUse--> A drove the car to the airport.\n[/C18]\n[C19]\nTarget: specific type or model of car\nKnown constraint: The target node specifies \"a car\" but not the specific vehicle details\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> a car --Desires--> A desired to book a car.\n[/C19]\n[C21]\nTarget: specific type of car or booking conditions\nKnown constraint: The claim mentions booking cars but not the specific vehicle class or terms\nSource: hypothetical\nSemantic anchor: F1.capability\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --CapableOf--> B's website allows users to book cars.\n[/C21]\n[C22]\nTarget: specific criteria or filters applied to the car search\nKnown constraint: The target is identified as available cars but specific attributes are unspecified\nSource: hypothetical\nSemantic anchor: F1.search_target\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars.\n[/C22]\n[C24]\nTarget: specific URL or domain of the website\nKnown constraint: The claim identifies B's website but not its specific address\nSource: hypothetical\nSemantic anchor: F1.resource\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --HasProperty--> B's website is accessible via mobile devices.\n[/C24]",
+  "finished_at": "2026-11-26T01:31:52.217559+00:00",
+  "latency_seconds": 2.4713480999926105,
+  "error": null,
+  "raw_response": {
+    "id": "1913e6b224b14a49b6faaa6b1a25bab3",
+    "created": 1795656711,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC15 | F1\nC16 | F1\nC18 | F1\nC19 | F1\nC21 | F1\nC22 | F1\nC24 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1304,
+      "total_tokens": 1381,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC15 | F1\nC16 | F1\nC18 | F1\nC19 | F1\nC21 | F1\nC22 | F1\nC24 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 1304,
+    "total_tokens": 1381,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1304,
+    "output_tokens": 77,
+    "total_tokens": 1381,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 22,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 54918,
+    "output_tokens": 6513,
+    "total_tokens": 61431,
+    "usage_missing_calls": 0,
+    "latency_seconds": 142.64587129998836,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22384,
+        "output_tokens": 1258,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 25670,
+        "output_tokens": 3130,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4220,
+        "output_tokens": 1856,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2644,
+        "output_tokens": 269,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 22,
+        "accepted": 22,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 61431
+  }
+}

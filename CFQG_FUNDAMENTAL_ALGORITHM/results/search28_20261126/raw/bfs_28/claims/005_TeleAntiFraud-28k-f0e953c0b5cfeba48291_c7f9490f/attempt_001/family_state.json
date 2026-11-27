@@ -1,0 +1,68 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identities of the participants (A, B, or the pair) against incorrect names or roles",
+      "members": [
+        "C1",
+        "C2",
+        "C5",
+        "C23"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific identity of the host (Li) against an incorrect name or role",
+      "members": [
+        "C3"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific method or manner of invitation (e.g., email vs. phone) against an incorrect channel",
+      "members": [
+        "C10"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific nature, type, or format of the gathering (e.g., dinner vs. party) against an incorrect event category",
+      "members": [
+        "C11",
+        "C18",
+        "C20",
+        "C26"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific format or type of contact information exchanged (e.g., phone number vs. email) against an incorrect medium",
+      "members": [
+        "C15",
+        "C16"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific mode or nature of the social interaction (e.g., casual chat vs. business meeting) against an incorrect social context",
+      "members": [
+        "C19"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C10",
+    "C11",
+    "C15",
+    "C16",
+    "C18",
+    "C19",
+    "C20",
+    "C23",
+    "C26"
+  ]
+}

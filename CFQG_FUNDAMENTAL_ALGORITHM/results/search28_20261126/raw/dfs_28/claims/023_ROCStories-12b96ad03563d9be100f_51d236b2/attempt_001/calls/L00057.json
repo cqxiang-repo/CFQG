@@ -1,0 +1,130 @@
+{
+  "call_id": "L00057",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:05:40.902581+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You agreed to go out on a date with me after we hung out at the high school reunion.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific time or place of the date\nKnown constraint: The claim specifies the activity but not the temporal or spatial details\nSource: asserted\nSemantic anchor: F1.agreed_activity\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion.\n[/C1]\n[C2]\nTarget: specific aspect of the reunion\nKnown constraint: The claim identifies the event but not the specific context of the hanging out\nSource: asserted\nSemantic anchor: F2.location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion.\n[/C2]\n[C3]\nTarget: specific duration or context of the time spent\nKnown constraint: The claim specifies \"more time\" but not the exact amount or setting\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --oWant--> A wanted to spend more time with B.\n[/C3]\n[C5]\nTarget: specific manner or context of spending time\nKnown constraint: The claim specifies the goal (spending more time) but not the specific activities or setting\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --xWant--> B wanted to spend more time with A.\n[/C5]\n[C7]\nTarget: specific nature of the reunion event\nKnown constraint: The claim identifies the high school reunion but not the specific activities or scope of the gathering\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion.\n[/C7]\n[C9]\nTarget: specific context or location of the date\nKnown constraint: The target node specifies a date but not the specific setting\nSource: hypothetical\nSemantic anchor: F2.request_type\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --Causes--> B felt a renewed interest in A. --Causes--> B decided to ask A out on a date.\n[/C9]\n[C12]\nTarget: specific location or type of restaurant\nKnown constraint: The target node specifies a suitable restaurant but not its location or cuisine\nSource: hypothetical\nSemantic anchor: F1.sought_item\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date.\n[/C12]\n[C14]\nTarget: specific details of the date\nKnown constraint: The claim identifies the date but not its specific nature or location\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xReact--> A felt excited about the upcoming date.\n[/C14]\n[C15]\nTarget: specific identity of the restaurant\nKnown constraint: The claim identifies the category but not the specific name or location\nSource: hypothetical\nSemantic anchor: F1.venue\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --HinderedBy--> The restaurant was fully booked.\n[/C15]\n[C17]\nTarget: specific identity of the restaurant\nKnown constraint: The target node refers to \"the restaurant\" but does not specify which one\nSource: hypothetical\nSemantic anchor: F1.target_location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xNeed--> A needed to check the restaurant's availability.\n[/C17]",
+  "finished_at": "2026-11-26T02:05:43.915328+00:00",
+  "latency_seconds": 3.006721400015522,
+  "error": null,
+  "raw_response": {
+    "id": "4da8079bca774f3db2be07015b54adbb",
+    "created": 1795658743,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC5 | N3\nC7 | N2\nC9 | N1\nC12 | N4\nC14 | N1\nC15 | N4\nC17 | N4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific time, place, or nature of the date against a setting or time B knows is incorrect\nN2 | Contrast the specific context, activities, or scope of the high school reunion against a context B knows is incorrect\nN3 | Contrast the specific duration, manner, or setting of the time spent together against a duration or setting B knows is incorrect\nN4 | Contrast the specific identity, location, or type of the restaurant against a venue B knows is incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 1632,
+      "total_tokens": 1822,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC5 | N3\nC7 | N2\nC9 | N1\nC12 | N4\nC14 | N1\nC15 | N4\nC17 | N4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific time, place, or nature of the date against a setting or time B knows is incorrect\nN2 | Contrast the specific context, activities, or scope of the high school reunion against a context B knows is incorrect\nN3 | Contrast the specific duration, manner, or setting of the time spent together against a duration or setting B knows is incorrect\nN4 | Contrast the specific identity, location, or type of the restaurant against a venue B knows is incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 190,
+    "prompt_tokens": 1632,
+    "total_tokens": 1822,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1632,
+    "output_tokens": 190,
+    "total_tokens": 1822,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 58642,
+    "output_tokens": 7237,
+    "total_tokens": 65879,
+    "usage_missing_calls": 0,
+    "latency_seconds": 136.2823532000184,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23837,
+        "output_tokens": 1535,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27888,
+        "output_tokens": 3556,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 5285,
+        "output_tokens": 1956,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1632,
+        "output_tokens": 190,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 65879
+  }
+}

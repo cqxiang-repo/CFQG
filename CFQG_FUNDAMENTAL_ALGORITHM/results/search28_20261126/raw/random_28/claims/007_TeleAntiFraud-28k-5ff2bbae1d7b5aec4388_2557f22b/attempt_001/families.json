@@ -1,0 +1,48 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or role of the referred person (A) against an incorrect identity or role",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific identity or role of the recipient (B) against an incorrect identity or role",
+    "members": [
+      "C2",
+      "C4"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or role of the referrer/initiator (C) against an incorrect identity or role",
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific domain, field, or nature of B's expertise or ability to help against an incorrect domain or field",
+    "members": [
+      "C6",
+      "C8",
+      "C14",
+      "C22"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific nature or content of the matter being discussed against an incorrect matter",
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific dimension of C's credibility (e.g., honesty vs. competence) against an incorrect dimension",
+    "members": [
+      "C21"
+    ]
+  }
+]

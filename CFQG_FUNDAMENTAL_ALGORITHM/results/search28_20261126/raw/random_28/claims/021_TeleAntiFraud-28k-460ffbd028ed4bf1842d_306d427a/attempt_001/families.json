@@ -1,0 +1,54 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity, type, or quantity of the purchased items against a set of items B knows is incorrect",
+    "members": [
+      "C1",
+      "C8",
+      "C9",
+      "C10",
+      "C13",
+      "C14",
+      "C16",
+      "C18",
+      "C23"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific destination or location of the non-arrival against a location B knows is incorrect",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific name or identity of the platform against a platform B knows is incorrect",
+    "members": [
+      "C5"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific cause of the shipping delay against a cause B knows is incorrect",
+    "members": [
+      "C7",
+      "C15",
+      "C25"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific amount or transaction ID of the payment against a value B knows is incorrect",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific name or institution of the bank against a bank B knows is incorrect",
+    "members": [
+      "C12"
+    ]
+  }
+]

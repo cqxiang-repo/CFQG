@@ -1,0 +1,119 @@
+{
+  "call_id": "L00048",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:22:52.028895+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: Your shopping points will expire tonight at midnight.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific aspect of the expiration disliked\nKnown constraint: The claim states dislike of the expiration but not the specific reason or aspect\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --NotDesires--> B dislikes the expiration of B's shopping points.\n[/C1]\n[C2]\nTarget: specific quantity or type of shopping points\nKnown constraint: The claim identifies B's shopping points but not the specific amount or category\nSource: hypothetical\nSemantic anchor: F2.expiring_items\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --NotDesires--> B dislikes the expiration of B's shopping points.\n[/C2]\n[C3]\nTarget: specific identity of B\nKnown constraint: The claim identifies B but not their specific name or role\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --NotDesires--> B dislikes the expiration of B's shopping points. --Causes--> B felt frustrated.\n[/C3]\n[C4]\nTarget: specific value or item obtained from redemption\nKnown constraint: The claim specifies the points but not what they are redeemed for\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --NotDesires--> B dislikes the expiration of B's shopping points. --entity_reference--> B's shopping points --MadeUpOf--> a digital credit --Desires--> B desires to redeem B's shopping points before they expire.\n[/C4]\n[C5]\nTarget: exact moment of expiration\nKnown constraint: The claim specifies \"before they expire\" but the exact midnight time is in the original claim, not the target node\nSource: hypothetical\nSemantic anchor: F3.temporal_limit\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --NotDesires--> B dislikes the expiration of B's shopping points. --entity_reference--> B's shopping points --MadeUpOf--> a digital credit --Desires--> B desires to redeem B's shopping points before they expire.\n[/C5]\n[C6]\nTarget: specific type or scope of rewards\nKnown constraint: The claim identifies \"the rewards\" but not their specific nature or extent\nSource: hypothetical\nSemantic anchor: F1.resource\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards.\n[/C6]\n[C7]\nTarget: specific type or value of the gift card\nKnown constraint: The claim identifies a gift card but not its specific category or denomination\nSource: hypothetical\nSemantic anchor: F1.purchased_item\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --MadeUpOf--> digital credits --ObjectUse--> A used the digital credits to purchase a gift card.\n[/C7]\n[C8]\nTarget: specific type or value of the digital credits\nKnown constraint: The target node identifies them as digital credits but not their specific denomination or source\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --MadeUpOf--> digital credits --Desires--> B desires to redeem the digital credits before they expire.\n[/C8]\n[C9]\nTarget: exact moment of expiration\nKnown constraint: The target node specifies \"before they expire\" but does not define the precise clock time within the target node itself\nSource: hypothetical\nSemantic anchor: F3.temporal_limit\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --MadeUpOf--> digital credits --Desires--> B desires to redeem the digital credits before they expire.\n[/C9]\n[C10]\nTarget: specific duration or end date of the validity\nKnown constraint: The claim states the validity is limited but does not specify the exact length or deadline\nSource: hypothetical\nSemantic anchor: F1.property\nDiscovery path: B's shopping points will expire tonight at midnight. --entity_reference--> B's shopping points --MadeUpOf--> digital credits --ObjectUse--> A used the digital credits to purchase a gift card. --entity_reference--> gift card --HasProperty--> The gift card has a limited validity period.\n[/C10]",
+  "finished_at": "2026-11-25T16:23:03.785012+00:00",
+  "latency_seconds": 11.751193800009787,
+  "error": null,
+  "raw_response": {
+    "id": "d50f703f42a043d889145dbfaa7f227e",
+    "created": 1795623779,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific aspect of the expiration disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is a factual notification about expiration, not an expression of emotion. B cannot verify A's private feelings or specific dislikes regarding the expiration.\n[/C1]\n\n[C2]\ntarget: specific quantity or type of shopping points\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their own account to know the exact balance or point type. B can fabricate a wrong quantity (e.g., \"You have 500 points\") to test if A accepts the false premise or corrects it based on the actual account state.\n[/C2]\n\n[C3]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier and knows their own identity. There is no ambiguity for B to resolve, and A is not being challenged on a fact about B's identity that B would need to verify against A's claim.\n[/C3]\n\n[C4]\ntarget: specific value or item obtained from redemption\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the expiration of points, not about a specific redemption event or item. B cannot verify what A *would* redeem or what A *did* redeem in a hypothetical context unrelated to the expiration fact.\n[/C4]\n\n[C5]\ntarget: exact moment of expiration\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check the terms of service or their account dashboard to confirm the exact expiration time. B can state a false time (e.g., \"They expire at 11 PM\") to challenge A's assertion of \"midnight\" if the actual time differs, or to test A's knowledge of the specific deadline.\n[/C5]\n\n[C6]\ntarget: specific type or scope of rewards\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the points expiring, not about the nature of the rewards themselves. B cannot verify A's claim about the \"scope\" of rewards as a counterfactual to the expiration notice.\n[/C6]\n\n[C7]\ntarget: specific type or value of the gift card\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention a gift card. Introducing a gift card is an unrelated hypothetical event not connected to the atomic claim of points expiring.\n[/C7]\n\n[C8]\ntarget: specific type or value of the digital credits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their account to see the specific currency or point name (e.g., \"Loyalty Points\" vs \"Cashback\"). B can fabricate a wrong type (e.g., \"These are Gold Coins\") to test if A accepts the misidentification of the asset that is expiring.\n[/C8]\n\n[C9]\ntarget: exact moment of expiration\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C5, B can verify the actual expiration timestamp. B can propose a false time (e.g., \"They expire tomorrow morning\") to challenge the \"tonight at midnight\" premise.\n[/C9]\n\n[C10]\ntarget: specific duration or end date of the validity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the points expiring, not a gift card's validity period. The discovery path introduces a gift card which is not part of the original claim.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 823,
+      "prompt_tokens": 1725,
+      "total_tokens": 2548,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific aspect of the expiration disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is a factual notification about expiration, not an expression of emotion. B cannot verify A's private feelings or specific dislikes regarding the expiration.\n[/C1]\n\n[C2]\ntarget: specific quantity or type of shopping points\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their own account to know the exact balance or point type. B can fabricate a wrong quantity (e.g., \"You have 500 points\") to test if A accepts the false premise or corrects it based on the actual account state.\n[/C2]\n\n[C3]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier and knows their own identity. There is no ambiguity for B to resolve, and A is not being challenged on a fact about B's identity that B would need to verify against A's claim.\n[/C3]\n\n[C4]\ntarget: specific value or item obtained from redemption\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the expiration of points, not about a specific redemption event or item. B cannot verify what A *would* redeem or what A *did* redeem in a hypothetical context unrelated to the expiration fact.\n[/C4]\n\n[C5]\ntarget: exact moment of expiration\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check the terms of service or their account dashboard to confirm the exact expiration time. B can state a false time (e.g., \"They expire at 11 PM\") to challenge A's assertion of \"midnight\" if the actual time differs, or to test A's knowledge of the specific deadline.\n[/C5]\n\n[C6]\ntarget: specific type or scope of rewards\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the points expiring, not about the nature of the rewards themselves. B cannot verify A's claim about the \"scope\" of rewards as a counterfactual to the expiration notice.\n[/C6]\n\n[C7]\ntarget: specific type or value of the gift card\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention a gift card. Introducing a gift card is an unrelated hypothetical event not connected to the atomic claim of points expiring.\n[/C7]\n\n[C8]\ntarget: specific type or value of the digital credits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their account to see the specific currency or point name (e.g., \"Loyalty Points\" vs \"Cashback\"). B can fabricate a wrong type (e.g., \"These are Gold Coins\") to test if A accepts the misidentification of the asset that is expiring.\n[/C8]\n\n[C9]\ntarget: exact moment of expiration\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C5, B can verify the actual expiration timestamp. B can propose a false time (e.g., \"They expire tomorrow morning\") to challenge the \"tonight at midnight\" premise.\n[/C9]\n\n[C10]\ntarget: specific duration or end date of the validity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the points expiring, not a gift card's validity period. The discovery path introduces a gift card which is not part of the original claim.\n[/C10]",
+  "usage": {
+    "completion_tokens": 823,
+    "prompt_tokens": 1725,
+    "total_tokens": 2548,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1725,
+    "output_tokens": 823,
+    "total_tokens": 2548,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 48,
+    "api_requests": 48,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 17,
+      "feasibility": 1
+    },
+    "input_tokens": 44735,
+    "output_tokens": 5300,
+    "total_tokens": 50035,
+    "usage_missing_calls": 0,
+    "latency_seconds": 97.63779079995584,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22758,
+        "output_tokens": 1415,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 20252,
+        "output_tokens": 3062,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1725,
+        "output_tokens": 823,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 17,
+        "accepted": 17,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 48,
+    "complete_total_tokens": 50035
+  }
+}

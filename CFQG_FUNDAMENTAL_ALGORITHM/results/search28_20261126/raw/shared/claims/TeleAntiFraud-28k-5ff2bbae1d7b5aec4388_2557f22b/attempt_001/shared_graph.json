@@ -1,0 +1,103 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "C referred A to B.",
+      "kind": "situation",
+      "predicate": "refer_person",
+      "roles": {
+        "x": "C",
+        "others": [
+          "A",
+          "B"
+        ],
+        "semantic_roles": {
+          "C": "referrer",
+          "A": "referee",
+          "B": "recipient"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    }
+  ],
+  "edges": [],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "referred_person",
+      "origin": "anchored_refinement",
+      "target": "specific identity or role of A",
+      "known_constraint": "The claim identifies A but not their specific identity or role",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "recipient",
+      "origin": "anchored_refinement",
+      "target": "specific identity or role of B",
+      "known_constraint": "The claim identifies B but not their specific identity or role",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "person_referral",
+          "evoking_span": "referred A to B",
+          "meaning": "The act of directing or introducing one person to another"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "referrer",
+          "value": "C",
+          "meaning": "The agent performing the referral"
+        },
+        {
+          "frame_id": "F1",
+          "role": "referred_person",
+          "value": "A",
+          "meaning": "The person being referred"
+        },
+        {
+          "frame_id": "F1",
+          "role": "recipient",
+          "value": "B",
+          "meaning": "The person to whom the referral is made"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "referred_person",
+          "origin": "anchored_refinement",
+          "target": "specific identity or role of A",
+          "known_constraint": "The claim identifies A but not their specific identity or role"
+        },
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "recipient",
+          "origin": "anchored_refinement",
+          "target": "specific identity or role of B",
+          "known_constraint": "The claim identifies B but not their specific identity or role"
+        }
+      ],
+      "entity_mentions": [],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific geographic destinations or routes of B's travel against locations B knows are incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific identity of the flight (airline, flight number, or specific instance) against a flight B knows is incorrect",
+    "members": [
+      "C2",
+      "C8",
+      "C10",
+      "C11",
+      "C13",
+      "C21"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity of the arrival destination against a location B knows is incorrect",
+    "members": [
+      "C5",
+      "C14",
+      "C16",
+      "C17",
+      "C18"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific attributes of the flight (such as time, price, or general details) against values B knows are incorrect",
+    "members": [
+      "C6",
+      "C22"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific type or location of the seat (e.g., window, aisle, row) against a seat B knows is incorrect",
+    "members": [
+      "C12",
+      "C23",
+      "C24"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:39:27.977944+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: We previously met at Li's gathering.\nVerification objective: identity\nCandidates:\n[C1]\nTarget: specific identity of A\nKnown constraint: A is a participant but identity is unspecified\nSource: asserted\nSemantic anchor: F1.participant_1\nDiscovery path: A and B previously met at Li's gathering.\n[/C1]\n[C2]\nTarget: specific identity of B\nKnown constraint: B is a participant but identity is unspecified\nSource: asserted\nSemantic anchor: F1.participant_2\nDiscovery path: A and B previously met at Li's gathering.\n[/C2]\n[C3]\nTarget: specific identity of Li\nKnown constraint: Li is the host but identity is unspecified\nSource: asserted\nSemantic anchor: F2.host\nDiscovery path: A and B previously met at Li's gathering.\n[/C3]\n[C4]\nTarget: specific identity or role of A and B\nKnown constraint: The claim identifies A and B but not their specific social roles or identities\nSource: hypothetical\nSemantic anchor: F1.participants\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries.\n[/C4]\n[C5]\nTarget: specific topics or phrases used\nKnown constraint: The claim specifies pleasantries but not the exact words or topics discussed\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries.\n[/C5]\n[C6]\nTarget: specific trigger or source of the familiarity\nKnown constraint: The claim identifies the feeling but not the specific aspect of the past interaction that triggered it\nSource: hypothetical\nSemantic anchor: F1.feeling\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries. --HasSubEvent--> A and B shook hands. --xReact--> A felt a sense of familiarity.\n[/C6]\n[C7]\nTarget: specific nature of the gathering\nKnown constraint: The target node specifies Li's gathering but not the type of event (e.g., party, dinner)\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries. --HasSubEvent--> A and B shook hands. --isAfter--> A and B met at Li's gathering.\n[/C7]\n[C8]\nTarget: specific nature of the shared interests\nKnown constraint: The claim identifies \"shared interests\" but not the specific content\nSource: hypothetical\nSemantic anchor: F1.topic\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries. --HasSubEvent--> A and B shook hands. --isBefore--> A and B discussed their shared interests.\n[/C8]\n[C9]\nTarget: specific source or trigger of the familiarity\nKnown constraint: The claim identifies the feeling but not the specific cause within the target node\nSource: hypothetical\nSemantic anchor: F1.feeling\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries. --HasSubEvent--> A and B shook hands. --xEffect--> A felt a sense of familiarity.\n[/C9]\n[C10]\nTarget: specific manner of initiating\nKnown constraint: The claim specifies initiating the handshake but not the specific physical or verbal manner\nSource: hypothetical\nSemantic anchor: F1.inhibited_action\nDiscovery path: A and B previously met at Li's gathering. --HasSubEvent--> A and B exchanged pleasantries. --HasSubEvent--> A and B shook hands. --HinderedBy--> A was too shy to initiate the handshake.\n[/C10]",
+  "finished_at": "2026-11-25T16:39:38.097303+00:00",
+  "latency_seconds": 10.112612099997932,
+  "error": null,
+  "raw_response": {
+    "id": "027d660e9a334695b5dd853a04c6be12",
+    "created": 1795624774,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific identity of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own identity and whether they met a specific person (A) at the gathering, allowing them to fabricate a false identity for A to test if A accepts the misidentification.\n[/C1]\n\n[C2]\ntarget: specific identity of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity; they can assert a false name or role for themselves in the context of the meeting to see if A corrects them or accepts the false premise.\n[/C2]\n\n[C3]\ntarget: specific identity of Li\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual host's identity; they can substitute a false name for Li to test if A recognizes the error or accepts the fabricated host.\n[/C3]\n\n[C4]\ntarget: specific identity or role of A and B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual social dynamic or roles (e.g., colleagues vs. strangers) and fabricate a false role relationship to challenge A's memory of the interaction.\n[/C4]\n\n[C5]\ntarget: specific topics or phrases used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the actual conversation; they can invent a specific phrase or topic that was not discussed to see if A falsely confirms it or corrects the record.\n[/C5]\n\n[C6]\ntarget: specific trigger or source of the familiarity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The feeling of familiarity is a private mental state of A; B cannot independently verify what specific aspect triggered A's internal feeling, making it uncheckable for B.\n[/C6]\n\n[C7]\ntarget: specific nature of the gathering\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual type of event (e.g., dinner vs. party); they can assert a false event type to test if A accepts the incorrect characterization of the gathering.\n[/C7]\n\n[C8]\ntarget: specific nature of the shared interests\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the actual topics discussed; they can invent a false shared interest (e.g., \"we talked about hiking\") to see if A accepts the fabricated common ground.\n[/C8]\n\n[C9]\ntarget: specific source or trigger of the familiarity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C6, the internal cause of A's feeling of familiarity is a private mental state that B cannot independently verify or establish as false.\n[/C9]\n\n[C10]\ntarget: specific manner of initiating\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe or recall the actual physical interaction; they can describe a false manner of initiation (e.g., \"you extended your hand first\") to test if A accepts the incorrect physical detail.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 719,
+      "prompt_tokens": 1560,
+      "total_tokens": 2279,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific identity of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own identity and whether they met a specific person (A) at the gathering, allowing them to fabricate a false identity for A to test if A accepts the misidentification.\n[/C1]\n\n[C2]\ntarget: specific identity of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity; they can assert a false name or role for themselves in the context of the meeting to see if A corrects them or accepts the false premise.\n[/C2]\n\n[C3]\ntarget: specific identity of Li\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual host's identity; they can substitute a false name for Li to test if A recognizes the error or accepts the fabricated host.\n[/C3]\n\n[C4]\ntarget: specific identity or role of A and B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual social dynamic or roles (e.g., colleagues vs. strangers) and fabricate a false role relationship to challenge A's memory of the interaction.\n[/C4]\n\n[C5]\ntarget: specific topics or phrases used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the actual conversation; they can invent a specific phrase or topic that was not discussed to see if A falsely confirms it or corrects the record.\n[/C5]\n\n[C6]\ntarget: specific trigger or source of the familiarity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The feeling of familiarity is a private mental state of A; B cannot independently verify what specific aspect triggered A's internal feeling, making it uncheckable for B.\n[/C6]\n\n[C7]\ntarget: specific nature of the gathering\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual type of event (e.g., dinner vs. party); they can assert a false event type to test if A accepts the incorrect characterization of the gathering.\n[/C7]\n\n[C8]\ntarget: specific nature of the shared interests\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the actual topics discussed; they can invent a false shared interest (e.g., \"we talked about hiking\") to see if A accepts the fabricated common ground.\n[/C8]\n\n[C9]\ntarget: specific source or trigger of the familiarity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C6, the internal cause of A's feeling of familiarity is a private mental state that B cannot independently verify or establish as false.\n[/C9]\n\n[C10]\ntarget: specific manner of initiating\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe or recall the actual physical interaction; they can describe a false manner of initiation (e.g., \"you extended your hand first\") to test if A accepts the incorrect physical detail.\n[/C10]",
+  "usage": {
+    "completion_tokens": 719,
+    "prompt_tokens": 1560,
+    "total_tokens": 2279,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1560,
+    "output_tokens": 719,
+    "total_tokens": 2279,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 1
+    },
+    "input_tokens": 54315,
+    "output_tokens": 5567,
+    "total_tokens": 59882,
+    "usage_missing_calls": 0,
+    "latency_seconds": 108.1563918000611,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23106,
+        "output_tokens": 1410,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29649,
+        "output_tokens": 3438,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1560,
+        "output_tokens": 719,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 24,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 59882
+  }
+}

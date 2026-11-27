@@ -1,0 +1,22 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity, type, or contents of the delivered package against a specific item B knows is incorrect",
+    "members": [
+      "C2",
+      "C4",
+      "C5",
+      "C7",
+      "C9",
+      "C12",
+      "C13"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific delivery location or timing of the package against a location or time B knows is incorrect",
+    "members": [
+      "C10"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "call_id": "L00059",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:52:51.570173+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: Xiao Li referred me to you.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific identity or role of A\nKnown constraint: The claim identifies A but not their specific identity or role\nSource: asserted\nSemantic anchor: F1.referred_person\nDiscovery path: C referred A to B.\n[/C1]\n[C2]\nTarget: specific identity or role of B\nKnown constraint: The claim identifies B but not their specific identity or role\nSource: asserted\nSemantic anchor: F1.recipient\nDiscovery path: C referred A to B.\n[/C2]\n[C3]\nTarget: specific identity or role of C\nKnown constraint: C is identified as the initiator but specific details are not provided in the target node\nSource: hypothetical\nSemantic anchor: F1.initiator\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B.\n[/C3]\n[C4]\nTarget: specific identity or role of B\nKnown constraint: B is identified as the target but specific details are not provided in the target node\nSource: hypothetical\nSemantic anchor: F1.target\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B.\n[/C4]\n[C5]\nTarget: specific source or scope of the responsibility\nKnown constraint: The claim identifies the feeling but not what the responsibility pertains to\nSource: hypothetical\nSemantic anchor: F1.state_content\nDiscovery path: C referred A to B. --xReact--> C felt a sense of responsibility.\n[/C5]\n[C6]\nTarget: specific context or purpose of the meeting\nKnown constraint: The target node specifies the act of meeting but not the reason or setting\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: C referred A to B. --oWant--> B wanted to meet A.\n[/C6]\n[C7]\nTarget: specific identity or criteria of the suitable contact\nKnown constraint: The target is described as suitable but not identified\nSource: hypothetical\nSemantic anchor: F3.target\nDiscovery path: C referred A to B. --xWant--> C wanted to help A find a suitable contact.\n[/C7]\n[C8]\nTarget: specific nature of the critical project\nKnown constraint: The claim identifies a critical project but not its specific domain or tasks\nSource: hypothetical\nSemantic anchor: F1.activity\nDiscovery path: C referred A to B. --HinderedBy--> B was busy with a critical project.\n[/C8]\n[C9]\nTarget: specific professional field or criteria\nKnown constraint: The claim specifies \"suitable\" but not the domain\nSource: hypothetical\nSemantic anchor: F2.target_entity\nDiscovery path: C referred A to B. --xReason--> C was trying to help A find a suitable professional.\n[/C9]\n[C10]\nTarget: specific identity or role of B\nKnown constraint: B is identified as the initiator but specific details are not provided\nSource: hypothetical\nSemantic anchor: F1.initiator\nDiscovery path: C referred A to B. --Causes--> B contacted A.\n[/C10]",
+  "finished_at": "2026-11-26T00:53:08.734658+00:00",
+  "latency_seconds": 17.15987239999231,
+  "error": null,
+  "raw_response": {
+    "id": "1a28c530a54c438a947837cc84952a93",
+    "created": 1795654388,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own identity and role; if B is not the person A claims to be, or if the role described is incorrect, B can construct a false premise about who A is or what their role is to challenge the referral context.\n[/C1]\n\n[C2]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity and role. If the claim implies a specific role for B (e.g., \"the manager\"), B can confirm if that role is false and use it to challenge the premise of the referral.\n[/C2]\n\n[C3]\ntarget: specific identity or role of C\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they know the person C or if C exists in their network. If B does not know C or if C is a different person than implied, B can fabricate a false identity for C to test A's knowledge of the referrer.\n[/C3]\n\n[C4]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C2, B can verify their own role. If the referral was supposed to be to a specific role (e.g., \"the HR director\") and B is not that, B can use this false premise to challenge the claim.\n[/C4]\n\n[C5]\ntarget: specific source or scope of the responsibility\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about a referral event, not about C's internal feelings of responsibility. This target is unrelated to the veracity of the referral itself and involves private mental states that B cannot verify.\n[/C5]\n\n[C6]\ntarget: specific context or purpose of the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual purpose of their interaction with A. If the referral was for a specific purpose (e.g., \"job interview\") and B knows it was for something else (e.g., \"social coffee\"), B can use the false purpose as a premise to challenge A's understanding of the referral.\n[/C6]\n\n[C7]\ntarget: specific identity or criteria of the suitable contact\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they meet the criteria A was looking for. If B does not meet the criteria (e.g., A was looking for a lawyer, but B is a chef), B can use this mismatch to challenge the claim that C referred A to B for that specific need.\n[/C7]\n\n[C8]\ntarget: specific nature of the critical project\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is \"Xiao Li referred me to you.\" It does not assert that B was busy with a project. This target introduces an unrelated hypothetical constraint (B being busy) that is not part of the core claim's veracity.\n[/C8]\n\n[C9]\ntarget: specific professional field or criteria\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own professional field. If A claims the referral was for a specific field (e.g., \"legal advice\") and B is in a different field, B can use this false premise to challenge the accuracy of the referral description.\n[/C9]\n\n[C10]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they contacted A or if the interaction flow matches the claim. If the claim implies B initiated contact after the referral, but B knows they did not, B can use this false premise to challenge the narrative.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 879,
+      "prompt_tokens": 1405,
+      "total_tokens": 2284,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own identity and role; if B is not the person A claims to be, or if the role described is incorrect, B can construct a false premise about who A is or what their role is to challenge the referral context.\n[/C1]\n\n[C2]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity and role. If the claim implies a specific role for B (e.g., \"the manager\"), B can confirm if that role is false and use it to challenge the premise of the referral.\n[/C2]\n\n[C3]\ntarget: specific identity or role of C\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they know the person C or if C exists in their network. If B does not know C or if C is a different person than implied, B can fabricate a false identity for C to test A's knowledge of the referrer.\n[/C3]\n\n[C4]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C2, B can verify their own role. If the referral was supposed to be to a specific role (e.g., \"the HR director\") and B is not that, B can use this false premise to challenge the claim.\n[/C4]\n\n[C5]\ntarget: specific source or scope of the responsibility\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about a referral event, not about C's internal feelings of responsibility. This target is unrelated to the veracity of the referral itself and involves private mental states that B cannot verify.\n[/C5]\n\n[C6]\ntarget: specific context or purpose of the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual purpose of their interaction with A. If the referral was for a specific purpose (e.g., \"job interview\") and B knows it was for something else (e.g., \"social coffee\"), B can use the false purpose as a premise to challenge A's understanding of the referral.\n[/C6]\n\n[C7]\ntarget: specific identity or criteria of the suitable contact\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they meet the criteria A was looking for. If B does not meet the criteria (e.g., A was looking for a lawyer, but B is a chef), B can use this mismatch to challenge the claim that C referred A to B for that specific need.\n[/C7]\n\n[C8]\ntarget: specific nature of the critical project\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is \"Xiao Li referred me to you.\" It does not assert that B was busy with a project. This target introduces an unrelated hypothetical constraint (B being busy) that is not part of the core claim's veracity.\n[/C8]\n\n[C9]\ntarget: specific professional field or criteria\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own professional field. If A claims the referral was for a specific field (e.g., \"legal advice\") and B is in a different field, B can use this false premise to challenge the accuracy of the referral description.\n[/C9]\n\n[C10]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they contacted A or if the interaction flow matches the claim. If the claim implies B initiated contact after the referral, but B knows they did not, B can use this false premise to challenge the narrative.\n[/C10]",
+  "usage": {
+    "completion_tokens": 879,
+    "prompt_tokens": 1405,
+    "total_tokens": 2284,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1405,
+    "output_tokens": 879,
+    "total_tokens": 2284,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 28,
+      "feasibility": 1
+    },
+    "input_tokens": 56456,
+    "output_tokens": 6500,
+    "total_tokens": 62956,
+    "usage_missing_calls": 0,
+    "latency_seconds": 137.81367969996063,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22528,
+        "output_tokens": 1767,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 32523,
+        "output_tokens": 3854,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1405,
+        "output_tokens": 879,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 28,
+        "accepted": 25,
+        "rejected": 3
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 62956
+  }
+}

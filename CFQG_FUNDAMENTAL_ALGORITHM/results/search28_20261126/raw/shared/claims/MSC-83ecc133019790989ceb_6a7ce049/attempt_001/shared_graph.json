@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B mentioned to A that B travels a lot but usually by plane.",
+      "kind": "situation",
+      "predicate": "report_travel_habit",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "reporter",
+          "A": "listener"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    }
+  ],
+  "edges": [],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "traveler",
+      "origin": "anchored_refinement",
+      "target": "specific destinations or routes of travel",
+      "known_constraint": "The claim states B travels a lot but does not specify where",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "communication_report",
+          "evoking_span": "mentioned to A",
+          "meaning": "The act of B reporting information to A"
+        },
+        {
+          "local_id": "F2",
+          "name": "travel_habit",
+          "evoking_span": "travels a lot but usually by plane",
+          "meaning": "The described habitual travel pattern"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "communicator",
+          "value": "B",
+          "meaning": "The person performing the mention"
+        },
+        {
+          "frame_id": "F1",
+          "role": "recipient",
+          "value": "A",
+          "meaning": "The person receiving the mention"
+        },
+        {
+          "frame_id": "F1",
+          "role": "reported_content",
+          "value": "B travels a lot but usually by plane",
+          "meaning": "The content of the report"
+        },
+        {
+          "frame_id": "F2",
+          "role": "traveler",
+          "value": "B",
+          "meaning": "The person who travels"
+        },
+        {
+          "frame_id": "F2",
+          "role": "frequency",
+          "value": "a lot",
+          "meaning": "The extent of the travel"
+        },
+        {
+          "frame_id": "F2",
+          "role": "mode",
+          "value": "by plane",
+          "meaning": "The usual means of transport"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "traveler",
+          "origin": "anchored_refinement",
+          "target": "specific destinations or routes of travel",
+          "known_constraint": "The claim states B travels a lot but does not specify where"
+        }
+      ],
+      "entity_mentions": [],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

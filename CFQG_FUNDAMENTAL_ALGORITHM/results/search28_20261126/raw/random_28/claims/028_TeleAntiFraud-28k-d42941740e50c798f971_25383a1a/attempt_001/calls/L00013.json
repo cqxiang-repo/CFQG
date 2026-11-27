@@ -1,0 +1,113 @@
+{
+  "call_id": "L00013",
+  "stage": "decomposition",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+  "sampling": {
+    "temperature": 0.2,
+    "max_output_tokens": 2500,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:21:33.387867+00:00",
+  "status": "success",
+  "system_prompt": "Analyze the INTERNAL Frame-Semantics-inspired structure of exactly ONE target proposition (event, state, or relation). Dynamically identify the frames that are actually evoked and the semantic elements that belong to those frames. Use open-domain local frame and element names; do NOT claim they are official FrameNet frames or official Core Frame Elements.\n\nBoundary between two kinds of graph exploration:\n- This stage only analyzes frames already expressed by the TARGET NODE, including any explicitly embedded activities.\n- Possible additional episodes, consequences, preconditions, motives, or context events that are not expressed in the TARGET NODE belong to hypothetical ATOMIC expansion, not this decomposition.\n- Example: \"A helped B revise B's paper\" can evoke assistance and the explicitly embedded revision activity; it does NOT state that A gave feedback or discussed the draft.\n\nFor each evoked frame:\n1. Give an F1, F2, ... local ID in ascending order.\n2. Give a lowercase snake_case FRAME NAME (semantic label, not an original-text span).\n3. Give an EVOKING SPAN copied EXACTLY from a SINGLE CONTIGUOUS substring of the Target node, preserving spaces, original spelling and capitalization. The evoking span is NOT a snake_case name. Never generate labels such as cricket_match, brake_service, or brought_in as evoking spans unless those exact characters occur in the Target node.\n4. Give a concise meaning.\n\nFor each FRAME ELEMENT:\n- Reference an existing F ID; give a lowercase snake_case element name.\n- Give the value explicitly present in the TARGET NODE where possible, otherwise the literal none. Do not invent private values.\n- Elements concern core participants, objects, expressed activities, or semantically characteristic content. Do not list arbitrary accessories or unrelated trivia.\n\nFor each OPEN SLOT choose exactly one origin:\n- unexpressed_element: the frame intrinsically has this element but its FE value is none.\n- anchored_refinement: the parent FE has a non-none expressed value, but a directly relevant aspect, identity, extent or scope is unspecified at the required granularity.\nThe OPEN SLOT must reference a FRAME ELEMENT defined in this very response as F<number>.<role>, identify the testing target, and state the known constraint. Slots are variables/aspects, not questions, false values, or claims that an event occurred. Return NONE when no defensible slot exists.\n\nSource epistemic scope:\n- asserted: analyze what the claimed proposition asserts, not the actual private truth.\n- hypothetical: the Target node and all its internal slots remain hypothetical; do not promote ATOMIC predictions to verified history.\nPreserve negation, attempt, intent and reported-speech scope.\n\nFor ENTITIES:\n- Include only concrete entity noun phrases that occur as exact contiguous substrings in the TARGET NODE.\n- Do not output a bare participant ID (A, B, C...), a participant-role name, a date, a purely generic category, a paraphrase, or an inferred entity.\n- If there is no eligible noun phrase, write the literal NONE. Do not infer an entity simply to populate the block.\n\nOUTPUT CONTRACT: Return exactly FOUR blocks in the order FRAMES, FRAME_ELEMENTS, OPEN_SLOTS, ENTITIES. Each block MUST have BOTH its opening and closing tag, including the FINAL [/ENTITIES] tag. Never omit [/ENTITIES], even when ENTITIES is NONE. Do not output Markdown, code fences, explanations, blank extra sections, or any text after [/ENTITIES]. Within table blocks separate fields by exactly three vertical bars for four columns; do not use a vertical bar inside a field.\n\nExample demonstrating FORMAT (not mandatory semantic labels for other claims):\n[FRAMES]\nF1 | assistance | helped | Helping another person with an activity\nF2 | document_revision | revise | The expressly mentioned revision activity\n[/FRAMES]\n[FRAME_ELEMENTS]\nF1 | helper | A | Person providing assistance\nF1 | beneficiary | B | Person assisted\nF1 | assisted_activity | revise B's paper | Activity receiving assistance\nF2 | document | B's paper | Document involved in the revision\n[/FRAME_ELEMENTS]\n[OPEN_SLOTS]\nF1.assisted_activity | anchored_refinement | specific way A helped with the revision | A helped B revise B's paper\nF2.document | anchored_refinement | specific aspect of the paper addressed | The claim identifies B's paper but not the aspect revised\n[/OPEN_SLOTS]\n[ENTITIES]\nB's paper\n[/ENTITIES]\n\nFor a frame with no eligible items in a block, use NONE in that block. If no frame is defensible, output NONE for all four blocks.\n\nFinal formatting checklist (do not print the checklist):\n- Exactly four matched block pairs and [/ENTITIES] is the LAST line.\n- Every evoking span is a literal contiguous substring of Target node.\n- Every ENTITIES line is an exact contiguous noun phrase from Target node and is not a bare participant ID.\n- Every OPEN SLOT anchor refers to an existing FE, with unexpressed_element iff the FE is none, otherwise anchored_refinement.\n- No invented independent event is presented as an already expressed frame.",
+  "user_prompt": "Original claim: Your shopping points will expire tonight at midnight.\nTarget node: B loses access to the rewards.\nNode kind: state\nPredicate hint: none\nSource: hypothetical\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards.",
+  "finished_at": "2026-11-25T16:21:35.498510+00:00",
+  "latency_seconds": 2.105289700004505,
+  "error": null,
+  "raw_response": {
+    "id": "44fa1359dcda47a7ba3ccf08aeae5885",
+    "created": 1795623691,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[FRAMES]\nF1 | access_loss | loses access to | The state of no longer having access to a resource\n[/FRAMES]\n[FRAME_ELEMENTS]\nF1 | agent | B | The entity losing access\nF1 | resource | the rewards | The object to which access is lost\n[/FRAME_ELEMENTS]\n[OPEN_SLOTS]\nF1.resource | anchored_refinement | specific type or scope of rewards | The claim identifies \"the rewards\" but not their specific nature or extent\n[/OPEN_SLOTS]\n[ENTITIES]\nthe rewards\n[/ENTITIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 124,
+      "prompt_tokens": 1163,
+      "total_tokens": 1287,
+      "prompt_tokens_details": {
+        "cached_tokens": 1088
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[FRAMES]\nF1 | access_loss | loses access to | The state of no longer having access to a resource\n[/FRAMES]\n[FRAME_ELEMENTS]\nF1 | agent | B | The entity losing access\nF1 | resource | the rewards | The object to which access is lost\n[/FRAME_ELEMENTS]\n[OPEN_SLOTS]\nF1.resource | anchored_refinement | specific type or scope of rewards | The claim identifies \"the rewards\" but not their specific nature or extent\n[/OPEN_SLOTS]\n[ENTITIES]\nthe rewards\n[/ENTITIES]",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1163,
+    "total_tokens": 1287,
+    "prompt_tokens_details": {
+      "cached_tokens": 1088
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1163,
+    "output_tokens": 124,
+    "total_tokens": 1287,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 13,
+    "api_requests": 13,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 9,
+      "decomposition": 4
+    },
+    "input_tokens": 11515,
+    "output_tokens": 1144,
+    "total_tokens": 12659,
+    "usage_missing_calls": 0,
+    "latency_seconds": 22.607808799977647,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 6782,
+        "output_tokens": 404,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 4733,
+        "output_tokens": 740,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 9,
+        "accepted": 9,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 13,
+    "complete_total_tokens": 12659
+  }
+}

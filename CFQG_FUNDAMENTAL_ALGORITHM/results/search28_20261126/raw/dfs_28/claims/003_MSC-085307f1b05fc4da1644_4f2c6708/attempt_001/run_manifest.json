@@ -1,0 +1,622 @@
+{
+  "version": "4.1.0",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "verification_objective": "veracity",
+  "predicted_objective": "veracity",
+  "objective_source": "llm_initialization",
+  "run_id": "attempt_001",
+  "claim_id": "MSC-085307f1b05fc4da1644",
+  "original_claim": "You invited me to visit and meet your animals.",
+  "seed": 14618536651172273353,
+  "rng_seed": 14618536651172273353,
+  "core_code_digest": "908f01a3e2c34c099f46e15fbf49fa42f148610a9f083729bc89a797544106dd",
+  "started_at": "2026-11-25T16:31:41.536825+00:00",
+  "status": "partial",
+  "mock": false,
+  "config": {
+    "project": "CFQG",
+    "api": {
+      "base_url": "https://aix.dhu.edu.cn/ai/llm/v1",
+      "api_key": "[REDACTED]",
+      "api_key_env": "CFQG_API_KEY",
+      "base_url_env": "CFQG_BASE_URL",
+      "timeout_seconds": 120,
+      "max_transport_retries": 0,
+      "send_temperature": true,
+      "token_limit_field": "max_tokens",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "extra_headers": {},
+      "allow_insecure_http": false
+    },
+    "model": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1",
+      "expansion": "Qwen3.8-27B-1",
+      "feasibility": "Qwen3.8-27B-1",
+      "family": "Qwen3.8-27B-1",
+      "generation": "Qwen3.8-27B-1"
+    },
+    "random_seed": 42,
+    "llm_sampling": {
+      "initialization_temperature": 0.2,
+      "decomposition_temperature": 0.2,
+      "expansion_temperature": 0.7,
+      "feasibility_temperature": 0.0,
+      "family_temperature": 0.0,
+      "generation_temperature": 0.7,
+      "max_output_tokens": {
+        "initialization": 2500,
+        "decomposition": 2500,
+        "expansion": 1000,
+        "feasibility": 6000,
+        "family": 9000,
+        "generation": 1500
+      }
+    },
+    "logging": {
+      "record_full_prompts": true,
+      "record_raw_responses": true,
+      "record_usage": true,
+      "replayable_event_log": true
+    },
+    "pricing": {
+      "input_per_million": 0.0,
+      "output_per_million": 0.0,
+      "currency": "USD"
+    },
+    "protocol_version": "auto_objective_v4",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "target_language": "English",
+    "dataset": {
+      "input_path": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\claims_28.jsonl",
+      "sample_size": 28,
+      "sampling_seed": 42,
+      "claim_field": "claim",
+      "id_field": "claim_id"
+    },
+    "search": {
+      "max_expansion_calls": 30,
+      "max_atomic_depth": 3,
+      "targets_per_expansion": 1,
+      "max_attempts_per_action": 1,
+      "action_sampling": "lifo_by_node_uniform_relation",
+      "semantic_node_merge": false,
+      "online_feasibility": false,
+      "checkpoints": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "policy": "dfs"
+    },
+    "decomposition": {
+      "max_calls_per_claim": 31,
+      "max_calls_per_node": 1,
+      "process_on_admission": true
+    },
+    "candidates": {
+      "include_filled_anchors": false,
+      "exact_evaluation_dedup": true
+    },
+    "feasibility": {
+      "batch_size": 10,
+      "use_cache": false,
+      "cache_path": "cache/feasibility",
+      "max_batch_retries": 1,
+      "split_on_failure": true
+    },
+    "family": {
+      "max_input_characters": 180000,
+      "batch_size": 10
+    },
+    "generation": {
+      "max_format_retries": 0,
+      "enabled": false
+    },
+    "output": {
+      "root": "runs"
+    },
+    "registry_path": "config/atomic_registry.json",
+    "prompts_path": "prompts",
+    "assets_manifest_path": "config/assets.json",
+    "limits": {
+      "max_logical_calls_per_claim": null
+    }
+  },
+  "config_hash": "c62af4fe0411d82e1b49d17d0411667cff5bc2a3fbc186f9b5b92c645e4089d1",
+  "registry_hash": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+  "prompt_versions": {
+    "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+    "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+    "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+    "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+    "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+    "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+  },
+  "effective_api_base_url": "https://aix.dhu.edu.cn/ai/llm/v1",
+  "generation_enabled": false,
+  "candidate_policy": {
+    "include_filled_anchors": false,
+    "exact_evaluation_dedup": true
+  },
+  "search_policy": "dfs",
+  "budget": {
+    "max_expansion_calls": 30,
+    "max_atomic_depth": 3,
+    "targets_per_expansion": 1,
+    "max_attempts_per_action": 1,
+    "action_sampling": "lifo_by_node_uniform_relation",
+    "semantic_node_merge": false,
+    "online_feasibility": false,
+    "checkpoints": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "policy": "dfs"
+  },
+  "limitations": [
+    "Synthetic mock responses verify software only.",
+    "Claim assertions and hypothetical graph tails are not verified truth.",
+    "Conditional checkability is not empirical discrimination."
+  ],
+  "experiment_parameters": {
+    "model": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1",
+      "expansion": "Qwen3.8-27B-1",
+      "feasibility": "Qwen3.8-27B-1",
+      "family": "Qwen3.8-27B-1",
+      "generation": "Qwen3.8-27B-1"
+    },
+    "llm_sampling": {
+      "initialization_temperature": 0.2,
+      "decomposition_temperature": 0.2,
+      "expansion_temperature": 0.7,
+      "feasibility_temperature": 0.0,
+      "family_temperature": 0.0,
+      "generation_temperature": 0.7,
+      "max_output_tokens": {
+        "initialization": 2500,
+        "decomposition": 2500,
+        "expansion": 1000,
+        "feasibility": 6000,
+        "family": 9000,
+        "generation": 1500
+      }
+    },
+    "decomposition": {
+      "max_calls_per_claim": 31,
+      "max_calls_per_node": 1,
+      "process_on_admission": true
+    },
+    "generation": {
+      "max_format_retries": 0,
+      "enabled": false
+    },
+    "limits": {
+      "max_logical_calls_per_claim": null
+    },
+    "candidates": {
+      "include_filled_anchors": false,
+      "exact_evaluation_dedup": true
+    },
+    "feasibility": {
+      "batch_size": 10,
+      "use_cache": false,
+      "max_batch_retries": 1,
+      "split_on_failure": true
+    },
+    "family": {
+      "max_input_characters": 180000,
+      "batch_size": 10
+    },
+    "target_language": "English",
+    "random_seed": 42,
+    "search": {
+      "max_expansion_calls": 30,
+      "max_atomic_depth": 3,
+      "targets_per_expansion": 1,
+      "max_attempts_per_action": 1,
+      "semantic_node_merge": false,
+      "online_feasibility": false,
+      "checkpoints": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ]
+    },
+    "registry": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+    "prompts": {
+      "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+      "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+      "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+      "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+      "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+      "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+    },
+    "mock": false,
+    "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+    "extra_body": "220b99e47feb82851cab428f86b8fe977ae7c605400d421a91e99d4a35ec9c26",
+    "extra_headers": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "core_code_digest": "908f01a3e2c34c099f46e15fbf49fa42f148610a9f083729bc89a797544106dd"
+  },
+  "experiment_contract": "84c1988cbfd12e440a2b7dfe0884c4ffd2821ab8ba53f33f2d28b64df5882e73",
+  "shared_initial_compatibility": {
+    "recorded_core": "706401c97295995dbc9e15788ee9e4375b89e1fbe7488c2b0ffa0516f6d1feec",
+    "current_core": "908f01a3e2c34c099f46e15fbf49fa42f148610a9f083729bc89a797544106dd",
+    "analysis_revision": "technical_status_local_gain_v1"
+  },
+  "shared_initial_hash": "e85b0eaf7c10e72f4d7f7611e5a5fa40c31ac4aba9eec7a88a48d5b1f8147eda",
+  "shared_initial_source": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\MSC-085307f1b05fc4da1644_4f2c6708\\attempt_001",
+  "shared_initial_totals": {
+    "calls": 2,
+    "api_requests": 2,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1,
+      "decomposition": 1
+    },
+    "input_tokens": 2093,
+    "output_tokens": 321,
+    "total_tokens": 2414,
+    "usage_missing_calls": 0,
+    "latency_seconds": 5.069910200021695,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 932,
+        "output_tokens": 70,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 1161,
+        "output_tokens": 251,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 2,
+    "complete_total_tokens": 2414
+  },
+  "initial_graph_hash": "902e448618c9eb288952465cf2ab4bbbdb339213e9e34bbdf3d665e81893af8e",
+  "initial_action_count": 22,
+  "root_action_count": 15,
+  "format_repair_attempted_count": 0,
+  "format_repair_accepted_count": 0,
+  "format_repair_rejected_count": 0,
+  "decomposition_completed_count": 24,
+  "decomposition_failed_count": 1,
+  "decomposition_failed_node_ids": [
+    "N53"
+  ],
+  "decomposition_pending_count": 0,
+  "decomposition_skipped_budget_count": 0,
+  "decomposition_skipped_budget_node_ids": [],
+  "decomposition_errors": [
+    {
+      "node_id": "N53",
+      "call_id": "L00052",
+      "error": "Unknown slot anchor"
+    }
+  ],
+  "initial_nodes": 1,
+  "atomic_attempts": 30,
+  "accepted_nodes": 28,
+  "no_tail": 2,
+  "atomic_failed": 0,
+  "atomic_rejected": 0,
+  "slots_raw": 25,
+  "slots_unique": 25,
+  "decomposition_failures": 1,
+  "by_relation": {
+    "oEffect": 1,
+    "Causes": 2,
+    "xAttr": 1,
+    "xReason": 1,
+    "xIntent": 1,
+    "xReact": 1,
+    "isBefore": 1,
+    "xEffect": 1,
+    "isAfter": 1,
+    "xNeed": 2,
+    "xWant": 1,
+    "HasSubEvent": 2,
+    "HinderedBy": 1,
+    "HasProperty": 2,
+    "Desires": 2,
+    "NotDesires": 2,
+    "CapableOf": 2,
+    "AtLocation": 2,
+    "ObjectUse": 2,
+    "MadeUpOf": 2
+  },
+  "by_depth": {
+    "0": 2,
+    "1": 2,
+    "2": 26
+  },
+  "by_graph_depth": {
+    "0": 2,
+    "1": 2,
+    "2": 12,
+    "3": 14
+  },
+  "nodes_by_atomic_depth": {
+    "0": 2,
+    "1": 2,
+    "2": 5,
+    "3": 46
+  },
+  "nodes_by_graph_depth": {
+    "0": 1,
+    "1": 3,
+    "2": 2,
+    "3": 15,
+    "4": 23,
+    "5": 11
+  },
+  "first_deep_source_step": 2,
+  "family_count": 7,
+  "generation_attempts": 0,
+  "search_stop_reason": "budget_exhausted",
+  "candidate_count": 25,
+  "feasibility_complete": true,
+  "family_complete": true,
+  "postprocessing_stage": "completed",
+  "feasibility_evaluated": 25,
+  "feasibility_failed_ids": [],
+  "feasibility_failed_count": 0,
+  "potentially_checkable_count": 13,
+  "action_outcomes_exported": true,
+  "analysis_revision": "technical_status_local_gain_v1",
+  "outcome_schema_revision": "local_observed_v1",
+  "action_outcomes_complete": false,
+  "action_outcomes_problems": [],
+  "technical_complete": false,
+  "technical_failure_reasons": [
+    "decomposition_failed",
+    "action_outcomes_incomplete"
+  ],
+  "technical_failure_stages": [
+    "decomposition",
+    "action_outcomes"
+  ],
+  "generation_status": "not_run",
+  "families_discovered": 7,
+  "families_attempted": 0,
+  "families_with_results": 0,
+  "generation_reused_count": 0,
+  "challenges_format_successful": null,
+  "generation_format_success": null,
+  "generation_abstained": null,
+  "generation_failed": null,
+  "challenges_abstained": null,
+  "challenges_failed": null,
+  "global_exact_duplicates": null,
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "candidate_source_metrics": {
+    "by_source_type": {
+      "anchored_refinement": {
+        "raw": 25,
+        "unique": 25,
+        "evaluated": 25,
+        "failed": 0,
+        "potentially_checkable": 13,
+        "checkable_rate": 0.52,
+        "families_contributed": 7,
+        "generation_attempts": 0,
+        "reused_success": 0,
+        "format_success": null
+      }
+    },
+    "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains.",
+    "generation_enabled": false,
+    "generation_status": "not_run"
+  },
+  "failed_stage": "decomposition",
+  "failed_stages": [
+    "decomposition",
+    "action_outcomes"
+  ],
+  "error": "Technical incompleteness: decomposition_failed,action_outcomes_incomplete",
+  "completed_steps": 30,
+  "finished_at": "2026-11-25T16:34:17.307017+00:00",
+  "totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 59205,
+    "output_tokens": 7016,
+    "total_tokens": 66221,
+    "usage_missing_calls": 0,
+    "latency_seconds": 134.38884369994048,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23057,
+        "output_tokens": 1273,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28672,
+        "output_tokens": 3686,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4826,
+        "output_tokens": 1764,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2650,
+        "output_tokens": 293,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 23,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 66221
+  },
+  "logical_totals": {
+    "api_requests": 61,
+    "calls": 61,
+    "output_tokens": 7337,
+    "latency_seconds": 139.45875389996218,
+    "reasoning_tokens_not_reported_calls": 61,
+    "tokens_by_stage": {
+      "feasibility": {
+        "usage_missing_calls": 0,
+        "output_tokens": 1764,
+        "input_tokens": 4826
+      },
+      "initialization": {
+        "usage_missing_calls": 0,
+        "output_tokens": 70,
+        "input_tokens": 932
+      },
+      "family": {
+        "usage_missing_calls": 0,
+        "output_tokens": 293,
+        "input_tokens": 2650
+      },
+      "expansion": {
+        "usage_missing_calls": 0,
+        "output_tokens": 1273,
+        "input_tokens": 23057
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3937,
+        "input_tokens": 29833
+      }
+    },
+    "failed_calls": 0,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 1,
+    "reported_reasoning_tokens": 0,
+    "estimated_cost": null,
+    "input_tokens": 61298,
+    "complete_total_tokens": 68635,
+    "parser_results_by_stage": {
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "rejected": 1,
+        "accepted": 24
+      }
+    },
+    "calls_by_stage": {
+      "feasibility": 3,
+      "initialization": 1,
+      "family": 2,
+      "expansion": 30,
+      "decomposition": 25
+    },
+    "total_tokens": 68635
+  },
+  "actual_cost": {
+    "reported_input_tokens": 59205,
+    "reported_output_tokens": 7016,
+    "reported_total_tokens": 66221,
+    "total_tokens": 66221,
+    "usage_missing_calls": 0,
+    "tokens_complete": true,
+    "llm_calls": 59,
+    "latency_seconds": 134.38884369994048,
+    "estimated_cost": null
+  },
+  "logical_cost": {
+    "reported_input_tokens": 61298,
+    "reported_output_tokens": 7337,
+    "reported_total_tokens": 68635,
+    "total_tokens": 68635,
+    "usage_missing_calls": 0,
+    "tokens_complete": true,
+    "llm_calls": 61,
+    "latency_seconds": 139.45875389996218,
+    "estimated_cost": null
+  }
+}

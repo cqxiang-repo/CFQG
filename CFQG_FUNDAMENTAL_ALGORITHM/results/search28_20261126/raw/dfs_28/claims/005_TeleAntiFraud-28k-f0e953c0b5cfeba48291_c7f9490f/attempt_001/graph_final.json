@@ -1,0 +1,3996 @@
+{
+  "step": 30,
+  "expansion_calls": 30,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "A and B previously met at Li's gathering.",
+        "kind": "situation",
+        "predicate": "meet_at_gathering",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "Li's gathering",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "A and B exchanged pleasantries.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "A and B shook hands.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N3:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "A felt a sense of familiarity.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N4:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "A and B met at Li's gathering.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N4:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "Li's gathering",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "A and B discussed their shared interests.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N4:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "A needed to remember B's name.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "referent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N4:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "B's name",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "A felt a sense of familiarity.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N4:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "A was perceived as polite.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N4:xAttr:1",
+        "decomposition_status": "failed"
+      },
+      {
+        "id": "N13",
+        "text": "A was too shy to initiate the handshake.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N4:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "handshake",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "B wanted to know A's name.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N4:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "A's name",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "B felt a sense of familiarity.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N4:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "B felt a sense of familiarity.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N4:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "A and B were both guests at Li's gathering.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "guest",
+            "B": "guest"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N4:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "Li's gathering",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "A and B exchanged pleasantries.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N4:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "A wanted to reconnect with B.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N4:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "A was too shy to speak to B.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N3:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "A and B discussed their shared interests.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N3:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "B felt a sense of familiarity.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N24:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "B felt a sense of connection.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N24:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "A was perceived as approachable by B.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "subject",
+            "B": "perceiver"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N24:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N28",
+        "text": "A felt a renewed sense of connection with B.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 26,
+        "creation_ref": "step:26:N24:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N29",
+        "text": "A and B exchanged contact information.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 27,
+        "creation_ref": "step:27:N24:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N30",
+        "text": "contact information",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 27,
+        "creation_ref": "entity:N29",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "B wanted to continue the conversation.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 28,
+        "creation_ref": "step:28:N24:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N32",
+        "text": "A and B exchanged pleasantries.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 29,
+        "creation_ref": "step:29:N24:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "A felt too shy to speak up.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 30,
+        "creation_ref": "step:30:N24:HinderedBy:1",
+        "decomposition_status": "completed"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N6",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N8",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N9",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N11",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N12",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N13",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N15",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N17",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N18",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N19",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N21",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N22",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N23",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N24",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N25",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N26",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N27",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N28",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 26
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N29",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N29",
+        "target_id": "N30",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N31",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N32",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N33",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 30
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "participant_1",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "A is a participant but identity is unspecified",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "participant_2",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant but identity is unspecified",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "host",
+        "origin": "anchored_refinement",
+        "target": "specific identity of Li",
+        "known_constraint": "Li is the host but identity is unspecified",
+        "created_at_step": 0
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "participants",
+        "origin": "anchored_refinement",
+        "target": "specific identity or role of A and B",
+        "known_constraint": "The claim identifies A and B but not their specific social roles or identities",
+        "created_at_step": 1
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "content",
+        "origin": "anchored_refinement",
+        "target": "specific topics or phrases used",
+        "known_constraint": "The claim specifies pleasantries but not the exact words or topics discussed",
+        "created_at_step": 1
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N5",
+        "frame_id": "F1",
+        "anchor_role": "feeling",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or source of the familiarity",
+        "known_constraint": "The claim identifies the feeling but not the specific aspect of the past interaction that triggered it",
+        "created_at_step": 3
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "location",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the gathering",
+        "known_constraint": "The target node specifies Li's gathering but not the type of event (e.g., party, dinner)",
+        "created_at_step": 4
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the shared interests",
+        "known_constraint": "The claim identifies \"shared interests\" but not the specific content",
+        "created_at_step": 5
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "feeling",
+        "origin": "anchored_refinement",
+        "target": "specific source or trigger of the familiarity",
+        "known_constraint": "The claim identifies the feeling but not the specific cause within the target node",
+        "created_at_step": 7
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "inhibited_action",
+        "origin": "anchored_refinement",
+        "target": "specific manner of initiating",
+        "known_constraint": "The claim specifies initiating the handshake but not the specific physical or verbal manner",
+        "created_at_step": 9
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "seeker",
+        "origin": "anchored_refinement",
+        "target": "specific motivation for wanting the name",
+        "known_constraint": "B wanted to know A's name",
+        "created_at_step": 11
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "feeling",
+        "origin": "anchored_refinement",
+        "target": "specific cause or object of the familiarity",
+        "known_constraint": "The claim states the feeling but not what triggered it",
+        "created_at_step": 12
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "state_content",
+        "origin": "anchored_refinement",
+        "target": "specific source or trigger of the familiarity",
+        "known_constraint": "The claim identifies the feeling but not what specifically triggered it",
+        "created_at_step": 13
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N19",
+        "frame_id": "F1",
+        "anchor_role": "event",
+        "origin": "anchored_refinement",
+        "target": "specific nature or location of the gathering",
+        "known_constraint": "The claim identifies Li's gathering but not its specific type or venue",
+        "created_at_step": 15
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "content",
+        "origin": "anchored_refinement",
+        "target": "specific words or topics of the pleasantries",
+        "known_constraint": "The claim specifies the category as pleasantries but not the exact utterances",
+        "created_at_step": 16
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "desired_action",
+        "origin": "anchored_refinement",
+        "target": "specific method or context of reconnection",
+        "known_constraint": "The claim specifies the desire to reconnect but not the means",
+        "created_at_step": 17
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "inhibited_activity",
+        "origin": "anchored_refinement",
+        "target": "specific content or manner of the speech",
+        "known_constraint": "The target node specifies the act of speaking to B but not the content",
+        "created_at_step": 18
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N23",
+        "frame_id": "F2",
+        "anchor_role": "addressee",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "The target node uses the participant ID B without a descriptive noun phrase",
+        "created_at_step": 18
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the shared interests",
+        "known_constraint": "The claim identifies \"shared interests\" but not the specific domains",
+        "created_at_step": 21
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N25",
+        "frame_id": "F1",
+        "anchor_role": "feeling",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or source of the familiarity",
+        "known_constraint": "The claim states the feeling but not what specifically triggered it",
+        "created_at_step": 22
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific nature or intensity of the connection",
+        "known_constraint": "The claim identifies the emotion as a sense of connection but not its specific quality or degree",
+        "created_at_step": 24
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "perceived_trait",
+        "origin": "anchored_refinement",
+        "target": "specific behavioral evidence for approachability",
+        "known_constraint": "The claim states the trait but not the specific actions or context that led to this perception",
+        "created_at_step": 25
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N28",
+        "frame_id": "F1",
+        "anchor_role": "emotional_state",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the renewed connection",
+        "known_constraint": "The claim specifies a renewed sense of connection but not the specific qualities or intensity",
+        "created_at_step": 26
+      },
+      {
+        "id": "S24",
+        "source_node_id": "N29",
+        "frame_id": "F1",
+        "anchor_role": "exchanged_item",
+        "origin": "anchored_refinement",
+        "target": "specific type of contact information",
+        "known_constraint": "The claim specifies contact information but not the exact medium (e.g., phone, email)",
+        "created_at_step": 27
+      },
+      {
+        "id": "S25",
+        "source_node_id": "N31",
+        "frame_id": "F2",
+        "anchor_role": "activity",
+        "origin": "anchored_refinement",
+        "target": "specific topic or aspect of the conversation",
+        "known_constraint": "The target node specifies \"the conversation\" but not its specific subject matter",
+        "created_at_step": 28
+      },
+      {
+        "id": "S26",
+        "source_node_id": "N32",
+        "frame_id": "F1",
+        "anchor_role": "greeting_content",
+        "origin": "anchored_refinement",
+        "target": "specific words or gestures used in the pleasantries",
+        "known_constraint": "The target node specifies the category of exchange but not the specific content",
+        "created_at_step": 29
+      },
+      {
+        "id": "S27",
+        "source_node_id": "N33",
+        "frame_id": "F1",
+        "anchor_role": "inhibited_action",
+        "origin": "anchored_refinement",
+        "target": "specific content or context of the speech",
+        "known_constraint": "The target node specifies the act of speaking up but not the topic or audience",
+        "created_at_step": 30
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_encounter",
+            "evoking_span": "met",
+            "meaning": "The act of A and B meeting"
+          },
+          {
+            "local_id": "F2",
+            "name": "social_gathering",
+            "evoking_span": "Li's gathering",
+            "meaning": "The event where the meeting took place"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participant_1",
+            "value": "A",
+            "meaning": "One of the people who met"
+          },
+          {
+            "frame_id": "F1",
+            "role": "participant_2",
+            "value": "B",
+            "meaning": "The other person who met"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "Li's gathering",
+            "meaning": "The place/event of the meeting"
+          },
+          {
+            "frame_id": "F2",
+            "role": "host",
+            "value": "Li",
+            "meaning": "The person associated with the gathering"
+          },
+          {
+            "frame_id": "F2",
+            "role": "event_type",
+            "value": "gathering",
+            "meaning": "The type of social event"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "participant_1",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "A is a participant but identity is unspecified"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "participant_2",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant but identity is unspecified"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "host",
+            "origin": "anchored_refinement",
+            "target": "specific identity of Li",
+            "known_constraint": "Li is the host but identity is unspecified"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Li's gathering"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_greeting",
+            "evoking_span": "exchanged pleasantries",
+            "meaning": "The act of engaging in polite, conventional social conversation"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participants",
+            "value": "A and B",
+            "meaning": "The individuals involved in the exchange"
+          },
+          {
+            "frame_id": "F1",
+            "role": "content",
+            "value": "pleasantries",
+            "meaning": "The type of social content exchanged"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "participants",
+            "origin": "anchored_refinement",
+            "target": "specific identity or role of A and B",
+            "known_constraint": "The claim identifies A and B but not their specific social roles or identities"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "content",
+            "origin": "anchored_refinement",
+            "target": "specific topics or phrases used",
+            "known_constraint": "The claim specifies pleasantries but not the exact words or topics discussed"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_greeting",
+            "evoking_span": "shook hands",
+            "meaning": "The act of grasping hands as a social gesture"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent_1",
+            "value": "A",
+            "meaning": "First participant in the handshake"
+          },
+          {
+            "frame_id": "F1",
+            "role": "agent_2",
+            "value": "B",
+            "meaning": "Second participant in the handshake"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [],
+        "call_id": "L00004"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of familiarity",
+            "meaning": "The experience of a subjective feeling of recognition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "feeling",
+            "value": "a sense of familiarity",
+            "meaning": "The specific emotion or cognitive state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "feeling",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or source of the familiarity",
+            "known_constraint": "The claim identifies the feeling but not the specific aspect of the past interaction that triggered it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00006"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_encounter",
+            "evoking_span": "met",
+            "meaning": "The act of two parties coming together in a social context"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participant_1",
+            "value": "A",
+            "meaning": "One of the individuals involved in the meeting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "participant_2",
+            "value": "B",
+            "meaning": "The other individual involved in the meeting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "Li's gathering",
+            "meaning": "The specific event or place where the meeting occurred"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "location",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the gathering",
+            "known_constraint": "The target node specifies Li's gathering but not the type of event (e.g., party, dinner)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Li's gathering"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discussion",
+            "evoking_span": "discussed",
+            "meaning": "The act of discussing topics"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "discussers",
+            "value": "A and B",
+            "meaning": "The participants in the discussion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "topic",
+            "value": "their shared interests",
+            "meaning": "The subject matter of the discussion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the shared interests",
+            "known_constraint": "The claim identifies \"shared interests\" but not the specific content"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00010"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "cognitive_need",
+            "evoking_span": "needed to remember",
+            "meaning": "The state of requiring the act of remembering"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "cognitive_target",
+            "value": "B's name",
+            "meaning": "The specific information to be recalled"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "B's name"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of familiarity",
+            "meaning": "Experiencing an internal feeling of recognition or familiarity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "feeling",
+            "value": "a sense of familiarity",
+            "meaning": "The specific internal state felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "feeling",
+            "origin": "anchored_refinement",
+            "target": "specific source or trigger of the familiarity",
+            "known_constraint": "The claim identifies the feeling but not the specific cause within the target node"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00014"
+      },
+      "N12": {
+        "status": "failed",
+        "call_id": "L00016",
+        "error": "Unanchored entity mention"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "inhibition_state",
+            "evoking_span": "was too shy to initiate",
+            "meaning": "State of being inhibited from performing an action due to shyness"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "inhibited_agent",
+            "value": "A",
+            "meaning": "Person experiencing the inhibition"
+          },
+          {
+            "frame_id": "F1",
+            "role": "inhibiting_trait",
+            "value": "shy",
+            "meaning": "The trait causing the inhibition"
+          },
+          {
+            "frame_id": "F1",
+            "role": "inhibited_action",
+            "value": "initiate the handshake",
+            "meaning": "The action not performed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "inhibited_action",
+            "origin": "anchored_refinement",
+            "target": "specific manner of initiating",
+            "known_constraint": "The claim specifies initiating the handshake but not the specific physical or verbal manner"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "handshake"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "information_request",
+            "evoking_span": "wanted to know",
+            "meaning": "The desire to acquire specific information"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "seeker",
+            "value": "B",
+            "meaning": "The person who wants the information"
+          },
+          {
+            "frame_id": "F1",
+            "role": "information",
+            "value": "A's name",
+            "meaning": "The specific information sought"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "seeker",
+            "origin": "anchored_refinement",
+            "target": "specific motivation for wanting the name",
+            "known_constraint": "B wanted to know A's name"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A's name"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of familiarity",
+            "meaning": "Experiencing an internal feeling of recognition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "feeling",
+            "value": "a sense of familiarity",
+            "meaning": "The specific emotion or sensation felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "feeling",
+            "origin": "anchored_refinement",
+            "target": "specific cause or object of the familiarity",
+            "known_constraint": "The claim states the feeling but not what triggered it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of familiarity",
+            "meaning": "Experiencing an internal feeling of recognition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "state_content",
+            "value": "a sense of familiarity",
+            "meaning": "The specific feeling experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "state_content",
+            "origin": "anchored_refinement",
+            "target": "specific source or trigger of the familiarity",
+            "known_constraint": "The claim identifies the feeling but not what specifically triggered it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00025"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_attendance",
+            "evoking_span": "were both guests at Li's gathering",
+            "meaning": "The state of A and B attending a social event as guests"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "attendees",
+            "value": "A and B",
+            "meaning": "The individuals present at the event"
+          },
+          {
+            "frame_id": "F1",
+            "role": "event",
+            "value": "Li's gathering",
+            "meaning": "The social event where the attendees were present"
+          },
+          {
+            "frame_id": "F1",
+            "role": "role",
+            "value": "guests",
+            "meaning": "The status of the attendees at the event"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "event",
+            "origin": "anchored_refinement",
+            "target": "specific nature or location of the gathering",
+            "known_constraint": "The claim identifies Li's gathering but not its specific type or venue"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Li's gathering"
+          }
+        ],
+        "call_id": "L00028"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_greeting",
+            "evoking_span": "exchanged pleasantries",
+            "meaning": "The act of exchanging polite remarks or greetings"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participants",
+            "value": "A and B",
+            "meaning": "The individuals involved in the exchange"
+          },
+          {
+            "frame_id": "F1",
+            "role": "content",
+            "value": "pleasantries",
+            "meaning": "The type of communication exchanged"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "content",
+            "origin": "anchored_refinement",
+            "target": "specific words or topics of the pleasantries",
+            "known_constraint": "The claim specifies the category as pleasantries but not the exact utterances"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00030"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted to reconnect",
+            "meaning": "The state of wanting to re-establish a connection"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who holds the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "reconnect with B",
+            "meaning": "The specific action or state desired"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target",
+            "value": "B",
+            "meaning": "The person with whom reconnection is desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_action",
+            "origin": "anchored_refinement",
+            "target": "specific method or context of reconnection",
+            "known_constraint": "The claim specifies the desire to reconnect but not the means"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00032"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "shyness_state",
+            "evoking_span": "was too shy",
+            "meaning": "State of being excessively shy or inhibited"
+          },
+          {
+            "local_id": "F2",
+            "name": "speech_attempt",
+            "evoking_span": "to speak to",
+            "meaning": "The intended or attempted communicative act"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing shyness"
+          },
+          {
+            "frame_id": "F1",
+            "role": "degree",
+            "value": "too",
+            "meaning": "The excessive degree of shyness"
+          },
+          {
+            "frame_id": "F1",
+            "role": "inhibited_activity",
+            "value": "speak to B",
+            "meaning": "The activity inhibited by shyness"
+          },
+          {
+            "frame_id": "F2",
+            "role": "speaker",
+            "value": "A",
+            "meaning": "The intended speaker"
+          },
+          {
+            "frame_id": "F2",
+            "role": "addressee",
+            "value": "B",
+            "meaning": "The intended listener"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "inhibited_activity",
+            "origin": "anchored_refinement",
+            "target": "specific content or manner of the speech",
+            "known_constraint": "The target node specifies the act of speaking to B but not the content"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "addressee",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "The target node uses the participant ID B without a descriptive noun phrase"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00034"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discussion",
+            "evoking_span": "discussed",
+            "meaning": "The act of discussing topics"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participants",
+            "value": "A and B",
+            "meaning": "The individuals engaged in the discussion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "topic",
+            "value": "their shared interests",
+            "meaning": "The subject matter of the discussion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the shared interests",
+            "known_constraint": "The claim identifies \"shared interests\" but not the specific domains"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00038"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt a sense of familiarity",
+            "meaning": "Experiencing an internal feeling of recognition or familiarity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "feeling",
+            "value": "a sense of familiarity",
+            "meaning": "The specific emotional or cognitive state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "feeling",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or source of the familiarity",
+            "known_constraint": "The claim states the feeling but not what specifically triggered it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00040"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of connection",
+            "meaning": "Experiencing an internal feeling of bond or affinity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of connection",
+            "meaning": "The specific feeling experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific nature or intensity of the connection",
+            "known_constraint": "The claim identifies the emotion as a sense of connection but not its specific quality or degree"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00043"
+      },
+      "N27": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_perception",
+            "evoking_span": "was perceived as approachable",
+            "meaning": "The state of one person being viewed by another as having a specific social trait"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The person holding the perception"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_entity",
+            "value": "A",
+            "meaning": "The person being perceived"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_trait",
+            "value": "approachable",
+            "meaning": "The specific quality attributed to the perceived entity"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceived_trait",
+            "origin": "anchored_refinement",
+            "target": "specific behavioral evidence for approachability",
+            "known_constraint": "The claim states the trait but not the specific actions or context that led to this perception"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00045"
+      },
+      "N28": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a renewed sense of connection",
+            "meaning": "Experiencing a specific emotional or relational state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotional_state",
+            "value": "renewed sense of connection",
+            "meaning": "The specific feeling experienced"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target_of_state",
+            "value": "B",
+            "meaning": "The person towards whom the feeling is directed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotional_state",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the renewed connection",
+            "known_constraint": "The claim specifies a renewed sense of connection but not the specific qualities or intensity"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00047"
+      },
+      "N29": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "information_exchange",
+            "evoking_span": "exchanged contact information",
+            "meaning": "The act of swapping or sharing contact details"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "exchanger_1",
+            "value": "A",
+            "meaning": "One party in the exchange"
+          },
+          {
+            "frame_id": "F1",
+            "role": "exchanger_2",
+            "value": "B",
+            "meaning": "The other party in the exchange"
+          },
+          {
+            "frame_id": "F1",
+            "role": "exchanged_item",
+            "value": "contact information",
+            "meaning": "The specific data shared"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "exchanged_item",
+            "origin": "anchored_refinement",
+            "target": "specific type of contact information",
+            "known_constraint": "The claim specifies contact information but not the exact medium (e.g., phone, email)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "contact information"
+          }
+        ],
+        "call_id": "L00049"
+      },
+      "N31": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "conversation_continuation",
+            "evoking_span": "continue the conversation",
+            "meaning": "The specific activity intended to be continued"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "continue the conversation",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "activity",
+            "value": "conversation",
+            "meaning": "The activity being continued"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "activity",
+            "origin": "anchored_refinement",
+            "target": "specific topic or aspect of the conversation",
+            "known_constraint": "The target node specifies \"the conversation\" but not its specific subject matter"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00051"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_greeting",
+            "evoking_span": "exchanged pleasantries",
+            "meaning": "The act of engaging in polite, conventional social greetings"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "greeters",
+            "value": "A and B",
+            "meaning": "The individuals performing the greeting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "greeting_content",
+            "value": "pleasantries",
+            "meaning": "The type of social exchange performed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "greeting_content",
+            "origin": "anchored_refinement",
+            "target": "specific words or gestures used in the pleasantries",
+            "known_constraint": "The target node specifies the category of exchange but not the specific content"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00053"
+      },
+      "N33": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_restraint",
+            "evoking_span": "felt too shy to speak up",
+            "meaning": "A state of feeling shy that inhibits the action of speaking"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "shy",
+            "meaning": "The specific feeling described"
+          },
+          {
+            "frame_id": "F1",
+            "role": "inhibited_action",
+            "value": "speak up",
+            "meaning": "The action prevented by the emotion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "inhibited_action",
+            "origin": "anchored_refinement",
+            "target": "specific content or context of the speech",
+            "known_constraint": "The target node specifies the act of speaking up but not the topic or audience"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00055"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N23",
+      "Causes"
+    ],
+    [
+      "N24",
+      "HinderedBy"
+    ],
+    [
+      "N24",
+      "isAfter"
+    ],
+    [
+      "N24",
+      "isBefore"
+    ],
+    [
+      "N24",
+      "oEffect"
+    ],
+    [
+      "N24",
+      "oReact"
+    ],
+    [
+      "N24",
+      "oWant"
+    ],
+    [
+      "N24",
+      "xAttr"
+    ],
+    [
+      "N24",
+      "xEffect"
+    ],
+    [
+      "N24",
+      "xNeed"
+    ],
+    [
+      "N3",
+      "HasSubEvent"
+    ],
+    [
+      "N3",
+      "HinderedBy"
+    ],
+    [
+      "N3",
+      "isAfter"
+    ],
+    [
+      "N3",
+      "isBefore"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N4",
+      "HasSubEvent"
+    ],
+    [
+      "N4",
+      "HinderedBy"
+    ],
+    [
+      "N4",
+      "isAfter"
+    ],
+    [
+      "N4",
+      "isBefore"
+    ],
+    [
+      "N4",
+      "oEffect"
+    ],
+    [
+      "N4",
+      "oReact"
+    ],
+    [
+      "N4",
+      "oWant"
+    ],
+    [
+      "N4",
+      "xAttr"
+    ],
+    [
+      "N4",
+      "xEffect"
+    ],
+    [
+      "N4",
+      "xIntent"
+    ],
+    [
+      "N4",
+      "xNeed"
+    ],
+    [
+      "N4",
+      "xReact"
+    ],
+    [
+      "N4",
+      "xReason"
+    ],
+    [
+      "N4",
+      "xWant"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N23",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N24",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xWant"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3"
+      ],
+      "created_slot_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N3",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N4",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N4",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N4",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9",
+        "N10"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 7,
+      "action": [
+        "N4",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N4",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N4",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 11,
+      "action": [
+        "N4",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N4",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N4",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [
+        "L00028"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [
+        "L00030"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S15"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N4",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [
+        "L00032"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N3",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S17",
+        "S18"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N23",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 20,
+      "action": [
+        "N3",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "failed",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": "api_or_format_error: unanchored_other",
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 21,
+      "action": [
+        "N3",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [
+        "L00038"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S19"
+      ]
+    },
+    {
+      "step": 22,
+      "action": [
+        "N24",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [
+        "L00040"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25"
+      ],
+      "created_slot_ids": [
+        "S20"
+      ]
+    },
+    {
+      "step": 23,
+      "action": [
+        "N24",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 24,
+      "action": [
+        "N24",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00042",
+      "expansion_call_id": "L00042",
+      "decomposition_call_ids": [
+        "L00043"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S21"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N24",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00044",
+      "expansion_call_id": "L00044",
+      "decomposition_call_ids": [
+        "L00045"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S22"
+      ]
+    },
+    {
+      "step": 26,
+      "action": [
+        "N24",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00046",
+      "expansion_call_id": "L00046",
+      "decomposition_call_ids": [
+        "L00047"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S23"
+      ]
+    },
+    {
+      "step": 27,
+      "action": [
+        "N24",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00048",
+      "expansion_call_id": "L00048",
+      "decomposition_call_ids": [
+        "L00049"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29",
+        "N30"
+      ],
+      "created_slot_ids": [
+        "S24"
+      ]
+    },
+    {
+      "step": 28,
+      "action": [
+        "N24",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00050",
+      "expansion_call_id": "L00050",
+      "decomposition_call_ids": [
+        "L00051"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31"
+      ],
+      "created_slot_ids": [
+        "S25"
+      ]
+    },
+    {
+      "step": 29,
+      "action": [
+        "N24",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00052",
+      "expansion_call_id": "L00052",
+      "decomposition_call_ids": [
+        "L00053"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32"
+      ],
+      "created_slot_ids": [
+        "S26"
+      ]
+    },
+    {
+      "step": 30,
+      "action": [
+        "N24",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00054",
+      "expansion_call_id": "L00054",
+      "decomposition_call_ids": [
+        "L00055"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S27"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      1261362655,
+      487227998,
+      2469509539,
+      1569718508,
+      910342075,
+      578493038,
+      1885560167,
+      1394288167,
+      2007746681,
+      3406690657,
+      3705074971,
+      1335165756,
+      3187154100,
+      3748776324,
+      2316760281,
+      1381821421,
+      1375167937,
+      457063466,
+      3168758537,
+      178205760,
+      3561699872,
+      1882829481,
+      3919858256,
+      1020079567,
+      2492329314,
+      1278040352,
+      3031914098,
+      830214559,
+      2268341109,
+      2165752985,
+      2585894922,
+      3990530798,
+      172196669,
+      511653739,
+      2574122013,
+      2729249136,
+      588773661,
+      943747383,
+      3412904115,
+      2110112253,
+      1520519556,
+      220780631,
+      3037170467,
+      1630799321,
+      1837614597,
+      3429619977,
+      509700441,
+      2140864962,
+      1034172787,
+      1466310217,
+      2501204227,
+      2511380483,
+      3944203832,
+      754229984,
+      3838693002,
+      491509373,
+      1206352852,
+      2819059040,
+      1186225305,
+      1697665836,
+      2308226853,
+      4238884063,
+      4273392966,
+      82847452,
+      881651668,
+      1102034917,
+      1404352345,
+      3831999911,
+      2807515274,
+      3768355463,
+      2629820683,
+      235489191,
+      23273803,
+      2053439727,
+      681157603,
+      3853557060,
+      2035724042,
+      960486396,
+      2894393657,
+      188259501,
+      317427994,
+      2368835299,
+      2801272044,
+      3537383725,
+      4136987772,
+      2436015820,
+      2005458705,
+      2033202879,
+      3250807675,
+      598628156,
+      2187383807,
+      3975942367,
+      408497496,
+      3435952860,
+      1287839304,
+      2196492212,
+      1647715577,
+      3441803243,
+      3959506352,
+      880757541,
+      1116525013,
+      583783074,
+      49609829,
+      2489140870,
+      847673235,
+      1832580767,
+      1589024041,
+      38508679,
+      39216965,
+      3990752881,
+      3041071608,
+      1919216804,
+      2116971659,
+      2945624309,
+      1816898379,
+      2117552090,
+      1693580657,
+      2385834030,
+      2216606289,
+      1175576464,
+      3469345442,
+      49643859,
+      1626908418,
+      1232701790,
+      4114729281,
+      3220630897,
+      1635799076,
+      3268085102,
+      3315440247,
+      721863004,
+      355814203,
+      1982240900,
+      4141931245,
+      4058881080,
+      1660750270,
+      1886215645,
+      2933886653,
+      3622662361,
+      3237428831,
+      886855767,
+      3764085183,
+      1843457273,
+      630424544,
+      806147857,
+      3216814181,
+      3169832814,
+      487998676,
+      4264352940,
+      2274490872,
+      456290276,
+      3399738526,
+      1809518937,
+      1209076889,
+      3118804344,
+      419560954,
+      1644647938,
+      3400976687,
+      3976179615,
+      110459565,
+      2881164744,
+      3706903120,
+      2208739548,
+      4140023560,
+      2091751138,
+      3484229362,
+      2685994714,
+      3889379780,
+      4124108066,
+      3301613241,
+      1319812576,
+      138406374,
+      2514129808,
+      1240060029,
+      2692004341,
+      1643658218,
+      3384841278,
+      393466676,
+      3902146027,
+      456192034,
+      2463027739,
+      1092388715,
+      3571273104,
+      1803530625,
+      991207999,
+      772030384,
+      2885679221,
+      4248104970,
+      3870197864,
+      613979183,
+      3057115708,
+      305926410,
+      3475590472,
+      2421073663,
+      730812800,
+      3902014072,
+      3382405063,
+      2803920305,
+      2845779525,
+      369191845,
+      568240663,
+      813824394,
+      4053170754,
+      3445662691,
+      384431229,
+      2924990934,
+      1423314431,
+      451108064,
+      3458474374,
+      2107750039,
+      3016523185,
+      1559865530,
+      1225721139,
+      811002385,
+      83155018,
+      3785514478,
+      38570523,
+      3825034523,
+      1442640125,
+      480737621,
+      1350724987,
+      2450898451,
+      2257801260,
+      3261551554,
+      2059742413,
+      135986831,
+      2939306799,
+      474035318,
+      1219497573,
+      3083668258,
+      750961924,
+      531673866,
+      456082468,
+      4123680257,
+      3336260359,
+      2699169863,
+      417855507,
+      2924742218,
+      687439908,
+      3246552788,
+      705179153,
+      3242951321,
+      2303889669,
+      2702707663,
+      240292166,
+      2972422608,
+      2491322876,
+      2922560419,
+      2848975201,
+      798483889,
+      3585875054,
+      3594643804,
+      2168818354,
+      2888337385,
+      388081271,
+      1870663781,
+      3891641117,
+      1668335525,
+      730415946,
+      3140476023,
+      308925970,
+      3462923334,
+      2891282134,
+      1198721973,
+      2889168045,
+      3128113353,
+      4282207803,
+      3786446800,
+      2556563384,
+      4165669871,
+      723695422,
+      4242057506,
+      1025044581,
+      3909737379,
+      1140319170,
+      1253416496,
+      940095074,
+      3283879830,
+      1200010253,
+      738292804,
+      3359878404,
+      3205125337,
+      2589314226,
+      3766925988,
+      3260086455,
+      496484547,
+      1898158759,
+      2785552178,
+      1476884649,
+      2158843181,
+      2269402490,
+      4171607488,
+      4087018722,
+      2194881363,
+      3548430061,
+      3577529616,
+      2511082424,
+      599441123,
+      840459105,
+      118079061,
+      2716921932,
+      892892580,
+      4281503714,
+      320211253,
+      3444516381,
+      3174402937,
+      2931092986,
+      81708130,
+      983378556,
+      2978969970,
+      247969339,
+      231350253,
+      1729145134,
+      1354847726,
+      805998735,
+      3496007490,
+      3362951548,
+      1486332547,
+      3687647091,
+      1818521062,
+      1241385634,
+      1956564781,
+      1996998410,
+      383211468,
+      4080774602,
+      1367317094,
+      991490871,
+      1346211081,
+      383766296,
+      3360137489,
+      1547695439,
+      2200533919,
+      2167933291,
+      835602460,
+      380678634,
+      320053221,
+      2260696293,
+      2354908344,
+      2344396146,
+      1172621177,
+      2386554723,
+      887810681,
+      769358494,
+      1220323819,
+      2153356914,
+      1453259043,
+      797365153,
+      4251832664,
+      3503095778,
+      1111676479,
+      2716607162,
+      1299786231,
+      2401259915,
+      3958962629,
+      4173340641,
+      1615850578,
+      3312530072,
+      1829910599,
+      904268149,
+      3832565642,
+      2181215516,
+      860569749,
+      3822905545,
+      4288066617,
+      2655470086,
+      189070847,
+      953604170,
+      1381309204,
+      2675590786,
+      3806855534,
+      2437532729,
+      1132722700,
+      3249450815,
+      4255388747,
+      2551859527,
+      539699865,
+      4145621445,
+      733285528,
+      714840553,
+      3640060206,
+      4142865104,
+      237070749,
+      3787554561,
+      834427720,
+      2285791349,
+      1246192530,
+      345505842,
+      2330132305,
+      2049603483,
+      2807133746,
+      205999192,
+      4214778836,
+      4084209249,
+      499316707,
+      545563737,
+      1861650897,
+      3691191664,
+      3628102800,
+      2286713815,
+      405163651,
+      3006676074,
+      3493082031,
+      1003458405,
+      4191443078,
+      400071740,
+      1532475194,
+      219398244,
+      1496623221,
+      353318939,
+      680179878,
+      2679847254,
+      208216934,
+      3038810083,
+      1292322900,
+      3269289223,
+      2068594053,
+      1571611170,
+      2354514265,
+      2056074742,
+      1531704089,
+      2543344751,
+      226108178,
+      2132521507,
+      1494338651,
+      750524860,
+      3108385311,
+      72512128,
+      3962036670,
+      4116762887,
+      3103890040,
+      4227427856,
+      1093244760,
+      3091659864,
+      3587650494,
+      1533895281,
+      3589530207,
+      838807545,
+      1522115848,
+      3008637624,
+      1030241618,
+      3510653326,
+      4274444476,
+      840394162,
+      3513268534,
+      264856359,
+      3109219845,
+      4287550677,
+      697500054,
+      93733896,
+      3164101884,
+      1536859575,
+      4007206856,
+      2056076500,
+      3672474334,
+      3121474863,
+      469852919,
+      2947298191,
+      4055849591,
+      3964093149,
+      2093362215,
+      3351480954,
+      4109242721,
+      1061917428,
+      3154837923,
+      2566536532,
+      3727933073,
+      1865041356,
+      3867028213,
+      38678742,
+      2253709662,
+      744304905,
+      2476428723,
+      3601308724,
+      2292851219,
+      3646490457,
+      3148104627,
+      720962712,
+      736777592,
+      610711195,
+      2792194258,
+      1567252752,
+      1763181348,
+      2540386774,
+      3867217187,
+      3334217445,
+      171454112,
+      793163244,
+      962457002,
+      1679336290,
+      146237627,
+      4261099014,
+      2525354192,
+      2712859769,
+      4043237619,
+      1106362874,
+      1501538203,
+      2856864546,
+      1356482669,
+      1836733963,
+      2464674323,
+      3245023942,
+      4259742433,
+      2688767536,
+      1907059426,
+      3788139272,
+      3460868588,
+      3775440633,
+      3747291439,
+      3315470040,
+      1630522336,
+      3300084608,
+      509042066,
+      1135101302,
+      1702038983,
+      1042242688,
+      2257737822,
+      341036993,
+      298408596,
+      123315533,
+      2602527241,
+      3002478387,
+      2657790415,
+      2212595869,
+      443767871,
+      4184043744,
+      817252957,
+      3121335271,
+      3315922693,
+      42886665,
+      629827543,
+      1971420736,
+      3857323132,
+      1505429549,
+      3773142160,
+      955504076,
+      3748037373,
+      4125742936,
+      4048970235,
+      2639986886,
+      3455560283,
+      3016688937,
+      1616157192,
+      946505389,
+      3101466209,
+      1056656043,
+      2041844677,
+      548566168,
+      317693639,
+      746893369,
+      3774344457,
+      3565849290,
+      2260477868,
+      4081539859,
+      757529922,
+      1599251241,
+      1597380338,
+      2243252615,
+      2622453967,
+      2902661680,
+      477321905,
+      2278905011,
+      211309780,
+      3693738876,
+      3744975841,
+      3070335621,
+      4128636295,
+      813839512,
+      2836687910,
+      3460133796,
+      2730123570,
+      1560849418,
+      2632403470,
+      3908404138,
+      2498524450,
+      3193395436,
+      3969600568,
+      481501169,
+      3517564643,
+      1305093899,
+      2732090674,
+      675315399,
+      1770905922,
+      9310914,
+      4205972072,
+      2493831658,
+      1045071494,
+      1568874563,
+      1507762063,
+      2931660407,
+      1562862647,
+      727880354,
+      848653329,
+      1889524617,
+      1034126263,
+      3150037883,
+      994804965,
+      109189804,
+      2851533899,
+      1337504227,
+      3405295879,
+      2138971399,
+      3795111031,
+      974762357,
+      4040548583,
+      2163678872,
+      2934978034,
+      3722381023,
+      3625449991,
+      2067225445,
+      1785071375,
+      581411835,
+      109531973,
+      1603829453,
+      509113170,
+      2607300199,
+      3746348677,
+      632690689,
+      2980997557,
+      1530503906,
+      2938703970,
+      1595939560,
+      1458336416,
+      64214996,
+      1598892284,
+      618637984,
+      37
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25
+    },
+    "input_tokens": 52755,
+    "output_tokens": 4848,
+    "total_tokens": 57603,
+    "usage_missing_calls": 0,
+    "latency_seconds": 98.04377970006317,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23106,
+        "output_tokens": 1410,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29649,
+        "output_tokens": 3438,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 24,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 57603
+  },
+  "logical_cumulative_totals": {
+    "api_requests": 57,
+    "calls": 57,
+    "output_tokens": 5144,
+    "latency_seconds": 102.85924380004872,
+    "reasoning_tokens_not_reported_calls": 57,
+    "tokens_by_stage": {
+      "expansion": {
+        "usage_missing_calls": 0,
+        "output_tokens": 1410,
+        "input_tokens": 23106
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3667,
+        "input_tokens": 30806
+      },
+      "initialization": {
+        "usage_missing_calls": 0,
+        "output_tokens": 67,
+        "input_tokens": 930
+      }
+    },
+    "failed_calls": 0,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 2,
+    "reported_reasoning_tokens": 0,
+    "estimated_cost": null,
+    "input_tokens": 54842,
+    "complete_total_tokens": 59986,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 26,
+        "rejected": 1,
+        "accepted": 25
+      },
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 26,
+      "initialization": 1
+    },
+    "total_tokens": 59986
+  },
+  "policy_state": {
+    "name": "dfs",
+    "frontier": [
+      "N2",
+      "N1",
+      "N3",
+      "N24"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

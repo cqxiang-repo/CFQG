@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "invite_visit",
+      "text": "B invited A to visit B and meet B's animals.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "inviter",
+          "A": "invitee"
+        }
+      }
+    }
+  ]
+}

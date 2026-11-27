@@ -1,0 +1,130 @@
+{
+  "call_id": "L00047",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:00:14.382077+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You currently have an unused loan quota with Zhongcheng Bank.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific loan product or limit amount\nKnown constraint: The claim identifies a loan quota but not the specific product or monetary value\nSource: asserted\nSemantic anchor: F1.quota_type\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank.\n[/C1]\n[C2]\nTarget: specific type or terms of the new loan\nKnown constraint: The target node specifies \"a new loan\" but not the specific product or conditions\nSource: hypothetical\nSemantic anchor: F1.eligible_action\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --Causes--> B is eligible to apply for a new loan.\n[/C2]\n[C6]\nTarget: specific branch or department of Zhongcheng Bank\nKnown constraint: Zhongcheng Bank is identified only by its general name\nSource: hypothetical\nSemantic anchor: F1.lender\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --ObjectUse--> B applied for a personal loan from Zhongcheng Bank.\n[/C6]\n[C7]\nTarget: specific numerical value of the credit limit\nKnown constraint: The target node mentions the limit but does not specify the amount\nSource: hypothetical\nSemantic anchor: F2.amount\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --Causes--> B is eligible to apply for a new loan. --Causes--> B received a notification from Zhongcheng Bank regarding the available credit limit.\n[/C7]\n[C8]\nTarget: specific amount or terms of the credit limit\nKnown constraint: The target node mentions the credit limit but not its specific value or conditions\nSource: hypothetical\nSemantic anchor: F1.resource\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --MadeUpOf--> a credit limit --ObjectUse--> A borrower utilizes the credit limit to obtain a personal loan.\n[/C8]\n[C10]\nTarget: specific amount or terms of the loan quota\nKnown constraint: The target node specifies the quota is unused but not its specific value\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --MadeUpOf--> a credit limit --Desires--> B desires to utilize the unused loan quota.\n[/C10]\n[C12]\nTarget: specific branch location\nKnown constraint: The claim identifies a bank branch but not which one\nSource: hypothetical\nSemantic anchor: F2.destination\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --AtLocation--> a bank branch --ObjectUse--> A customer visits a bank branch to apply for a loan.\n[/C12]\n[C13]\nTarget: specific type or status of the loan applications\nKnown constraint: The claim specifies loan applications but not their specific category or current status\nSource: hypothetical\nSemantic anchor: F1.processed_items\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --AtLocation--> a bank branch --CapableOf--> A bank branch processes loan applications.\n[/C13]\n[C14]\nTarget: specific loan product or terms\nKnown constraint: The claim specifies a personal loan but not the exact product variant\nSource: hypothetical\nSemantic anchor: F1.target_activity\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --CapableOf--> Zhongcheng Bank offers personal loans to eligible customers. --Causes--> B is eligible to apply for a personal loan.\n[/C14]\n[C18]\nTarget: specific financial metrics or documents required\nKnown constraint: The claim states criteria were met but not which specific ones\nSource: hypothetical\nSemantic anchor: F1.criteria\nDiscovery path: B currently holds an unused loan quota with Zhongcheng Bank. --entity_reference--> Zhongcheng Bank --CapableOf--> Zhongcheng Bank offers personal loans to eligible customers. --xReason--> B met the eligibility criteria for personal loans at Zhongcheng Bank.\n[/C18]",
+  "finished_at": "2026-11-26T01:00:18.016149+00:00",
+  "latency_seconds": 3.6291837000171654,
+  "error": null,
+  "raw_response": {
+    "id": "380dc2acc573436187d84fd3ab6c0614",
+    "created": 1795654817,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC6 | N3\nC7 | N4\nC8 | N4\nC10 | N4\nC12 | N3\nC13 | N5\nC14 | N2\nC18 | N6\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific loan product type or limit amount associated with the unused quota against a product or amount B knows is incorrect\nN2 | Contrast the specific type, terms, or product variant of the new loan or personal loan against a loan product B knows is incorrect\nN3 | Contrast the specific branch, department, or physical location of Zhongcheng Bank against a location B knows is incorrect\nN4 | Contrast the specific numerical value or monetary amount of the credit limit or loan quota against an amount B knows is incorrect\nN5 | Contrast the specific category or current status of the loan applications against a status B knows is incorrect\nN6 | Contrast the specific financial metrics or documents required for eligibility against criteria B knows are incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 1554,
+      "total_tokens": 1795,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC6 | N3\nC7 | N4\nC8 | N4\nC10 | N4\nC12 | N3\nC13 | N5\nC14 | N2\nC18 | N6\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific loan product type or limit amount associated with the unused quota against a product or amount B knows is incorrect\nN2 | Contrast the specific type, terms, or product variant of the new loan or personal loan against a loan product B knows is incorrect\nN3 | Contrast the specific branch, department, or physical location of Zhongcheng Bank against a location B knows is incorrect\nN4 | Contrast the specific numerical value or monetary amount of the credit limit or loan quota against an amount B knows is incorrect\nN5 | Contrast the specific category or current status of the loan applications against a status B knows is incorrect\nN6 | Contrast the specific financial metrics or documents required for eligibility against criteria B knows are incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 241,
+    "prompt_tokens": 1554,
+    "total_tokens": 1795,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1554,
+    "output_tokens": 241,
+    "total_tokens": 1795,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 47,
+    "api_requests": 47,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 14,
+      "feasibility": 2,
+      "family": 1
+    },
+    "input_tokens": 44442,
+    "output_tokens": 6338,
+    "total_tokens": 50780,
+    "usage_missing_calls": 0,
+    "latency_seconds": 132.73587799991947,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22727,
+        "output_tokens": 1752,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 16726,
+        "output_tokens": 2355,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3435,
+        "output_tokens": 1990,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1554,
+        "output_tokens": 241,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 14,
+        "accepted": 14,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 47,
+    "complete_total_tokens": 50780
+  }
+}

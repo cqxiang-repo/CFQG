@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "pull_out_of_group_and_argue",
+      "text": "B pulled A out of A's friends' group and argued with A.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "actor",
+          "A": "affected_party"
+        }
+      }
+    }
+  ]
+}

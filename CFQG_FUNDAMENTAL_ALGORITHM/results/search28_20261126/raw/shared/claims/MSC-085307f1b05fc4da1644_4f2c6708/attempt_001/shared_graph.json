@@ -1,0 +1,165 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B invited A to visit B and meet B's animals.",
+      "kind": "situation",
+      "predicate": "invite_visit",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "inviter",
+          "A": "invitee"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "B's animals",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "host",
+      "origin": "anchored_refinement",
+      "target": "specific location of the visit",
+      "known_constraint": "The claim identifies B as the host but not the specific place",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F3",
+      "anchor_role": "animals",
+      "origin": "anchored_refinement",
+      "target": "specific species or identity of the animals",
+      "known_constraint": "The claim identifies B's animals but not their specific types",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "invitation",
+          "evoking_span": "invited",
+          "meaning": "The act of extending an invitation"
+        },
+        {
+          "local_id": "F2",
+          "name": "social_visit",
+          "evoking_span": "visit",
+          "meaning": "The proposed activity of visiting"
+        },
+        {
+          "local_id": "F3",
+          "name": "animal_encounter",
+          "evoking_span": "meet",
+          "meaning": "The proposed activity of meeting animals"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "inviter",
+          "value": "B",
+          "meaning": "The person extending the invitation"
+        },
+        {
+          "frame_id": "F1",
+          "role": "invitee",
+          "value": "A",
+          "meaning": "The person receiving the invitation"
+        },
+        {
+          "frame_id": "F1",
+          "role": "invited_activity",
+          "value": "to visit B and meet B's animals",
+          "meaning": "The combined activities proposed"
+        },
+        {
+          "frame_id": "F2",
+          "role": "visitor",
+          "value": "A",
+          "meaning": "The person who would perform the visit"
+        },
+        {
+          "frame_id": "F2",
+          "role": "host",
+          "value": "B",
+          "meaning": "The person being visited"
+        },
+        {
+          "frame_id": "F3",
+          "role": "participant",
+          "value": "A",
+          "meaning": "The person who would meet the animals"
+        },
+        {
+          "frame_id": "F3",
+          "role": "animals",
+          "value": "B's animals",
+          "meaning": "The animals to be met"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "host",
+          "origin": "anchored_refinement",
+          "target": "specific location of the visit",
+          "known_constraint": "The claim identifies B as the host but not the specific place"
+        },
+        {
+          "anchor_frame_id": "F3",
+          "anchor_role": "animals",
+          "origin": "anchored_refinement",
+          "target": "specific species or identity of the animals",
+          "known_constraint": "The claim identifies B's animals but not their specific types"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "B's animals"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

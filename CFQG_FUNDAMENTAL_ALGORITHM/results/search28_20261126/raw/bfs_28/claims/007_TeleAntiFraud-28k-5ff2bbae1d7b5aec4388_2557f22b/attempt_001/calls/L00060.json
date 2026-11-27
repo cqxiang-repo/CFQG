@@ -1,0 +1,124 @@
+{
+  "call_id": "L00060",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:53:08.748169+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: Xiao Li referred me to you.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific identity or role of A\nKnown constraint: A is identified as the recipient but specific details are not provided\nSource: hypothetical\nSemantic anchor: F1.recipient\nDiscovery path: C referred A to B. --Causes--> B contacted A.\n[/C11]\n[C12]\nTarget: specific type of contact information\nKnown constraint: The claim specifies contact information but not the exact format or channel\nSource: hypothetical\nSemantic anchor: F1.information_content\nDiscovery path: C referred A to B. --xNeed--> C needed to know B's contact information.\n[/C12]\n[C13]\nTarget: specific identity or role of A\nKnown constraint: A is a participant but their specific identity is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.participant_1\nDiscovery path: C referred A to B. --isBefore--> A met B.\n[/C13]\n[C14]\nTarget: specific identity or role of B\nKnown constraint: B is a participant but their specific identity is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.participant_2\nDiscovery path: C referred A to B. --isBefore--> A met B.\n[/C14]\n[C15]\nTarget: specific identity of A\nKnown constraint: A is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: C referred A to B. --oReact--> A felt grateful.\n[/C15]\n[C16]\nTarget: specific identity or role of A in the meeting\nKnown constraint: A is identified as a participant but specific context is not in the node\nSource: hypothetical\nSemantic anchor: F1.participant_1\nDiscovery path: C referred A to B. --isAfter--> A met C.\n[/C16]\n[C17]\nTarget: specific identity or role of C in the meeting\nKnown constraint: C is identified as a participant but specific context is not in the node\nSource: hypothetical\nSemantic anchor: F1.participant_2\nDiscovery path: C referred A to B. --isAfter--> A met C.\n[/C17]\n[C18]\nTarget: specific identity or role of B\nKnown constraint: The claim identifies B as the target but not their specific identity\nSource: hypothetical\nSemantic anchor: F1.trusted_party\nDiscovery path: C referred A to B. --oEffect--> A felt a sense of trust towards B.\n[/C18]\n[C19]\nTarget: specific criteria or method of verification\nKnown constraint: The claim specifies the target is A's identity but not the standard used\nSource: hypothetical\nSemantic anchor: F1.target\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --xNeed--> C needed to verify A's identity.\n[/C19]\n[C20]\nTarget: specific domain or criteria of the recommendation\nKnown constraint: The target node specifies \"a recommendation\" but not the field (e.g., job, doctor, product)\nSource: hypothetical\nSemantic anchor: F1.requested_item\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation.\n[/C20]",
+  "finished_at": "2026-11-26T00:53:23.557879+00:00",
+  "latency_seconds": 14.803367899992736,
+  "error": null,
+  "raw_response": {
+    "id": "00ce168ffe624ad38e5d8025f52f0b93",
+    "created": 1795654403,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm A's actual identity/role; a false premise about who A is (e.g., \"You are the new manager\") creates a testable contradiction.\n[/C11]\n\n[C12]\ntarget: specific type of contact information\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify what contact info was actually shared (e.g., email vs. phone); claiming a different channel (e.g., \"You gave me your WeChat ID\") is a checkable false premise.\n[/C12]\n\n[C13]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C11, B knows who A is; fabricating a specific role or identity for A allows B to detect the error.\n[/C13]\n\n[C14]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity/role; A's claim implies a specific relationship. If B's role is distinct from a fabricated one (e.g., \"You are the doctor\"), B can refute it.\n[/C14]\n\n[C15]\ntarget: specific identity of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm A's identity; a false premise regarding who A is (e.g., \"You are the person I met last week\") is checkable by B.\n[/C15]\n\n[C16]\ntarget: specific identity or role of A in the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify A's role in the interaction; a false premise about A's specific function (e.g., \"You were the one who asked for the referral\") is checkable.\n[/C16]\n\n[C17]\ntarget: specific identity or role of C in the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B may know C's identity or role if they are acquainted or if the context implies it; a false premise about C's role (e.g., \"C is your boss\") is checkable if B knows C.\n[/C17]\n\n[C18]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity; a false premise attributing a specific professional or social role to B that is incorrect is checkable.\n[/C18]\n\n[C19]\ntarget: specific criteria or method of verification\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall if/how C verified A; a false premise about the verification method (e.g., \"C checked your ID card\") is checkable by B's memory of the interaction.\n[/C19]\n\n[C20]\ntarget: specific domain or criteria of the recommendation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the context of the referral (e.g., job, service); a false premise about the domain (e.g., \"C referred you for a legal case\") is checkable by B.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 768,
+      "prompt_tokens": 1476,
+      "total_tokens": 2244,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm A's actual identity/role; a false premise about who A is (e.g., \"You are the new manager\") creates a testable contradiction.\n[/C11]\n\n[C12]\ntarget: specific type of contact information\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify what contact info was actually shared (e.g., email vs. phone); claiming a different channel (e.g., \"You gave me your WeChat ID\") is a checkable false premise.\n[/C12]\n\n[C13]\ntarget: specific identity or role of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C11, B knows who A is; fabricating a specific role or identity for A allows B to detect the error.\n[/C13]\n\n[C14]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity/role; A's claim implies a specific relationship. If B's role is distinct from a fabricated one (e.g., \"You are the doctor\"), B can refute it.\n[/C14]\n\n[C15]\ntarget: specific identity of A\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm A's identity; a false premise regarding who A is (e.g., \"You are the person I met last week\") is checkable by B.\n[/C15]\n\n[C16]\ntarget: specific identity or role of A in the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify A's role in the interaction; a false premise about A's specific function (e.g., \"You were the one who asked for the referral\") is checkable.\n[/C16]\n\n[C17]\ntarget: specific identity or role of C in the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B may know C's identity or role if they are acquainted or if the context implies it; a false premise about C's role (e.g., \"C is your boss\") is checkable if B knows C.\n[/C17]\n\n[C18]\ntarget: specific identity or role of B\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own identity; a false premise attributing a specific professional or social role to B that is incorrect is checkable.\n[/C18]\n\n[C19]\ntarget: specific criteria or method of verification\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall if/how C verified A; a false premise about the verification method (e.g., \"C checked your ID card\") is checkable by B's memory of the interaction.\n[/C19]\n\n[C20]\ntarget: specific domain or criteria of the recommendation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the context of the referral (e.g., job, service); a false premise about the domain (e.g., \"C referred you for a legal case\") is checkable by B.\n[/C20]",
+  "usage": {
+    "completion_tokens": 768,
+    "prompt_tokens": 1476,
+    "total_tokens": 2244,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1476,
+    "output_tokens": 768,
+    "total_tokens": 2244,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 60,
+    "api_requests": 60,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 28,
+      "feasibility": 2
+    },
+    "input_tokens": 57932,
+    "output_tokens": 7268,
+    "total_tokens": 65200,
+    "usage_missing_calls": 0,
+    "latency_seconds": 152.61704759995337,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22528,
+        "output_tokens": 1767,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 32523,
+        "output_tokens": 3854,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 2881,
+        "output_tokens": 1647,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 28,
+        "accepted": 25,
+        "rejected": 3
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 60,
+    "complete_total_tokens": 65200
+  }
+}

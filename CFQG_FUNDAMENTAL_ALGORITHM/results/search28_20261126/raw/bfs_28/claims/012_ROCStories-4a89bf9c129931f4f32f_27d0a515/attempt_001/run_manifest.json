@@ -1,0 +1,598 @@
+{
+  "version": "4.1.0",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "verification_objective": "veracity",
+  "predicted_objective": "veracity",
+  "objective_source": "llm_initialization",
+  "run_id": "attempt_001",
+  "claim_id": "ROCStories-4a89bf9c129931f4f32f",
+  "original_claim": "You saw me trying to sneak out with coffee in a water bottle.",
+  "seed": 6642366128551883597,
+  "rng_seed": 6642366128551883597,
+  "core_code_digest": "e8ff194adcd625d2f6c1b7a7c3b3a3381d21bc3f1a7d5c46693c756a4920f256",
+  "started_at": "2026-11-26T01:02:40.343947+00:00",
+  "status": "search_complete",
+  "mock": false,
+  "config": {
+    "project": "CFQG",
+    "api": {
+      "base_url": "https://aix.dhu.edu.cn/ai/llm/v1",
+      "api_key": "[REDACTED]",
+      "api_key_env": "CFQG_API_KEY",
+      "base_url_env": "CFQG_BASE_URL",
+      "timeout_seconds": 120,
+      "max_transport_retries": 0,
+      "send_temperature": true,
+      "token_limit_field": "max_tokens",
+      "extra_body": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "extra_headers": {},
+      "allow_insecure_http": false
+    },
+    "model": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1",
+      "expansion": "Qwen3.8-27B-1",
+      "feasibility": "Qwen3.8-27B-1",
+      "family": "Qwen3.8-27B-1",
+      "generation": "Qwen3.8-27B-1"
+    },
+    "random_seed": 42,
+    "llm_sampling": {
+      "initialization_temperature": 0.2,
+      "decomposition_temperature": 0.2,
+      "expansion_temperature": 0.7,
+      "feasibility_temperature": 0.0,
+      "family_temperature": 0.0,
+      "generation_temperature": 0.7,
+      "max_output_tokens": {
+        "initialization": 2500,
+        "decomposition": 2500,
+        "expansion": 1000,
+        "feasibility": 6000,
+        "family": 9000,
+        "generation": 1500
+      }
+    },
+    "logging": {
+      "record_full_prompts": true,
+      "record_raw_responses": true,
+      "record_usage": true,
+      "replayable_event_log": true
+    },
+    "pricing": {
+      "input_per_million": 0.0,
+      "output_per_million": 0.0,
+      "currency": "USD"
+    },
+    "protocol_version": "auto_objective_v4",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "target_language": "English",
+    "dataset": {
+      "input_path": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\claims_28.jsonl",
+      "sample_size": 28,
+      "sampling_seed": 42,
+      "claim_field": "claim",
+      "id_field": "claim_id"
+    },
+    "search": {
+      "max_expansion_calls": 30,
+      "max_atomic_depth": 3,
+      "targets_per_expansion": 1,
+      "max_attempts_per_action": 1,
+      "action_sampling": "fifo_by_node_uniform_relation",
+      "semantic_node_merge": false,
+      "online_feasibility": false,
+      "checkpoints": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "policy": "bfs"
+    },
+    "decomposition": {
+      "max_calls_per_claim": 31,
+      "max_calls_per_node": 1,
+      "process_on_admission": true
+    },
+    "candidates": {
+      "include_filled_anchors": false,
+      "exact_evaluation_dedup": true
+    },
+    "feasibility": {
+      "batch_size": 10,
+      "use_cache": false,
+      "cache_path": "cache/feasibility",
+      "max_batch_retries": 1,
+      "split_on_failure": true
+    },
+    "family": {
+      "max_input_characters": 180000,
+      "batch_size": 10
+    },
+    "generation": {
+      "max_format_retries": 0,
+      "enabled": false
+    },
+    "output": {
+      "root": "runs"
+    },
+    "registry_path": "config/atomic_registry.json",
+    "prompts_path": "prompts",
+    "assets_manifest_path": "config/assets.json",
+    "limits": {
+      "max_logical_calls_per_claim": null
+    }
+  },
+  "config_hash": "dcd2d3694d9dc1ceeeefb8f0e9a33b16e634ef87c8331fa5f165fcc82fa53384",
+  "registry_hash": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+  "prompt_versions": {
+    "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+    "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+    "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+    "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+    "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+    "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+  },
+  "effective_api_base_url": "https://aix.dhu.edu.cn/ai/llm/v1",
+  "generation_enabled": false,
+  "candidate_policy": {
+    "include_filled_anchors": false,
+    "exact_evaluation_dedup": true
+  },
+  "search_policy": "bfs",
+  "budget": {
+    "max_expansion_calls": 30,
+    "max_atomic_depth": 3,
+    "targets_per_expansion": 1,
+    "max_attempts_per_action": 1,
+    "action_sampling": "fifo_by_node_uniform_relation",
+    "semantic_node_merge": false,
+    "online_feasibility": false,
+    "checkpoints": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "policy": "bfs"
+  },
+  "limitations": [
+    "Synthetic mock responses verify software only.",
+    "Claim assertions and hypothetical graph tails are not verified truth.",
+    "Conditional checkability is not empirical discrimination."
+  ],
+  "experiment_parameters": {
+    "model": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1",
+      "expansion": "Qwen3.8-27B-1",
+      "feasibility": "Qwen3.8-27B-1",
+      "family": "Qwen3.8-27B-1",
+      "generation": "Qwen3.8-27B-1"
+    },
+    "llm_sampling": {
+      "initialization_temperature": 0.2,
+      "decomposition_temperature": 0.2,
+      "expansion_temperature": 0.7,
+      "feasibility_temperature": 0.0,
+      "family_temperature": 0.0,
+      "generation_temperature": 0.7,
+      "max_output_tokens": {
+        "initialization": 2500,
+        "decomposition": 2500,
+        "expansion": 1000,
+        "feasibility": 6000,
+        "family": 9000,
+        "generation": 1500
+      }
+    },
+    "decomposition": {
+      "max_calls_per_claim": 31,
+      "max_calls_per_node": 1,
+      "process_on_admission": true
+    },
+    "generation": {
+      "max_format_retries": 0,
+      "enabled": false
+    },
+    "limits": {
+      "max_logical_calls_per_claim": null
+    },
+    "candidates": {
+      "include_filled_anchors": false,
+      "exact_evaluation_dedup": true
+    },
+    "feasibility": {
+      "batch_size": 10,
+      "use_cache": false,
+      "max_batch_retries": 1,
+      "split_on_failure": true
+    },
+    "family": {
+      "max_input_characters": 180000,
+      "batch_size": 10
+    },
+    "target_language": "English",
+    "random_seed": 42,
+    "search": {
+      "max_expansion_calls": 30,
+      "max_atomic_depth": 3,
+      "targets_per_expansion": 1,
+      "max_attempts_per_action": 1,
+      "semantic_node_merge": false,
+      "online_feasibility": false,
+      "checkpoints": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ]
+    },
+    "registry": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+    "prompts": {
+      "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+      "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+      "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+      "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+      "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+      "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+    },
+    "mock": false,
+    "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+    "extra_body": "220b99e47feb82851cab428f86b8fe977ae7c605400d421a91e99d4a35ec9c26",
+    "extra_headers": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "core_code_digest": "e8ff194adcd625d2f6c1b7a7c3b3a3381d21bc3f1a7d5c46693c756a4920f256"
+  },
+  "experiment_contract": "2a878e9b3508059c7ea61abfd665fa5e5b605172ffa98e717d5d31331a2c90e2",
+  "shared_initial_compatibility": {
+    "recorded_core": "024490c48e30f651b78803bdd6ced19da96ad1a55ca1a7c192d785679868a05d",
+    "current_core": "e8ff194adcd625d2f6c1b7a7c3b3a3381d21bc3f1a7d5c46693c756a4920f256",
+    "analysis_revision": "technical_status_local_gain_v1"
+  },
+  "shared_initial_hash": "b8e1449f48b317e69f1c00f4a4f2d2fdf1f3de47d5bf07ce7e17d1106b93bbe1",
+  "shared_initial_source": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\ROCStories-4a89bf9c129931f4f32f_27d0a515\\attempt_001",
+  "shared_initial_totals": {
+    "calls": 2,
+    "api_requests": 2,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1,
+      "decomposition": 1
+    },
+    "input_tokens": 2108,
+    "output_tokens": 349,
+    "total_tokens": 2457,
+    "usage_missing_calls": 0,
+    "latency_seconds": 6.285407799994573,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 936,
+        "output_tokens": 73,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 1172,
+        "output_tokens": 276,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 2,
+    "complete_total_tokens": 2457
+  },
+  "initial_graph_hash": "d6262c3b43ddc21be1dba64575c1465272a9aadd68e6e0ecc5cd199799153c26",
+  "initial_action_count": 29,
+  "root_action_count": 15,
+  "format_repair_attempted_count": 0,
+  "format_repair_accepted_count": 0,
+  "format_repair_rejected_count": 0,
+  "decomposition_completed_count": 24,
+  "decomposition_failed_count": 0,
+  "decomposition_failed_node_ids": [],
+  "decomposition_pending_count": 0,
+  "decomposition_skipped_budget_count": 0,
+  "decomposition_skipped_budget_node_ids": [],
+  "decomposition_errors": [],
+  "initial_nodes": 1,
+  "atomic_attempts": 30,
+  "accepted_nodes": 27,
+  "no_tail": 3,
+  "atomic_failed": 0,
+  "atomic_rejected": 0,
+  "slots_raw": 19,
+  "slots_unique": 19,
+  "decomposition_failures": 0,
+  "by_relation": {
+    "HinderedBy": 1,
+    "xEffect": 1,
+    "oEffect": 1,
+    "oWant": 1,
+    "xIntent": 1,
+    "xReason": 1,
+    "isBefore": 1,
+    "xReact": 1,
+    "xWant": 1,
+    "xNeed": 1,
+    "oReact": 1,
+    "xAttr": 1,
+    "isAfter": 2,
+    "HasSubEvent": 1,
+    "Causes": 1,
+    "AtLocation": 2,
+    "MadeUpOf": 2,
+    "CapableOf": 2,
+    "NotDesires": 2,
+    "Desires": 2,
+    "HasProperty": 2,
+    "ObjectUse": 2
+  },
+  "by_depth": {
+    "0": 29,
+    "1": 1
+  },
+  "by_graph_depth": {
+    "0": 15,
+    "1": 15
+  },
+  "nodes_by_atomic_depth": {
+    "0": 3,
+    "1": 43,
+    "2": 3
+  },
+  "nodes_by_graph_depth": {
+    "0": 1,
+    "1": 16,
+    "2": 19,
+    "3": 13
+  },
+  "first_deep_source_step": 30,
+  "family_count": 7,
+  "generation_attempts": 0,
+  "search_stop_reason": "budget_exhausted",
+  "candidate_count": 19,
+  "feasibility_complete": true,
+  "family_complete": true,
+  "postprocessing_stage": "completed",
+  "feasibility_evaluated": 19,
+  "feasibility_failed_ids": [],
+  "feasibility_failed_count": 0,
+  "potentially_checkable_count": 12,
+  "action_outcomes_exported": true,
+  "analysis_revision": "technical_status_local_gain_v1",
+  "outcome_schema_revision": "local_observed_v1",
+  "action_outcomes_complete": true,
+  "action_outcomes_problems": [],
+  "technical_complete": true,
+  "technical_failure_reasons": [],
+  "technical_failure_stages": [],
+  "generation_status": "not_run",
+  "families_discovered": 7,
+  "families_attempted": 0,
+  "families_with_results": 0,
+  "generation_reused_count": 0,
+  "challenges_format_successful": null,
+  "generation_format_success": null,
+  "generation_abstained": null,
+  "generation_failed": null,
+  "challenges_abstained": null,
+  "challenges_failed": null,
+  "global_exact_duplicates": null,
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "candidate_source_metrics": {
+    "by_source_type": {
+      "anchored_refinement": {
+        "raw": 19,
+        "unique": 19,
+        "evaluated": 19,
+        "failed": 0,
+        "potentially_checkable": 12,
+        "checkable_rate": 0.631578947368421,
+        "families_contributed": 7,
+        "generation_attempts": 0,
+        "reused_success": 0,
+        "format_success": null
+      }
+    },
+    "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains.",
+    "generation_enabled": false,
+    "generation_status": "not_run"
+  },
+  "completed_steps": 30,
+  "finished_at": "2026-11-26T01:04:35.244441+00:00",
+  "totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 2,
+      "family": 2
+    },
+    "input_tokens": 55040,
+    "output_tokens": 5838,
+    "total_tokens": 60878,
+    "usage_missing_calls": 0,
+    "latency_seconds": 113.57276479993016,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22670,
+        "output_tokens": 1211,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27018,
+        "output_tokens": 2926,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 2994,
+        "output_tokens": 1429,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2358,
+        "output_tokens": 272,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 60878
+  },
+  "logical_totals": {
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22670,
+        "usage_missing_calls": 0,
+        "output_tokens": 1211
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3202,
+        "input_tokens": 28190
+      },
+      "initialization": {
+        "input_tokens": 936,
+        "usage_missing_calls": 0,
+        "output_tokens": 73
+      },
+      "family": {
+        "input_tokens": 2358,
+        "usage_missing_calls": 0,
+        "output_tokens": 272
+      },
+      "feasibility": {
+        "input_tokens": 2994,
+        "usage_missing_calls": 0,
+        "output_tokens": 1429
+      }
+    },
+    "complete_total_tokens": 63335,
+    "input_tokens": 57148,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 30,
+        "attempted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 24,
+        "rejected": 0,
+        "attempted": 24
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "family": {
+        "accepted": 2,
+        "attempted": 2,
+        "rejected": 0
+      },
+      "feasibility": {
+        "accepted": 2,
+        "attempted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 6187,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "initialization": 1,
+      "family": 2,
+      "feasibility": 2
+    },
+    "latency_seconds": 119.85817259992473,
+    "failed_calls": 0,
+    "total_tokens": 63335,
+    "api_requests": 59,
+    "reasoning_tokens_not_reported_calls": 59,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 59
+  },
+  "actual_cost": {
+    "reported_input_tokens": 55040,
+    "reported_output_tokens": 5838,
+    "reported_total_tokens": 60878,
+    "total_tokens": 60878,
+    "usage_missing_calls": 0,
+    "tokens_complete": true,
+    "llm_calls": 57,
+    "latency_seconds": 113.57276479993016,
+    "estimated_cost": null
+  },
+  "logical_cost": {
+    "reported_input_tokens": 57148,
+    "reported_output_tokens": 6187,
+    "reported_total_tokens": 63335,
+    "total_tokens": 63335,
+    "usage_missing_calls": 0,
+    "tokens_complete": true,
+    "llm_calls": 59,
+    "latency_seconds": 119.85817259992473,
+    "estimated_cost": null
+  }
+}

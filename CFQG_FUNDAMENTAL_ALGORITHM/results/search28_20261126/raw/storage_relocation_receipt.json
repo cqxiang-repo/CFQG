@@ -1,0 +1,40 @@
+{
+  "source": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125",
+  "target": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local",
+  "original_files_verified": 3537,
+  "shared_states_relinked": 28,
+  "shared_state_hashes_unchanged": true,
+  "new_model_api_requests": 0,
+  "batches": {
+    "random_28": {
+      "registered_attempts": 28,
+      "unattempted_claims": 0,
+      "recorded_statuses": {
+        "partial": 16,
+        "failed": 3,
+        "search_complete": 9
+      },
+      "offline_registered": 0
+    },
+    "bfs_28": {
+      "registered_attempts": 1,
+      "unattempted_claims": 27,
+      "recorded_statuses": {
+        "partial": 1
+      },
+      "offline_registered": 1
+    },
+    "dfs_28": {
+      "registered_attempts": 13,
+      "unattempted_claims": 15,
+      "recorded_statuses": {
+        "search_complete": 6,
+        "partial": 6,
+        "failed": 1
+      },
+      "offline_registered": 1
+    }
+  },
+  "original_source_files_unchanged": true,
+  "local_write_probe_passed": true
+}

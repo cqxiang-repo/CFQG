@@ -1,0 +1,135 @@
+{
+  "call_id": "L00050",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:22:06.294945+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You agreed to teach me how to cook steak.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific cooking technique or method (e.g., grilling vs. pan-searing) against an incorrect technique B knows is not the one agreed upon\nF2 | Contrast the specific meal outcome or dish identity (e.g., steak dinner vs. steak salad) against an incorrect dish B knows is not the one prepared\nF3 | Contrast the specific cut or type of steak (e.g., ribeye vs. sirloin) against an incorrect cut B knows is not the one used\nNew eligible candidates in this batch:\n[C11]\nTarget: identity of the entity that seasoned the steak\nKnown constraint: The target node does not specify who seasoned the steak\nSource: hypothetical\nSemantic anchor: F1.seasoning_agent\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --Desires--> B desired to learn how to cook steak. --entity_reference--> steak --HasProperty--> The steak was seasoned with salt and pepper.\n[/C11]\n[C12]\nTarget: specific method or context of learning\nKnown constraint: The claim specifies learning to cook steak but not the specific instructional method or setting\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --AtLocation--> a kitchen --Desires--> A desired to learn how to cook steak.\n[/C12]\n[C14]\nTarget: specific type of meal\nKnown constraint: The target node specifies \"a meal\" but not the specific dish (e.g., steak)\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --AtLocation--> a kitchen --ObjectUse--> A used a kitchen to prepare a meal.\n[/C14]\n[C15]\nTarget: specific kitchen identity\nKnown constraint: The target node specifies \"a kitchen\" but not which specific kitchen\nSource: hypothetical\nSemantic anchor: F2.location\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --AtLocation--> a kitchen --ObjectUse--> A used a kitchen to prepare a meal.\n[/C15]\n[C18]\nTarget: specific type of protein\nKnown constraint: The claim specifies \"the protein\" but not its specific variety\nSource: hypothetical\nSemantic anchor: F1.ingredient\nDiscovery path: B agreed to teach A how to cook steak. --entity_reference--> steak --MadeUpOf--> a protein --ObjectUse--> A used the protein to make a sauce.\n[/C18]",
+  "finished_at": "2026-11-26T01:22:09.377883+00:00",
+  "latency_seconds": 3.0772002000012435,
+  "error": null,
+  "raw_response": {
+    "id": "a1ebf8e4a20448c78d1c599de05c942a",
+    "created": 1795656128,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC11 | N1\nC12 | N2\nC14 | F2\nC15 | N3\nC18 | N4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the agent who seasoned the steak against an incorrect person B knows did not perform the seasoning\nN2 | Contrast the specific instructional method or setting of the lesson (e.g., in-person demo vs. video tutorial) against an incorrect context B knows is not the one agreed upon\nN3 | Contrast the specific physical location of the kitchen used for the lesson against an incorrect location B knows is not the one used\nN4 | Contrast the specific type of protein used in the preparation against an incorrect protein variety B knows is not the one used\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 177,
+      "prompt_tokens": 1178,
+      "total_tokens": 1355,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC11 | N1\nC12 | N2\nC14 | F2\nC15 | N3\nC18 | N4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the agent who seasoned the steak against an incorrect person B knows did not perform the seasoning\nN2 | Contrast the specific instructional method or setting of the lesson (e.g., in-person demo vs. video tutorial) against an incorrect context B knows is not the one agreed upon\nN3 | Contrast the specific physical location of the kitchen used for the lesson against an incorrect location B knows is not the one used\nN4 | Contrast the specific type of protein used in the preparation against an incorrect protein variety B knows is not the one used\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 177,
+    "prompt_tokens": 1178,
+    "total_tokens": 1355,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1178,
+    "output_tokens": 177,
+    "total_tokens": 1355,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 50,
+    "api_requests": 50,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 16,
+      "feasibility": 2,
+      "family": 2
+    },
+    "input_tokens": 47034,
+    "output_tokens": 5174,
+    "total_tokens": 52208,
+    "usage_missing_calls": 0,
+    "latency_seconds": 121.65331850008806,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22373,
+        "output_tokens": 1157,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 18877,
+        "output_tokens": 2331,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3134,
+        "output_tokens": 1318,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2650,
+        "output_tokens": 368,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 16,
+        "accepted": 16,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 50,
+    "complete_total_tokens": 52208
+  }
+}

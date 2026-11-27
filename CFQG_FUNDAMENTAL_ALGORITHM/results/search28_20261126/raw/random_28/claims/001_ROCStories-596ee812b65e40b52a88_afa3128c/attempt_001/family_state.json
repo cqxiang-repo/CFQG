@@ -1,0 +1,52 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identity, brand, or model of the shoes transferred against a specific model B knows is incorrect",
+      "members": [
+        "C1",
+        "C4",
+        "C6",
+        "C7",
+        "C9",
+        "C11",
+        "C14",
+        "C20",
+        "C23"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific location or physical extent of the hole in the old shoes against a location or size B knows is incorrect",
+      "members": [
+        "C2",
+        "C3",
+        "C19",
+        "C22"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific nature or category of the gift (e.g., whether it was shoes vs. another item) against a nature B knows is incorrect",
+      "members": [
+        "C21"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C9",
+    "C11",
+    "C14",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23"
+  ]
+}

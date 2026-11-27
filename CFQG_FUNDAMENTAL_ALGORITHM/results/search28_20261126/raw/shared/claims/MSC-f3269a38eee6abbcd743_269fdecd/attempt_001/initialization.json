@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "suggest_join_business",
+      "text": "B suggested that A could join the candy business.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "suggester",
+          "A": "proposed_participant"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "give_shoes",
+      "text": "B gave A a pair of shoes when A's shoes had a hole.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "giver",
+          "A": "recipient"
+        }
+      }
+    }
+  ]
+}

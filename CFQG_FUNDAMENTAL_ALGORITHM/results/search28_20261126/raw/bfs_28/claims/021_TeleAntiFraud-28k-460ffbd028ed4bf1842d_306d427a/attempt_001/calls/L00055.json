@@ -1,0 +1,130 @@
+{
+  "call_id": "L00055",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:24:07.005828+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: I recently purchased items on your platform that have not yet arrived.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific type or identity of the items\nKnown constraint: The claim specifies \"items\" but not their nature\nSource: asserted\nSemantic anchor: F1.purchased_items\nDiscovery path: A purchased items on B's platform that have not yet arrived.\n[/C1]\n[C2]\nTarget: specific location of non-arrival\nKnown constraint: The frame implies a destination but the target node does not specify it\nSource: asserted\nSemantic anchor: F2.destination\nDiscovery path: A purchased items on B's platform that have not yet arrived.\n[/C2]\n[C3]\nTarget: specific items or delivery details\nKnown constraint: The target node specifies \"the items\" but does not identify which specific items or their delivery status details\nSource: hypothetical\nSemantic anchor: F1.waited_for_event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xEffect--> A is waiting for the items to arrive.\n[/C3]\n[C5]\nTarget: specific stage of processing delayed\nKnown constraint: The claim identifies processing but not the specific stage (e.g., payment, shipping)\nSource: hypothetical\nSemantic anchor: F1.delayed_process\nDiscovery path: A purchased items on B's platform that have not yet arrived. --oEffect--> B experienced a delay in processing A's order.\n[/C5]\n[C6]\nTarget: specific identity or type of the items\nKnown constraint: The target node refers to \"the items\" without specifying their nature\nSource: hypothetical\nSemantic anchor: F1.received_items\nDiscovery path: A purchased items on B's platform that have not yet arrived. --isBefore--> A received the items.\n[/C6]\n[C7]\nTarget: specific identity or category of the items\nKnown constraint: The target node specifies \"items\" but not their specific nature\nSource: hypothetical\nSemantic anchor: F1.selected_items\nDiscovery path: A purchased items on B's platform that have not yet arrived. --isAfter--> A selected items to buy on B's platform.\n[/C7]\n[C9]\nTarget: specific timeframe or condition for arrival\nKnown constraint: The claim states the items should arrive but not when or under what conditions\nSource: hypothetical\nSemantic anchor: F1.desired_event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xWant--> A wants the items to arrive.\n[/C9]\n[C10]\nTarget: specific timeframe or condition for arrival\nKnown constraint: The claim states the items should arrive but not when or under what conditions\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: A purchased items on B's platform that have not yet arrived. --oWant--> A wants the items to arrive.\n[/C10]\n[C12]\nTarget: specific items or order details\nKnown constraint: The claim mentions \"the delayed delivery\" but does not specify which items or order\nSource: hypothetical\nSemantic anchor: F2.event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xAttr--> A felt anxious about the delayed delivery.\n[/C12]\n[C14]\nTarget: specific items or order details involved in the delivery\nKnown constraint: The target node mentions \"delivery\" but not the specific items\nSource: hypothetical\nSemantic anchor: F2.event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --oReact--> B felt concerned about the delayed delivery.\n[/C14]",
+  "finished_at": "2026-11-26T01:24:09.848992+00:00",
+  "latency_seconds": 2.8387326000083704,
+  "error": null,
+  "raw_response": {
+    "id": "c750195034d446cfba1125d0aef05f72",
+    "created": 1795656249,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N1\nC5 | N3\nC6 | N1\nC7 | N1\nC9 | N4\nC10 | N4\nC12 | N1\nC14 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity, type, or order details of the purchased items against a set of items B knows are incorrect or unrelated to the claim\nN2 | Contrast the specific destination or location of the non-arrived items against a location B knows is incorrect\nN3 | Contrast the specific stage of processing (e.g., payment, shipping) where the delay occurred against a stage B knows is incorrect\nN4 | Contrast the specific timeframe or condition for the expected arrival against a timeframe or condition B knows is incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 197,
+      "prompt_tokens": 1391,
+      "total_tokens": 1588,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N1\nC5 | N3\nC6 | N1\nC7 | N1\nC9 | N4\nC10 | N4\nC12 | N1\nC14 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity, type, or order details of the purchased items against a set of items B knows are incorrect or unrelated to the claim\nN2 | Contrast the specific destination or location of the non-arrived items against a location B knows is incorrect\nN3 | Contrast the specific stage of processing (e.g., payment, shipping) where the delay occurred against a stage B knows is incorrect\nN4 | Contrast the specific timeframe or condition for the expected arrival against a timeframe or condition B knows is incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 197,
+    "prompt_tokens": 1391,
+    "total_tokens": 1588,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1391,
+    "output_tokens": 197,
+    "total_tokens": 1588,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 53022,
+    "output_tokens": 6560,
+    "total_tokens": 59582,
+    "usage_missing_calls": 0,
+    "latency_seconds": 118.9042613999627,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22623,
+        "output_tokens": 1286,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24678,
+        "output_tokens": 3168,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4330,
+        "output_tokens": 1909,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1391,
+        "output_tokens": 197,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 59582
+  }
+}

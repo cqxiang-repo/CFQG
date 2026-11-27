@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "help_change_flat_tire",
+      "text": "B helped A change a flat tire after their trip to the fair.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "helper",
+          "A": "beneficiary"
+        }
+      }
+    }
+  ]
+}

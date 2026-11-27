@@ -1,0 +1,119 @@
+{
+  "call_id": "L00055",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:25:41.375984+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a pair of shoes when mine had a hole.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific type or brand of shoes\nKnown constraint: The claim specifies \"a pair of shoes\" but not the specific model or style\nSource: asserted\nSemantic anchor: F1.transferred_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole.\n[/C1]\n[C2]\nTarget: size or location of the hole\nKnown constraint: The claim states \"a hole\" but does not specify its dimensions or position\nSource: asserted\nSemantic anchor: F2.condition_state\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole.\n[/C2]\n[C3]\nTarget: specific internal cause or trigger for the gratitude\nKnown constraint: The target node identifies A as the experiencer but does not specify the internal cognitive appraisal or specific aspect of the gift that triggered the feeling\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --oEffect--> A felt grateful.\n[/C3]\n[C4]\nTarget: specific domain or context of generosity\nKnown constraint: The claim identifies the trait as generous but does not specify the scope (e.g., financial, emotional, time)\nSource: hypothetical\nSemantic anchor: F1.trait\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --xAttr--> B is generous.\n[/C4]\n[C5]\nTarget: specific definition of comfort\nKnown constraint: The claim states A to be comfortable but does not specify the physical or psychological aspects of comfort\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --xWant--> B wanted A to be comfortable.\n[/C5]\n[C6]\nTarget: specific identity or type of the shoes\nKnown constraint: The target node specifies \"the shoes\" but does not describe their style, color, or brand\nSource: hypothetical\nSemantic anchor: F1.transferred_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --HasSubEvent--> B handed the shoes to A.\n[/C6]\n[C7]\nTarget: specific brand or model of the replacement shoes\nKnown constraint: The claim specifies a replacement pair but not the exact product identity\nSource: hypothetical\nSemantic anchor: F1.target_item\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --HinderedBy--> A was unable to find a replacement pair of shoes in the store.\n[/C7]\n[C8]\nTarget: specific store name or type\nKnown constraint: The claim identifies the store generally but not which specific store\nSource: hypothetical\nSemantic anchor: F2.location\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --HinderedBy--> A was unable to find a replacement pair of shoes in the store.\n[/C8]\n[C9]\nTarget: specific nuance or intensity of the generosity feeling\nKnown constraint: The claim identifies the feeling as generosity but not its specific shade or strength\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --xReact--> B felt a sense of generosity.\n[/C9]\n[C10]\nTarget: specific pair of shoes\nKnown constraint: The claim identifies A's shoes but not which specific pair\nSource: hypothetical\nSemantic anchor: F1.damaged_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isAfter--> A's shoes developed a hole.\n[/C10]",
+  "finished_at": "2026-11-25T16:25:50.850187+00:00",
+  "latency_seconds": 9.468990800000029,
+  "error": null,
+  "raw_response": {
+    "id": "ecc9143d7eab4f748ea108c792626e6a",
+    "created": 1795623946,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific type or brand of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual brand/type of shoes given and substitute a false one to test if A accepts the incorrect detail.\n[/C1]\n\n[C2]\ntarget: size or location of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the specific location/size of the hole in A's shoes and propose a false location (e.g., heel vs toe) to challenge the claim's context.\n[/C2]\n\n[C3]\ntarget: specific internal cause or trigger for the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B cannot independently verify A's private internal cognitive appraisal or specific trigger for gratitude, making it uncheckable for B.\n[/C3]\n\n[C4]\ntarget: specific domain or context of generosity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"domain of generosity\" is an abstract trait attribution, not a concrete event detail B can verify or falsify with a specific false premise.\n[/C4]\n\n[C5]\ntarget: specific definition of comfort\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's internal desire for A's comfort is a private mental state that B cannot objectively verify or use to construct a checkable false premise about the event.\n[/C5]\n\n[C6]\ntarget: specific identity or type of the shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C1, B can confirm the actual identity of the shoes and substitute a false style/color to test A's memory of the transfer.\n[/C6]\n\n[C7]\ntarget: specific brand or model of the replacement shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual brand/model and propose a false one, creating a verifiable contradiction if A accepts the wrong product identity.\n[/C7]\n\n[C8]\ntarget: specific store name or type\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual store where the shoes were bought and substitute a false store name to test the context of the purchase.\n[/C8]\n\n[C9]\ntarget: specific nuance or intensity of the generosity feeling\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's internal emotional intensity is a private state that cannot be independently established or used to create a checkable false premise for A.\n[/C9]\n\n[C10]\ntarget: specific pair of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which specific pair of A's shoes had the hole and propose a false pair (e.g., \"your running shoes\" vs \"your work boots\") to test the claim.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 673,
+      "prompt_tokens": 1554,
+      "total_tokens": 2227,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific type or brand of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual brand/type of shoes given and substitute a false one to test if A accepts the incorrect detail.\n[/C1]\n\n[C2]\ntarget: size or location of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the specific location/size of the hole in A's shoes and propose a false location (e.g., heel vs toe) to challenge the claim's context.\n[/C2]\n\n[C3]\ntarget: specific internal cause or trigger for the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B cannot independently verify A's private internal cognitive appraisal or specific trigger for gratitude, making it uncheckable for B.\n[/C3]\n\n[C4]\ntarget: specific domain or context of generosity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"domain of generosity\" is an abstract trait attribution, not a concrete event detail B can verify or falsify with a specific false premise.\n[/C4]\n\n[C5]\ntarget: specific definition of comfort\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's internal desire for A's comfort is a private mental state that B cannot objectively verify or use to construct a checkable false premise about the event.\n[/C5]\n\n[C6]\ntarget: specific identity or type of the shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C1, B can confirm the actual identity of the shoes and substitute a false style/color to test A's memory of the transfer.\n[/C6]\n\n[C7]\ntarget: specific brand or model of the replacement shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual brand/model and propose a false one, creating a verifiable contradiction if A accepts the wrong product identity.\n[/C7]\n\n[C8]\ntarget: specific store name or type\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual store where the shoes were bought and substitute a false store name to test the context of the purchase.\n[/C8]\n\n[C9]\ntarget: specific nuance or intensity of the generosity feeling\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's internal emotional intensity is a private state that cannot be independently established or used to create a checkable false premise for A.\n[/C9]\n\n[C10]\ntarget: specific pair of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which specific pair of A's shoes had the hole and propose a false pair (e.g., \"your running shoes\" vs \"your work boots\") to test the claim.\n[/C10]",
+  "usage": {
+    "completion_tokens": 673,
+    "prompt_tokens": 1554,
+    "total_tokens": 2227,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1554,
+    "output_tokens": 673,
+    "total_tokens": 2227,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 1
+    },
+    "input_tokens": 52521,
+    "output_tokens": 5601,
+    "total_tokens": 58122,
+    "usage_missing_calls": 0,
+    "latency_seconds": 109.20400559995323,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22758,
+        "output_tokens": 1478,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28209,
+        "output_tokens": 3450,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1554,
+        "output_tokens": 673,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 22,
+        "rejected": 2
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 58122
+  }
+}

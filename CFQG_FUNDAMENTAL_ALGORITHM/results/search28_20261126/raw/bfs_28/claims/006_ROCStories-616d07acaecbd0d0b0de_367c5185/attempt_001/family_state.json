@@ -1,0 +1,66 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific method or technique used for joint study and assistance against a method B knows was not used",
+      "members": [
+        "C1",
+        "C2",
+        "C8",
+        "C11",
+        "C13",
+        "C19",
+        "C21"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific algebraic topics, math concepts, or exam content addressed against a topic B knows was not covered",
+      "members": [
+        "C3",
+        "C5",
+        "C7",
+        "C9",
+        "C10",
+        "C12",
+        "C15",
+        "C17",
+        "C18",
+        "C20",
+        "C22",
+        "C23",
+        "C24"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific scope or difficulty of the math exam against a scope B knows is incorrect",
+      "members": [
+        "C6"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "dump",
+      "text": "B dumped A after they escaped the fire at B's apartment.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "dumper",
+          "A": "recipient"
+        }
+      }
+    }
+  ]
+}

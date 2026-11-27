@@ -1,0 +1,4267 @@
+{
+  "step": 30,
+  "expansion_calls": 30,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B saw A trying to sneak out with coffee in a water bottle.",
+        "kind": "situation",
+        "predicate": "witness_sneaking_attempt",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "witness",
+            "A": "actor"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "A security guard blocked the exit.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "A security guard",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "the exit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "A felt a sense of embarrassment.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "A felt embarrassed.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "B wanted to confront A about the incident.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "topic"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "the incident",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "A was dehydrated.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "A was caught by B.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "patient",
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "A felt a sense of guilt.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "A wanted to leave without being noticed.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "A needed to hide the coffee.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "the coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "A felt embarrassed.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "A was discreet.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "A filled a water bottle with coffee.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "actor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "a water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N22",
+        "text": "A tried to sneak out.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "actor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "A felt a surge of embarrassment.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "a water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "a liquid",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "A disliked the idea of being caught with the coffee.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N26",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "A desired to leave the room unnoticed.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N2:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N29",
+        "text": "the room",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "entity:N28",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "The coffee was hot.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N2:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N31",
+        "text": "The coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 21,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "A used the water bottle to hold coffee.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "the water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "A desired to leave the building unnoticed.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N3:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "the building",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 23,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "plastic",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N3:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N38",
+        "text": "The water bottle was opaque.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 26,
+        "creation_ref": "step:26:N3:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N39",
+        "text": "The water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 26,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "A used the water bottle to hold a liquid.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 27,
+        "creation_ref": "step:27:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N41",
+        "text": "the water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 27,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "a liquid",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 27,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N43",
+        "text": "The water bottle held the coffee.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "step:28:N3:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N44",
+        "text": "The water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N45",
+        "text": "the coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N46",
+        "text": "a backpack",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 29,
+        "creation_ref": "step:29:N3:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N47",
+        "text": "A filled a water bottle with coffee.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 30,
+        "creation_ref": "step:30:N4:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N48",
+        "text": "a water bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 30,
+        "creation_ref": "entity:N47",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N49",
+        "text": "coffee",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 30,
+        "creation_ref": "entity:N47",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N7",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N9",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N11",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N13",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N14",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N15",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N17",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N18",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N19",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N21",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N22",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N23",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N24",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N25",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N26",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N28",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N28",
+        "target_id": "N29",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N30",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N32",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N34",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N35",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N37",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N38",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 26
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 26
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N40",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N42",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N43",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N44",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N45",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N46",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N47",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 30
+      },
+      {
+        "source_id": "N47",
+        "target_id": "N48",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 30
+      },
+      {
+        "source_id": "N47",
+        "target_id": "N49",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 30
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "action",
+        "origin": "anchored_refinement",
+        "target": "specific method of sneaking",
+        "known_constraint": "The claim states sneaking out but not the specific physical actions taken",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F3",
+        "anchor_role": "container",
+        "origin": "anchored_refinement",
+        "target": "specific type of water bottle",
+        "known_constraint": "The claim identifies a water bottle but not its brand or size",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "blocked_location",
+        "origin": "anchored_refinement",
+        "target": "specific physical characteristics or identity of the exit",
+        "known_constraint": "The target node specifies \"the exit\" but not which exit or its physical details",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N7",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "The node uses the placeholder A without defining the specific individual",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "A is a participant ID, not a named entity",
+        "created_at_step": 3
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N9",
+        "frame_id": "F2",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific details of the incident",
+        "known_constraint": "The incident is referenced but not described in the target node",
+        "created_at_step": 4
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "A is a participant ID, not a named entity",
+        "created_at_step": 6
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "captured_entity",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the capture",
+        "known_constraint": "The claim identifies A as the captured entity but not the specific manner of capture",
+        "created_at_step": 7
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific cause or intensity of the guilt",
+        "known_constraint": "The target node states the emotion is guilt but does not specify the intensity or the precise cognitive trigger within the state itself",
+        "created_at_step": 8
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "departure_activity",
+        "origin": "anchored_refinement",
+        "target": "specific destination or exit point",
+        "known_constraint": "The claim specifies leaving but not where to",
+        "created_at_step": 9
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific form or container of the coffee",
+        "known_constraint": "The claim identifies the coffee but not its specific state or vessel in this node",
+        "created_at_step": 10
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the embarrassment",
+        "known_constraint": "The claim states A felt embarrassed but not the degree or length",
+        "created_at_step": 11
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "agent",
+        "origin": "anchored_refinement",
+        "target": "specific context of discretion",
+        "known_constraint": "A was discreet",
+        "created_at_step": 12
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "action",
+        "origin": "anchored_refinement",
+        "target": "specific destination or exit point",
+        "known_constraint": "The target node specifies the action of sneaking out but not the specific location or exit",
+        "created_at_step": 14
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or context of the embarrassment",
+        "known_constraint": "The claim identifies the emotion but not the specific aspect of the situation causing it",
+        "created_at_step": 15
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "evaluated_entity",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the 'being caught' scenario",
+        "known_constraint": "The target node specifies 'being caught with the coffee' but not the specific consequences or manner of being caught",
+        "created_at_step": 19
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N28",
+        "frame_id": "F1",
+        "anchor_role": "desired_action",
+        "origin": "anchored_refinement",
+        "target": "specific method of leaving",
+        "known_constraint": "The claim specifies leaving the room but not the physical mechanism (e.g., walking, running)",
+        "created_at_step": 20
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "desired_action",
+        "origin": "anchored_refinement",
+        "target": "specific exit point or method of leaving",
+        "known_constraint": "The claim specifies leaving the building but not the specific door or route",
+        "created_at_step": 23
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N40",
+        "frame_id": "F1",
+        "anchor_role": "contained_substance",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the liquid",
+        "known_constraint": "The target node specifies \"a liquid\" but does not identify the specific type (e.g., coffee) within this node's scope",
+        "created_at_step": 27
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "visual_perception",
+            "evoking_span": "saw",
+            "meaning": "The act of perceiving a scene"
+          },
+          {
+            "local_id": "F2",
+            "name": "attempted_evasion",
+            "evoking_span": "trying to sneak out",
+            "meaning": "The attempt to leave stealthily"
+          },
+          {
+            "local_id": "F3",
+            "name": "concealed_transport",
+            "evoking_span": "with coffee in a water bottle",
+            "meaning": "Carrying a liquid in a non-standard container"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The one who saw"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_event",
+            "value": "A trying to sneak out with coffee in a water bottle",
+            "meaning": "The event being witnessed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The one attempting to sneak"
+          },
+          {
+            "frame_id": "F2",
+            "role": "action",
+            "value": "sneak out",
+            "meaning": "The stealthy departure"
+          },
+          {
+            "frame_id": "F2",
+            "role": "attempt_status",
+            "value": "trying",
+            "meaning": "The attempt aspect"
+          },
+          {
+            "frame_id": "F3",
+            "role": "carrier",
+            "value": "A",
+            "meaning": "The one carrying the item"
+          },
+          {
+            "frame_id": "F3",
+            "role": "contained_item",
+            "value": "coffee",
+            "meaning": "The liquid being transported"
+          },
+          {
+            "frame_id": "F3",
+            "role": "container",
+            "value": "water bottle",
+            "meaning": "The vessel used for concealment"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "action",
+            "origin": "anchored_refinement",
+            "target": "specific method of sneaking",
+            "known_constraint": "The claim states sneaking out but not the specific physical actions taken"
+          },
+          {
+            "anchor_frame_id": "F3",
+            "anchor_role": "container",
+            "origin": "anchored_refinement",
+            "target": "specific type of water bottle",
+            "known_constraint": "The claim identifies a water bottle but not its brand or size"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "coffee"
+          },
+          {
+            "text": "water bottle"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_obstruction",
+            "evoking_span": "blocked the exit",
+            "meaning": "Preventing passage through a specific location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "blocker",
+            "value": "A security guard",
+            "meaning": "The agent performing the blocking action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "blocked_location",
+            "value": "the exit",
+            "meaning": "The specific location where passage was prevented"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "blocked_location",
+            "origin": "anchored_refinement",
+            "target": "specific physical characteristics or identity of the exit",
+            "known_constraint": "The target node specifies \"the exit\" but not which exit or its physical details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A security guard"
+          },
+          {
+            "text": "the exit"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of embarrassment",
+            "meaning": "The internal emotional condition experienced by the subject"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "embarrassment",
+            "meaning": "The specific feeling experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "The node uses the placeholder A without defining the specific individual"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt embarrassed",
+            "meaning": "The state of experiencing embarrassment"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "embarrassed",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "A is a participant ID, not a named entity"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00006"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "confrontation",
+            "evoking_span": "confront",
+            "meaning": "The intended act of confronting someone"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "confront A about the incident",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person intended to be confronted"
+          },
+          {
+            "frame_id": "F2",
+            "role": "topic",
+            "value": "the incident",
+            "meaning": "The subject of the confrontation"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific details of the incident",
+            "known_constraint": "The incident is referenced but not described in the target node"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the incident"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "bodily_state",
+            "evoking_span": "A was dehydrated",
+            "meaning": "The state of lacking sufficient water in the body"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The entity in the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "state",
+            "value": "dehydrated",
+            "meaning": "The specific condition"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "A is a participant ID, not a named entity"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00011"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "capture_event",
+            "evoking_span": "was caught",
+            "meaning": "The state of being apprehended or detected"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "captured_entity",
+            "value": "A",
+            "meaning": "The person who was caught"
+          },
+          {
+            "frame_id": "F1",
+            "role": "captor",
+            "value": "B",
+            "meaning": "The person who caught the entity"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "captured_entity",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the capture",
+            "known_constraint": "The claim identifies A as the captured entity but not the specific manner of capture"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00013"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of guilt",
+            "meaning": "The experience of a negative emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "guilt",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific cause or intensity of the guilt",
+            "known_constraint": "The target node states the emotion is guilt but does not specify the intensity or the precise cognitive trigger within the state itself"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00015"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "covert_departure",
+            "evoking_span": "wanted to leave without being noticed",
+            "meaning": "The desire to exit a location while avoiding detection"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person who desires to leave"
+          },
+          {
+            "frame_id": "F1",
+            "role": "departure_activity",
+            "value": "leave",
+            "meaning": "The act of exiting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "manner",
+            "value": "without being noticed",
+            "meaning": "The condition of avoiding detection"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "departure_activity",
+            "origin": "anchored_refinement",
+            "target": "specific destination or exit point",
+            "known_constraint": "The claim specifies leaving but not where to"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00017"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "concealment_need",
+            "evoking_span": "needed to hide",
+            "meaning": "The necessity to conceal an object"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person who needs to hide"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "the coffee",
+            "meaning": "The item to be concealed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific form or container of the coffee",
+            "known_constraint": "The claim identifies the coffee but not its specific state or vessel in this node"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the coffee"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt embarrassed",
+            "meaning": "The state of experiencing embarrassment"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "embarrassed",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the embarrassment",
+            "known_constraint": "The claim states A felt embarrassed but not the degree or length"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00021"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discreet_state",
+            "evoking_span": "A was discreet",
+            "meaning": "The state of being discreet or acting with discretion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The entity exhibiting the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "manner",
+            "value": "discreet",
+            "meaning": "The quality of the state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "agent",
+            "origin": "anchored_refinement",
+            "target": "specific context of discretion",
+            "known_constraint": "A was discreet"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "filling",
+            "evoking_span": "filled",
+            "meaning": "The act of putting a substance into a container"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "filler",
+            "value": "A",
+            "meaning": "The agent performing the filling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "container",
+            "value": "a water bottle",
+            "meaning": "The object being filled"
+          },
+          {
+            "frame_id": "F1",
+            "role": "substance",
+            "value": "coffee",
+            "meaning": "The material placed into the container"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "a water bottle"
+          },
+          {
+            "text": "coffee"
+          }
+        ],
+        "call_id": "L00025"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "attempted_evasion",
+            "evoking_span": "tried to sneak out",
+            "meaning": "An attempt to leave a location secretly"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person attempting the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "action",
+            "value": "sneak out",
+            "meaning": "The specific activity being attempted"
+          },
+          {
+            "frame_id": "F1",
+            "role": "attempt_status",
+            "value": "tried",
+            "meaning": "The modality indicating the action was attempted"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "action",
+            "origin": "anchored_refinement",
+            "target": "specific destination or exit point",
+            "known_constraint": "The target node specifies the action of sneaking out but not the specific location or exit"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00027"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a surge of embarrassment",
+            "meaning": "The experience of a specific emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "embarrassment",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "intensity",
+            "value": "surge",
+            "meaning": "The magnitude or suddenness of the emotion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or context of the embarrassment",
+            "known_constraint": "The claim identifies the emotion but not the specific aspect of the situation causing it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00029"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "disliked",
+            "meaning": "A's negative attitude toward a specific idea"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "A",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_entity",
+            "value": "the idea of being caught with the coffee",
+            "meaning": "The specific concept or scenario being disliked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "evaluated_entity",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the 'being caught' scenario",
+            "known_constraint": "The target node specifies 'being caught with the coffee' but not the specific consequences or manner of being caught"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "coffee"
+          }
+        ],
+        "call_id": "L00034"
+      },
+      "N28": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "covert_departure",
+            "evoking_span": "desired to leave the room unnoticed",
+            "meaning": "The state of wanting to exit a location without being detected"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "leave the room",
+            "meaning": "The action intended to be performed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "the room",
+            "meaning": "The spatial context of the departure"
+          },
+          {
+            "frame_id": "F1",
+            "role": "manner_constraint",
+            "value": "unnoticed",
+            "meaning": "The condition that the departure must not be observed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_action",
+            "origin": "anchored_refinement",
+            "target": "specific method of leaving",
+            "known_constraint": "The claim specifies leaving the room but not the physical mechanism (e.g., walking, running)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the room"
+          }
+        ],
+        "call_id": "L00036"
+      },
+      "N30": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "thermal_state",
+            "evoking_span": "The coffee was hot",
+            "meaning": "The state of the coffee having a high temperature"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "The coffee",
+            "meaning": "The substance in the thermal state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "temperature",
+            "value": "hot",
+            "meaning": "The specific temperature attribute"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "The coffee"
+          }
+        ],
+        "call_id": "L00038"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "used the water bottle to hold coffee",
+            "meaning": "Using a container to hold a substance"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A",
+            "meaning": "The agent performing the use"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "the water bottle",
+            "meaning": "The object used as a container"
+          },
+          {
+            "frame_id": "F1",
+            "role": "contained_substance",
+            "value": "coffee",
+            "meaning": "The substance held in the instrument"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "the water bottle"
+          },
+          {
+            "text": "coffee"
+          }
+        ],
+        "call_id": "L00040"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "covert_departure",
+            "evoking_span": "desired to leave the building unnoticed",
+            "meaning": "The state of wanting to exit a location without being detected"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "leave the building",
+            "meaning": "The specific action intended"
+          },
+          {
+            "frame_id": "F1",
+            "role": "manner",
+            "value": "unnoticed",
+            "meaning": "The condition under which the action is desired to occur"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "the building",
+            "meaning": "The place from which departure is desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_action",
+            "origin": "anchored_refinement",
+            "target": "specific exit point or method of leaving",
+            "known_constraint": "The claim specifies leaving the building but not the specific door or route"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the building"
+          }
+        ],
+        "call_id": "L00042"
+      },
+      "N38": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_property_state",
+            "evoking_span": "was opaque",
+            "meaning": "The state of the object possessing a specific visual property"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "The water bottle",
+            "meaning": "The object possessing the property"
+          },
+          {
+            "frame_id": "F1",
+            "role": "property",
+            "value": "opaque",
+            "meaning": "The specific visual property attributed to the object"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "The water bottle"
+          }
+        ],
+        "call_id": "L00046"
+      },
+      "N40": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "used the water bottle to hold a liquid",
+            "meaning": "Using a container to store a substance"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A",
+            "meaning": "The agent performing the use"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "the water bottle",
+            "meaning": "The object used as a container"
+          },
+          {
+            "frame_id": "F1",
+            "role": "contained_substance",
+            "value": "a liquid",
+            "meaning": "The substance held in the instrument"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "contained_substance",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the liquid",
+            "known_constraint": "The target node specifies \"a liquid\" but does not identify the specific type (e.g., coffee) within this node's scope"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the water bottle"
+          },
+          {
+            "text": "a liquid"
+          }
+        ],
+        "call_id": "L00048"
+      },
+      "N43": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "containment",
+            "evoking_span": "held",
+            "meaning": "The state of the container holding the liquid"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "container",
+            "value": "The water bottle",
+            "meaning": "The object performing the holding"
+          },
+          {
+            "frame_id": "F1",
+            "role": "contained",
+            "value": "the coffee",
+            "meaning": "The substance being held"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "The water bottle"
+          },
+          {
+            "text": "the coffee"
+          }
+        ],
+        "call_id": "L00050"
+      },
+      "N47": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "filling",
+            "evoking_span": "filled a water bottle with coffee",
+            "meaning": "The act of putting a substance into a container"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "filler",
+            "value": "A",
+            "meaning": "The agent performing the filling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "container",
+            "value": "a water bottle",
+            "meaning": "The object being filled"
+          },
+          {
+            "frame_id": "F1",
+            "role": "substance",
+            "value": "coffee",
+            "meaning": "The material placed into the container"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "a water bottle"
+          },
+          {
+            "text": "coffee"
+          }
+        ],
+        "call_id": "L00053"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "oEffect"
+    ],
+    [
+      "N1",
+      "oReact"
+    ],
+    [
+      "N1",
+      "oWant"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "CapableOf"
+    ],
+    [
+      "N3",
+      "Desires"
+    ],
+    [
+      "N3",
+      "HasProperty"
+    ],
+    [
+      "N3",
+      "MadeUpOf"
+    ],
+    [
+      "N3",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "isAfter"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "isAfter"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5",
+        "N6"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9",
+        "N10"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": "no_tail",
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [
+        "L00011"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20",
+        "N21"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [
+        "L00029"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S15"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28",
+        "N29"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 21,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [
+        "L00038"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30",
+        "N31"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [
+        "L00040"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32",
+        "N33",
+        "N34"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 23,
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [
+        "L00042"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 24,
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00043",
+      "expansion_call_id": "L00043",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 25,
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00044",
+      "expansion_call_id": "L00044",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 26,
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00045",
+      "expansion_call_id": "L00045",
+      "decomposition_call_ids": [
+        "L00046"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N38",
+        "N39"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 27,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00047",
+      "expansion_call_id": "L00047",
+      "decomposition_call_ids": [
+        "L00048"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N40",
+        "N41",
+        "N42"
+      ],
+      "created_slot_ids": [
+        "S19"
+      ]
+    },
+    {
+      "step": 28,
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00049",
+      "expansion_call_id": "L00049",
+      "decomposition_call_ids": [
+        "L00050"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N43",
+        "N44",
+        "N45"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 29,
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00051",
+      "expansion_call_id": "L00051",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N46"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 30,
+      "action": [
+        "N4",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00052",
+      "expansion_call_id": "L00052",
+      "decomposition_call_ids": [
+        "L00053"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N47",
+        "N48",
+        "N49"
+      ],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      2553829962,
+      850202242,
+      4226891986,
+      3181117616,
+      2059739070,
+      181661842,
+      3439594912,
+      2759089359,
+      2927211186,
+      2194306222,
+      1157213534,
+      2563392274,
+      1238129107,
+      324587268,
+      4211779467,
+      1199832293,
+      2565209558,
+      962851147,
+      779166947,
+      3924977108,
+      2338742231,
+      1768271121,
+      2631118002,
+      1951996470,
+      1701308760,
+      459786772,
+      1061557424,
+      2986688217,
+      1912168343,
+      523708155,
+      166427761,
+      2727145295,
+      190677586,
+      3468056007,
+      2195324433,
+      3632197274,
+      1885076914,
+      365661374,
+      195879,
+      787700433,
+      2308433580,
+      142228914,
+      3266525526,
+      337002622,
+      494503040,
+      681317458,
+      1502456961,
+      2553069654,
+      4214503242,
+      569427266,
+      1818763534,
+      1135825530,
+      585879337,
+      1200349325,
+      768541214,
+      2924400758,
+      3535819302,
+      3310580807,
+      2934426044,
+      212942347,
+      1936320371,
+      3867539882,
+      156191556,
+      1666918592,
+      927430479,
+      4065587755,
+      4185765063,
+      422001101,
+      2257726583,
+      458986939,
+      3039116628,
+      3259441134,
+      3481456772,
+      3159807115,
+      3869376136,
+      2323537314,
+      2266893183,
+      1511283532,
+      2614649750,
+      2575092995,
+      1681548944,
+      2802426729,
+      1475744634,
+      1948360079,
+      1423592368,
+      3794282439,
+      312913616,
+      2352046102,
+      2637629100,
+      1837375197,
+      2351763063,
+      4146174149,
+      1560205178,
+      962935705,
+      2506898583,
+      1810145692,
+      3141581091,
+      3559508091,
+      1745558153,
+      3029837834,
+      3747808493,
+      1827902581,
+      2684313548,
+      707134663,
+      2800002620,
+      595912959,
+      1698331872,
+      1766426430,
+      2104342683,
+      1633640357,
+      206859825,
+      1493840451,
+      2015541682,
+      1946506744,
+      129921259,
+      458159348,
+      3459514168,
+      267891697,
+      3158951452,
+      3187360725,
+      1845513283,
+      3923342388,
+      1138454789,
+      183429164,
+      2894475233,
+      3077366057,
+      1519911534,
+      1352239633,
+      4270111792,
+      3339174402,
+      2688765880,
+      1900575865,
+      3339331449,
+      2165844059,
+      3694717837,
+      2166230689,
+      2870858365,
+      481173412,
+      2683747261,
+      1813595602,
+      1798902373,
+      4167986835,
+      952830338,
+      3670783458,
+      605704732,
+      4089246850,
+      1760113475,
+      3435519335,
+      3422686423,
+      508768604,
+      1952834295,
+      2013756420,
+      4091733884,
+      235143506,
+      775760322,
+      3772361951,
+      3651134909,
+      370139281,
+      711390554,
+      3670536840,
+      186888322,
+      1566786412,
+      1956149025,
+      1512657986,
+      2361763162,
+      1706339736,
+      3781977067,
+      2208209664,
+      1568665815,
+      1310888507,
+      113886335,
+      1445700215,
+      4064169895,
+      280915485,
+      2472737531,
+      4171469253,
+      1922689105,
+      1274379835,
+      2881611188,
+      3764266401,
+      897184308,
+      2243079068,
+      3416656774,
+      640822069,
+      900922318,
+      2260401161,
+      2103274847,
+      2431356213,
+      3950193303,
+      1175940759,
+      2850139192,
+      155746858,
+      2053150249,
+      3056830956,
+      571980403,
+      2093103969,
+      50576714,
+      160123565,
+      3966271107,
+      1704500550,
+      881103124,
+      331731272,
+      1114383,
+      564182306,
+      587177068,
+      1241822904,
+      3393544642,
+      2207026679,
+      2098319263,
+      1334044492,
+      1340515743,
+      3364703396,
+      3881758564,
+      3713072572,
+      2293294555,
+      1152730516,
+      763788920,
+      2300589532,
+      3939504518,
+      1800143789,
+      4135705485,
+      804249793,
+      762245880,
+      56735853,
+      3977222205,
+      2613789186,
+      2811692999,
+      380786020,
+      3967962857,
+      4245848599,
+      3512101063,
+      515474705,
+      3940504015,
+      2290190704,
+      2177744767,
+      338174956,
+      179954369,
+      242402184,
+      1704119570,
+      3575120397,
+      2559203583,
+      1263125480,
+      3552760771,
+      3003905178,
+      1694533758,
+      3232705384,
+      2741426637,
+      3194456378,
+      1376821791,
+      1433015340,
+      1890333598,
+      2588789430,
+      3221077773,
+      723177791,
+      2185566902,
+      3885951545,
+      1693336145,
+      3811943996,
+      1019967787,
+      3459966916,
+      2887208461,
+      930434976,
+      4229207750,
+      2976885001,
+      2450555888,
+      154065995,
+      4159037700,
+      4081294389,
+      1862531169,
+      681533983,
+      209487863,
+      932918607,
+      576060973,
+      3958888112,
+      412620886,
+      1461743127,
+      2933128715,
+      492514473,
+      4060196731,
+      2705412339,
+      662158310,
+      1318824947,
+      3162074613,
+      3228287219,
+      2959403212,
+      2748111229,
+      3364414528,
+      1201479307,
+      3869285471,
+      406113552,
+      228469961,
+      1080978076,
+      2159750070,
+      2102816209,
+      4170912851,
+      3027106705,
+      1444941045,
+      3436113163,
+      770818733,
+      3433761693,
+      1894634039,
+      1047491929,
+      2340050790,
+      222243732,
+      3454403895,
+      3382614326,
+      2794567215,
+      3960932548,
+      3931465331,
+      1523902437,
+      426213258,
+      1697472232,
+      3094880474,
+      1038889080,
+      682468238,
+      343879906,
+      405135422,
+      3996280664,
+      350659549,
+      1791340410,
+      2253380598,
+      674659803,
+      3387817198,
+      805220019,
+      432515430,
+      2219829018,
+      1573236228,
+      2535794472,
+      1334590744,
+      878327633,
+      482341064,
+      3659479650,
+      1486719837,
+      2941726096,
+      133683850,
+      508244816,
+      306065092,
+      1023557192,
+      1077581258,
+      1927206578,
+      1813782437,
+      2959415850,
+      2368810582,
+      3421507200,
+      2829839995,
+      1794312837,
+      2421513482,
+      159847013,
+      4071997135,
+      4132034995,
+      2250998748,
+      906858129,
+      2089148303,
+      234440915,
+      3952526967,
+      3455001573,
+      3546002813,
+      2021467598,
+      1121391168,
+      44411322,
+      2519145794,
+      3630712010,
+      4067410737,
+      3695408569,
+      1272866721,
+      3499151798,
+      3183788383,
+      609753355,
+      9113698,
+      3546521102,
+      3431044693,
+      928534262,
+      2376440468,
+      1722869267,
+      1773298724,
+      1354955473,
+      2828454038,
+      1787739336,
+      4245980221,
+      448336936,
+      3461130138,
+      1368607634,
+      3756107727,
+      2193872348,
+      3280146220,
+      1687566450,
+      304541834,
+      2976365634,
+      2046178374,
+      1725478122,
+      298799184,
+      3225629065,
+      3708205126,
+      3224989336,
+      3864966180,
+      2260292478,
+      1673095795,
+      3473584842,
+      1054815503,
+      1033534107,
+      1327327641,
+      1871741446,
+      1366007002,
+      1509908422,
+      2624542872,
+      4214313782,
+      715536108,
+      1471975004,
+      265494563,
+      1313915259,
+      3276396363,
+      3575809249,
+      1373744476,
+      1902731727,
+      501174585,
+      1127815984,
+      1919424764,
+      4019702889,
+      2729205787,
+      1985114549,
+      339838172,
+      1859614945,
+      3169696334,
+      2970314667,
+      3942975021,
+      2259057417,
+      3343417823,
+      3542654259,
+      3135160949,
+      3393241849,
+      2797158605,
+      2661351998,
+      2474203310,
+      253229819,
+      879966786,
+      1902066980,
+      2476019725,
+      1970505592,
+      4095529234,
+      2844110808,
+      3126861103,
+      3131279737,
+      206628194,
+      1601977550,
+      1091299072,
+      1662822,
+      3247530194,
+      2988621718,
+      1031113336,
+      2313680032,
+      101434067,
+      1462929760,
+      2278328345,
+      2835814811,
+      3934951014,
+      2823541054,
+      3503042507,
+      4232477138,
+      139451841,
+      1689432822,
+      2479691320,
+      3925116720,
+      3812718482,
+      4241530515,
+      2792658637,
+      3957273885,
+      2722840891,
+      656385416,
+      97611215,
+      3754224168,
+      3681022695,
+      2558578999,
+      203756239,
+      579490397,
+      1121099605,
+      2489876762,
+      3056304182,
+      695892434,
+      2614430122,
+      1504376849,
+      2742367741,
+      807071019,
+      1685511840,
+      3687038236,
+      953799963,
+      246628143,
+      2105387744,
+      465242960,
+      3370071625,
+      850404476,
+      2823685386,
+      1608034587,
+      3353856777,
+      3889589815,
+      1136513161,
+      3158827152,
+      2073377854,
+      1180336395,
+      2536856737,
+      1447304739,
+      339207027,
+      697740676,
+      1957133828,
+      3119795918,
+      2508634767,
+      2684723449,
+      467247638,
+      1936365741,
+      1005388927,
+      1830383429,
+      864887986,
+      70880801,
+      1603828541,
+      1619849214,
+      3340001529,
+      1243773538,
+      3963596823,
+      2469631054,
+      3876150832,
+      4248786686,
+      3811856160,
+      4041606355,
+      1414393754,
+      2700761048,
+      3020775810,
+      3343994993,
+      2344367226,
+      2743515521,
+      430620726,
+      3191258801,
+      3242765841,
+      2983433299,
+      277691035,
+      1906566505,
+      2785885691,
+      329991354,
+      1551675474,
+      1220995430,
+      1689081782,
+      3628046658,
+      380593863,
+      843744587,
+      2410853547,
+      928852824,
+      3775431476,
+      3085082221,
+      1154807297,
+      3579319311,
+      779193568,
+      3801990899,
+      1567807633,
+      476685283,
+      4066339478,
+      2767522704,
+      1121479164,
+      596137902,
+      3702778484,
+      1839052612,
+      1390752053,
+      1712013986,
+      758471216,
+      2909990834,
+      2227424457,
+      605561460,
+      3926063481,
+      1725330465,
+      2860425681,
+      827986995,
+      1652772348,
+      3461184998,
+      456178880,
+      3017119950,
+      395726147,
+      1819504323,
+      2486341670,
+      538425369,
+      2768801608,
+      3924733668,
+      4227994081,
+      3529933935,
+      3280957331,
+      3395544402,
+      1172874942,
+      2247484886,
+      1849376337,
+      3194951021,
+      671331374,
+      3435448916,
+      3253866619,
+      1590247776,
+      1459635284,
+      3993183206,
+      2546214443,
+      131504544,
+      201753893,
+      1118955241,
+      281647472,
+      105697641,
+      3092349730,
+      3512327447,
+      951918349,
+      2295199850,
+      2350950699,
+      3225274143,
+      4208666694,
+      2890492761,
+      14750697,
+      460849674,
+      2515883519,
+      3901232989,
+      4100988894,
+      4248519755,
+      498150639,
+      3866438625,
+      638606630,
+      1219079972,
+      1208693955,
+      3839771946,
+      4073693458,
+      1654116359,
+      3604709435,
+      294476662,
+      2104536209,
+      799360854,
+      54
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23
+    },
+    "input_tokens": 49688,
+    "output_tokens": 4137,
+    "total_tokens": 53825,
+    "usage_missing_calls": 0,
+    "latency_seconds": 83.43942719997722,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22670,
+        "output_tokens": 1211,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27018,
+        "output_tokens": 2926,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 53825
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 936,
+        "usage_missing_calls": 0,
+        "output_tokens": 73
+      },
+      "expansion": {
+        "input_tokens": 22670,
+        "usage_missing_calls": 0,
+        "output_tokens": 1211
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3202,
+        "input_tokens": 28190
+      }
+    },
+    "complete_total_tokens": 56282,
+    "input_tokens": 51796,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 30,
+        "attempted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 24,
+        "rejected": 0,
+        "attempted": 24
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 4486,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 30,
+      "decomposition": 24
+    },
+    "latency_seconds": 89.72483499997179,
+    "failed_calls": 0,
+    "total_tokens": 56282,
+    "api_requests": 55,
+    "reasoning_tokens_not_reported_calls": 55,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 55
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N40",
+      "N41",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N46"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N4",
+      "N40",
+      "N41",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N46",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

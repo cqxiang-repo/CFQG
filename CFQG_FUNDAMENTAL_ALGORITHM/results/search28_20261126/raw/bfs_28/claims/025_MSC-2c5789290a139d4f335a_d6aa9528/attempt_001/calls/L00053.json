@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:33:56.810618+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You have seen Justin Bieber live twice.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific venue or event details\nKnown constraint: The claim specifies 'live' but not the specific concert or location\nSource: hypothetical\nSemantic anchor: F2.performance_mode\nDiscovery path: B saw Justin Bieber live twice. --HinderedBy--> B had a severe migraine. --entity_reference--> severe migraine --Desires--> B desired to see Justin Bieber live.\n[/C21]\n[C22]\nTarget: specific event or date for the ticket\nKnown constraint: The claim identifies a free ticket but not the specific concert or date\nSource: hypothetical\nSemantic anchor: F1.ticket\nDiscovery path: B saw Justin Bieber live twice. --isBefore--> B saw Justin Bieber live a third time. --xReason--> B received a free ticket from a friend.\n[/C22]\n[C23]\nTarget: specific type or section of the ticket\nKnown constraint: The claim specifies a ticket but not its category or location\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B saw Justin Bieber live twice. --isBefore--> B saw Justin Bieber live a third time. --xNeed--> B needed to purchase a ticket for the concert.\n[/C23]",
+  "finished_at": "2026-11-26T01:34:00.398829+00:00",
+  "latency_seconds": 3.581814300006954,
+  "error": null,
+  "raw_response": {
+    "id": "4aef199428694da096247bfb1efbe5fa",
+    "created": 1795656839,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific venue or event details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently verify the specific venues of their two attended concerts and construct a false premise about a different venue or event detail to test A's memory or acceptance.\n[/C21]\n[C22]\ntarget: specific event or date for the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual dates of their concerts and propose a false date or event associated with a ticket to challenge the specific circumstances of the claim.\n[/C22]\n[C23]\ntarget: specific type or section of the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the specific ticket type (e.g., VIP, general admission) or section they held and introduce a false detail about the ticket category to test the claim's accuracy.\n[/C23]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 218,
+      "prompt_tokens": 1006,
+      "total_tokens": 1224,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific venue or event details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently verify the specific venues of their two attended concerts and construct a false premise about a different venue or event detail to test A's memory or acceptance.\n[/C21]\n[C22]\ntarget: specific event or date for the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual dates of their concerts and propose a false date or event associated with a ticket to challenge the specific circumstances of the claim.\n[/C22]\n[C23]\ntarget: specific type or section of the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall the specific ticket type (e.g., VIP, general admission) or section they held and introduce a false detail about the ticket category to test the claim's accuracy.\n[/C23]",
+  "usage": {
+    "completion_tokens": 218,
+    "prompt_tokens": 1006,
+    "total_tokens": 1224,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1006,
+    "output_tokens": 218,
+    "total_tokens": 1224,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 3
+    },
+    "input_tokens": 49533,
+    "output_tokens": 6288,
+    "total_tokens": 55821,
+    "usage_missing_calls": 0,
+    "latency_seconds": 126.67968140001176,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22185,
+        "output_tokens": 1324,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23334,
+        "output_tokens": 3195,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4014,
+        "output_tokens": 1769,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 19,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 55821
+  }
+}

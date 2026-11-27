@@ -1,0 +1,509 @@
+{
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "mock": false,
+  "claims_processed": 28,
+  "statuses": {
+    "partial": 17,
+    "search_complete": 11
+  },
+  "by_predicted_objective": {
+    "veracity": {
+      "format_repair_attempted_count": 2,
+      "format_repair_accepted_count": 2,
+      "format_repair_rejected_count": 0,
+      "initial_nodes": 27,
+      "atomic_attempts": 810,
+      "accepted_nodes": 693,
+      "slots_raw": 648,
+      "slots_unique": 648,
+      "feasibility_evaluated": 648,
+      "feasibility_failed_count": 0,
+      "potentially_checkable_count": 399,
+      "family_count": 147,
+      "generation_attempts": 0,
+      "generation_format_success": null,
+      "generation_reused_count": 0,
+      "challenges_format_successful": null,
+      "generation_abstained": null,
+      "generation_failed": null,
+      "global_exact_duplicates": null
+    },
+    "identity": {
+      "format_repair_attempted_count": 0,
+      "format_repair_accepted_count": 0,
+      "format_repair_rejected_count": 0,
+      "initial_nodes": 1,
+      "atomic_attempts": 30,
+      "accepted_nodes": 24,
+      "slots_raw": 27,
+      "slots_unique": 27,
+      "feasibility_evaluated": 27,
+      "feasibility_failed_count": 0,
+      "potentially_checkable_count": 13,
+      "family_count": 6,
+      "generation_attempts": 0,
+      "generation_format_success": null,
+      "generation_reused_count": 0,
+      "challenges_format_successful": null,
+      "generation_abstained": null,
+      "generation_failed": null,
+      "global_exact_duplicates": null
+    }
+  },
+  "latest_attempt_totals": {
+    "tokens_by_stage": {
+      "expansion": {
+        "usage_missing_calls": 0,
+        "output_tokens": 40046,
+        "input_tokens": 634533
+      },
+      "feasibility": {
+        "usage_missing_calls": 0,
+        "output_tokens": 54002,
+        "input_tokens": 115571
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 90243,
+        "input_tokens": 721834
+      },
+      "family": {
+        "usage_missing_calls": 0,
+        "output_tokens": 7843,
+        "input_tokens": 72289
+      }
+    },
+    "complete_total_tokens": 1736361,
+    "input_tokens": 1544227,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 830,
+        "rejected": 10,
+        "attempted": 840
+      },
+      "feasibility": {
+        "accepted": 78,
+        "rejected": 1,
+        "attempted": 79
+      },
+      "decomposition": {
+        "accepted": 592,
+        "rejected": 22,
+        "attempted": 614
+      },
+      "family": {
+        "accepted": 55,
+        "rejected": 0,
+        "attempted": 55
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 192134,
+    "calls_by_stage": {
+      "expansion": 840,
+      "feasibility": 79,
+      "decomposition": 614,
+      "family": 56
+    },
+    "latency_seconds": 3821.316561100364,
+    "failed_calls": 0,
+    "total_tokens": 1736361,
+    "api_requests": 1589,
+    "reasoning_tokens_not_reported_calls": 1589,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 33,
+    "calls": 1589
+  },
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "incomplete_metric_claims": [
+    {
+      "claim_id": "ROCStories-596ee812b65e40b52a88",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "generation_reused_count",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-616d07acaecbd0d0b0de",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-a138ebb191bee4297832",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5d6a265991c183678d2c",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-afb9c2784191aff73b54",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-317d2f5707ca365a161b",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-ebd4418ca7d5be948284",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-d0d6cd342d356b6c4464",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-ffebac16fb5a3c78ec65",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-12b96ad03563d9be100f",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-2c5789290a139d4f335a",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-1eaf1f228a7af7a3e210",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    }
+  ],
+  "metric_coverage": {
+    "format_repair_attempted_count": 28,
+    "format_repair_accepted_count": 28,
+    "format_repair_rejected_count": 28,
+    "initial_nodes": 28,
+    "atomic_attempts": 28,
+    "accepted_nodes": 28,
+    "slots_raw": 28,
+    "slots_unique": 28,
+    "feasibility_evaluated": 28,
+    "feasibility_failed_count": 28,
+    "potentially_checkable_count": 28,
+    "family_count": 28,
+    "generation_attempts": 28,
+    "generation_format_success": 0,
+    "generation_reused_count": 27,
+    "challenges_format_successful": 0,
+    "generation_abstained": 0,
+    "generation_failed": 0,
+    "global_exact_duplicates": 0
+  },
+  "generation_not_run_claims": 28,
+  "metric_aggregation": "Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries.",
+  "analysis_revision": "technical_status_local_gain_v1",
+  "retryable_claim_ids": [
+    "ROCStories-596ee812b65e40b52a88",
+    "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+    "MSC-085307f1b05fc4da1644",
+    "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+    "ROCStories-616d07acaecbd0d0b0de",
+    "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+    "MSC-a138ebb191bee4297832",
+    "TeleAntiFraud-28k-5d6a265991c183678d2c",
+    "ROCStories-afb9c2784191aff73b54",
+    "ROCStories-5303b605df8dd205e3ae",
+    "TeleAntiFraud-28k-317d2f5707ca365a161b",
+    "MSC-ebd4418ca7d5be948284",
+    "ROCStories-d0d6cd342d356b6c4464",
+    "MSC-ffebac16fb5a3c78ec65",
+    "ROCStories-12b96ad03563d9be100f",
+    "MSC-2c5789290a139d4f335a",
+    "ROCStories-1eaf1f228a7af7a3e210"
+  ],
+  "historical_attempt_statuses": {},
+  "first_attempt_statuses": {
+    "partial": 17,
+    "search_complete": 11
+  },
+  "historical_attempts": [],
+  "format_repair_attempted_count": 2,
+  "format_repair_accepted_count": 2,
+  "format_repair_rejected_count": 0,
+  "initial_nodes": 28,
+  "atomic_attempts": 840,
+  "accepted_nodes": 717,
+  "slots_raw": 675,
+  "slots_unique": 675,
+  "feasibility_evaluated": 675,
+  "feasibility_failed_count": 0,
+  "potentially_checkable_count": 412,
+  "family_count": 153,
+  "generation_attempts": 0,
+  "generation_format_success": null,
+  "generation_reused_count": 0,
+  "challenges_format_successful": null,
+  "generation_abstained": null,
+  "generation_failed": null,
+  "global_exact_duplicates": null,
+  "request_failed_calls": 0,
+  "parser_failed_calls": 33,
+  "reasoning_tokens_not_reported_calls": 1589,
+  "interpretation": "Checkability and format success do not establish semantic quality or discrimination. B must fill the template; examples are unverified illustrations.",
+  "latest_attempt_logical_totals": {
+    "tokens_by_stage": {
+      "expansion": {
+        "usage_missing_calls": 0,
+        "output_tokens": 40046,
+        "input_tokens": 634533
+      },
+      "feasibility": {
+        "usage_missing_calls": 0,
+        "output_tokens": 54002,
+        "input_tokens": 115571
+      },
+      "decomposition": {
+        "input_tokens": 754463,
+        "output_tokens": 96141,
+        "usage_missing_calls": 0
+      },
+      "initialization": {
+        "usage_missing_calls": 0,
+        "output_tokens": 1988,
+        "input_tokens": 26145
+      },
+      "family": {
+        "usage_missing_calls": 0,
+        "output_tokens": 7843,
+        "input_tokens": 72289
+      }
+    },
+    "complete_total_tokens": 1803021,
+    "input_tokens": 1603001,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 830,
+        "rejected": 10,
+        "attempted": 840
+      },
+      "feasibility": {
+        "accepted": 78,
+        "rejected": 1,
+        "attempted": 79
+      },
+      "decomposition": {
+        "accepted": 620,
+        "rejected": 22,
+        "attempted": 642
+      },
+      "initialization": {
+        "accepted": 28,
+        "rejected": 0,
+        "attempted": 28
+      },
+      "family": {
+        "accepted": 55,
+        "rejected": 0,
+        "attempted": 55
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 200020,
+    "calls_by_stage": {
+      "expansion": 840,
+      "feasibility": 79,
+      "decomposition": 642,
+      "initialization": 28,
+      "family": 56
+    },
+    "latency_seconds": 3957.7668886003958,
+    "total_tokens": 1803021,
+    "failed_calls": 0,
+    "api_requests": 1645,
+    "reasoning_tokens_not_reported_calls": 1645,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 33,
+    "calls": 1645
+  },
+  "cost_semantics": "latest_attempt_totals are new actual calls; logical totals include reused shared initialization per trajectory, and must not be summed as actual spend.",
+  "all_attempts_totals": {
+    "tokens_by_stage": {
+      "expansion": {
+        "usage_missing_calls": 0,
+        "output_tokens": 40046,
+        "input_tokens": 634533
+      },
+      "feasibility": {
+        "usage_missing_calls": 0,
+        "output_tokens": 54002,
+        "input_tokens": 115571
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 90243,
+        "input_tokens": 721834
+      },
+      "family": {
+        "usage_missing_calls": 0,
+        "output_tokens": 7843,
+        "input_tokens": 72289
+      }
+    },
+    "complete_total_tokens": 1736361,
+    "input_tokens": 1544227,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 830,
+        "rejected": 10,
+        "attempted": 840
+      },
+      "feasibility": {
+        "accepted": 78,
+        "rejected": 1,
+        "attempted": 79
+      },
+      "decomposition": {
+        "accepted": 592,
+        "rejected": 22,
+        "attempted": 614
+      },
+      "family": {
+        "accepted": 55,
+        "rejected": 0,
+        "attempted": 55
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 192134,
+    "calls_by_stage": {
+      "expansion": 840,
+      "feasibility": 79,
+      "decomposition": 614,
+      "family": 56
+    },
+    "latency_seconds": 3821.316561100364,
+    "failed_calls": 0,
+    "total_tokens": 1736361,
+    "api_requests": 1589,
+    "reasoning_tokens_not_reported_calls": 1589,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 33,
+    "calls": 1589
+  },
+  "cost_note": "All attempts retained; simulated calls are not API requests. Missing usage/pricing is unknown."
+}

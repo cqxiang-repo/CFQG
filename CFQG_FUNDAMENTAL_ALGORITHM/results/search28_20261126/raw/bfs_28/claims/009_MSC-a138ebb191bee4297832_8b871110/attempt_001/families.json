@@ -1,0 +1,47 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or physical location of the potato farm against a farm B knows is incorrect",
+    "members": [
+      "C1",
+      "C3",
+      "C4",
+      "C6",
+      "C8",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C21",
+      "C22"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific timeline or execution conditions of the purchase plan against a schedule B knows is incorrect",
+    "members": [
+      "C7"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific content of the news that triggered the excitement against a news item B knows is incorrect",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific type or identity of the new income source against a source B knows is incorrect",
+    "members": [
+      "C12"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific type of financing or lender for the purchase against a financial instrument B knows is incorrect",
+    "members": [
+      "C14"
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "book_car",
+      "text": "A booked a car on B's website yesterday.",
+      "kind": "situation",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "booker",
+          "B": "website_owner"
+        }
+      }
+    }
+  ]
+}

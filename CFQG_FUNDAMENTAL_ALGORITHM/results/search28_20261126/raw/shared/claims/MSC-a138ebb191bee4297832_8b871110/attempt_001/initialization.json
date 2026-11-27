@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "report_planned_purchase",
+      "text": "B told A that B was planning to buy a potato farm.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "reporter_and_planner",
+          "A": "recipient"
+        }
+      }
+    }
+  ]
+}

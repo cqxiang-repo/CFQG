@@ -1,0 +1,124 @@
+{
+  "call_id": "L00052",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:54:17.169233+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a car with fresh 22s.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific driving context or destination\nKnown constraint: The claim states driving the car but not where or how\nSource: hypothetical\nSemantic anchor: F1.action\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key.\n[/C11]\n[C12]\nTarget: specific nature of the breakage\nKnown constraint: The key is broken but the type of break is unspecified\nSource: hypothetical\nSemantic anchor: F2.defective_object\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key.\n[/C12]\n[C13]\nTarget: specific context or purpose of the driving\nKnown constraint: The target node specifies the action but not the specific destination or reason\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B gave A a car with fresh 22s. --entity_reference--> a car --ObjectUse--> A drove the car to work. --entity_reference--> work --ObjectUse--> A drove the car to work. --entity_reference--> the car --Desires--> A desired to drive the car.\n[/C13]\n[C14]\nTarget: specific model or type of car\nKnown constraint: The claim identifies \"the car\" but not its specific make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --entity_reference--> the car --CapableOf--> the car can transport passengers.\n[/C14]\n[C15]\nTarget: specific nature of the breakage\nKnown constraint: The claim states the key was broken but not how (e.g., snapped, bent)\nSource: hypothetical\nSemantic anchor: F1.broken_entity\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --HinderedBy--> The car's key was broken.\n[/C15]\n[C16]\nTarget: specific features of the car causing the impression\nKnown constraint: The target node specifies \"the car\" but not which features (e.g., the 22s) caused the impression\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B gave A a car with fresh 22s. --isAfter--> B purchased the car. --Causes--> A was impressed by the car.\n[/C16]\n[C17]\nTarget: specific manner or destination of driving\nKnown constraint: The claim specifies driving the car but not how or where\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --entity_reference--> the car --CapableOf--> the car can transport passengers. --entity_reference--> the car --Desires--> A desired to drive the car.\n[/C17]\n[C18]\nTarget: specific identity or model of the car\nKnown constraint: The car is referenced but its specific identity is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --isAfter--> B purchased the car. --entity_reference--> the car --ObjectUse--> A drove the car.\n[/C18]\n[C19]\nTarget: specific model or identity of the car\nKnown constraint: The claim identifies \"the car\" but not its specific make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --entity_reference--> a car --ObjectUse--> A drove the car to work. --entity_reference--> work --ObjectUse--> A drove the car to work. --entity_reference--> the car --ObjectUse--> A drove the car to work.\n[/C19]\n[C20]\nTarget: specific reason for inability\nKnown constraint: The target node states inability but not the cause\nSource: hypothetical\nSemantic anchor: F1.prevented_action\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --HinderedBy--> The car's key was broken. --Causes--> A was unable to drive the car.\n[/C20]",
+  "finished_at": "2026-11-25T15:54:27.751751+00:00",
+  "latency_seconds": 10.576073299976997,
+  "error": null,
+  "raw_response": {
+    "id": "4d89a78a25e04fe9a9e92231b8bbd41e",
+    "created": 1795622063,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific driving context or destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if A actually drove the car to a specific location or if the car was never driven, allowing B to fabricate a false destination or driving event to challenge the claim.\n[/C11]\n\n[C12]\ntarget: specific nature of the breakage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention a broken key; introducing this hypothetical obstacle is unrelated to the core claim of receiving the car with fresh 22s, and B cannot verify a non-existent mechanical failure.\n[/C12]\n\n[C13]\ntarget: specific context or purpose of the driving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if A actually drove the car for a specific purpose (e.g., to work) or if the car remained stationary, enabling a counterfactual about the intended use.\n[/C13]\n\n[C14]\ntarget: specific model or type of car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific make/model of the car they gave A; B can substitute a false model name to test if A accepts the incorrect identification.\n[/C14]\n\n[C15]\ntarget: specific nature of the breakage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C12, the broken key is a hypothetical addition not present in the original claim, making it irrelevant to verifying the gift of the car with fresh 22s.\n[/C15]\n\n[C16]\ntarget: specific features of the car causing the impression\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which features (e.g., the 22s) were present; B can fabricate a claim that A was impressed by a different feature (e.g., the paint) to test A's memory of the specific attributes.\n[/C16]\n\n[C17]\ntarget: specific manner or destination of driving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if the car was driven and where; B can invent a false destination or driving manner to challenge the narrative of the car's usage.\n[/C17]\n\n[C18]\ntarget: specific identity or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual car identity; B can propose a false model or identity to see if A corrects the premise or accepts the error.\n[/C18]\n\n[C19]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the car's model; B can use a false model name as a premise to test A's recognition of the specific vehicle.\n[/C19]\n\n[C20]\ntarget: specific reason for inability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about giving the car, not about an inability to drive it. The hypothetical broken key is an unrelated obstacle that does not test the veracity of the gift itself.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 755,
+      "prompt_tokens": 1755,
+      "total_tokens": 2510,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific driving context or destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if A actually drove the car to a specific location or if the car was never driven, allowing B to fabricate a false destination or driving event to challenge the claim.\n[/C11]\n\n[C12]\ntarget: specific nature of the breakage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention a broken key; introducing this hypothetical obstacle is unrelated to the core claim of receiving the car with fresh 22s, and B cannot verify a non-existent mechanical failure.\n[/C12]\n\n[C13]\ntarget: specific context or purpose of the driving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if A actually drove the car for a specific purpose (e.g., to work) or if the car remained stationary, enabling a counterfactual about the intended use.\n[/C13]\n\n[C14]\ntarget: specific model or type of car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific make/model of the car they gave A; B can substitute a false model name to test if A accepts the incorrect identification.\n[/C14]\n\n[C15]\ntarget: specific nature of the breakage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C12, the broken key is a hypothetical addition not present in the original claim, making it irrelevant to verifying the gift of the car with fresh 22s.\n[/C15]\n\n[C16]\ntarget: specific features of the car causing the impression\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which features (e.g., the 22s) were present; B can fabricate a claim that A was impressed by a different feature (e.g., the paint) to test A's memory of the specific attributes.\n[/C16]\n\n[C17]\ntarget: specific manner or destination of driving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if the car was driven and where; B can invent a false destination or driving manner to challenge the narrative of the car's usage.\n[/C17]\n\n[C18]\ntarget: specific identity or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual car identity; B can propose a false model or identity to see if A corrects the premise or accepts the error.\n[/C18]\n\n[C19]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the car's model; B can use a false model name as a premise to test A's recognition of the specific vehicle.\n[/C19]\n\n[C20]\ntarget: specific reason for inability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about giving the car, not about an inability to drive it. The hypothetical broken key is an unrelated obstacle that does not test the veracity of the gift itself.\n[/C20]",
+  "usage": {
+    "completion_tokens": 755,
+    "prompt_tokens": 1755,
+    "total_tokens": 2510,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1755,
+    "output_tokens": 755,
+    "total_tokens": 2510,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 52,
+    "api_requests": 52,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 2
+    },
+    "input_tokens": 49977,
+    "output_tokens": 5952,
+    "total_tokens": 55929,
+    "usage_missing_calls": 0,
+    "latency_seconds": 103.71645959993475,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22916,
+        "output_tokens": 1494,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23759,
+        "output_tokens": 2834,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3302,
+        "output_tokens": 1624,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 52,
+    "complete_total_tokens": 55929
+  }
+}

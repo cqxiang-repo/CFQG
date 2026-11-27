@@ -1,0 +1,124 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:02:21.517582+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You dumped me after we escaped the fire at your apartment.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific identity or location of the new apartment\nKnown constraint: The target node specifies \"a new apartment\" but not its specific address or identity\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isBefore--> A moved into a new apartment.\n[/C11]\n[C12]\nTarget: specific location or type of place\nKnown constraint: The claim specifies a new place to stay but not the specific location or type\nSource: hypothetical\nSemantic anchor: F2.target_object\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --xNeed--> B needed to find a new place to stay.\n[/C12]\n[C13]\nTarget: specific cause or intensity of the betrayal\nKnown constraint: The target node specifies the emotion type but not its intensity or specific triggering details within the state\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --oEffect--> A felt a sense of betrayal.\n[/C13]\n[C14]\nTarget: specific causal factors for the breakup\nKnown constraint: The target identifies the event (ending relationship) but not the specific reasons A is trying to understand\nSource: hypothetical\nSemantic anchor: F1.target_of_inquiry\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --oWant--> A wanted to understand why B ended the relationship.\n[/C14]\n[C15]\nTarget: specific aspect of the trauma\nKnown constraint: The claim identifies the fire trauma but not the specific traumatic aspect\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --xReason--> B was emotionally overwhelmed by the trauma of the fire.\n[/C15]\n[C16]\nTarget: specific aspect of the fire or apartment context\nKnown constraint: The claim specifies the fire at the apartment but not the precise nature of the association (e.g., causal, spatial, reputational)\nSource: hypothetical\nSemantic anchor: F1.associated_entity\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> B's apartment --NotDesires--> B did not desire to be associated with the fire at the apartment.\n[/C16]\n[C17]\nTarget: specific manner or reason for ending the relationship\nKnown constraint: The target node specifies the goal (ending relationship) but not the method or motivation\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> B's apartment --Desires--> B desired to end the relationship with A.\n[/C17]\n[C18]\nTarget: specific types of personal belongings\nKnown constraint: The claim mentions personal belongings but not specific items\nSource: hypothetical\nSemantic anchor: F1.stored_items\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> B's apartment --ObjectUse--> B used the apartment to store personal belongings.\n[/C18]\n[C19]\nTarget: specific nature of the relationship termination\nKnown constraint: The claim specifies ending the relationship but not the mode (e.g., breakup, divorce)\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> the fire --Desires--> B desired to end the relationship with A.\n[/C19]\n[C20]\nTarget: specific nature of the association\nKnown constraint: The claim specifies association with the aftermath but not the specific type of link (e.g., causal, social, legal)\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> the fire --NotDesires--> B did not desire to be associated with the aftermath of the fire.\n[/C20]",
+  "finished_at": "2026-11-26T01:02:33.352452+00:00",
+  "latency_seconds": 11.828396600001724,
+  "error": null,
+  "raw_response": {
+    "id": "2f2162fbc9a84f3498b8f04c62c6d38f",
+    "created": 1795654952,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific identity or location of the new apartment\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm whether they moved to a specific location (e.g., a specific city or building type) or if they stayed in the same area, allowing for a false premise about the destination.\n[/C11]\n\n[C12]\ntarget: specific location or type of place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual type of accommodation (e.g., hotel, friend's house, new lease) to construct a false premise about where A stayed or where B went.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of the betrayal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity or specific internal cause of A's feeling of betrayal is a private mental state of A, which B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific causal factors for the breakup\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own stated or unstated reasons for the breakup, allowing them to fabricate a false reason (e.g., \"I left because of the fire damage\" vs. actual reason) to test A's understanding.\n[/C14]\n\n[C15]\ntarget: specific aspect of the trauma\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific aspect of trauma B experienced is a private internal state; B cannot objectively verify which specific aspect was overwhelming in a way that creates a checkable false premise for A.\n[/C15]\n\n[C16]\ntarget: specific aspect of the fire or apartment context\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the physical state of the apartment (e.g., burned down, minor damage) to construct a false premise about the severity or nature of the fire's impact on the property.\n[/C16]\n\n[C17]\ntarget: specific manner or reason for ending the relationship\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual method of termination (e.g., text, in person) or motivation, allowing for a false premise about how or why the relationship ended.\n[/C17]\n\n[C18]\ntarget: specific types of personal belongings\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific items stored in the apartment are not directly relevant to the claim of being dumped after escaping a fire, and B cannot easily verify A's perception of specific items lost or saved without A's input.\n[/C18]\n\n[C19]\ntarget: specific nature of the relationship termination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the legal or social status of the relationship (e.g., dating, engaged, married) to construct a false premise about the type of relationship being ended.\n[/C19]\n\n[C20]\ntarget: specific nature of the association\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"desire not to be associated\" is a private mental state of B; B cannot independently establish a false premise about their own internal desire in a way that tests A's claim about the event.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 776,
+      "prompt_tokens": 1640,
+      "total_tokens": 2416,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific identity or location of the new apartment\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm whether they moved to a specific location (e.g., a specific city or building type) or if they stayed in the same area, allowing for a false premise about the destination.\n[/C11]\n\n[C12]\ntarget: specific location or type of place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual type of accommodation (e.g., hotel, friend's house, new lease) to construct a false premise about where A stayed or where B went.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of the betrayal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity or specific internal cause of A's feeling of betrayal is a private mental state of A, which B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific causal factors for the breakup\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own stated or unstated reasons for the breakup, allowing them to fabricate a false reason (e.g., \"I left because of the fire damage\" vs. actual reason) to test A's understanding.\n[/C14]\n\n[C15]\ntarget: specific aspect of the trauma\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific aspect of trauma B experienced is a private internal state; B cannot objectively verify which specific aspect was overwhelming in a way that creates a checkable false premise for A.\n[/C15]\n\n[C16]\ntarget: specific aspect of the fire or apartment context\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the physical state of the apartment (e.g., burned down, minor damage) to construct a false premise about the severity or nature of the fire's impact on the property.\n[/C16]\n\n[C17]\ntarget: specific manner or reason for ending the relationship\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual method of termination (e.g., text, in person) or motivation, allowing for a false premise about how or why the relationship ended.\n[/C17]\n\n[C18]\ntarget: specific types of personal belongings\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific items stored in the apartment are not directly relevant to the claim of being dumped after escaping a fire, and B cannot easily verify A's perception of specific items lost or saved without A's input.\n[/C18]\n\n[C19]\ntarget: specific nature of the relationship termination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the legal or social status of the relationship (e.g., dating, engaged, married) to construct a false premise about the type of relationship being ended.\n[/C19]\n\n[C20]\ntarget: specific nature of the association\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"desire not to be associated\" is a private mental state of B; B cannot independently establish a false premise about their own internal desire in a way that tests A's claim about the event.\n[/C20]",
+  "usage": {
+    "completion_tokens": 776,
+    "prompt_tokens": 1640,
+    "total_tokens": 2416,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1640,
+    "output_tokens": 776,
+    "total_tokens": 2416,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 3
+    },
+    "input_tokens": 54277,
+    "output_tokens": 7362,
+    "total_tokens": 61639,
+    "usage_missing_calls": 0,
+    "latency_seconds": 133.05605340006878,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22615,
+        "output_tokens": 1299,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27052,
+        "output_tokens": 3264,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4610,
+        "output_tokens": 2799,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 21,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 61639
+  }
+}

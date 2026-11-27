@@ -1,0 +1,62 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific physical actions or method used to sneak out against a method B knows is incorrect",
+    "members": [
+      "C1",
+      "C23"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific brand, size, or type of the water bottle used against a container B knows is incorrect",
+    "members": [
+      "C2",
+      "C18",
+      "C19"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific subject matter or details of the explanation requested against a topic B knows is irrelevant or incorrect",
+    "members": [
+      "C5",
+      "C7",
+      "C22"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific exit point or route taken to leave the building against a location B knows is incorrect",
+    "members": [
+      "C8",
+      "C17",
+      "C24"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific physical configuration or state of the exit (e.g., blocked, open) against a state B knows is incorrect",
+    "members": [
+      "C9"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific object, behavior, or cause triggering B's suspicion against a target B knows is incorrect",
+    "members": [
+      "C11",
+      "C12",
+      "C14"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific motive or reason for hiding the coffee against a cause B knows is incorrect",
+    "members": [
+      "C13",
+      "C16",
+      "C20"
+    ]
+  }
+]

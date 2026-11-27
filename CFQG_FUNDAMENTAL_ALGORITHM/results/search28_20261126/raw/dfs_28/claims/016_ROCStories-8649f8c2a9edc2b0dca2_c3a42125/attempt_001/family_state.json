@@ -1,0 +1,72 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific model or brand identity of the printer selected against an incorrect model or brand",
+      "members": [
+        "C1",
+        "C9",
+        "C12",
+        "C14",
+        "C17",
+        "C20",
+        "C25"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific attributes or criteria (e.g., price, features, speed) that determined the selection or satisfaction against incorrect attributes",
+      "members": [
+        "C2",
+        "C5",
+        "C15"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific terms of the purchase (e.g., price, payment method, timing) against incorrect terms",
+      "members": [
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific method or tool used to verify compatibility against an incorrect method",
+      "members": [
+        "C6"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific model or identifier of the computer used against an incorrect computer model",
+      "members": [
+        "C10"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific technical parameters or metrics (e.g., resolution, speed) compared against incorrect parameters",
+      "members": [
+        "C13"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C9",
+    "C10",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C20",
+    "C25"
+  ]
+}

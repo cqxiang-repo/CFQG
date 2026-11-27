@@ -1,0 +1,17 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "hold_unused_loan_quota",
+      "text": "B currently holds an unused loan quota with Zhongcheng Bank.",
+      "kind": "state",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "quota_holder"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or composition of the friends' group against a group B knows is incorrect",
+    "members": [
+      "C1",
+      "C8",
+      "C10",
+      "C15",
+      "C16",
+      "C18"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific topic or content of the argument against a subject matter B knows is incorrect",
+    "members": [
+      "C2",
+      "C4",
+      "C11"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature of B's actions (pulling out/arguing) against actions B knows did not occur",
+    "members": [
+      "C5"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific method of A's resistance against a method B knows A did not use",
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific behaviors constituting A's \"negativity\" against actions B knows A did not perform",
+    "members": [
+      "C9"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific social context or situation causing A's isolation against a context B knows is incorrect",
+    "members": [
+      "C12"
+    ]
+  }
+]

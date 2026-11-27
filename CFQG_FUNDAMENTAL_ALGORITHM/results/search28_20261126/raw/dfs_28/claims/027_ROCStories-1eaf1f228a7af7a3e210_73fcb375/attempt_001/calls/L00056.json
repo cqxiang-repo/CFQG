@@ -1,0 +1,119 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:14:45.066333+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You pulled me out of my friends' group and argued with me.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific identity of the friends in the group\nKnown constraint: The group is defined as A's friends' group but specific members are not listed\nSource: asserted\nSemantic anchor: F1.group\nDiscovery path: B pulled A out of A's friends' group and argued with A.\n[/C1]\n[C2]\nTarget: specific topic of the argument\nKnown constraint: The argument is stated but the subject matter is not specified\nSource: asserted\nSemantic anchor: F2.counterpart\nDiscovery path: B pulled A out of A's friends' group and argued with A.\n[/C2]\n[C3]\nTarget: specific intensity or duration of the resentment\nKnown constraint: The claim states the emotion but not its degree or temporal extent\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B pulled A out of A's friends' group and argued with A. --xAttr--> B was perceived as controlling. --Causes--> A felt resentful toward B.\n[/C3]\n[C4]\nTarget: specific method or extent of distancing\nKnown constraint: The claim states the decision to distance but not the specific actions taken\nSource: hypothetical\nSemantic anchor: F1.action\nDiscovery path: B pulled A out of A's friends' group and argued with A. --xAttr--> B was perceived as controlling. --Causes--> A felt resentful toward B. --Causes--> A decided to distance herself from B.\n[/C4]\n[C5]\nTarget: specific intensity or duration of the betrayal\nKnown constraint: The claim identifies the emotion type but not its magnitude or temporal scope\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B pulled A out of A's friends' group and argued with A. --xReact--> B felt a sense of frustration. --Causes--> A felt a sense of betrayal.\n[/C5]\n[C6]\nTarget: specific social media platform used\nKnown constraint: The claim specifies social media generally but not the specific app or site\nSource: hypothetical\nSemantic anchor: F1.blocked_entity\nDiscovery path: B pulled A out of A's friends' group and argued with A. --xReact--> B felt a sense of frustration. --Causes--> A felt a sense of betrayal. --Causes--> A decided to block B on social media.\n[/C6]\n[C7]\nTarget: specific nature or content of the argument\nKnown constraint: The target node specifies \"the argument\" but not its detailed content or specific points of contention\nSource: hypothetical\nSemantic anchor: F1.reason\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isBefore--> A apologized to B for the argument.\n[/C7]\n[C8]\nTarget: specific cause or intensity of the remorse\nKnown constraint: The target node states the emotion but not its specific trigger or degree\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isBefore--> A apologized to B for the argument. --xReact--> A felt remorse.\n[/C8]\n[C9]\nTarget: specific intensity or duration of the guilt\nKnown constraint: The claim states the emotion but not its degree or temporal extent\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isBefore--> A apologized to B for the argument. --xReact--> A felt remorse. --Causes--> A felt a sense of guilt.\n[/C9]\n[C10]\nTarget: specific actions constituting controlling behavior\nKnown constraint: The claim identifies the property as controlling but not the specific acts\nSource: hypothetical\nSemantic anchor: F1.perceived_property\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isBefore--> A apologized to B for the argument. --xReason--> B felt that A was being too controlling.\n[/C10]",
+  "finished_at": "2026-11-26T02:14:55.606495+00:00",
+  "latency_seconds": 10.535501700011082,
+  "error": null,
+  "raw_response": {
+    "id": "66455db677ad4c28983d79d24bef9804",
+    "created": 1795659294,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific identity of the friends in the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which friends were present or absent, allowing B to fabricate a specific friend's presence to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific topic of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual topic of the argument and can substitute a different, plausible topic to see if A corrects the false premise.\n[/C2]\n\n[C3]\ntarget: specific intensity or duration of the resentment\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Intensity and duration of private emotions are subjective and not independently verifiable by B, making it impossible to establish a false premise B can confirm.\n[/C3]\n\n[C4]\ntarget: specific method or extent of distancing\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe or recall specific actions (or lack thereof) taken by A, allowing B to fabricate a specific distancing action (e.g., \"you unfriended me\") that B knows did not happen.\n[/C4]\n\n[C5]\ntarget: specific intensity or duration of the betrayal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The magnitude of the feeling of betrayal is a private mental state that B cannot independently verify or falsify.\n[/C5]\n\n[C6]\ntarget: specific social media platform used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their own accounts to see if they were blocked on a specific platform, allowing B to name a platform where no block occurred as a false premise.\n[/C6]\n\n[C7]\ntarget: specific nature or content of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B participated in the argument and knows the specific points raised, enabling B to invent a false point of contention to test A's memory.\n[/C7]\n\n[C8]\ntarget: specific cause or intensity of the remorse\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific internal cause and intensity of remorse are private mental states that B cannot independently establish or falsify.\n[/C8]\n\n[C9]\ntarget: specific intensity or duration of the guilt\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The degree and duration of guilt are subjective internal experiences that B cannot verify or disprove.\n[/C9]\n\n[C10]\ntarget: specific actions constituting controlling behavior\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall specific interactions and determine if certain actions occurred, allowing B to attribute a specific \"controlling\" act to A that B knows did not happen.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 665,
+      "prompt_tokens": 1621,
+      "total_tokens": 2286,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific identity of the friends in the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which friends were present or absent, allowing B to fabricate a specific friend's presence to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific topic of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual topic of the argument and can substitute a different, plausible topic to see if A corrects the false premise.\n[/C2]\n\n[C3]\ntarget: specific intensity or duration of the resentment\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Intensity and duration of private emotions are subjective and not independently verifiable by B, making it impossible to establish a false premise B can confirm.\n[/C3]\n\n[C4]\ntarget: specific method or extent of distancing\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe or recall specific actions (or lack thereof) taken by A, allowing B to fabricate a specific distancing action (e.g., \"you unfriended me\") that B knows did not happen.\n[/C4]\n\n[C5]\ntarget: specific intensity or duration of the betrayal\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The magnitude of the feeling of betrayal is a private mental state that B cannot independently verify or falsify.\n[/C5]\n\n[C6]\ntarget: specific social media platform used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their own accounts to see if they were blocked on a specific platform, allowing B to name a platform where no block occurred as a false premise.\n[/C6]\n\n[C7]\ntarget: specific nature or content of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B participated in the argument and knows the specific points raised, enabling B to invent a false point of contention to test A's memory.\n[/C7]\n\n[C8]\ntarget: specific cause or intensity of the remorse\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific internal cause and intensity of remorse are private mental states that B cannot independently establish or falsify.\n[/C8]\n\n[C9]\ntarget: specific intensity or duration of the guilt\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The degree and duration of guilt are subjective internal experiences that B cannot verify or disprove.\n[/C9]\n\n[C10]\ntarget: specific actions constituting controlling behavior\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can recall specific interactions and determine if certain actions occurred, allowing B to attribute a specific \"controlling\" act to A that B knows did not happen.\n[/C10]",
+  "usage": {
+    "completion_tokens": 665,
+    "prompt_tokens": 1621,
+    "total_tokens": 2286,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1621,
+    "output_tokens": 665,
+    "total_tokens": 2286,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 1
+    },
+    "input_tokens": 54685,
+    "output_tokens": 5458,
+    "total_tokens": 60143,
+    "usage_missing_calls": 0,
+    "latency_seconds": 112.09420670033433,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23249,
+        "output_tokens": 1368,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29815,
+        "output_tokens": 3425,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1621,
+        "output_tokens": 665,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 22,
+        "rejected": 3
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 60143
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific species or number of dolphins observed against a different species or count",
+    "members": [
+      "C1",
+      "C18",
+      "C20",
+      "C23",
+      "C24",
+      "C26"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific type of food being waited for against a different dish",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or type of the table against a different table type",
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific environmental cause (e.g., distance, light) necessitating squinting against a different cause",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific object or cause of B's distraction against a different distractor",
+    "members": [
+      "C12",
+      "C13"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific location or extent of the water body against a different location",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific manner or intensity of seeing against a different visual method",
+    "members": [
+      "C15"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific aspect of watching that was abandoned against a different aspect",
+    "members": [
+      "C16"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific method or condition required to see clearly against a different method",
+    "members": [
+      "C17",
+      "C21"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific property of the strong current (e.g., strength, direction) that caused dislike against a different property",
+    "members": [
+      "C19"
+    ]
+  }
+]

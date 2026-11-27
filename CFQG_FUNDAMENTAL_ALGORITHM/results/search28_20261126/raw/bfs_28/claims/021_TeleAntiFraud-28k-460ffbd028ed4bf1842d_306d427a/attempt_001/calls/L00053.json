@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:23:49.104133+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: I recently purchased items on your platform that have not yet arrived.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific card number or issuer\nKnown constraint: The claim identifies A's credit card but not the specific account details\nSource: hypothetical\nSemantic anchor: F1.payment_instrument\nDiscovery path: A purchased items on B's platform that have not yet arrived. --HinderedBy--> A's credit card was declined during the checkout process.\n[/C11]\n[C12]\nTarget: specific items or order details\nKnown constraint: The claim mentions \"the delayed delivery\" but does not specify which items or order\nSource: hypothetical\nSemantic anchor: F2.event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xAttr--> A felt anxious about the delayed delivery.\n[/C12]\n[C13]\nTarget: specific cause or intensity of frustration\nKnown constraint: The target node states the emotion but not its specific trigger or degree\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xReact--> A felt frustrated.\n[/C13]\n[C14]\nTarget: specific items or order details involved in the delivery\nKnown constraint: The target node mentions \"delivery\" but not the specific items\nSource: hypothetical\nSemantic anchor: F2.event\nDiscovery path: A purchased items on B's platform that have not yet arrived. --oReact--> B felt concerned about the delayed delivery.\n[/C14]\n[C15]\nTarget: specific identity or type of the items\nKnown constraint: The target node specifies \"the items\" but does not define their specific nature\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: A purchased items on B's platform that have not yet arrived. --HasSubEvent--> A paid for the items.\n[/C15]\n[C16]\nTarget: specific identity of A\nKnown constraint: A is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.communicator\nDiscovery path: A purchased items on B's platform that have not yet arrived. --Causes--> A contacted B to inquire about the status of the order.\n[/C16]\n[C17]\nTarget: specific identity of B\nKnown constraint: B is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.recipient\nDiscovery path: A purchased items on B's platform that have not yet arrived. --Causes--> A contacted B to inquire about the status of the order.\n[/C17]\n[C18]\nTarget: specific order identifier\nKnown constraint: The order is referenced generically without a specific ID\nSource: hypothetical\nSemantic anchor: F2.information_target\nDiscovery path: A purchased items on B's platform that have not yet arrived. --Causes--> A contacted B to inquire about the status of the order.\n[/C18]\n[C19]\nTarget: specific details of the order status\nKnown constraint: The claim identifies the order status but not the specific aspect (e.g., location, delay reason)\nSource: hypothetical\nSemantic anchor: F2.object_of_inquiry\nDiscovery path: A purchased items on B's platform that have not yet arrived. --xNeed--> A needed to check the order status.\n[/C19]\n[C20]\nTarget: specific identity of the items\nKnown constraint: The target node refers to \"the items\" without specifying their nature\nSource: hypothetical\nSemantic anchor: F2.entity\nDiscovery path: A purchased items on B's platform that have not yet arrived. --entity_reference--> items --Desires--> A desired the items to arrive promptly.\n[/C20]",
+  "finished_at": "2026-11-26T01:23:59.625761+00:00",
+  "latency_seconds": 10.516402100009145,
+  "error": null,
+  "raw_response": {
+    "id": "5a9faada2d3c49febc0f470c9df5dc98",
+    "created": 1795656239,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific card number or issuer\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B cannot independently verify A's private financial instrument details, and the specific card number is not observable or checkable by the verifier.\n[/C11]\n\n[C12]\ntarget: specific items or order details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their platform records to confirm which items were actually ordered; B can fabricate a specific item (e.g., \"the blue jacket\") that was not in the order to test if A accepts the false premise.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of frustration\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state and specific intensity of frustration are private mental states that B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific items or order details involved in the delivery\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual order contents from their system; B can invent a specific item or delivery detail that is false to challenge A's account of the purchase.\n[/C14]\n\n[C15]\ntarget: specific identity or type of the items\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B has access to the transaction records and can confirm the actual items; B can substitute a different item type (e.g., \"the headphones\" instead of the actual item) to create a misleading premise.\n[/C15]\n\n[C16]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and their identity is known to B in the context of the interaction; there is no meaningful counterfactual challenge regarding A's identity itself.\n[/C16]\n\n[C17]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier and their own identity is self-evident; challenging B's identity is not a meaningful test of the purchase claim.\n[/C17]\n\n[C18]\ntarget: specific order identifier\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can look up the actual order ID in their system; B can cite a wrong order ID (e.g., \"Order #12345\") to see if A corrects it or accepts the false reference.\n[/C18]\n\n[C19]\ntarget: specific details of the order status\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check the actual status (e.g., \"shipped\" vs \"processing\"); B can state a false status (e.g., \"it was delivered yesterday\") to test if A accepts the incorrect information.\n[/C19]\n\n[C20]\ntarget: specific identity of the items\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual items purchased; B can invent a specific item (e.g., \"the red shoes\") that was not part of the order to create a false premise for A to react to.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 752,
+      "prompt_tokens": 1544,
+      "total_tokens": 2296,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific card number or issuer\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B cannot independently verify A's private financial instrument details, and the specific card number is not observable or checkable by the verifier.\n[/C11]\n\n[C12]\ntarget: specific items or order details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their platform records to confirm which items were actually ordered; B can fabricate a specific item (e.g., \"the blue jacket\") that was not in the order to test if A accepts the false premise.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of frustration\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state and specific intensity of frustration are private mental states that B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific items or order details involved in the delivery\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual order contents from their system; B can invent a specific item or delivery detail that is false to challenge A's account of the purchase.\n[/C14]\n\n[C15]\ntarget: specific identity or type of the items\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B has access to the transaction records and can confirm the actual items; B can substitute a different item type (e.g., \"the headphones\" instead of the actual item) to create a misleading premise.\n[/C15]\n\n[C16]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and their identity is known to B in the context of the interaction; there is no meaningful counterfactual challenge regarding A's identity itself.\n[/C16]\n\n[C17]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier and their own identity is self-evident; challenging B's identity is not a meaningful test of the purchase claim.\n[/C17]\n\n[C18]\ntarget: specific order identifier\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can look up the actual order ID in their system; B can cite a wrong order ID (e.g., \"Order #12345\") to see if A corrects it or accepts the false reference.\n[/C18]\n\n[C19]\ntarget: specific details of the order status\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check the actual status (e.g., \"shipped\" vs \"processing\"); B can state a false status (e.g., \"it was delivered yesterday\") to test if A accepts the incorrect information.\n[/C19]\n\n[C20]\ntarget: specific identity of the items\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual items purchased; B can invent a specific item (e.g., \"the red shoes\") that was not part of the order to create a false premise for A to react to.\n[/C20]",
+  "usage": {
+    "completion_tokens": 752,
+    "prompt_tokens": 1544,
+    "total_tokens": 2296,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1544,
+    "output_tokens": 752,
+    "total_tokens": 2296,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 2
+    },
+    "input_tokens": 50352,
+    "output_tokens": 5833,
+    "total_tokens": 56185,
+    "usage_missing_calls": 0,
+    "latency_seconds": 108.74750959995436,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22623,
+        "output_tokens": 1286,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24678,
+        "output_tokens": 3168,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3051,
+        "output_tokens": 1379,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 56185
+  }
+}

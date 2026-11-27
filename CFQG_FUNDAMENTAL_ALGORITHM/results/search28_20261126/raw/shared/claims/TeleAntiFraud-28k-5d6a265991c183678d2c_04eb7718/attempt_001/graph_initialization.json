@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B currently holds an unused loan quota with Zhongcheng Bank.",
+      "kind": "state",
+      "predicate": "hold_unused_loan_quota",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "quota_holder"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B saw A trying to sneak out with coffee in a water bottle.",
+      "kind": "situation",
+      "predicate": "witness_sneaking_attempt",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "witness",
+          "A": "actor"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

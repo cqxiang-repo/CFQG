@@ -1,0 +1,36 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity, brand, or style of the replacement shoes against a model B knows is incorrect",
+    "members": [
+      "C1",
+      "C6",
+      "C7",
+      "C12",
+      "C15",
+      "C18",
+      "C19"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific size or location of the hole in the old shoes against a dimension or position B knows is incorrect",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or type of the store where the replacement shoes were sought against a location B knows is incorrect",
+    "members": [
+      "C8"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific identity of the damaged pair of shoes against a pair B knows is incorrect",
+    "members": [
+      "C10"
+    ]
+  }
+]

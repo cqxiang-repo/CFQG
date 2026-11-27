@@ -1,0 +1,130 @@
+{
+  "call_id": "L00053",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:17:13.336186+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: Your shopping points will expire tonight at midnight.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific type or scope of rewards\nKnown constraint: The claim identifies \"the rewards\" but not their specific nature or extent\nSource: hypothetical\nSemantic anchor: F1.resource\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards.\n[/C1]\n[C2]\nTarget: specific mechanism of redemption\nKnown constraint: The claim specifies redeeming for a discount but not the method\nSource: hypothetical\nSemantic anchor: F1.action\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount.\n[/C2]\n[C4]\nTarget: specific nature of the loss\nKnown constraint: The claim identifies losing the points but not the specific consequences or extent of the loss\nSource: hypothetical\nSemantic anchor: F1.evaluated_concept\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> the points --NotDesires--> B dislikes the idea of losing the points.\n[/C4]\n[C6]\nTarget: specific duration or expiration date\nKnown constraint: The claim states the period is limited but does not specify the exact length or end time in this node\nSource: hypothetical\nSemantic anchor: F1.constraint_type\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> the points --HasProperty--> The points have a limited validity period.\n[/C6]\n[C7]\nTarget: specific type of reward or discount\nKnown constraint: The claim mentions redeeming points but not the specific reward\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> the points --Desires--> B desires to redeem the points before they expire.\n[/C7]\n[C8]\nTarget: exact moment of expiration\nKnown constraint: The claim specifies \"before they expire\" but not the precise instant\nSource: hypothetical\nSemantic anchor: F3.expiration_time\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> the points --Desires--> B desires to redeem the points before they expire.\n[/C8]\n[C9]\nTarget: specific type or magnitude of the discount\nKnown constraint: The claim identifies a discount but not its specific form or percentage\nSource: hypothetical\nSemantic anchor: F1.reducer\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> a discount --CapableOf--> a discount reduces the final price of a purchase.\n[/C9]\n[C10]\nTarget: specific type or quantity of points\nKnown constraint: The claim mentions \"the points\" but does not specify their exact nature or amount\nSource: hypothetical\nSemantic anchor: F2.redeemed_item\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> a discount --Desires--> B desired to redeem the points for a discount.\n[/C10]\n[C11]\nTarget: specific value or scope of the discount\nKnown constraint: The claim mentions \"a discount\" but does not specify the percentage or monetary value\nSource: hypothetical\nSemantic anchor: F2.redemption_target\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> a discount --Desires--> B desired to redeem the points for a discount.\n[/C11]\n[C12]\nTarget: specific item or category of the purchase\nKnown constraint: The target node specifies \"a purchase\" but not the specific goods\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B's shopping points will expire tonight at midnight. --Causes--> B loses access to the rewards. --Causes--> B cannot redeem the points for a discount. --entity_reference--> a discount --ObjectUse--> B used the discount to reduce the cost of a purchase.\n[/C12]",
+  "finished_at": "2026-11-26T02:17:16.915693+00:00",
+  "latency_seconds": 3.5727672000066377,
+  "error": null,
+  "raw_response": {
+    "id": "5b671c145d86486b99829de1fc592f49",
+    "created": 1795659436,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC6 | N4\nC7 | N1\nC8 | N4\nC9 | N5\nC10 | N6\nC11 | N5\nC12 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type or scope of rewards obtainable from the points against a different reward category\nN2 | Contrast the specific mechanism or method of redeeming the points against a different redemption process\nN3 | Contrast the specific nature or extent of the loss incurred by expiration against a different consequence\nN4 | Contrast the exact duration or expiration time of the points against a different validity period or deadline\nN5 | Contrast the specific type, magnitude, or value of the discount against a different discount form or amount\nN6 | Contrast the specific type or quantity of the points held against a different point balance or category\nN7 | Contrast the specific item or category of the purchase eligible for the discount against a different product type\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1642,
+      "total_tokens": 1880,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC6 | N4\nC7 | N1\nC8 | N4\nC9 | N5\nC10 | N6\nC11 | N5\nC12 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type or scope of rewards obtainable from the points against a different reward category\nN2 | Contrast the specific mechanism or method of redeeming the points against a different redemption process\nN3 | Contrast the specific nature or extent of the loss incurred by expiration against a different consequence\nN4 | Contrast the exact duration or expiration time of the points against a different validity period or deadline\nN5 | Contrast the specific type, magnitude, or value of the discount against a different discount form or amount\nN6 | Contrast the specific type or quantity of the points held against a different point balance or category\nN7 | Contrast the specific item or category of the purchase eligible for the discount against a different product type\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 1642,
+    "total_tokens": 1880,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1642,
+    "output_tokens": 238,
+    "total_tokens": 1880,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 19,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 51831,
+    "output_tokens": 6549,
+    "total_tokens": 58380,
+    "usage_missing_calls": 0,
+    "latency_seconds": 119.07516270008637,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22812,
+        "output_tokens": 1292,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 22678,
+        "output_tokens": 3165,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4699,
+        "output_tokens": 1854,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1642,
+        "output_tokens": 238,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 19,
+        "accepted": 18,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 58380
+  }
+}

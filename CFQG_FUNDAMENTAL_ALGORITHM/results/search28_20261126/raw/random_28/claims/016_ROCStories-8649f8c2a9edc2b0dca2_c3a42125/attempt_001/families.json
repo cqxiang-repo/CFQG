@@ -1,0 +1,80 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific model or brand of the printer selected against an incorrect identity",
+    "members": [
+      "C1",
+      "C17",
+      "C19",
+      "C23"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific models or brands of printers compared or restocked against incorrect identities",
+    "members": [
+      "C2",
+      "C6",
+      "C8"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific features or technical specifications evaluated against incorrect attributes",
+    "members": [
+      "C3",
+      "C11",
+      "C18"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific websites or content accessed during web browsing against incorrect sources",
+    "members": [
+      "C7",
+      "C12"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific type or content of the documents intended for printing against incorrect purposes",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific aspect of the toner cartridge disliked against an incorrect property",
+    "members": [
+      "C15"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific causal reason for the printer return decision against an incorrect cause",
+    "members": [
+      "C16"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific identity or location of the store where the printer was purchased against an incorrect location",
+    "members": [
+      "C20"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific version or source of the printer drivers installed against incorrect software details",
+    "members": [
+      "C22"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific model or type of the computer used against an incorrect device identity",
+    "members": [
+      "C24"
+    ]
+  }
+]

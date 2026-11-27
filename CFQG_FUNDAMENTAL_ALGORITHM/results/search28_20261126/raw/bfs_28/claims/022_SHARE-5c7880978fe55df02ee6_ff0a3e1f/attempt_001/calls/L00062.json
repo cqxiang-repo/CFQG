@@ -1,0 +1,135 @@
+{
+  "call_id": "L00062",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:26:56.576502+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You agreed to meet with me so I could learn from your real estate experience.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific identity or role of the participant A against an incorrect identity or role\nF2 | Contrast the specific content, topics, or details of the real estate experience/knowledge shared against incorrect or generic details\nF3 | Contrast the specific agenda or purpose of the meeting against an incorrect agenda or purpose\nF4 | Contrast the specific nature, depth, or sub-field of B's real estate expertise against an incorrect or different expertise profile\nNew eligible candidates in this batch:\n[C18]\nTarget: specific aspects of real estate insights\nKnown constraint: The target node specifies the domain but not the particular insights\nSource: hypothetical\nSemantic anchor: F2.shared_content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xWant--> B wanted to share real estate insights with A.\n[/C18]\n[C20]\nTarget: specific domain or topic of the insights\nKnown constraint: The claim identifies B's insights but not their specific subject matter\nSource: hypothetical\nSemantic anchor: F2.content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --oEffect--> A felt inspired by B's insights.\n[/C20]\n[C21]\nTarget: specific aspects of the real estate experience\nKnown constraint: The claim identifies the domain but not the specific lessons or details\nSource: hypothetical\nSemantic anchor: F1.source\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --HasSubEvent--> A learned from B's real estate experience.\n[/C21]\n[C22]\nTarget: specific steps or decisions in the purchase process\nKnown constraint: The target node specifies the general activity but not the specific aspects of the purchase being guided\nSource: hypothetical\nSemantic anchor: F1.guided_activity\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --entity_reference--> B's real estate experience --CapableOf--> B's real estate experience can guide A through a property purchase.\n[/C22]\n[C23]\nTarget: specific type or location of the property\nKnown constraint: The target node mentions property generally but does not specify the kind of real estate\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --entity_reference--> B's real estate experience --CapableOf--> B's real estate experience can guide A through a property purchase.\n[/C23]\n[C24]\nTarget: specific domain or scope of the real estate experience\nKnown constraint: The claim specifies \"real estate experience\" but not the specific type (e.g., residential, commercial) or duration\nSource: hypothetical\nSemantic anchor: F1.resource\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --entity_reference--> B's real estate experience --ObjectUse--> B used the real estate experience to advise clients.\n[/C24]\n[C25]\nTarget: specific nature of the advice or clients\nKnown constraint: The claim states \"advise clients\" but does not specify the type of advice or the client demographic\nSource: hypothetical\nSemantic anchor: F1.purpose\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --entity_reference--> B's real estate experience --ObjectUse--> B used the real estate experience to advise clients.\n[/C25]\n[C26]\nTarget: specific domain or type of knowledge\nKnown constraint: The target node specifies \"knowledge\" but not the specific real estate details\nSource: hypothetical\nSemantic anchor: F2.shared_content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --entity_reference--> B's real estate experience --Desires--> B desired to share knowledge with A.\n[/C26]\n[C27]\nTarget: specific domain or scope of the knowledge to be shared\nKnown constraint: The target node specifies \"knowledge\" but not the specific real estate details or extent\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --isBefore--> A attended the meeting with B. --oEffect--> B felt a sense of responsibility to share knowledge.\n[/C27]\n[C29]\nTarget: specific aspects of property valuation addressed\nKnown constraint: The claim specifies the domain (property valuation) but not the particular insights or methods\nSource: hypothetical\nSemantic anchor: F1.insight_content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --isBefore--> A attended the meeting with B. --Causes--> A gained new insights into property valuation.\n[/C29]",
+  "finished_at": "2026-11-26T01:26:58.384872+00:00",
+  "latency_seconds": 1.802298399998108,
+  "error": null,
+  "raw_response": {
+    "id": "aa922dcf46744b5c8324426a55f6643a",
+    "created": 1795656417,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC18 | F2\nC20 | F2\nC21 | F2\nC22 | F2\nC23 | F2\nC24 | F4\nC25 | F2\nC26 | F2\nC27 | F2\nC29 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 1679,
+      "total_tokens": 1777,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC18 | F2\nC20 | F2\nC21 | F2\nC22 | F2\nC23 | F2\nC24 | F4\nC25 | F2\nC26 | F2\nC27 | F2\nC29 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1679,
+    "total_tokens": 1777,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1679,
+    "output_tokens": 98,
+    "total_tokens": 1777,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 62,
+    "api_requests": 62,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 26,
+      "feasibility": 4,
+      "family": 2
+    },
+    "input_tokens": 62991,
+    "output_tokens": 8033,
+    "total_tokens": 71024,
+    "usage_missing_calls": 0,
+    "latency_seconds": 165.12668910008506,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23268,
+        "output_tokens": 1384,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 30840,
+        "output_tokens": 4062,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 5755,
+        "output_tokens": 2308,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 3128,
+        "output_tokens": 279,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 26,
+        "accepted": 26,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 4,
+        "accepted": 4,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 62,
+    "complete_total_tokens": 71024
+  }
+}

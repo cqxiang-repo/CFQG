@@ -1,0 +1,135 @@
+{
+  "call_id": "L00056",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:18:44.306483+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You mentioned that you travel a lot but usually by plane.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific geographic destinations or routes of B's travel against locations B knows are incorrect\nF2 | Contrast the specific identity of the flight (airline, flight number, or specific instance) against a flight B knows is incorrect\nF3 | Contrast the specific identity of the arrival destination against a location B knows is incorrect\nF4 | Contrast the specific attributes of the flight (such as time, price, or general details) against values B knows are incorrect\nF5 | Contrast the specific type or location of the seat (e.g., window, aisle, row) against a seat B knows is incorrect\nNew eligible candidates in this batch:\n[C16]\nTarget: specific identity of the destination\nKnown constraint: The target node uses the generic phrase \"the destination\" without specifying the location\nSource: hypothetical\nSemantic anchor: F2.destination\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xNeed--> B needed to book a flight. --xWant--> B wanted to fly to the destination.\n[/C16]\n[C17]\nTarget: specific identity of the destination\nKnown constraint: The target node specifies \"the destination\" but does not identify which specific location is intended\nSource: hypothetical\nSemantic anchor: F1.desired_outcome\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --entity_reference--> the destination --Desires--> B desired to reach the destination.\n[/C17]\n[C18]\nTarget: specific identity of the destination\nKnown constraint: The destination is referenced but not named in the target node\nSource: hypothetical\nSemantic anchor: F1.reference_point\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --entity_reference--> the destination --ObjectUse--> A used the destination as a reference point for planning a future trip.\n[/C18]\n[C21]\nTarget: specific plane identity\nKnown constraint: The claim refers to a generic plane, not a specific flight or aircraft ID\nSource: hypothetical\nSemantic anchor: F2.location\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --entity_reference--> a plane --NotDesires--> B dislikes the turbulence on a plane.\n[/C21]\n[C22]\nTarget: specific aspect of the flying experience disliked\nKnown constraint: The target node specifies \"the idea of flying to the destination\" but not the specific attribute (e.g., cost, safety, duration) causing the dislike\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xNeed--> B needed to book a flight. --xWant--> B wanted to fly to the destination. --entity_reference--> the destination --NotDesires--> B disliked the idea of flying to the destination.\n[/C22]\n[C23]\nTarget: specific type or location of the seat\nKnown constraint: The claim specifies a seat but not its class (e.g., plane, train) or location\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xNeed--> B needed to book a flight. --xEffect--> B felt a sense of urgency to secure a seat.\n[/C23]\n[C24]\nTarget: specific type or location of the seat\nKnown constraint: The target node specifies \"a seat\" but not the specific flight, class, or location\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xNeed--> B needed to book a flight. --xWant--> B wanted to fly to the destination. --Causes--> B felt a sense of urgency to secure a seat.\n[/C24]",
+  "finished_at": "2026-11-25T16:18:45.801892+00:00",
+  "latency_seconds": 1.4901568999921437,
+  "error": null,
+  "raw_response": {
+    "id": "43134a97771e424f8d41d87c3c5f46d6",
+    "created": 1795623521,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC16 | F3\nC17 | F3\nC18 | F3\nC21 | F2\nC22 | F4\nC23 | F5\nC24 | F5\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1496,
+      "total_tokens": 1573,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC16 | F3\nC17 | F3\nC18 | F3\nC21 | F2\nC22 | F4\nC23 | F5\nC24 | F5\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 1496,
+    "total_tokens": 1573,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1496,
+    "output_tokens": 77,
+    "total_tokens": 1573,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 55344,
+    "output_tokens": 6449,
+    "total_tokens": 61793,
+    "usage_missing_calls": 0,
+    "latency_seconds": 119.10821860007127,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22903,
+        "output_tokens": 1322,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24942,
+        "output_tokens": 3117,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4531,
+        "output_tokens": 1715,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2968,
+        "output_tokens": 295,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 20,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 61793
+  }
+}

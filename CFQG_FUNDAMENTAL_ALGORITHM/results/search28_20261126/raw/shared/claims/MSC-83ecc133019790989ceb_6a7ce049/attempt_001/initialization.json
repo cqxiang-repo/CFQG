@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "report_travel_habit",
+      "text": "B mentioned to A that B travels a lot but usually by plane.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "reporter",
+          "A": "listener"
+        }
+      }
+    }
+  ]
+}

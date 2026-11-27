@@ -1,0 +1,49 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific loan product type or limit amount associated with the unused quota against a product or amount B knows is incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific type, terms, or product variant of the new loan or personal loan against a loan product B knows is incorrect",
+    "members": [
+      "C2",
+      "C14"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific branch, department, or physical location of Zhongcheng Bank against a location B knows is incorrect",
+    "members": [
+      "C6",
+      "C12",
+      "C20"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific numerical value or monetary amount of the credit limit or loan quota against an amount B knows is incorrect",
+    "members": [
+      "C7",
+      "C8",
+      "C10"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific category or current status of the loan applications against a status B knows is incorrect",
+    "members": [
+      "C13"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific financial metrics or documents required for eligibility against criteria B knows are incorrect",
+    "members": [
+      "C18"
+    ]
+  }
+]

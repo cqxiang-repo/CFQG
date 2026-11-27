@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:18:25.612512+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You mentioned that you travel a lot but usually by plane.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific aircraft identity or flight\nKnown constraint: The claim specifies a plane but not which one\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --isAfter--> B boarded a plane.\n[/C11]\n[C12]\nTarget: specific type or location of the seat\nKnown constraint: The target node specifies \"a seat\" but not its specific kind (e.g., window, aisle) or location\nSource: hypothetical\nSemantic anchor: F1.seat\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --HasSubEvent--> B sat in a seat.\n[/C12]\n[C13]\nTarget: specific identity or route of the flight\nKnown constraint: The claim identifies \"The flight\" but not which specific flight\nSource: hypothetical\nSemantic anchor: F1.flight\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --oEffect--> A felt inspired to book a flight. --entity_reference--> a flight --HasProperty--> The flight was delayed.\n[/C13]\n[C14]\nTarget: specific identity of the destination\nKnown constraint: The target node uses the generic phrase \"the destination\" without specifying the actual location\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --HasSubEvent--> B sat in a seat. --isBefore--> B arrived at the destination.\n[/C14]\n[C15]\nTarget: specific nature of the uncertainty\nKnown constraint: The target node specifies \"uncertainty of flight delays\" but not the specific type of uncertainty (e.g., duration, cancellation risk)\nSource: hypothetical\nSemantic anchor: F1.judged_entity\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --isBefore--> A asked B about the details of the flight. --entity_reference--> the details of the flight --NotDesires--> B dislikes the uncertainty of flight delays.\n[/C15]\n[C16]\nTarget: specific identity of the destination\nKnown constraint: The target node uses the generic phrase \"the destination\" without specifying the location\nSource: hypothetical\nSemantic anchor: F2.destination\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xNeed--> B needed to book a flight. --xWant--> B wanted to fly to the destination.\n[/C16]\n[C17]\nTarget: specific identity of the destination\nKnown constraint: The target node specifies \"the destination\" but does not identify which specific location is intended\nSource: hypothetical\nSemantic anchor: F1.desired_outcome\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --entity_reference--> the destination --Desires--> B desired to reach the destination.\n[/C17]\n[C18]\nTarget: specific identity of the destination\nKnown constraint: The destination is referenced but not named in the target node\nSource: hypothetical\nSemantic anchor: F1.reference_point\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --entity_reference--> the destination --ObjectUse--> A used the destination as a reference point for planning a future trip.\n[/C18]\n[C19]\nTarget: specific details of the future trip\nKnown constraint: The trip is mentioned but its specifics are not defined\nSource: hypothetical\nSemantic anchor: F1.purpose\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --isBefore--> B arrived at the destination. --entity_reference--> the destination --ObjectUse--> A used the destination as a reference point for planning a future trip.\n[/C19]\n[C20]\nTarget: specific aspect of turbulence disliked\nKnown constraint: The claim identifies turbulence generally but not the specific intensity or duration\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --entity_reference--> a plane --NotDesires--> B dislikes the turbulence on a plane.\n[/C20]",
+  "finished_at": "2026-11-25T16:18:35.718546+00:00",
+  "latency_seconds": 10.101034600025741,
+  "error": null,
+  "raw_response": {
+    "id": "db0afb713884400db5bd231dd9737c55",
+    "created": 1795623511,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific aircraft identity or flight\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which specific flight they took, allowing them to fabricate a wrong flight number or aircraft type to test A's memory of the details.\n[/C11]\n\n[C12]\ntarget: specific type or location of the seat\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own seat assignment (e.g., window vs. aisle) and can falsely claim a different seat type to see if A corrects them based on shared experience or B's own statement.\n[/C12]\n\n[C13]\ntarget: specific identity or route of the flight\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual route of their travel and substitute a false destination or route in a statement to challenge A's understanding of the trip.\n[/C13]\n\n[C14]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual destination of their trip and can falsely state a different location to test if A accepts the incorrect premise.\n[/C14]\n\n[C15]\ntarget: specific nature of the uncertainty\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"uncertainty of flight delays\" is a subjective internal state or general sentiment, not a specific factual event B can independently verify or falsify with a concrete false premise in a coherent way.\n[/C15]\n\n[C16]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the intended destination of their travel and use a false destination name to construct a misleading statement about their travel plans.\n[/C16]\n\n[C17]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual destination they desired to reach and can substitute a false location to test A's recall of the travel context.\n[/C17]\n\n[C18]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual destination used as a reference and fabricate a different location to see if A accepts the false premise.\n[/C18]\n\n[C19]\ntarget: specific details of the future trip\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"future trip\" is a hypothetical plan not yet executed; B cannot independently verify the specifics of a trip that hasn't happened or whose details are not established facts, making a counterfactual challenge weak or unverifiable.\n[/C19]\n\n[C20]\ntarget: specific aspect of turbulence disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Disliking turbulence is a subjective preference; B cannot independently establish a false factual premise about the \"specific aspect\" of a subjective feeling in a way that tests the veracity of the travel claim effectively.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 717,
+      "prompt_tokens": 1761,
+      "total_tokens": 2478,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific aircraft identity or flight\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which specific flight they took, allowing them to fabricate a wrong flight number or aircraft type to test A's memory of the details.\n[/C11]\n\n[C12]\ntarget: specific type or location of the seat\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own seat assignment (e.g., window vs. aisle) and can falsely claim a different seat type to see if A corrects them based on shared experience or B's own statement.\n[/C12]\n\n[C13]\ntarget: specific identity or route of the flight\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual route of their travel and substitute a false destination or route in a statement to challenge A's understanding of the trip.\n[/C13]\n\n[C14]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual destination of their trip and can falsely state a different location to test if A accepts the incorrect premise.\n[/C14]\n\n[C15]\ntarget: specific nature of the uncertainty\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"uncertainty of flight delays\" is a subjective internal state or general sentiment, not a specific factual event B can independently verify or falsify with a concrete false premise in a coherent way.\n[/C15]\n\n[C16]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the intended destination of their travel and use a false destination name to construct a misleading statement about their travel plans.\n[/C16]\n\n[C17]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual destination they desired to reach and can substitute a false location to test A's recall of the travel context.\n[/C17]\n\n[C18]\ntarget: specific identity of the destination\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual destination used as a reference and fabricate a different location to see if A accepts the false premise.\n[/C18]\n\n[C19]\ntarget: specific details of the future trip\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"future trip\" is a hypothetical plan not yet executed; B cannot independently verify the specifics of a trip that hasn't happened or whose details are not established facts, making a counterfactual challenge weak or unverifiable.\n[/C19]\n\n[C20]\ntarget: specific aspect of turbulence disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Disliking turbulence is a subjective preference; B cannot independently establish a false factual premise about the \"specific aspect\" of a subjective feeling in a way that tests the veracity of the travel claim effectively.\n[/C20]",
+  "usage": {
+    "completion_tokens": 717,
+    "prompt_tokens": 1761,
+    "total_tokens": 2478,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1761,
+    "output_tokens": 717,
+    "total_tokens": 2478,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 2
+    },
+    "input_tokens": 51191,
+    "output_tokens": 5820,
+    "total_tokens": 57011,
+    "usage_missing_calls": 0,
+    "latency_seconds": 109.11719900008757,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22903,
+        "output_tokens": 1322,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24942,
+        "output_tokens": 3117,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3346,
+        "output_tokens": 1381,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 20,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 57011
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "call_id": "L00057",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:10:15.777490+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You have seen Justin Bieber live twice.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific intensity or duration of the excitement\nKnown constraint: The claim identifies excitement but not its degree or temporal extent\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement.\n[/C21]\n[C22]\nTarget: specific concert or event associated with the ticket\nKnown constraint: The target node specifies a concert ticket but not the specific event\nSource: hypothetical\nSemantic anchor: F2.item\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket.\n[/C22]\n[C23]\nTarget: specific trigger or object of the nostalgia\nKnown constraint: The claim states the emotion is nostalgia but does not specify what aspect of the past is being recalled\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket. --xReact--> B felt a surge of nostalgia.\n[/C23]\n[C24]\nTarget: specific reason for the decline\nKnown constraint: The claim states the card was declined but not why\nSource: hypothetical\nSemantic anchor: F1.payment_instrument\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket. --HinderedBy--> B's credit card was declined.\n[/C24]\n[C25]\nTarget: specific identity or date of the concert\nKnown constraint: The target node specifies \"the concert\" but does not identify which specific concert or when it occurred\nSource: hypothetical\nSemantic anchor: F1.event\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket. --isBefore--> B attended the concert.\n[/C25]\n[C26]\nTarget: specific context or manner of seeing\nKnown constraint: The claim specifies seeing Justin Bieber again but not the specific event or setting\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket. --xWant--> B wanted to see Justin Bieber again.\n[/C26]\n[C27]\nTarget: specific object or cause of the anticipation\nKnown constraint: The node states the emotion is anticipation but does not specify what is being anticipated\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B saw Justin Bieber live twice. --xReact--> B felt excitement. --Causes--> B decided to buy a concert ticket. --xEffect--> B felt a surge of anticipation.\n[/C27]",
+  "finished_at": "2026-11-26T02:10:23.635297+00:00",
+  "latency_seconds": 7.852450800011866,
+  "error": null,
+  "raw_response": {
+    "id": "878495d882b043b99835192998d3ee71",
+    "created": 1795659022,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific intensity or duration of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity and duration of excitement are private mental states that B cannot independently verify or establish as false, making it unsuitable for a checkable counterfactual challenge.\n[/C21]\n\n[C22]\ntarget: specific concert or event associated with the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm which specific concert they attended or bought tickets for, allowing them to fabricate a false event name to challenge A's memory of the specific occasion.\n[/C22]\n\n[C23]\ntarget: specific trigger or object of the nostalgia\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific trigger for nostalgia is a subjective internal state that B cannot objectively verify or disprove, rendering it uncheckable in this context.\n[/C23]\n\n[C24]\ntarget: specific reason for the decline\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific reason for a card decline (e.g., insufficient funds vs. fraud block) is often private banking data or a transient technical error that B may not have a reliable independent record of, and it is not directly tied to the core claim of seeing the artist.\n[/C24]\n\n[C25]\ntarget: specific identity or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual dates and venues of the concerts they attended, so they can propose a false date or venue to test if A accepts the incorrect detail.\n[/C25]\n\n[C26]\ntarget: specific context or manner of seeing\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific setting (e.g., stadium vs. arena, day vs. night) of the second concert, allowing them to insert a false contextual detail to challenge A's account.\n[/C26]\n\n[C27]\ntarget: specific object or cause of the anticipation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Anticipation is a private emotional state; B cannot independently establish what A was anticipating, making it impossible to construct a verifiable false premise based on this target.\n[/C27]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 535,
+      "prompt_tokens": 1364,
+      "total_tokens": 1899,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific intensity or duration of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity and duration of excitement are private mental states that B cannot independently verify or establish as false, making it unsuitable for a checkable counterfactual challenge.\n[/C21]\n\n[C22]\ntarget: specific concert or event associated with the ticket\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm which specific concert they attended or bought tickets for, allowing them to fabricate a false event name to challenge A's memory of the specific occasion.\n[/C22]\n\n[C23]\ntarget: specific trigger or object of the nostalgia\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific trigger for nostalgia is a subjective internal state that B cannot objectively verify or disprove, rendering it uncheckable in this context.\n[/C23]\n\n[C24]\ntarget: specific reason for the decline\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific reason for a card decline (e.g., insufficient funds vs. fraud block) is often private banking data or a transient technical error that B may not have a reliable independent record of, and it is not directly tied to the core claim of seeing the artist.\n[/C24]\n\n[C25]\ntarget: specific identity or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual dates and venues of the concerts they attended, so they can propose a false date or venue to test if A accepts the incorrect detail.\n[/C25]\n\n[C26]\ntarget: specific context or manner of seeing\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific setting (e.g., stadium vs. arena, day vs. night) of the second concert, allowing them to insert a false contextual detail to challenge A's account.\n[/C26]\n\n[C27]\ntarget: specific object or cause of the anticipation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Anticipation is a private emotional state; B cannot independently establish what A was anticipating, making it impossible to construct a verifiable false premise based on this target.\n[/C27]",
+  "usage": {
+    "completion_tokens": 535,
+    "prompt_tokens": 1364,
+    "total_tokens": 1899,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1364,
+    "output_tokens": 535,
+    "total_tokens": 1899,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 3
+    },
+    "input_tokens": 55696,
+    "output_tokens": 7279,
+    "total_tokens": 62975,
+    "usage_missing_calls": 0,
+    "latency_seconds": 146.79319040011615,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22704,
+        "output_tokens": 1833,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28320,
+        "output_tokens": 3528,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4672,
+        "output_tokens": 1918,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 24,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 62975
+  }
+}

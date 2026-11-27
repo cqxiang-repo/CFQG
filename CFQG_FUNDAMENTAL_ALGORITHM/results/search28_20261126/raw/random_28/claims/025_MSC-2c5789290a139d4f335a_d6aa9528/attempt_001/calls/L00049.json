@@ -1,0 +1,124 @@
+{
+  "call_id": "L00049",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:16:01.563078+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You have seen Justin Bieber live twice.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific time period or duration of the busy schedule\nKnown constraint: The claim states the schedule was busy but does not specify when\nSource: hypothetical\nSemantic anchor: F1.schedule\nDiscovery path: B saw Justin Bieber live twice. --xReason--> B was a devoted fan of Justin Bieber. --entity_reference--> Justin Bieber --CapableOf--> Justin Bieber performed a concert. --HinderedBy--> B had a busy work schedule.\n[/C11]\n[C12]\nTarget: specific guitar technique or repertoire\nKnown constraint: The claim states playing the guitar but not the specific style or difficulty\nSource: hypothetical\nSemantic anchor: F1.skill\nDiscovery path: B saw Justin Bieber live twice. --entity_reference--> Justin Bieber --MadeUpOf--> a guitar --ObjectUse--> A strummed a guitar. --isAfter--> A learned to play the guitar.\n[/C12]\n[C13]\nTarget: specific identity or date of the concert\nKnown constraint: The target node specifies \"the concert\" but does not identify which specific concert or when it occurred\nSource: hypothetical\nSemantic anchor: F1.event\nDiscovery path: B saw Justin Bieber live twice. --entity_reference--> Justin Bieber --CapableOf--> Justin Bieber performed a concert. --HinderedBy--> A ticket to the concert was sold out.\n[/C13]\n[C14]\nTarget: specific location or date of the concert\nKnown constraint: The target node specifies the event type but not the venue or time\nSource: hypothetical\nSemantic anchor: F1.performance_event\nDiscovery path: B saw Justin Bieber live twice. --xReason--> B was a devoted fan of Justin Bieber. --entity_reference--> Justin Bieber --CapableOf--> Justin Bieber performed a concert. --entity_reference--> Justin Bieber --CapableOf--> Justin Bieber performed a concert.\n[/C14]\n[C15]\nTarget: specific instance or context of the live performance\nKnown constraint: The target node specifies the desire to see the performance but not which specific concert or date\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B saw Justin Bieber live twice. --entity_reference--> Justin Bieber --CapableOf--> Justin Bieber performed a concert. --entity_reference--> concert --Desires--> B desired to see Justin Bieber live.\n[/C15]\n[C16]\nTarget: specific identity of the guitar\nKnown constraint: The claim specifies \"the guitar\" but not which specific guitar\nSource: hypothetical\nSemantic anchor: F2.instrument\nDiscovery path: B saw Justin Bieber live twice. --entity_reference--> Justin Bieber --MadeUpOf--> a guitar --ObjectUse--> A strummed a guitar. --xWant--> A wanted to strum the guitar.\n[/C16]",
+  "finished_at": "2026-11-25T16:16:10.204398+00:00",
+  "latency_seconds": 8.636356600007275,
+  "error": null,
+  "raw_response": {
+    "id": "9030d6c2e9a746a4899d8a6ef628c1e7",
+    "created": 1795623366,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific time period or duration of the busy schedule\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is about seeing Justin Bieber live, not about a busy schedule. The discovery path introduces a \"busy work schedule\" as a hindrance, but this is not part of the atomic claim \"You have seen Justin Bieber live twice.\" Therefore, it is irrelevant to the specific claim being verified.\n[/C11]\n\n[C12]\ntarget: specific guitar technique or repertoire\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is about seeing Justin Bieber live. The discovery path introduces guitar playing, which is not part of the claim. While Justin Bieber plays guitar, the claim does not assert that A or B played guitar, nor does it assert specific techniques. This is unrelated trivia/speculative private fact with no useful connection to the claim of attendance.\n[/C12]\n\n[C13]\ntarget: specific identity or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the dates/venues of Justin Bieber's concerts. B can fabricate a specific concert date/venue that did not happen or that A did not attend, creating a false premise to challenge A's memory or the claim's veracity.\n[/C13]\n\n[C14]\ntarget: specific location or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C13, B can verify the actual locations/dates of Justin Bieber's tours. B can propose a false location (e.g., \"We went to the show in London in 2015\") which B knows is false or which A can correct, serving as a counterfactual challenge.\n[/C14]\n\n[C15]\ntarget: specific instance or context of the live performance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific instances (concerts) B attended. B can invent a false context or specific instance (e.g., \"It was the one where the power went out\") that B knows is false, inviting A to accept or correct the false detail.\n[/C15]\n\n[C16]\ntarget: specific identity of the guitar\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about seeing Justin Bieber live. The discovery path introduces \"A strummed a guitar,\" which is not part of the claim. The identity of a guitar is irrelevant to the claim of attendance and is a speculative private fact with no connection to the claim.\n[/C16]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 596,
+      "prompt_tokens": 1342,
+      "total_tokens": 1938,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific time period or duration of the busy schedule\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is about seeing Justin Bieber live, not about a busy schedule. The discovery path introduces a \"busy work schedule\" as a hindrance, but this is not part of the atomic claim \"You have seen Justin Bieber live twice.\" Therefore, it is irrelevant to the specific claim being verified.\n[/C11]\n\n[C12]\ntarget: specific guitar technique or repertoire\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is about seeing Justin Bieber live. The discovery path introduces guitar playing, which is not part of the claim. While Justin Bieber plays guitar, the claim does not assert that A or B played guitar, nor does it assert specific techniques. This is unrelated trivia/speculative private fact with no useful connection to the claim of attendance.\n[/C12]\n\n[C13]\ntarget: specific identity or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the dates/venues of Justin Bieber's concerts. B can fabricate a specific concert date/venue that did not happen or that A did not attend, creating a false premise to challenge A's memory or the claim's veracity.\n[/C13]\n\n[C14]\ntarget: specific location or date of the concert\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C13, B can verify the actual locations/dates of Justin Bieber's tours. B can propose a false location (e.g., \"We went to the show in London in 2015\") which B knows is false or which A can correct, serving as a counterfactual challenge.\n[/C14]\n\n[C15]\ntarget: specific instance or context of the live performance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific instances (concerts) B attended. B can invent a false context or specific instance (e.g., \"It was the one where the power went out\") that B knows is false, inviting A to accept or correct the false detail.\n[/C15]\n\n[C16]\ntarget: specific identity of the guitar\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about seeing Justin Bieber live. The discovery path introduces \"A strummed a guitar,\" which is not part of the claim. The identity of a guitar is irrelevant to the claim of attendance and is a speculative private fact with no connection to the claim.\n[/C16]",
+  "usage": {
+    "completion_tokens": 596,
+    "prompt_tokens": 1342,
+    "total_tokens": 1938,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1342,
+    "output_tokens": 596,
+    "total_tokens": 1938,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 49,
+    "api_requests": 49,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 17,
+      "feasibility": 2
+    },
+    "input_tokens": 45263,
+    "output_tokens": 5117,
+    "total_tokens": 50380,
+    "usage_missing_calls": 0,
+    "latency_seconds": 90.43099739996251,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22460,
+        "output_tokens": 1512,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 19976,
+        "output_tokens": 2307,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 2827,
+        "output_tokens": 1298,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 17,
+        "accepted": 17,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 49,
+    "complete_total_tokens": 50380
+  }
+}

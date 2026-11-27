@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B agreed to meet with A so that A could learn from B's real estate experience.",
+      "kind": "situation",
+      "predicate": "agree_to_meet",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreement_party",
+          "A": "meeting_counterpart_and_learner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific species or count of the dolphins observed against a different species or number",
+      "members": [
+        "C1",
+        "C8",
+        "C12",
+        "C19"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific type, dish, or quantity of the food ordered/waited for against a different menu item or amount",
+      "members": [
+        "C2",
+        "C6",
+        "C7",
+        "C13",
+        "C23"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific characteristics or strength of the water current hindering visibility against a different condition",
+      "members": [
+        "C3"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific context, location, or manner of the desired dolphin sighting against a different setting or method",
+      "members": [
+        "C11",
+        "C18",
+        "C20",
+        "C22"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C6",
+    "C7",
+    "C8",
+    "C11",
+    "C12",
+    "C13",
+    "C18",
+    "C19",
+    "C20",
+    "C22",
+    "C23"
+  ]
+}

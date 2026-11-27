@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B's headphones are only working on one side.",
+      "kind": "state",
+      "predicate": "headphones_functioning_one_sided",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "owner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific terms, conditions, or timing of the invitation against a false detail B knows is incorrect",
+      "members": [
+        "C1",
+        "C10"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the physical location or host identity of the cookout against a false location or host B knows is incorrect",
+      "members": [
+        "C2",
+        "C3",
+        "C4",
+        "C12",
+        "C13",
+        "C15",
+        "C18",
+        "C20"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C10",
+    "C12",
+    "C13",
+    "C15",
+    "C18",
+    "C20"
+  ]
+}

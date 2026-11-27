@@ -1,0 +1,70 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific model or type of headphones against a model B knows is incorrect",
+      "members": [
+        "C1",
+        "C19"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific technical nature or channel status of the audio imbalance against a fault type B knows is incorrect",
+      "members": [
+        "C2",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C15",
+        "C17",
+        "C23"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the functional state of the headphones during a specific use instance against a state B knows is incorrect",
+      "members": [
+        "C3",
+        "C21"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific segment or connector of the cable involved in the defect against a part B knows is incorrect",
+      "members": [
+        "C11",
+        "C18",
+        "C24"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific genre or track of the music being played against a content type B knows is incorrect",
+      "members": [
+        "C12",
+        "C22"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identity or type of the purchased items against a different set of goods",
+      "members": [
+        "C1",
+        "C3",
+        "C4",
+        "C9",
+        "C15",
+        "C17"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific destination or location of the non-arrived items against an incorrect address",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific tracking identifier or platform service used against a different ID or service",
+      "members": [
+        "C5"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific duration or cause of the delivery delay against a different timeframe or reason",
+      "members": [
+        "C6",
+        "C12"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific method of contact used to inquire against a different communication channel",
+      "members": [
+        "C7"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific order identifier against a different order ID",
+      "members": [
+        "C8"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific timeframe or deadline for arrival against a different expected date",
+      "members": [
+        "C11",
+        "C13",
+        "C18"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C11",
+    "C12",
+    "C13",
+    "C15",
+    "C17",
+    "C18"
+  ]
+}

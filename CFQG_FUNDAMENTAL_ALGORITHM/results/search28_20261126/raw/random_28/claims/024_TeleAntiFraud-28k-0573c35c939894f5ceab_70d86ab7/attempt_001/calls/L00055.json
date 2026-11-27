@@ -1,0 +1,130 @@
+{
+  "call_id": "L00055",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:14:05.138450+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: I booked a car on your website yesterday.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific type or model of car\nKnown constraint: The claim specifies a car but not its make, model, or class\nSource: asserted\nSemantic anchor: F1.reserved_item\nDiscovery path: A booked a car on B's website yesterday.\n[/C1]\n[C2]\nTarget: specific URL or domain of the website\nKnown constraint: The claim identifies B's website but not the specific address\nSource: asserted\nSemantic anchor: F2.platform\nDiscovery path: A booked a car on B's website yesterday.\n[/C2]\n[C4]\nTarget: specific criteria or filters applied to the car search\nKnown constraint: The target is identified as available cars but specific attributes are unspecified\nSource: hypothetical\nSemantic anchor: F1.search_target\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars.\n[/C4]\n[C5]\nTarget: specific method of provision\nKnown constraint: The claim states the need to provide but not the channel (e.g., online form, phone)\nSource: hypothetical\nSemantic anchor: F1.required_action\nDiscovery path: A booked a car on B's website yesterday. --xNeed--> A needed to provide a valid credit card number.\n[/C5]\n[C7]\nTarget: specific content or details within the confirmation email\nKnown constraint: The claim identifies the email as a confirmation but not its specific contents\nSource: hypothetical\nSemantic anchor: F1.message\nDiscovery path: A booked a car on B's website yesterday. --xNeed--> A needed to provide a valid credit card number. --isBefore--> A received a confirmation email from B.\n[/C7]\n[C8]\nTarget: specific content or details within the confirmation email\nKnown constraint: The claim identifies the email as a confirmation but not its specific contents\nSource: hypothetical\nSemantic anchor: F1.message\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B.\n[/C8]\n[C9]\nTarget: specific criteria or scope of the available cars\nKnown constraint: The claim specifies \"available cars\" but not the filtering criteria or geographic scope\nSource: hypothetical\nSemantic anchor: F1.displayed_content\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --entity_reference--> B's website --CapableOf--> B's website can display a list of available cars.\n[/C9]\n[C12]\nTarget: specific visual or functional attributes of the confirm button\nKnown constraint: The claim identifies the button as 'confirm' but not its specific design or location\nSource: hypothetical\nSemantic anchor: F1.button\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B. --HasSubEvent--> A clicked the confirm button on B's website.\n[/C12]\n[C13]\nTarget: specific page or section of the website\nKnown constraint: The claim identifies the website but not the specific page where the button was located\nSource: hypothetical\nSemantic anchor: F2.platform\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B. --HasSubEvent--> A clicked the confirm button on B's website.\n[/C13]\n[C14]\nTarget: specific duration or timestamp of the outage\nKnown constraint: The target node asserts the outage occurred but does not specify when or for how long\nSource: hypothetical\nSemantic anchor: F1.time\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --entity_reference--> B's website --CapableOf--> B's website can display a list of available cars. --xReason--> B's website was experiencing a server outage.\n[/C14]",
+  "finished_at": "2026-11-25T16:14:08.887728+00:00",
+  "latency_seconds": 3.7438533999957144,
+  "error": null,
+  "raw_response": {
+    "id": "ee2d1999a67348aabdaa00923844f487",
+    "created": 1795623244,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC5 | N4\nC7 | N5\nC8 | N5\nC9 | N3\nC12 | N6\nC13 | N2\nC14 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific make, model, or class of the reserved car against an incorrect vehicle type\nN2 | Contrast the specific URL, domain, or page location of the booking platform against an incorrect address or section\nN3 | Contrast the specific search criteria, filters, or geographic scope applied to the car availability list against incorrect parameters\nN4 | Contrast the specific channel or method used to provide required payment details (e.g., online form vs. phone) against an incorrect method\nN5 | Contrast the specific content or details contained within the confirmation email against incorrect information\nN6 | Contrast the specific visual design or functional attributes of the confirm button against an incorrect interface element\nN7 | Contrast the specific duration or timestamp of the server outage against an incorrect time frame\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 247,
+      "prompt_tokens": 1564,
+      "total_tokens": 1811,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC5 | N4\nC7 | N5\nC8 | N5\nC9 | N3\nC12 | N6\nC13 | N2\nC14 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific make, model, or class of the reserved car against an incorrect vehicle type\nN2 | Contrast the specific URL, domain, or page location of the booking platform against an incorrect address or section\nN3 | Contrast the specific search criteria, filters, or geographic scope applied to the car availability list against incorrect parameters\nN4 | Contrast the specific channel or method used to provide required payment details (e.g., online form vs. phone) against an incorrect method\nN5 | Contrast the specific content or details contained within the confirmation email against incorrect information\nN6 | Contrast the specific visual design or functional attributes of the confirm button against an incorrect interface element\nN7 | Contrast the specific duration or timestamp of the server outage against an incorrect time frame\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 247,
+    "prompt_tokens": 1564,
+    "total_tokens": 1811,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1564,
+    "output_tokens": 247,
+    "total_tokens": 1811,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 54227,
+    "output_tokens": 6606,
+    "total_tokens": 60833,
+    "usage_missing_calls": 0,
+    "latency_seconds": 114.1492037998687,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23022,
+        "output_tokens": 1343,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24995,
+        "output_tokens": 3022,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4646,
+        "output_tokens": 1994,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1564,
+        "output_tokens": 247,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 60833
+  }
+}

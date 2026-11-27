@@ -1,0 +1,1355 @@
+{
+  "step": 5,
+  "expansion_calls": 5,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B mentioned to A that B travels a lot but usually by plane.",
+        "kind": "situation",
+        "predicate": "report_travel_habit",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "reporter",
+            "A": "listener"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B boarded a plane.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "traveler"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N3",
+        "text": "a plane",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N2",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "B intended to travel to a distant city.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N2:xIntent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "a distant city",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "B felt a sense of freedom.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N4:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "a major international airport",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N5:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "a runway",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N5:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N4",
+        "relation": "xIntent",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N6",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N8",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "traveler",
+        "origin": "anchored_refinement",
+        "target": "specific destinations or routes of travel",
+        "known_constraint": "The claim states B travels a lot but does not specify where",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N2",
+        "frame_id": "F1",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific flight or airline",
+        "known_constraint": "The claim identifies the vehicle type but not the specific instance",
+        "created_at_step": 1
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "mode",
+        "origin": "unexpressed_element",
+        "target": "specific mode of travel",
+        "known_constraint": "The node states intent to travel but does not specify the vehicle or method",
+        "created_at_step": 2
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the freedom",
+        "known_constraint": "The claim identifies the type of emotion but not its extent",
+        "created_at_step": 3
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "communication_report",
+            "evoking_span": "mentioned to A",
+            "meaning": "The act of B reporting information to A"
+          },
+          {
+            "local_id": "F2",
+            "name": "travel_habit",
+            "evoking_span": "travels a lot but usually by plane",
+            "meaning": "The described habitual travel pattern"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "communicator",
+            "value": "B",
+            "meaning": "The person performing the mention"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person receiving the mention"
+          },
+          {
+            "frame_id": "F1",
+            "role": "reported_content",
+            "value": "B travels a lot but usually by plane",
+            "meaning": "The content of the report"
+          },
+          {
+            "frame_id": "F2",
+            "role": "traveler",
+            "value": "B",
+            "meaning": "The person who travels"
+          },
+          {
+            "frame_id": "F2",
+            "role": "frequency",
+            "value": "a lot",
+            "meaning": "The extent of the travel"
+          },
+          {
+            "frame_id": "F2",
+            "role": "mode",
+            "value": "by plane",
+            "meaning": "The usual means of transport"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "traveler",
+            "origin": "anchored_refinement",
+            "target": "specific destinations or routes of travel",
+            "known_constraint": "The claim states B travels a lot but does not specify where"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N2": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "boarding",
+            "evoking_span": "boarded",
+            "meaning": "The act of getting onto a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "boarder",
+            "value": "B",
+            "meaning": "The person performing the boarding"
+          },
+          {
+            "frame_id": "F1",
+            "role": "vehicle",
+            "value": "a plane",
+            "meaning": "The vehicle being boarded"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific flight or airline",
+            "known_constraint": "The claim identifies the vehicle type but not the specific instance"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a plane"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "travel_intent",
+            "evoking_span": "intended to travel",
+            "meaning": "The intention to undertake a journey"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person holding the intention"
+          },
+          {
+            "frame_id": "F1",
+            "role": "destination",
+            "value": "a distant city",
+            "meaning": "The location intended for arrival"
+          },
+          {
+            "frame_id": "F1",
+            "role": "mode",
+            "value": null,
+            "meaning": "The specific means of transport is not specified in this node"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "mode",
+            "origin": "unexpressed_element",
+            "target": "specific mode of travel",
+            "known_constraint": "The node states intent to travel but does not specify the vehicle or method"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a distant city"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of freedom",
+            "meaning": "The experience of a specific emotional condition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of freedom",
+            "meaning": "The specific feeling or state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the freedom",
+            "known_constraint": "The claim identifies the type of emotion but not its extent"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00006"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N2",
+      "xIntent"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N5",
+      "AtLocation"
+    ],
+    [
+      "N5",
+      "MadeUpOf"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N2",
+        "N3"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N2",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      953723145,
+      2110281480,
+      4275223453,
+      2885915102,
+      3305292766,
+      975765858,
+      413056458,
+      2439882083,
+      2454492290,
+      35692035,
+      23551041,
+      1312676560,
+      1327577959,
+      4218144766,
+      245019185,
+      86717940,
+      3246425903,
+      2495290266,
+      2002820305,
+      4223688942,
+      3801277590,
+      3319201520,
+      1773462099,
+      4122805265,
+      2526880272,
+      72075516,
+      2769941312,
+      4081159650,
+      770781200,
+      3030849180,
+      105804563,
+      985620877,
+      208882032,
+      1685033421,
+      4023364179,
+      2433190484,
+      1933838981,
+      1551955465,
+      64529694,
+      3618141890,
+      2741441992,
+      1521546080,
+      13599180,
+      2237959222,
+      2722173553,
+      3662061985,
+      3069726646,
+      3503580136,
+      4044280519,
+      693256297,
+      3608254514,
+      4144892196,
+      136409052,
+      3753249358,
+      215697218,
+      3247011010,
+      924066135,
+      3841127231,
+      2228975840,
+      3736959740,
+      1671873949,
+      2906799384,
+      3010392298,
+      761632240,
+      1083916414,
+      2471593253,
+      852058575,
+      3488286437,
+      370588564,
+      1431689034,
+      2008403164,
+      211309967,
+      1693476261,
+      2430987471,
+      4019415611,
+      747483907,
+      1455317896,
+      2831817140,
+      3078711464,
+      4061683831,
+      1376202261,
+      3965301903,
+      3132038331,
+      2829040974,
+      1146477700,
+      3610020235,
+      798490069,
+      70414613,
+      2698632451,
+      3286081224,
+      1470549100,
+      3556269745,
+      4290161977,
+      1867728125,
+      629630900,
+      2060918930,
+      3241172459,
+      2967573278,
+      3907353441,
+      2902068838,
+      3341223289,
+      4048610585,
+      3351900592,
+      225565273,
+      3611670436,
+      131227768,
+      568208991,
+      3906777292,
+      4011007310,
+      3528110840,
+      2545529452,
+      4070133174,
+      4049443888,
+      1247148117,
+      2336647289,
+      3926870759,
+      632804699,
+      1745295469,
+      3914679580,
+      3938431255,
+      1227635312,
+      1177955251,
+      3790197805,
+      3551936972,
+      3376247445,
+      2130591201,
+      1706118347,
+      1739184035,
+      2265718449,
+      410542102,
+      3114164539,
+      2458612763,
+      3757210600,
+      3147954166,
+      1731409305,
+      3593393636,
+      3975959236,
+      2432268423,
+      3011350799,
+      2924258419,
+      2321161687,
+      3844179476,
+      950582363,
+      3440073440,
+      3342034798,
+      2493275912,
+      899697248,
+      3851217082,
+      1519058534,
+      860428080,
+      2353206656,
+      98537444,
+      3752458220,
+      165600180,
+      1237621042,
+      3856370727,
+      754715125,
+      4115344495,
+      2244777072,
+      1772535958,
+      1398994367,
+      2788158181,
+      1505615197,
+      491659834,
+      1844925777,
+      3041868751,
+      890858765,
+      1889890675,
+      4068810780,
+      3773593690,
+      3872981811,
+      2733689807,
+      2584114033,
+      1857169152,
+      3946259299,
+      1187534698,
+      2071282795,
+      609883828,
+      3627343499,
+      1065156886,
+      537032960,
+      4238286492,
+      1179955629,
+      3972076760,
+      2996769986,
+      2300169844,
+      828660116,
+      924757505,
+      895482601,
+      3639400187,
+      2677538506,
+      4167551101,
+      300730860,
+      1658253739,
+      2884182849,
+      2557636172,
+      3630373808,
+      3769509798,
+      4150304434,
+      826990268,
+      3616943462,
+      3780302052,
+      3043245611,
+      2514512907,
+      1369737545,
+      537399169,
+      1326517833,
+      642269032,
+      3751224510,
+      629556431,
+      2686129483,
+      2923875155,
+      3698685724,
+      141916744,
+      2253230588,
+      1328495561,
+      325124838,
+      2810316754,
+      1567117163,
+      1825004103,
+      2568751757,
+      1102089038,
+      3567172375,
+      244207974,
+      3185237118,
+      3619459124,
+      2722840313,
+      1740776978,
+      3983252876,
+      3598256641,
+      3754504537,
+      1319731404,
+      2117480238,
+      2659857262,
+      1333065824,
+      600611336,
+      606161094,
+      4190772774,
+      4285638798,
+      890205619,
+      3754855103,
+      389898989,
+      1235819920,
+      434206782,
+      1340773700,
+      1587149102,
+      660034982,
+      3141838306,
+      3400539394,
+      2710298121,
+      3312289469,
+      1410448059,
+      535060776,
+      2587626573,
+      1589193878,
+      308801406,
+      2831649659,
+      1519304506,
+      348745968,
+      2814715679,
+      1624848159,
+      967651682,
+      2570499869,
+      3994104488,
+      2153844598,
+      3480005100,
+      924412333,
+      682316891,
+      3109440788,
+      945027664,
+      2740384209,
+      667544406,
+      1415908195,
+      1096411684,
+      4248898024,
+      4112128168,
+      1623340950,
+      3615639767,
+      3988011395,
+      838386752,
+      3809998097,
+      1295734851,
+      433439049,
+      2738322781,
+      2201659789,
+      3420002930,
+      836409734,
+      1600986919,
+      1995789356,
+      977270840,
+      506540880,
+      2207292503,
+      838397591,
+      1948167096,
+      1291902205,
+      3037337453,
+      4131615133,
+      2628024386,
+      1096043513,
+      4087823160,
+      3238923189,
+      1581104497,
+      1420871995,
+      4068124955,
+      2241134608,
+      454642712,
+      46615034,
+      3047252322,
+      3416959647,
+      38603649,
+      2467113748,
+      762213015,
+      1166604622,
+      3641365245,
+      319692654,
+      3940782840,
+      1383401620,
+      380271630,
+      2434323409,
+      3892237443,
+      3366473903,
+      1658949479,
+      1650429967,
+      3876043874,
+      2227115354,
+      3043447490,
+      2571459536,
+      3248255974,
+      604722680,
+      4228807914,
+      217828936,
+      1669406277,
+      3208835632,
+      1185871732,
+      3443183014,
+      1808673869,
+      1842721956,
+      3703640808,
+      3034223110,
+      4239931442,
+      3686696763,
+      1286255127,
+      2196779712,
+      1149011061,
+      187927232,
+      1784571638,
+      1179942743,
+      302026736,
+      2543007585,
+      65307587,
+      2277122943,
+      4254676556,
+      76718746,
+      1389408717,
+      1573254898,
+      204409332,
+      1400560948,
+      378262292,
+      3247660224,
+      1721517189,
+      3304088546,
+      2068148427,
+      2087802918,
+      1214951752,
+      680411182,
+      2433410671,
+      714075848,
+      34534447,
+      4085379932,
+      3660692107,
+      528874057,
+      2330106371,
+      2008847237,
+      821902491,
+      2366060616,
+      4257676958,
+      3104389298,
+      3101801229,
+      3584375371,
+      1468356360,
+      3327996048,
+      1254653829,
+      1887199798,
+      1557778199,
+      385455619,
+      1178891920,
+      2122057488,
+      2218251061,
+      1361529130,
+      3052484020,
+      87076242,
+      951115026,
+      3602532321,
+      525723341,
+      3842846683,
+      3206591223,
+      2553295843,
+      1223266087,
+      414806780,
+      1938216169,
+      667628197,
+      3163192638,
+      1379694825,
+      2990518036,
+      2207589842,
+      3918604577,
+      752013841,
+      60116729,
+      1218902126,
+      1740660893,
+      484187904,
+      1699096194,
+      3331702352,
+      760376197,
+      3584265634,
+      244913269,
+      2058265716,
+      1608322279,
+      3177263285,
+      641567527,
+      2110091848,
+      3573093736,
+      4086528170,
+      299656639,
+      546120751,
+      1026518602,
+      763924770,
+      1480876749,
+      2659338289,
+      3546044759,
+      4220372758,
+      3957212984,
+      1397444099,
+      1833083028,
+      2613258521,
+      39252885,
+      2575152274,
+      2406559171,
+      3774577715,
+      120518916,
+      1026640790,
+      3047443905,
+      2342220420,
+      2563973774,
+      1026601784,
+      2651319199,
+      3477280638,
+      2036669688,
+      3201104381,
+      1338712522,
+      676759141,
+      928661511,
+      3373921240,
+      4062175292,
+      663776683,
+      1112703916,
+      2677989797,
+      179920542,
+      1233005769,
+      3158813801,
+      4284161316,
+      2914618478,
+      721005871,
+      2079709286,
+      997547371,
+      3920930973,
+      905665096,
+      3720158067,
+      290222776,
+      412509417,
+      1703166353,
+      2714662674,
+      737932956,
+      836225961,
+      224356402,
+      2235592254,
+      2496634847,
+      1210843767,
+      3432444750,
+      1915019433,
+      1155216252,
+      1171226692,
+      1672007148,
+      3092686133,
+      3908650204,
+      1236085847,
+      1306115850,
+      757291728,
+      1154793136,
+      2381782208,
+      1246672857,
+      2557865755,
+      2096518373,
+      482796636,
+      986622740,
+      4175714920,
+      1018753186,
+      3685478084,
+      173878914,
+      745623957,
+      1537549500,
+      2733413468,
+      273856772,
+      202682770,
+      902987328,
+      2483661759,
+      3105543756,
+      2944245339,
+      3058430819,
+      3451254314,
+      3052720438,
+      1811847227,
+      2225692749,
+      4040855250,
+      2145878377,
+      1007726376,
+      3261001028,
+      3047649733,
+      1513695488,
+      1554565547,
+      1891684624,
+      1405762304,
+      697221329,
+      2989787987,
+      3974015018,
+      3361060382,
+      1016579032,
+      3442932300,
+      2120199526,
+      973236004,
+      2283549705,
+      1304815320,
+      4193308338,
+      220950595,
+      3411919904,
+      4054868990,
+      3152329592,
+      1516202936,
+      2190412297,
+      18161699,
+      2967482857,
+      1020876724,
+      3685107353,
+      450880603,
+      2209540040,
+      340446234,
+      1780632013,
+      2821041901,
+      2429642405,
+      703894241,
+      989334779,
+      3681568906,
+      3417525019,
+      9291914,
+      893775902,
+      1242816255,
+      703439366,
+      2960856551,
+      3001069157,
+      3219779087,
+      189155977,
+      2028745384,
+      1764241647,
+      3850108936,
+      3345620567,
+      2661913980,
+      441850304,
+      708748887,
+      3090360519,
+      3437089898,
+      1101425490,
+      2173084751,
+      1823783511,
+      2027539534,
+      2940305462,
+      4064757598,
+      3541145981,
+      909122815,
+      3905957119,
+      3135670070,
+      2209020537,
+      345228718,
+      3123624812,
+      901905101,
+      145430803,
+      411008384,
+      2123495040,
+      925267391,
+      1397098377,
+      1648931798,
+      3283690827,
+      2241018650,
+      1079514059,
+      1774494329,
+      1409103563,
+      3012302583,
+      3848351048,
+      1065388973,
+      1909589023,
+      2391402319,
+      148496234,
+      3154525859,
+      1220137772,
+      1281455792,
+      3462538214,
+      724808340,
+      3006117874,
+      273787559,
+      2425454463,
+      1708572810,
+      3442132738,
+      1157882345,
+      811338100,
+      1811475982,
+      2053123193,
+      3734975369,
+      2563400386,
+      3795786502,
+      2303579438,
+      1706277184,
+      2889720531,
+      1528458111,
+      1776196081,
+      1565841336,
+      10
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 8,
+    "api_requests": 8,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 5,
+      "decomposition": 3
+    },
+    "input_tokens": 7377,
+    "output_tokens": 544,
+    "total_tokens": 7921,
+    "usage_missing_calls": 0,
+    "latency_seconds": 18.613861699937843,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 3833,
+        "output_tokens": 170,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 3544,
+        "output_tokens": 374,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 5,
+        "accepted": 5,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 8,
+    "complete_total_tokens": 7921
+  },
+  "logical_cumulative_totals": {
+    "calls": 10,
+    "latency_seconds": 23.518463899963535,
+    "parser_failed_calls": 0,
+    "usage_missing_calls": 0,
+    "reported_reasoning_tokens": 0,
+    "calls_by_stage": {
+      "expansion": 5,
+      "decomposition": 4,
+      "initialization": 1
+    },
+    "output_tokens": 817,
+    "input_tokens": 9480,
+    "total_tokens": 10297,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 5,
+        "rejected": 0,
+        "accepted": 5
+      },
+      "decomposition": {
+        "attempted": 4,
+        "rejected": 0,
+        "accepted": 4
+      },
+      "initialization": {
+        "attempted": 1,
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    "failed_calls": 0,
+    "estimated_cost": null,
+    "complete_total_tokens": 10297,
+    "reasoning_tokens_not_reported_calls": 10,
+    "api_requests": 10,
+    "tokens_by_stage": {
+      "expansion": {
+        "output_tokens": 170,
+        "input_tokens": 3833,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 4713,
+        "usage_missing_calls": 0,
+        "output_tokens": 574
+      },
+      "initialization": {
+        "output_tokens": 73,
+        "input_tokens": 934,
+        "usage_missing_calls": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "dfs",
+    "frontier": [
+      "N1",
+      "N3",
+      "N2",
+      "N5"
+    ],
+    "seen": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7"
+    ]
+  }
+}

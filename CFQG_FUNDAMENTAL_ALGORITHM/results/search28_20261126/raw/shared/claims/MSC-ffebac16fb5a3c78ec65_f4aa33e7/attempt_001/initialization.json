@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "agree_to_teach",
+      "text": "B agreed to teach A how to cook steak.",
+      "kind": "state",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreement_maker_and_teacher",
+          "A": "learner"
+        }
+      }
+    }
+  ]
+}

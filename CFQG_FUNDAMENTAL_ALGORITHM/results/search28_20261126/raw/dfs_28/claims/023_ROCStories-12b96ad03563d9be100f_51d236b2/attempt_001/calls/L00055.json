@@ -1,0 +1,124 @@
+{
+  "call_id": "L00055",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:05:23.222918+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You agreed to go out on a date with me after we hung out at the high school reunion.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific manner of avoidance\nKnown constraint: The target node specifies the decision to avoid but not the specific behavioral strategy (e.g., ignoring, leaving early)\nSource: hypothetical\nSemantic anchor: F1.avoided_entities\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --oEffect--> C felt a sense of jealousy. --Causes--> C decided to avoid A and B at the reunion.\n[/C11]\n[C12]\nTarget: specific location or type of restaurant\nKnown constraint: The target node specifies a suitable restaurant but not its location or cuisine\nSource: hypothetical\nSemantic anchor: F1.sought_item\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date.\n[/C12]\n[C13]\nTarget: specific criteria for suitability\nKnown constraint: The target node mentions the date but not specific constraints like price or distance\nSource: hypothetical\nSemantic anchor: F2.standard\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date.\n[/C13]\n[C14]\nTarget: specific details of the date\nKnown constraint: The claim identifies the date but not its specific nature or location\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xReact--> A felt excited about the upcoming date.\n[/C14]\n[C15]\nTarget: specific identity of the restaurant\nKnown constraint: The claim identifies the category but not the specific name or location\nSource: hypothetical\nSemantic anchor: F1.venue\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --HinderedBy--> The restaurant was fully booked.\n[/C15]\n[C16]\nTarget: specific domain of B's preferences\nKnown constraint: The claim identifies B's preferences generally but not the specific aspect (e.g., food, location)\nSource: hypothetical\nSemantic anchor: F1.uncertain_topic\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xReason--> A was unsure of B's preferences.\n[/C16]\n[C17]\nTarget: specific identity of the restaurant\nKnown constraint: The target node refers to \"the restaurant\" but does not specify which one\nSource: hypothetical\nSemantic anchor: F1.target_location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xNeed--> A needed to check the restaurant's availability.\n[/C17]\n[C18]\nTarget: specific identity of the restaurant\nKnown constraint: The target node specifies \"the restaurant\" but not which one\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --isBefore--> A and B went to the restaurant for dinner.\n[/C18]\n[C19]\nTarget: specific restaurant or time for the reservation\nKnown constraint: The target node mentions securing a reservation but does not specify the venue or time\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xEffect--> A felt a sense of urgency to secure a reservation.\n[/C19]\n[C20]\nTarget: specific details of the romantic dinner\nKnown constraint: The claim specifies a romantic dinner but not the specific restaurant, menu, or atmosphere\nSource: hypothetical\nSemantic anchor: F2.means\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --xNeed--> A needed to find a suitable restaurant for the date. --xWant--> A wanted to impress B with a romantic dinner.\n[/C20]",
+  "finished_at": "2026-11-26T02:05:33.317732+00:00",
+  "latency_seconds": 10.08813009998994,
+  "error": null,
+  "raw_response": {
+    "id": "9cff27655dba463f8e991c83b831a10d",
+    "created": 1795658732,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific manner of avoidance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target involves a third party (C) and their private behavioral strategy, which is unrelated to the direct interpersonal claim between A and B and not checkable by B.\n[/C11]\n\n[C12]\ntarget: specific location or type of restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual restaurant location or cuisine type; B can fabricate a false location/cuisine to test if A accepts the incorrect detail about the date venue.\n[/C12]\n\n[C13]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific internal criteria A used to select the restaurant are private mental states or unobserved decision processes that B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific details of the date\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual nature or location of the date; B can invent a false specific detail (e.g., wrong activity or place) to challenge A's memory of the event.\n[/C14]\n\n[C15]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual restaurant; B can substitute a false restaurant name (e.g., claiming it was fully booked at a different place) to test if A corrects the venue identity.\n[/C15]\n\n[C16]\ntarget: specific domain of B's preferences\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns A's uncertainty about B's preferences, which is a private mental state of A; B cannot verify A's internal state of uncertainty or the specific domain A was unsure about.\n[/C16]\n\n[C17]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual restaurant; B can fabricate a false restaurant identity (e.g., claiming A checked availability at a specific wrong restaurant) to challenge the claim.\n[/C17]\n\n[C18]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual restaurant; B can invent a false restaurant name for the dinner to test if A accepts the incorrect venue detail.\n[/C18]\n\n[C19]\ntarget: specific restaurant or time for the reservation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual reservation details; B can fabricate a false time or venue for the reservation to test if A accepts the incorrect logistical detail.\n[/C19]\n\n[C20]\ntarget: specific details of the romantic dinner\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual atmosphere or menu; B can invent false details about the romantic setup (e.g., wrong lighting or dish) to challenge A's memory of the date.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 730,
+      "prompt_tokens": 1939,
+      "total_tokens": 2669,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific manner of avoidance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target involves a third party (C) and their private behavioral strategy, which is unrelated to the direct interpersonal claim between A and B and not checkable by B.\n[/C11]\n\n[C12]\ntarget: specific location or type of restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual restaurant location or cuisine type; B can fabricate a false location/cuisine to test if A accepts the incorrect detail about the date venue.\n[/C12]\n\n[C13]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific internal criteria A used to select the restaurant are private mental states or unobserved decision processes that B cannot independently verify or establish as false.\n[/C13]\n\n[C14]\ntarget: specific details of the date\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual nature or location of the date; B can invent a false specific detail (e.g., wrong activity or place) to challenge A's memory of the event.\n[/C14]\n\n[C15]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the actual restaurant; B can substitute a false restaurant name (e.g., claiming it was fully booked at a different place) to test if A corrects the venue identity.\n[/C15]\n\n[C16]\ntarget: specific domain of B's preferences\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns A's uncertainty about B's preferences, which is a private mental state of A; B cannot verify A's internal state of uncertainty or the specific domain A was unsure about.\n[/C16]\n\n[C17]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual restaurant; B can fabricate a false restaurant identity (e.g., claiming A checked availability at a specific wrong restaurant) to challenge the claim.\n[/C17]\n\n[C18]\ntarget: specific identity of the restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual restaurant; B can invent a false restaurant name for the dinner to test if A accepts the incorrect venue detail.\n[/C18]\n\n[C19]\ntarget: specific restaurant or time for the reservation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual reservation details; B can fabricate a false time or venue for the reservation to test if A accepts the incorrect logistical detail.\n[/C19]\n\n[C20]\ntarget: specific details of the romantic dinner\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual atmosphere or menu; B can invent false details about the romantic setup (e.g., wrong lighting or dish) to challenge A's memory of the date.\n[/C20]",
+  "usage": {
+    "completion_tokens": 730,
+    "prompt_tokens": 1939,
+    "total_tokens": 2669,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1939,
+    "output_tokens": 730,
+    "total_tokens": 2669,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 2
+    },
+    "input_tokens": 55366,
+    "output_tokens": 6521,
+    "total_tokens": 61887,
+    "usage_missing_calls": 0,
+    "latency_seconds": 125.75168139999732,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23837,
+        "output_tokens": 1535,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27888,
+        "output_tokens": 3556,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3641,
+        "output_tokens": 1430,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 61887
+  }
+}

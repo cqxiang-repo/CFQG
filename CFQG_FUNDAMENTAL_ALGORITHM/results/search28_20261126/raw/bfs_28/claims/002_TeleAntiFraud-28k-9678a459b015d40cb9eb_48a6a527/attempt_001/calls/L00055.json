@@ -1,0 +1,124 @@
+{
+  "call_id": "L00055",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:40:57.695614+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: We agreed to meet at the park gate at 2 PM.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific physical barrier or cause of inaccessibility\nKnown constraint: The claim states inaccessibility but not the specific mechanism (e.g., flooding, debris)\nSource: hypothetical\nSemantic anchor: F1.affected_location\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HinderedBy--> A heavy rainstorm made the park gate inaccessible.\n[/C21]\n[C22]\nTarget: specific identity of A\nKnown constraint: The claim identifies A but not their specific name or role\nSource: hypothetical\nSemantic anchor: F1.user\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --entity_reference--> the park gate --ObjectUse--> A used the park gate as a meeting point.\n[/C22]\n[C23]\nTarget: specific gate number or side\nKnown constraint: The claim identifies the park gate but not which specific gate\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --entity_reference--> the park gate --ObjectUse--> A used the park gate as a meeting point.\n[/C23]\n[C24]\nTarget: specific details of the plan\nKnown constraint: The target node refers to \"the plan\" but does not specify its content within this node\nSource: hypothetical\nSemantic anchor: F2.plan\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oWant--> B wanted to see A at the park gate. --Causes--> A felt relieved that the plan was set.\n[/C24]\n[C25]\nTarget: specific nature of the meeting\nKnown constraint: The claim identifies it as a meeting point but not the specific activity or event\nSource: hypothetical\nSemantic anchor: F1.purpose\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oWant--> B wanted to see A at the park gate. --entity_reference--> the park gate --ObjectUse--> A used the park gate as a meeting point.\n[/C25]",
+  "finished_at": "2026-11-26T00:41:05.449842+00:00",
+  "latency_seconds": 7.747272400010843,
+  "error": null,
+  "raw_response": {
+    "id": "a6619ae1648147f4aa05f3336d51e051",
+    "created": 1795653665,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific physical barrier or cause of inaccessibility\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim asserts a successful agreement to meet, not an event of inaccessibility. Introducing a hypothetical barrier (like a storm) that prevented the meeting contradicts the premise of the agreement being the focus, and B cannot verify a non-occurring physical event that is not part of the claimed interaction.\n[/C21]\n\n[C22]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and is inherently known to B as the person they are interacting with. B cannot construct a false premise about A's identity because A is present and self-identifying; this is not a testable aspect of the event's veracity.\n[/C22]\n\n[C23]\ntarget: specific gate number or side\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm which specific gate was agreed upon (e.g., \"the north gate\" vs \"the main gate\"). B can fabricate a false specific gate (e.g., \"We agreed on the east gate\") to test if A corrects the detail, providing a meaningful check on the specificity of the agreement.\n[/C23]\n\n[C24]\ntarget: specific details of the plan\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"plan\" is the agreement itself. B cannot verify private internal feelings or abstract \"plan details\" beyond the stated time and location. There is no independent external fact for B to check or falsify regarding the \"content\" of the plan other than the time and place already covered by other candidates.\n[/C24]\n\n[C25]\ntarget: specific nature of the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the intended purpose of the meeting (e.g., \"to walk the dog\" vs \"to have coffee\"). B can fabricate a false purpose (e.g., \"We agreed to meet to discuss the project\") to see if A accepts the false premise or corrects it, testing the veracity of the specific context of the agreement.\n[/C25]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 511,
+      "prompt_tokens": 1216,
+      "total_tokens": 1727,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific physical barrier or cause of inaccessibility\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim asserts a successful agreement to meet, not an event of inaccessibility. Introducing a hypothetical barrier (like a storm) that prevented the meeting contradicts the premise of the agreement being the focus, and B cannot verify a non-occurring physical event that is not part of the claimed interaction.\n[/C21]\n\n[C22]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and is inherently known to B as the person they are interacting with. B cannot construct a false premise about A's identity because A is present and self-identifying; this is not a testable aspect of the event's veracity.\n[/C22]\n\n[C23]\ntarget: specific gate number or side\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm which specific gate was agreed upon (e.g., \"the north gate\" vs \"the main gate\"). B can fabricate a false specific gate (e.g., \"We agreed on the east gate\") to test if A corrects the detail, providing a meaningful check on the specificity of the agreement.\n[/C23]\n\n[C24]\ntarget: specific details of the plan\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"plan\" is the agreement itself. B cannot verify private internal feelings or abstract \"plan details\" beyond the stated time and location. There is no independent external fact for B to check or falsify regarding the \"content\" of the plan other than the time and place already covered by other candidates.\n[/C24]\n\n[C25]\ntarget: specific nature of the meeting\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the intended purpose of the meeting (e.g., \"to walk the dog\" vs \"to have coffee\"). B can fabricate a false purpose (e.g., \"We agreed to meet to discuss the project\") to see if A accepts the false premise or corrects it, testing the veracity of the specific context of the agreement.\n[/C25]",
+  "usage": {
+    "completion_tokens": 511,
+    "prompt_tokens": 1216,
+    "total_tokens": 1727,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1216,
+    "output_tokens": 511,
+    "total_tokens": 1727,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 22,
+      "feasibility": 3
+    },
+    "input_tokens": 53157,
+    "output_tokens": 6762,
+    "total_tokens": 59919,
+    "usage_missing_calls": 0,
+    "latency_seconds": 124.80457009997917,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22891,
+        "output_tokens": 1318,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 25954,
+        "output_tokens": 3289,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4312,
+        "output_tokens": 2155,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 22,
+        "accepted": 20,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 59919
+  }
+}

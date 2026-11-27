@@ -1,0 +1,82 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific make, model, or class of the reserved car against an incorrect vehicle type",
+      "members": [
+        "C1",
+        "C16",
+        "C24"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific URL, domain, or page location of the booking platform against an incorrect address or section",
+      "members": [
+        "C2",
+        "C13",
+        "C21",
+        "C23"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific search criteria, filters, or geographic scope applied to the car availability list against incorrect parameters",
+      "members": [
+        "C4",
+        "C9"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific channel or method used to provide required payment details (e.g., online form vs. phone) against an incorrect method",
+      "members": [
+        "C5",
+        "C15"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific content or details contained within the confirmation email against incorrect information",
+      "members": [
+        "C7",
+        "C8",
+        "C17",
+        "C22"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific visual design or functional attributes of the confirm button against an incorrect interface element",
+      "members": [
+        "C12"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific duration or timestamp of the server outage against an incorrect time frame",
+      "members": [
+        "C14"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C4",
+    "C5",
+    "C7",
+    "C8",
+    "C9",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ]
+}

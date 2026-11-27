@@ -1,0 +1,17 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "sell_perfume",
+      "text": "B sold perfume at the mall before B joined the Fraternity.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "seller"
+        }
+      }
+    }
+  ]
+}

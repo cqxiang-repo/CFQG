@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B agreed to go out on a date with A after A and B hung out at the high school reunion.",
+      "kind": "situation",
+      "predicate": "agree_to_date",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreer",
+          "A": "partner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

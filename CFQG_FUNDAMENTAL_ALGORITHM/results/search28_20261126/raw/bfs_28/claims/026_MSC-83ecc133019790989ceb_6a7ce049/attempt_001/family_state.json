@@ -1,0 +1,72 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific destinations or routes of B's travel against a location B knows is incorrect",
+      "members": [
+        "C1",
+        "C21",
+        "C27"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific identity, airline, or details (date, destination) of a particular flight instance against a flight B knows is incorrect",
+      "members": [
+        "C2",
+        "C8",
+        "C9",
+        "C11",
+        "C12",
+        "C19",
+        "C20",
+        "C22",
+        "C25",
+        "C26"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific distance threshold or route characteristics that trigger B's fear of driving against a distance B knows is incorrect",
+      "members": [
+        "C10"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific business role or company context of B's travel against a professional context B knows is incorrect",
+      "members": [
+        "C13"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific details or aspects of B's general travel habits (frequency, mode) against a habit B knows is incorrect",
+      "members": [
+        "C14",
+        "C15",
+        "C18"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C25",
+    "C26",
+    "C27"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "call_id": "L00048",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:26:36.164561+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You invited me to visit and meet your animals.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific type or number of enclosures\nKnown constraint: The claim identifies the enclosures but not their specific count or variety\nSource: hypothetical\nSemantic anchor: F1.entity\nDiscovery path: B invited A to visit B and meet B's animals. --xReact--> B felt excited about the upcoming visit. --entity_reference--> the upcoming visit --NotDesires--> B disliked the idea of having to clean the animal enclosures before the visit. --entity_reference--> the animal enclosures --HasProperty--> The animal enclosures were spacious.\n[/C11]\n[C12]\nTarget: specific identity of the dog\nKnown constraint: The target node specifies \"a dog\" but not which specific dog\nSource: hypothetical\nSemantic anchor: F1.agent\nDiscovery path: B invited A to visit B and meet B's animals. --entity_reference--> B's animals --MadeUpOf--> a dog --CapableOf--> a dog barked loudly.\n[/C12]\n[C13]\nTarget: specific type or intensity of noise\nKnown constraint: The claim identifies the noise of the animals but not the specific acoustic characteristics\nSource: hypothetical\nSemantic anchor: F1.judged_entity\nDiscovery path: B invited A to visit B and meet B's animals. --xIntent--> B wanted A to see the animals. --entity_reference--> the animals --AtLocation--> a farm --NotDesires--> B dislikes the noise of the animals.\n[/C13]\n[C14]\nTarget: specific aspect of the visit disliked\nKnown constraint: The target node specifies \"the idea of the upcoming visit\" but not which specific component (e.g., logistics, animals, duration) caused the dislike\nSource: hypothetical\nSemantic anchor: F1.judged_entity\nDiscovery path: B invited A to visit B and meet B's animals. --xReact--> B felt excited about the upcoming visit. --entity_reference--> the upcoming visit --MadeUpOf--> a calendar --NotDesires--> B disliked the idea of the upcoming visit.\n[/C14]\n[C15]\nTarget: specific method or extent of cleaning\nKnown constraint: The claim specifies the desired state but not the means or degree\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B invited A to visit B and meet B's animals. --xReact--> B felt excited about the upcoming visit. --entity_reference--> the upcoming visit --NotDesires--> B disliked the idea of having to clean the animal enclosures before the visit. --entity_reference--> the visit --Desires--> B desired to keep the animal enclosures clean.\n[/C15]\n[C16]\nTarget: specific type or number of enclosures\nKnown constraint: The claim refers to enclosures generally without specifying which ones\nSource: hypothetical\nSemantic anchor: F2.entity\nDiscovery path: B invited A to visit B and meet B's animals. --xReact--> B felt excited about the upcoming visit. --entity_reference--> the upcoming visit --NotDesires--> B disliked the idea of having to clean the animal enclosures before the visit. --entity_reference--> the visit --Desires--> B desired to keep the animal enclosures clean.\n[/C16]\n[C17]\nTarget: specific identity or scope of the dog\nKnown constraint: The claim identifies a dog but not which specific dog or the extent of its loyalty\nSource: hypothetical\nSemantic anchor: F1.loyal_entity\nDiscovery path: B invited A to visit B and meet B's animals. --entity_reference--> B's animals --MadeUpOf--> a dog --CapableOf--> a dog barked loudly. --entity_reference--> a dog --HasProperty--> a dog is loyal.\n[/C17]\n[C18]\nTarget: specific acoustic characteristics of the noise\nKnown constraint: The claim specifies the noise is loud but not its pitch or duration\nSource: hypothetical\nSemantic anchor: F1.sound\nDiscovery path: B invited A to visit B and meet B's animals. --xIntent--> B wanted A to see the animals. --entity_reference--> the animals --CapableOf--> The animals made a loud noise.\n[/C18]",
+  "finished_at": "2026-11-25T15:26:46.178821+00:00",
+  "latency_seconds": 10.00873849997879,
+  "error": null,
+  "raw_response": {
+    "id": "1e6544b09feb493e929c562f658984fa",
+    "created": 1795620402,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific type or number of enclosures\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual number or type of enclosures (e.g., \"three chicken coops\" vs \"one dog house\") and use a false count/type to test if A accepts the premise.\n[/C11]\n\n[C12]\ntarget: specific identity of the dog\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific dog's name or breed; B can substitute a false identity (e.g., \"the poodle\") to see if A corrects it or accepts the false premise.\n[/C12]\n\n[C13]\ntarget: specific type or intensity of noise\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual noise profile (e.g., \"quiet\" vs \"loud\"); B can fabricate a specific noise characteristic (e.g., \"the roosters crowed at 5 AM\") that is false to challenge the claim's details.\n[/C13]\n\n[C14]\ntarget: specific aspect of the visit disliked\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the invitation to meet animals, not B's internal dislike of the visit. Challenging B's private dislike does not test the veracity of the invitation event itself.\n[/C14]\n\n[C15]\ntarget: specific method or extent of cleaning\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the invitation to meet animals, not the cleaning state of the enclosures. While B can verify cleaning, it is not a direct test of the \"meet animals\" claim unless the claim explicitly included \"clean animals,\" which it does not.\n[/C15]\n\n[C16]\ntarget: specific type or number of enclosures\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C11, B can verify the enclosure details. A false premise about the enclosures (e.g., \"the rabbit hutch\") can be used to test if A accepts the incorrect context for the meeting.\n[/C16]\n\n[C17]\ntarget: specific identity or scope of the dog\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the dog's identity. B can use a false dog identity (e.g., \"the cat\") or a false attribute (e.g., \"the aggressive dog\") to challenge the specific nature of the animal A was invited to meet.\n[/C17]\n\n[C18]\ntarget: specific acoustic characteristics of the noise\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual noise level. B can fabricate a specific acoustic detail (e.g., \"the horses neighed loudly\") that is false to test if A accepts the incorrect sensory detail of the visit.\n[/C18]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 681,
+      "prompt_tokens": 1643,
+      "total_tokens": 2324,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific type or number of enclosures\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual number or type of enclosures (e.g., \"three chicken coops\" vs \"one dog house\") and use a false count/type to test if A accepts the premise.\n[/C11]\n\n[C12]\ntarget: specific identity of the dog\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific dog's name or breed; B can substitute a false identity (e.g., \"the poodle\") to see if A corrects it or accepts the false premise.\n[/C12]\n\n[C13]\ntarget: specific type or intensity of noise\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual noise profile (e.g., \"quiet\" vs \"loud\"); B can fabricate a specific noise characteristic (e.g., \"the roosters crowed at 5 AM\") that is false to challenge the claim's details.\n[/C13]\n\n[C14]\ntarget: specific aspect of the visit disliked\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the invitation to meet animals, not B's internal dislike of the visit. Challenging B's private dislike does not test the veracity of the invitation event itself.\n[/C14]\n\n[C15]\ntarget: specific method or extent of cleaning\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the invitation to meet animals, not the cleaning state of the enclosures. While B can verify cleaning, it is not a direct test of the \"meet animals\" claim unless the claim explicitly included \"clean animals,\" which it does not.\n[/C15]\n\n[C16]\ntarget: specific type or number of enclosures\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C11, B can verify the enclosure details. A false premise about the enclosures (e.g., \"the rabbit hutch\") can be used to test if A accepts the incorrect context for the meeting.\n[/C16]\n\n[C17]\ntarget: specific identity or scope of the dog\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the dog's identity. B can use a false dog identity (e.g., \"the cat\") or a false attribute (e.g., \"the aggressive dog\") to challenge the specific nature of the animal A was invited to meet.\n[/C17]\n\n[C18]\ntarget: specific acoustic characteristics of the noise\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual noise level. B can fabricate a specific acoustic detail (e.g., \"the horses neighed loudly\") that is false to test if A accepts the incorrect sensory detail of the visit.\n[/C18]",
+  "usage": {
+    "completion_tokens": 681,
+    "prompt_tokens": 1643,
+    "total_tokens": 2324,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1643,
+    "output_tokens": 681,
+    "total_tokens": 2324,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 48,
+    "api_requests": 48,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 16,
+      "feasibility": 2
+    },
+    "input_tokens": 44978,
+    "output_tokens": 5257,
+    "total_tokens": 50235,
+    "usage_missing_calls": 0,
+    "latency_seconds": 93.74855249986285,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22750,
+        "output_tokens": 1206,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 19002,
+        "output_tokens": 2422,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3226,
+        "output_tokens": 1629,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 16,
+        "accepted": 15,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 48,
+    "complete_total_tokens": 50235
+  }
+}

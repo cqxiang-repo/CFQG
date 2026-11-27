@@ -1,0 +1,1 @@
+{"candidate_ids": ["C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C19", "C20"], "call_id": "L00054", "reason": "Expected exactly fields: target, relevant, checkable, counterfactual_usable, reason", "phase": "initial"}

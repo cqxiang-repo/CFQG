@@ -1,0 +1,130 @@
+{
+  "call_id": "L00053",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:09:21.398116+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You agreed to meet with me so I could learn from your real estate experience.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific identity of A\nKnown constraint: The claim identifies A as a participant but not their specific name or role\nSource: asserted\nSemantic anchor: F1.beneficiary\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience.\n[/C1]\n[C2]\nTarget: specific details of the experience\nKnown constraint: The claim identifies the domain (real estate) but not the specific experiences\nSource: asserted\nSemantic anchor: F2.source\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience.\n[/C2]\n[C3]\nTarget: specific nature or extent of B's expertise\nKnown constraint: The claim states B is knowledgeable but does not specify the depth or particular sub-fields of real estate knowledge\nSource: hypothetical\nSemantic anchor: F1.knower\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xAttr--> B is knowledgeable about real estate.\n[/C3]\n[C4]\nTarget: specific details of the investment strategies\nKnown constraint: The target node specifies the category but not the exact strategies\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xAttr--> B is knowledgeable about real estate. --Causes--> B shared specific investment strategies with A.\n[/C4]\n[C5]\nTarget: specific context or manner of discussion\nKnown constraint: The target is \"discussing real estate\" but the specific setting or interlocutor is not specified\nSource: hypothetical\nSemantic anchor: F1.target\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xAttr--> B is knowledgeable about real estate. --entity_reference--> real estate --NotDesires--> B dislikes discussing real estate.\n[/C5]\n[C6]\nTarget: specific aspects of the real estate market addressed\nKnown constraint: The target node specifies the domain but not the particular insights or market segments\nSource: hypothetical\nSemantic anchor: F1.knowledge_content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --Causes--> A gained practical insights into the real estate market.\n[/C6]\n[C7]\nTarget: specific role or position within real estate\nKnown constraint: The claim specifies the domain but not the exact job title\nSource: hypothetical\nSemantic anchor: F1.target_domain\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xAttr--> B is knowledgeable about real estate. --Causes--> B shared specific investment strategies with A. --oEffect--> A felt inspired to pursue a career in real estate.\n[/C7]\n[C9]\nTarget: specific aspects of real estate knowledge\nKnown constraint: The claim identifies the domain but not the specific topics\nSource: hypothetical\nSemantic anchor: F1.shared_content\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --xWant--> B wanted to share real estate knowledge with A.\n[/C9]\n[C10]\nTarget: specific identity or background of A\nKnown constraint: A is a participant ID without further descriptive detail in the target node\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --Causes--> A gained practical insights into the real estate market. --Causes--> A became more confident in making real estate investment decisions.\n[/C10]\n[C11]\nTarget: specific type of real estate investment\nKnown constraint: The target node specifies real estate investment decisions but not the specific asset class or strategy\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B agreed to meet with A so that A could learn from B's real estate experience. --Causes--> A gained practical insights into the real estate market. --Causes--> A became more confident in making real estate investment decisions.\n[/C11]",
+  "finished_at": "2026-11-25T16:09:25.733086+00:00",
+  "latency_seconds": 4.329617200011853,
+  "error": null,
+  "raw_response": {
+    "id": "af9d710d72d54dc98a6e671fb18c2c0d",
+    "created": 1795622961,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N4\nC5 | N5\nC6 | N6\nC7 | N7\nC9 | N8\nC10 | N9\nC11 | N10\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or name of the learner (A) against an incorrect identity\nN2 | Contrast the specific details or content of the real estate experience shared against generic or incorrect details\nN3 | Contrast the specific nature, depth, or sub-field of B's real estate expertise against a different level or domain of expertise\nN4 | Contrast the specific investment strategies discussed against different or incorrect strategies\nN5 | Contrast the specific context, setting, or manner of the discussion against a different context or manner\nN6 | Contrast the specific aspects or market segments of the real estate market addressed against different market aspects\nN7 | Contrast B's specific role or job title within real estate against a different role or title\nN8 | Contrast the specific topics of real estate knowledge shared against different topics\nN9 | Contrast the specific identity or background of the learner (A) against an incorrect identity or background\nN10 | Contrast the specific type or asset class of real estate investment discussed against a different investment type\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 297,
+      "prompt_tokens": 1529,
+      "total_tokens": 1826,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N4\nC5 | N5\nC6 | N6\nC7 | N7\nC9 | N8\nC10 | N9\nC11 | N10\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or name of the learner (A) against an incorrect identity\nN2 | Contrast the specific details or content of the real estate experience shared against generic or incorrect details\nN3 | Contrast the specific nature, depth, or sub-field of B's real estate expertise against a different level or domain of expertise\nN4 | Contrast the specific investment strategies discussed against different or incorrect strategies\nN5 | Contrast the specific context, setting, or manner of the discussion against a different context or manner\nN6 | Contrast the specific aspects or market segments of the real estate market addressed against different market aspects\nN7 | Contrast B's specific role or job title within real estate against a different role or title\nN8 | Contrast the specific topics of real estate knowledge shared against different topics\nN9 | Contrast the specific identity or background of the learner (A) against an incorrect identity or background\nN10 | Contrast the specific type or asset class of real estate investment discussed against a different investment type\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 297,
+    "prompt_tokens": 1529,
+    "total_tokens": 1826,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1529,
+    "output_tokens": 297,
+    "total_tokens": 1826,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 19,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 52179,
+    "output_tokens": 6524,
+    "total_tokens": 58703,
+    "usage_missing_calls": 0,
+    "latency_seconds": 112.07642510006553,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23287,
+        "output_tokens": 1356,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 22775,
+        "output_tokens": 3014,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4588,
+        "output_tokens": 1857,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1529,
+        "output_tokens": 297,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 19,
+        "accepted": 18,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 58703
+  }
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or role of the participant A against an incorrect identity or role",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific content, topics, or details of the real estate experience/knowledge shared against incorrect or generic details",
+    "members": [
+      "C2",
+      "C6",
+      "C7",
+      "C8",
+      "C10",
+      "C14",
+      "C16",
+      "C18",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C25",
+      "C26",
+      "C27",
+      "C29",
+      "C30"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific agenda or purpose of the meeting against an incorrect agenda or purpose",
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific nature, depth, or sub-field of B's real estate expertise against an incorrect or different expertise profile",
+    "members": [
+      "C9",
+      "C24"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific nature or type of the emergency that hindered the meeting against an incorrect or different type of emergency",
+    "members": [
+      "C31"
+    ]
+  }
+]

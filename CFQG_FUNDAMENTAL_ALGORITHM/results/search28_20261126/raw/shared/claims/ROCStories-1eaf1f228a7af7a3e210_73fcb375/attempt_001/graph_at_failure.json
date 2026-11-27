@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B pulled A out of A's friends' group and argued with A.",
+      "kind": "situation",
+      "predicate": "pull_out_of_group_and_argue",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "actor",
+          "A": "recipient_and_arguer"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "failed"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {
+    "N1": {
+      "status": "failed",
+      "call_id": "L00002",
+      "error": "Unknown slot anchor"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

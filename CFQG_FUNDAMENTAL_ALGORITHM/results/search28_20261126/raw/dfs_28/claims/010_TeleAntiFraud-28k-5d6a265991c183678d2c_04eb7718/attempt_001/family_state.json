@@ -1,0 +1,64 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific loan product name or category associated with the unused quota against an incorrect product type",
+      "members": [
+        "C1",
+        "C21"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific monetary value or credit limit amount of the unused quota against an incorrect numerical figure",
+      "members": [
+        "C3",
+        "C13"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific type, purpose, or terms of the loan applied for or eligible for against an incorrect loan category or condition",
+      "members": [
+        "C6",
+        "C12",
+        "C18",
+        "C20"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific attribute of the quota status (e.g., expiration date, utilization percentage) being verified against an incorrect status detail",
+      "members": [
+        "C7"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific metrics, duration, or behavioral details of the credit history against an incorrect history profile",
+      "members": [
+        "C11"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific branch or physical location of Zhongcheng Bank where the loan was processed against an incorrect branch location",
+      "members": [
+        "C17"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C3",
+    "C6",
+    "C7",
+    "C11",
+    "C12",
+    "C13",
+    "C17",
+    "C18",
+    "C20",
+    "C21"
+  ]
+}

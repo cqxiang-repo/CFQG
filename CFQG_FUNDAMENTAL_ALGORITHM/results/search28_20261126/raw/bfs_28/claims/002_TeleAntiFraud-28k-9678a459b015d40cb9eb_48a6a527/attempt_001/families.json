@@ -1,0 +1,26 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific physical location or identifier of the park gate (e.g., which gate, side, or number) against an incorrect gate B knows is not the agreed meeting spot",
+    "members": [
+      "C4",
+      "C9",
+      "C11",
+      "C23"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific details or values of the meeting time discussed against an incorrect time or set of arguments B knows is not what was exchanged",
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature or purpose of the meeting (e.g., the activity or event) against an incorrect purpose B knows is not the reason for the meeting",
+    "members": [
+      "C25"
+    ]
+  }
+]

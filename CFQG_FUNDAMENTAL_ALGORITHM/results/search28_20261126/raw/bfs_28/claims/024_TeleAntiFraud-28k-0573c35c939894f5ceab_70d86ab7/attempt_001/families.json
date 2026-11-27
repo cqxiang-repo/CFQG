@@ -1,0 +1,49 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific make, model, or class of the car booked against a vehicle B knows was not selected",
+    "members": [
+      "C1",
+      "C5",
+      "C11",
+      "C12",
+      "C14",
+      "C15",
+      "C16",
+      "C18",
+      "C19",
+      "C21",
+      "C22"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific URL or domain of the booking platform against an incorrect web address",
+    "members": [
+      "C2",
+      "C24"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific content or details of the booking notification/confirmation email against incorrect information",
+    "members": [
+      "C3",
+      "C7"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific mode of transportation or vehicle type needed against an incorrect vehicle class",
+    "members": [
+      "C4"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific nature or type of the technical glitch experienced against an incorrect error manifestation",
+    "members": [
+      "C9"
+    ]
+  }
+]

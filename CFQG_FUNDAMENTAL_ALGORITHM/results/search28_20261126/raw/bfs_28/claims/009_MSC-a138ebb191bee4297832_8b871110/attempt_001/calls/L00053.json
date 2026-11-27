@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:57:39.461423+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You previously told me you were planning to buy a potato farm.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific content of the news\nKnown constraint: The news is identified as the stimulus but its specific content is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B told A that B was planning to buy a potato farm. --oEffect--> A felt excited about the news.\n[/C11]\n[C12]\nTarget: specific type or identity of the income source\nKnown constraint: The claim specifies \"a new source of income\" but not the specific nature or identity of that source\nSource: hypothetical\nSemantic anchor: F1.needed_item\nDiscovery path: B told A that B was planning to buy a potato farm. --xReason--> B needed a new source of income.\n[/C12]\n[C13]\nTarget: specific cause or intensity of the excitement\nKnown constraint: The target node states B felt excitement but does not specify the cause or degree\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B told A that B was planning to buy a potato farm. --xReact--> B felt excitement.\n[/C13]\n[C14]\nTarget: specific type of financing or source\nKnown constraint: The target node specifies securing financing but not the specific instrument or lender\nSource: hypothetical\nSemantic anchor: F1.required_action\nDiscovery path: B told A that B was planning to buy a potato farm. --xNeed--> B needed to secure financing for the purchase.\n[/C14]\n[C15]\nTarget: specific identity or location of the farm\nKnown constraint: The target node specifies a potato farm but not which one\nSource: hypothetical\nSemantic anchor: F2.possessed_entity\nDiscovery path: B told A that B was planning to buy a potato farm. --xWant--> B wanted to own a potato farm.\n[/C15]\n[C16]\nTarget: specific content of the plan doubted\nKnown constraint: The target is identified as B's plan, but the specific details of the plan (e.g., buying a potato farm) are not explicitly restated in the target node text itself, only referenced as \"B's plan\"\nSource: hypothetical\nSemantic anchor: F1.target_of_skepticism\nDiscovery path: B told A that B was planning to buy a potato farm. --oReact--> A felt skeptical about B's plan.\n[/C16]\n[C17]\nTarget: specific location or identity of the farm\nKnown constraint: The target node specifies a potato farm but not which one\nSource: hypothetical\nSemantic anchor: F1.desired_object\nDiscovery path: B told A that B was planning to buy a potato farm. --entity_reference--> a potato farm --Desires--> B desired to own a potato farm.\n[/C17]\n[C18]\nTarget: specific location or identity of the farm\nKnown constraint: The target node specifies a potato farm but not which one\nSource: hypothetical\nSemantic anchor: F2.owned_asset\nDiscovery path: B told A that B was planning to buy a potato farm. --entity_reference--> a potato farm --Desires--> B desired to own a potato farm.\n[/C18]\n[C19]\nTarget: specific type of crops\nKnown constraint: The claim specifies crops generally but not the specific variety\nSource: hypothetical\nSemantic anchor: F1.purpose\nDiscovery path: B told A that B was planning to buy a potato farm. --entity_reference--> a potato farm --ObjectUse--> A farmer uses a potato farm to cultivate crops.\n[/C19]\n[C20]\nTarget: specific financial institution or account type\nKnown constraint: The target node specifies a savings account but not the bank or specific product\nSource: hypothetical\nSemantic anchor: F1.account\nDiscovery path: B told A that B was planning to buy a potato farm. --Causes--> B felt motivated to save money. --Causes--> B started a savings account.\n[/C20]",
+  "finished_at": "2026-11-26T00:57:52.294199+00:00",
+  "latency_seconds": 12.827610600012122,
+  "error": null,
+  "raw_response": {
+    "id": "fc178819e13544b5b18e1bfd42dd179a",
+    "created": 1795654671,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific details of the announcement\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they actually shared specific details (e.g., location, size) or if the claim misrepresents the content of the conversation.\n[/C11]\n\n[C12]\ntarget: specific nature of the income source\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they cited a specific reason (e.g., retirement, job loss) or if the claim invents a motive for the purchase.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the act of telling, not the emotional reaction. B cannot verify A's private feelings, and A's skepticism (per C16) contradicts the premise of excitement, making it a poor test for the veracity of the statement itself.\n[/C13]\n\n[C14]\ntarget: specific financing method\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they discussed financing (e.g., mortgage, cash) or if the claim adds a financial detail that was not part of the original plan discussion.\n[/C14]\n\n[C15]\ntarget: specific identity or location of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they named a specific farm or region. If B did not specify, A's acceptance of a specific wrong location would indicate a false memory or fabrication.\n[/C15]\n\n[C16]\ntarget: specific content of the plan doubted\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what A was skeptical about. If A was skeptical of the *feasibility* vs. the *existence* of the plan, B can test if A remembers the specific objection.\n[/C16]\n\n[C17]\ntarget: specific location or identity of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15, B can verify if a specific farm was identified. A counterfactual using a wrong farm name tests if A accepts the detail.\n[/C17]\n\n[C18]\ntarget: specific location or identity of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific farm details. If B never specified a location, A's agreement to a specific location in a challenge would be a false acceptance.\n[/C18]\n\n[C19]\ntarget: specific type of crops\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about buying a \"potato farm.\" Specifying the crop variety (e.g., Russet vs. Yukon) is trivial and does not test the core claim of the purchase plan. It is too granular and unrelated to the main event.\n[/C19]\n\n[C20]\ntarget: specific financial institution or account type\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the plan to buy a farm. The subsequent action of opening a savings account is a separate event. Testing the bank name does not verify the veracity of the original statement about the farm purchase.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 775,
+      "prompt_tokens": 1610,
+      "total_tokens": 2385,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific details of the announcement\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they actually shared specific details (e.g., location, size) or if the claim misrepresents the content of the conversation.\n[/C11]\n\n[C12]\ntarget: specific nature of the income source\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify if they cited a specific reason (e.g., retirement, job loss) or if the claim invents a motive for the purchase.\n[/C12]\n\n[C13]\ntarget: specific cause or intensity of excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the act of telling, not the emotional reaction. B cannot verify A's private feelings, and A's skepticism (per C16) contradicts the premise of excitement, making it a poor test for the veracity of the statement itself.\n[/C13]\n\n[C14]\ntarget: specific financing method\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they discussed financing (e.g., mortgage, cash) or if the claim adds a financial detail that was not part of the original plan discussion.\n[/C14]\n\n[C15]\ntarget: specific identity or location of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm if they named a specific farm or region. If B did not specify, A's acceptance of a specific wrong location would indicate a false memory or fabrication.\n[/C15]\n\n[C16]\ntarget: specific content of the plan doubted\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what A was skeptical about. If A was skeptical of the *feasibility* vs. the *existence* of the plan, B can test if A remembers the specific objection.\n[/C16]\n\n[C17]\ntarget: specific location or identity of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15, B can verify if a specific farm was identified. A counterfactual using a wrong farm name tests if A accepts the detail.\n[/C17]\n\n[C18]\ntarget: specific location or identity of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific farm details. If B never specified a location, A's agreement to a specific location in a challenge would be a false acceptance.\n[/C18]\n\n[C19]\ntarget: specific type of crops\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about buying a \"potato farm.\" Specifying the crop variety (e.g., Russet vs. Yukon) is trivial and does not test the core claim of the purchase plan. It is too granular and unrelated to the main event.\n[/C19]\n\n[C20]\ntarget: specific financial institution or account type\nrelevant: no\ncheckable: yes\ncounterfactual_usable: no\nreason: The claim is about the plan to buy a farm. The subsequent action of opening a savings account is a separate event. Testing the bank name does not verify the veracity of the original statement about the farm purchase.\n[/C20]",
+  "usage": {
+    "completion_tokens": 775,
+    "prompt_tokens": 1610,
+    "total_tokens": 2385,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1610,
+    "output_tokens": 775,
+    "total_tokens": 2385,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 2
+    },
+    "input_tokens": 50579,
+    "output_tokens": 5968,
+    "total_tokens": 56547,
+    "usage_missing_calls": 0,
+    "latency_seconds": 123.77895700000226,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22783,
+        "output_tokens": 1293,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24679,
+        "output_tokens": 3122,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3117,
+        "output_tokens": 1553,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 20,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 56547
+  }
+}

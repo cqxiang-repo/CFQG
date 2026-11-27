@@ -1,0 +1,124 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:25:50.864750+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a pair of shoes when mine had a hole.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific internal cause or trigger for the gratitude\nKnown constraint: The node states A felt grateful but does not specify the internal cognitive trigger\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --xEffect--> A felt grateful.\n[/C11]\n[C12]\nTarget: specific style or type of the new shoes\nKnown constraint: The claim identifies the new shoes but not their specific characteristics\nSource: hypothetical\nSemantic anchor: F1.item_worn\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isBefore--> A wore the new shoes to work.\n[/C12]\n[C13]\nTarget: specific workplace location\nKnown constraint: The claim identifies work as the destination but not the specific place\nSource: hypothetical\nSemantic anchor: F2.destination\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isBefore--> A wore the new shoes to work.\n[/C13]\n[C14]\nTarget: specific manner of helping\nKnown constraint: The claim states the intent to help but not the specific method\nSource: hypothetical\nSemantic anchor: F1.intended_content\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --xIntent--> B intended to help A.\n[/C14]\n[C15]\nTarget: specific identity of the new shoes\nKnown constraint: The claim identifies the shoes as new but not their specific model or brand\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --oWant--> A wanted to wear the new shoes.\n[/C15]\n[C16]\nTarget: specific cause or intensity of gratitude\nKnown constraint: The target node states the emotion but not its specific trigger or degree\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --oReact--> A felt grateful.\n[/C16]\n[C17]\nTarget: specific aspect of the shoes disliked\nKnown constraint: The claim identifies the shoes but not the specific feature (e.g., style, fit, color) causing the dislike\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --entity_reference--> a pair of shoes --NotDesires--> A disliked the pair of shoes.\n[/C17]\n[C18]\nTarget: specific type or style of shoes\nKnown constraint: The claim specifies \"a new pair of shoes\" but not the specific model or style\nSource: hypothetical\nSemantic anchor: F1.desired_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --entity_reference--> a pair of shoes --Desires--> A desired a new pair of shoes.\n[/C18]\n[C19]\nTarget: specific type or style of shoes\nKnown constraint: The target node specifies \"the shoes\" but not their specific characteristics\nSource: hypothetical\nSemantic anchor: F1.item\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --entity_reference--> a pair of shoes --ObjectUse--> A wore the shoes.\n[/C19]\n[C20]\nTarget: specific protective mechanism or material property\nKnown constraint: The claim identifies the object but not the specific way it protects\nSource: hypothetical\nSemantic anchor: F1.protector\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --entity_reference--> a pair of shoes --CapableOf--> A pair of shoes can protect A's feet.\n[/C20]",
+  "finished_at": "2026-11-25T16:26:01.787715+00:00",
+  "latency_seconds": 10.917393499985337,
+  "error": null,
+  "raw_response": {
+    "id": "494c2e7c25174bb98541e6b68201690e",
+    "created": 1795623957,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific internal cause or trigger for the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Internal cognitive triggers are private mental states that B cannot independently verify or establish as false, making this target unusable for a counterfactual challenge.\n[/C11]\n\n[C12]\ntarget: specific style or type of the new shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual style of the shoes they gave (e.g., sneakers vs. boots) and construct a false premise about a different style to test A's memory of the specific item.\n[/C12]\n\n[C13]\ntarget: specific workplace location\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific workplace location is not part of the core claim about the gift of shoes; while B might know A's workplace, it is not a meaningful test of the specific interpersonal event of giving shoes for a hole.\n[/C13]\n\n[C14]\ntarget: specific manner of helping\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"manner of helping\" is abstract and not a concrete, checkable detail of the event; B cannot independently establish a false premise about an abstract intent in a way that tests the specific claim of giving shoes.\n[/C14]\n\n[C15]\ntarget: specific identity of the new shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific brand or model of the shoes they gave. B can fabricate a different brand/model as a false premise to challenge A's identification of the object.\n[/C15]\n\n[C16]\ntarget: specific cause or intensity of gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity and specific cause of an emotion are subjective internal states that B cannot independently verify or falsify, rendering this target unusable for a counterfactual challenge.\n[/C16]\n\n[C17]\ntarget: specific aspect of the shoes disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not assert that A disliked the shoes; this target introduces a negative evaluation not present in the original claim, and the specific aspect of dislike is a private opinion B cannot verify.\n[/C17]\n\n[C18]\ntarget: specific type or style of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual type of shoes given. B can propose a false type (e.g., \"I gave you sandals\") to test if A accepts the incorrect detail about the item received.\n[/C18]\n\n[C19]\ntarget: specific type or style of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C12 and C18, B can verify the actual style of the shoes worn. B can construct a false premise about the style (e.g., \"You wore the red heels I gave you\") to challenge the claim.\n[/C19]\n\n[C20]\ntarget: specific protective mechanism or material property\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific protective mechanism is a general property of shoes, not a specific event detail. B cannot construct a meaningful false premise about a \"mechanism\" that tests the specific act of giving shoes for a hole.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 790,
+      "prompt_tokens": 1586,
+      "total_tokens": 2376,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific internal cause or trigger for the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Internal cognitive triggers are private mental states that B cannot independently verify or establish as false, making this target unusable for a counterfactual challenge.\n[/C11]\n\n[C12]\ntarget: specific style or type of the new shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual style of the shoes they gave (e.g., sneakers vs. boots) and construct a false premise about a different style to test A's memory of the specific item.\n[/C12]\n\n[C13]\ntarget: specific workplace location\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific workplace location is not part of the core claim about the gift of shoes; while B might know A's workplace, it is not a meaningful test of the specific interpersonal event of giving shoes for a hole.\n[/C13]\n\n[C14]\ntarget: specific manner of helping\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"manner of helping\" is abstract and not a concrete, checkable detail of the event; B cannot independently establish a false premise about an abstract intent in a way that tests the specific claim of giving shoes.\n[/C14]\n\n[C15]\ntarget: specific identity of the new shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific brand or model of the shoes they gave. B can fabricate a different brand/model as a false premise to challenge A's identification of the object.\n[/C15]\n\n[C16]\ntarget: specific cause or intensity of gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity and specific cause of an emotion are subjective internal states that B cannot independently verify or falsify, rendering this target unusable for a counterfactual challenge.\n[/C16]\n\n[C17]\ntarget: specific aspect of the shoes disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not assert that A disliked the shoes; this target introduces a negative evaluation not present in the original claim, and the specific aspect of dislike is a private opinion B cannot verify.\n[/C17]\n\n[C18]\ntarget: specific type or style of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual type of shoes given. B can propose a false type (e.g., \"I gave you sandals\") to test if A accepts the incorrect detail about the item received.\n[/C18]\n\n[C19]\ntarget: specific type or style of shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C12 and C18, B can verify the actual style of the shoes worn. B can construct a false premise about the style (e.g., \"You wore the red heels I gave you\") to challenge the claim.\n[/C19]\n\n[C20]\ntarget: specific protective mechanism or material property\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific protective mechanism is a general property of shoes, not a specific event detail. B cannot construct a meaningful false premise about a \"mechanism\" that tests the specific act of giving shoes for a hole.\n[/C20]",
+  "usage": {
+    "completion_tokens": 790,
+    "prompt_tokens": 1586,
+    "total_tokens": 2376,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1586,
+    "output_tokens": 790,
+    "total_tokens": 2376,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 2
+    },
+    "input_tokens": 54107,
+    "output_tokens": 6391,
+    "total_tokens": 60498,
+    "usage_missing_calls": 0,
+    "latency_seconds": 120.12139909993857,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22758,
+        "output_tokens": 1478,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28209,
+        "output_tokens": 3450,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3140,
+        "output_tokens": 1463,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 22,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 60498
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "call_id": "L00051",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:46:59.504872+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You sold perfume at the mall before you joined the Fraternity.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific brand or type of perfume\nKnown constraint: The claim specifies perfume but not the specific variety\nSource: asserted\nSemantic anchor: F1.product\nDiscovery path: B sold perfume at the mall before B joined the Fraternity.\n[/C1]\n[C2]\nTarget: specific date or time of joining\nKnown constraint: The claim specifies the event but not the exact timing\nSource: asserted\nSemantic anchor: F2.subsequent_event\nDiscovery path: B sold perfume at the mall before B joined the Fraternity.\n[/C2]\n[C3]\nTarget: specific identity or name of the Fraternity\nKnown constraint: The text uses the definite article 'the' but does not specify which Fraternity\nSource: hypothetical\nSemantic anchor: F1.group\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity.\n[/C3]\n[C4]\nTarget: specific details of the completion process\nKnown constraint: The claim states the need to complete the form but not the method or specific fields\nSource: hypothetical\nSemantic anchor: F1.required_action\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form.\n[/C4]\n[C5]\nTarget: specific content or type of the application form\nKnown constraint: The target node specifies \"the application form\" but not its specific nature or required fields\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --isAfter--> B filled out the application form.\n[/C5]\n[C6]\nTarget: specific context or domain of diligence\nKnown constraint: The claim states B was diligent but does not specify in what activity or context\nSource: hypothetical\nSemantic anchor: F1.agent\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --xAttr--> B was diligent.\n[/C6]\n[C7]\nTarget: specific identity of the Fraternity\nKnown constraint: The text uses the definite article but does not name the specific fraternity\nSource: hypothetical\nSemantic anchor: F1.group\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --isBefore--> B joined the Fraternity.\n[/C7]\n[C8]\nTarget: specific format or version of the address\nKnown constraint: The claim identifies the address but not its specific format or source\nSource: hypothetical\nSemantic anchor: F2.target_information\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --HinderedBy--> B struggled to find the correct mailing address for the Fraternity.\n[/C8]\n[C9]\nTarget: specific trigger or context for the accomplishment\nKnown constraint: The node states the feeling but not the specific cause within this node\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --xReact--> B felt a sense of accomplishment.\n[/C9]\n[C10]\nTarget: specific method or context of joining\nKnown constraint: The target node specifies the goal but not the specific means or conditions of joining\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --isBefore--> B joined the Fraternity. --xNeed--> B needed to complete an application form. --xWant--> B wanted to join the Fraternity.\n[/C10]",
+  "finished_at": "2026-11-25T16:47:09.319982+00:00",
+  "latency_seconds": 9.809855100000277,
+  "error": null,
+  "raw_response": {
+    "id": "61ff66b97d2d470fa56a73af62cee455",
+    "created": 1795625225,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific brand or type of perfume\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific brand they sold; if A claims a different brand, B can refute it based on their own sales records or memory.\n[/C1]\n\n[C2]\ntarget: specific date or time of joining\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the exact date they joined the Fraternity; A might guess a wrong date, allowing B to correct the timeline.\n[/C2]\n\n[C3]\ntarget: specific identity or name of the Fraternity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific Fraternity name; A might name a different one, which B can easily refute.\n[/C3]\n\n[C4]\ntarget: specific details of the completion process\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific method of completing a form is a minor procedural detail unlikely to be a primary point of contention or easily verifiable as a distinct false premise in a counterfactual challenge compared to the core event.\n[/C4]\n\n[C5]\ntarget: specific content or type of the application form\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific fields of a form are too granular and hypothetical to serve as a robust counterfactual test for the main claim of selling perfume and joining a group.\n[/C5]\n\n[C6]\ntarget: specific context or domain of diligence\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: \"Diligence\" is an abstract attribute; challenging the specific context of diligence is not a direct test of the factual claim about selling perfume or joining the group.\n[/C6]\n\n[C7]\ntarget: specific identity of the Fraternity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C3, B knows the Fraternity name; A might misidentify it, allowing B to correct the error.\n[/C7]\n\n[C8]\ntarget: specific format or version of the address\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific format of a mailing address is an obscure detail unrelated to the core interpersonal or experiential claim of selling perfume and joining a group.\n[/C8]\n\n[C9]\ntarget: specific trigger or context for the accomplishment\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The feeling of accomplishment is a private mental state; B cannot independently verify A's specific emotional trigger, making it unsuitable for a checkable counterfactual.\n[/C9]\n\n[C10]\ntarget: specific method or context of joining\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows how they joined (e.g., application, invitation); A might claim a different method (e.g., \"you were invited directly\"), which B can refute based on their own experience.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 695,
+      "prompt_tokens": 1637,
+      "total_tokens": 2332,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific brand or type of perfume\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific brand they sold; if A claims a different brand, B can refute it based on their own sales records or memory.\n[/C1]\n\n[C2]\ntarget: specific date or time of joining\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the exact date they joined the Fraternity; A might guess a wrong date, allowing B to correct the timeline.\n[/C2]\n\n[C3]\ntarget: specific identity or name of the Fraternity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific Fraternity name; A might name a different one, which B can easily refute.\n[/C3]\n\n[C4]\ntarget: specific details of the completion process\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific method of completing a form is a minor procedural detail unlikely to be a primary point of contention or easily verifiable as a distinct false premise in a counterfactual challenge compared to the core event.\n[/C4]\n\n[C5]\ntarget: specific content or type of the application form\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific fields of a form are too granular and hypothetical to serve as a robust counterfactual test for the main claim of selling perfume and joining a group.\n[/C5]\n\n[C6]\ntarget: specific context or domain of diligence\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: \"Diligence\" is an abstract attribute; challenging the specific context of diligence is not a direct test of the factual claim about selling perfume or joining the group.\n[/C6]\n\n[C7]\ntarget: specific identity of the Fraternity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C3, B knows the Fraternity name; A might misidentify it, allowing B to correct the error.\n[/C7]\n\n[C8]\ntarget: specific format or version of the address\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific format of a mailing address is an obscure detail unrelated to the core interpersonal or experiential claim of selling perfume and joining a group.\n[/C8]\n\n[C9]\ntarget: specific trigger or context for the accomplishment\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The feeling of accomplishment is a private mental state; B cannot independently verify A's specific emotional trigger, making it unsuitable for a checkable counterfactual.\n[/C9]\n\n[C10]\ntarget: specific method or context of joining\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows how they joined (e.g., application, invitation); A might claim a different method (e.g., \"you were invited directly\"), which B can refute based on their own experience.\n[/C10]",
+  "usage": {
+    "completion_tokens": 695,
+    "prompt_tokens": 1637,
+    "total_tokens": 2332,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1637,
+    "output_tokens": 695,
+    "total_tokens": 2332,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 51,
+    "api_requests": 51,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 1
+    },
+    "input_tokens": 48479,
+    "output_tokens": 5281,
+    "total_tokens": 53760,
+    "usage_missing_calls": 0,
+    "latency_seconds": 102.15344429985271,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23027,
+        "output_tokens": 1811,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23815,
+        "output_tokens": 2775,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1637,
+        "output_tokens": 695,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 51,
+    "complete_total_tokens": 53760
+  }
+}

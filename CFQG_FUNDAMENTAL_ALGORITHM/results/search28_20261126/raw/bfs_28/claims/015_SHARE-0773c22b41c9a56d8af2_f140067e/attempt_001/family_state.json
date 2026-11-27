@@ -1,0 +1,52 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific make, model, or identity of the car against a vehicle B knows is incorrect",
+      "members": [
+        "C1",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C17",
+        "C19",
+        "C21",
+        "C22",
+        "C25"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific brand, type, or product identity of the \"22s\" (tires/wheels) against a set B knows is incorrect",
+      "members": [
+        "C2",
+        "C8",
+        "C24"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific features or attributes of the car highlighted in the display against features B knows are not the focus",
+      "members": [
+        "C13"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C13",
+    "C17",
+    "C19",
+    "C21",
+    "C22",
+    "C24",
+    "C25"
+  ]
+}

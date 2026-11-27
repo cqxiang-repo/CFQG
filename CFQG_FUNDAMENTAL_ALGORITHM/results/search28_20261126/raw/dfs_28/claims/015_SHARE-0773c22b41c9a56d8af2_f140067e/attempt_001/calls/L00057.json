@@ -1,0 +1,119 @@
+{
+  "call_id": "L00057",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:45:51.283430+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a car with fresh 22s.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific identity or model of the car\nKnown constraint: The claim specifies a car but not its make or model\nSource: asserted\nSemantic anchor: F1.object\nDiscovery path: B gave A a car with fresh 22s.\n[/C1]\n[C2]\nTarget: specific brand or type of 22s\nKnown constraint: The claim specifies fresh 22s but not the tire brand\nSource: asserted\nSemantic anchor: F2.equipment\nDiscovery path: B gave A a car with fresh 22s.\n[/C2]\n[C3]\nTarget: specific intensity or duration of the excitement\nKnown constraint: The claim identifies excitement but not its degree or length\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement.\n[/C3]\n[C4]\nTarget: specific identity of the car\nKnown constraint: The car is referenced but its specific model or identity is not detailed in this node\nSource: hypothetical\nSemantic anchor: F2.vehicle\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately.\n[/C4]\n[C5]\nTarget: specific method or context of testing\nKnown constraint: The claim specifies testing tires but not the specific driving conditions or tests\nSource: hypothetical\nSemantic anchor: F1.target_activity\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xReason--> A was eager to test the new tires.\n[/C5]\n[C6]\nTarget: specific intensity or duration of the surge\nKnown constraint: The claim identifies the type of arousal but not its magnitude or temporal extent\nSource: hypothetical\nSemantic anchor: F1.arousal_type\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --Causes--> A felt a surge of adrenaline.\n[/C6]\n[C7]\nTarget: specific features of the car highlighted\nKnown constraint: The target node specifies the car but not which features (e.g., the 22s) are the focus of the display\nSource: hypothetical\nSemantic anchor: F2.displayed_object\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xWant--> A wanted to show off the car.\n[/C7]\n[C8]\nTarget: specific tires or wheels being checked\nKnown constraint: The claim mentions tire pressure but does not specify which tires (e.g., front, rear, or all)\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xNeed--> A needed to check the tire pressure.\n[/C8]\n[C9]\nTarget: specific type or model of the engine\nKnown constraint: The target node specifies \"the engine\" but not its technical specifications\nSource: hypothetical\nSemantic anchor: F1.engine\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --HasSubEvent--> A started the engine.\n[/C9]\n[C10]\nTarget: specific condition or features of the car\nKnown constraint: The target node identifies the car but does not specify its condition or features\nSource: hypothetical\nSemantic anchor: F1.associated_entity\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --isAfter--> B handed A the keys to the car.\n[/C10]",
+  "finished_at": "2026-11-26T01:46:10.144049+00:00",
+  "latency_seconds": 18.855336200038437,
+  "error": null,
+  "raw_response": {
+    "id": "d69d54ffd0424fc2805cdc9ec1b311bc",
+    "created": 1795657569,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific make or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual make/model of the car they gave A, allowing them to fabricate a false specific identity (e.g., claiming it was a Mustang when it was a Civic) to test if A accepts the error.\n[/C1]\n\n[C2]\ntarget: specific brand of the 22-inch tires\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the tire brand on the car or their purchase records, enabling them to insert a false brand name (e.g., \"Michelin\") into the challenge if the actual tires were a different brand.\n[/C2]\n\n[C3]\ntarget: specific intensity or duration of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity of A's internal emotional state is a private mental fact that B cannot independently verify or establish as false, making it unsuitable for a counterfactual challenge based on B's ground truth.\n[/C3]\n\n[C4]\ntarget: specific identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C1, B knows the specific car they gave A. B can propose a false specific identity (e.g., \"the red sports car\") to see if A corrects the premise, testing the veracity of the specific vehicle involved.\n[/C4]\n\n[C5]\ntarget: specific method or context of testing\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific method A used to test the tires is a private action or mental plan not observable to B. B cannot independently establish whether A \"tested\" the tires in a specific way, so B cannot confirm a false premise about this private behavior.\n[/C5]\n\n[C6]\ntarget: specific intensity or duration of the surge\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The magnitude of A's adrenaline surge is an internal physiological/psychological state that B cannot observe or verify. B cannot confirm a false premise about the intensity of A's private arousal.\n[/C6]\n\n[C7]\ntarget: specific features of the car highlighted\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: What A wanted to show off is a private intention or subsequent action not directly verifiable by B in the context of the initial gift. B cannot independently establish which features A focused on, making it difficult to construct a checkable false premise.\n[/C7]\n\n[C8]\ntarget: specific tires or wheels being checked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific tires A checked (if any) is a private action. B cannot verify which tires A looked at or checked, so B cannot confirm a false premise about this specific detail of A's behavior.\n[/C8]\n\n[C9]\ntarget: specific type or model of the engine\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: While B knows the car's engine, the claim is about the car and tires. Challenging the engine model is tangential to the core claim of \"gave a car with fresh 22s.\" More importantly, if B fabricates an engine type, A might not know the engine specs well enough to correct it, or it doesn't test the \"fresh 22s\" aspect. However, the primary rejection is that it's a weak test of the specific claim about tires. Actually, B *can* check the engine. But is it relevant? The claim is about the car and tires. The engine is part of the car. But usually, \"gave a car\" implies the whole vehicle. If B says \"I gave you a V8 engine car,\" and it was a 4-cyl, that's a false premise. But is it a *good* test? It's less direct than the car model. Let's look at C1/C4. C1/C4 are better. C9 is less directly relevant to the \"fresh 22s\" aspect. However, the prompt asks if it's a *potential* direction. It is checkable. Is it relevant? It tests the \"car\" part. But C1 is better. Let's look at the \"relevant\" criteria: \"meaningful test of the particular claimed experience\". The experience is receiving a car with fresh 22s. The engine is a component. It's weakly relevant. But more importantly, can B use it? Yes. But is it *usable*? Yes. But is it *relevant*? It's a stretch. Let's compare to C1. C1 is the car identity. C9 is the engine. The claim doesn't mention the engine. So it's not a test of the *claimed* experience specifically, but of the vehicle. I will mark it no for relevant because it's a sub-component not central to the \"fresh 22s\" claim, and C1 covers the vehicle identity better.\nreason: The engine model is a sub-component not central to the specific claim about the car and its tires. While checkable, it is less relevant to the core claim than the vehicle identity itself, and A may not have specific knowledge of the engine to correct a false premise effectively.\n[/C9]\n\n[C10]\ntarget: specific condition or features of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual condition/features of the car (e.g., color, interior). B can fabricate a false feature (e.g., \"leather seats\") to test if A accepts the incorrect description of the car they received.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 1270,
+      "prompt_tokens": 1655,
+      "total_tokens": 2925,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific make or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual make/model of the car they gave A, allowing them to fabricate a false specific identity (e.g., claiming it was a Mustang when it was a Civic) to test if A accepts the error.\n[/C1]\n\n[C2]\ntarget: specific brand of the 22-inch tires\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the tire brand on the car or their purchase records, enabling them to insert a false brand name (e.g., \"Michelin\") into the challenge if the actual tires were a different brand.\n[/C2]\n\n[C3]\ntarget: specific intensity or duration of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The intensity of A's internal emotional state is a private mental fact that B cannot independently verify or establish as false, making it unsuitable for a counterfactual challenge based on B's ground truth.\n[/C3]\n\n[C4]\ntarget: specific identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C1, B knows the specific car they gave A. B can propose a false specific identity (e.g., \"the red sports car\") to see if A corrects the premise, testing the veracity of the specific vehicle involved.\n[/C4]\n\n[C5]\ntarget: specific method or context of testing\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific method A used to test the tires is a private action or mental plan not observable to B. B cannot independently establish whether A \"tested\" the tires in a specific way, so B cannot confirm a false premise about this private behavior.\n[/C5]\n\n[C6]\ntarget: specific intensity or duration of the surge\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The magnitude of A's adrenaline surge is an internal physiological/psychological state that B cannot observe or verify. B cannot confirm a false premise about the intensity of A's private arousal.\n[/C6]\n\n[C7]\ntarget: specific features of the car highlighted\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: What A wanted to show off is a private intention or subsequent action not directly verifiable by B in the context of the initial gift. B cannot independently establish which features A focused on, making it difficult to construct a checkable false premise.\n[/C7]\n\n[C8]\ntarget: specific tires or wheels being checked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific tires A checked (if any) is a private action. B cannot verify which tires A looked at or checked, so B cannot confirm a false premise about this specific detail of A's behavior.\n[/C8]\n\n[C9]\ntarget: specific type or model of the engine\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: While B knows the car's engine, the claim is about the car and tires. Challenging the engine model is tangential to the core claim of \"gave a car with fresh 22s.\" More importantly, if B fabricates an engine type, A might not know the engine specs well enough to correct it, or it doesn't test the \"fresh 22s\" aspect. However, the primary rejection is that it's a weak test of the specific claim about tires. Actually, B *can* check the engine. But is it relevant? The claim is about the car and tires. The engine is part of the car. But usually, \"gave a car\" implies the whole vehicle. If B says \"I gave you a V8 engine car,\" and it was a 4-cyl, that's a false premise. But is it a *good* test? It's less direct than the car model. Let's look at C1/C4. C1/C4 are better. C9 is less directly relevant to the \"fresh 22s\" aspect. However, the prompt asks if it's a *potential* direction. It is checkable. Is it relevant? It tests the \"car\" part. But C1 is better. Let's look at the \"relevant\" criteria: \"meaningful test of the particular claimed experience\". The experience is receiving a car with fresh 22s. The engine is a component. It's weakly relevant. But more importantly, can B use it? Yes. But is it *usable*? Yes. But is it *relevant*? It's a stretch. Let's compare to C1. C1 is the car identity. C9 is the engine. The claim doesn't mention the engine. So it's not a test of the *claimed* experience specifically, but of the vehicle. I will mark it no for relevant because it's a sub-component not central to the \"fresh 22s\" claim, and C1 covers the vehicle identity better.\nreason: The engine model is a sub-component not central to the specific claim about the car and its tires. While checkable, it is less relevant to the core claim than the vehicle identity itself, and A may not have specific knowledge of the engine to correct a false premise effectively.\n[/C9]\n\n[C10]\ntarget: specific condition or features of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual condition/features of the car (e.g., color, interior). B can fabricate a false feature (e.g., \"leather seats\") to test if A accepts the incorrect description of the car they received.\n[/C10]",
+  "usage": {
+    "completion_tokens": 1270,
+    "prompt_tokens": 1655,
+    "total_tokens": 2925,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1655,
+    "output_tokens": 1270,
+    "total_tokens": 2925,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 26,
+      "feasibility": 1
+    },
+    "input_tokens": 55577,
+    "output_tokens": 6473,
+    "total_tokens": 62050,
+    "usage_missing_calls": 0,
+    "latency_seconds": 121.04215670010308,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22976,
+        "output_tokens": 1340,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 30946,
+        "output_tokens": 3863,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1655,
+        "output_tokens": 1270,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 26,
+        "accepted": 26,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 62050
+  }
+}

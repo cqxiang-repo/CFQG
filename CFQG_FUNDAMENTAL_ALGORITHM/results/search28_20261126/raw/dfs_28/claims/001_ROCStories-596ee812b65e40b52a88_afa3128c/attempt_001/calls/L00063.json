@@ -1,0 +1,130 @@
+{
+  "call_id": "L00063",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:29:17.709780+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You gave me a pair of shoes when mine had a hole.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific type or brand of shoes\nKnown constraint: The claim specifies \"a pair of shoes\" but not the specific model or style\nSource: asserted\nSemantic anchor: F1.transferred_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole.\n[/C1]\n[C2]\nTarget: size or location of the hole\nKnown constraint: The claim states \"a hole\" but does not specify its dimensions or position\nSource: asserted\nSemantic anchor: F2.condition_state\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole.\n[/C2]\n[C13]\nTarget: specific pair of shoes or location of the hole\nKnown constraint: The claim identifies A's shoes but not which pair or where the hole is\nSource: hypothetical\nSemantic anchor: F1.defective_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --isAfter--> B noticed a hole in A's shoes.\n[/C13]\n[C22]\nTarget: specific pair of shoes or material\nKnown constraint: The claim identifies A's shoes but not the specific pair or material\nSource: hypothetical\nSemantic anchor: F1.damaged_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isAfter--> A's shoes developed a hole.\n[/C22]\n[C23]\nTarget: specific type or style of the new shoes\nKnown constraint: The claim identifies \"the new shoes\" but not their specific model or style\nSource: hypothetical\nSemantic anchor: F1.item_worn\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isAfter--> A's shoes developed a hole. --isBefore--> A wore the new shoes to work.\n[/C23]\n[C27]\nTarget: specific part of the shoes where the hole developed\nKnown constraint: The claim identifies A's shoes but not the specific location of the hole\nSource: hypothetical\nSemantic anchor: F1.damaged_item\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isAfter--> A's shoes developed a hole. --isBefore--> A wore the new shoes to work. --isAfter--> A's shoes developed a hole.\n[/C27]\n[C28]\nTarget: specific type or style of the new shoes\nKnown constraint: The target node specifies \"the new shoes\" but not their specific model or design\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isAfter--> A's shoes developed a hole. --isBefore--> A wore the new shoes to work. --HasSubEvent--> A laced up the new shoes.\n[/C28]",
+  "finished_at": "2026-11-25T16:29:20.115092+00:00",
+  "latency_seconds": 2.3997820999938995,
+  "error": null,
+  "raw_response": {
+    "id": "efddb7217e4a4b64ac94d2dbda8210b5",
+    "created": 1795624156,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC13 | N2\nC22 | N3\nC23 | N1\nC27 | N2\nC28 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type, brand, or style of the shoes B gave A against a model B knows is incorrect\nN2 | Contrast the specific location or size of the hole in A's old shoes against a position B knows is incorrect\nN3 | Contrast the specific pair or material of A's old shoes against a pair B knows is incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 146,
+      "prompt_tokens": 1272,
+      "total_tokens": 1418,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC13 | N2\nC22 | N3\nC23 | N1\nC27 | N2\nC28 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type, brand, or style of the shoes B gave A against a model B knows is incorrect\nN2 | Contrast the specific location or size of the hole in A's old shoes against a position B knows is incorrect\nN3 | Contrast the specific pair or material of A's old shoes against a pair B knows is incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 146,
+    "prompt_tokens": 1272,
+    "total_tokens": 1418,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1272,
+    "output_tokens": 146,
+    "total_tokens": 1418,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 63,
+    "api_requests": 63,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 29,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 64261,
+    "output_tokens": 7807,
+    "total_tokens": 72068,
+    "usage_missing_calls": 0,
+    "latency_seconds": 143.1868977001286,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23370,
+        "output_tokens": 1448,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 34561,
+        "output_tokens": 3871,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 5058,
+        "output_tokens": 2342,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1272,
+        "output_tokens": 146,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 29,
+        "accepted": 29,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 63,
+    "complete_total_tokens": 72068
+  }
+}

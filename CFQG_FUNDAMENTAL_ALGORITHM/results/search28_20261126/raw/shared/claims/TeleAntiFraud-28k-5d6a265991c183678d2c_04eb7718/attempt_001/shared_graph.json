@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B currently holds an unused loan quota with Zhongcheng Bank.",
+      "kind": "state",
+      "predicate": "hold_unused_loan_quota",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "quota_holder"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "Zhongcheng Bank",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "quota_type",
+      "origin": "anchored_refinement",
+      "target": "specific loan product or limit amount",
+      "known_constraint": "The claim identifies a loan quota but not the specific product or monetary value",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "financial_quota_state",
+          "evoking_span": "holds an unused loan quota",
+          "meaning": "The state of possessing an available but unutilized credit limit"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "holder",
+          "value": "B",
+          "meaning": "The entity possessing the quota"
+        },
+        {
+          "frame_id": "F1",
+          "role": "quota_type",
+          "value": "loan quota",
+          "meaning": "The specific type of financial limit held"
+        },
+        {
+          "frame_id": "F1",
+          "role": "quota_status",
+          "value": "unused",
+          "meaning": "The current utilization status of the quota"
+        },
+        {
+          "frame_id": "F1",
+          "role": "financial_institution",
+          "value": "Zhongcheng Bank",
+          "meaning": "The institution providing the quota"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "quota_type",
+          "origin": "anchored_refinement",
+          "target": "specific loan product or limit amount",
+          "known_constraint": "The claim identifies a loan quota but not the specific product or monetary value"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "Zhongcheng Bank"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

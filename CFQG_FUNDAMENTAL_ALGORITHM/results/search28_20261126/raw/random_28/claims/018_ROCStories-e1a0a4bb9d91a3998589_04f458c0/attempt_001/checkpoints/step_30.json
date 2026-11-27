@@ -1,0 +1,4488 @@
+{
+  "step": 30,
+  "expansion_calls": 30,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B saw dolphins in the water while A and B waited for their food.",
+        "kind": "situation",
+        "predicate": "see_dolphins",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "observer",
+            "A": "co_waiter"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "their food",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "A felt a sense of wonder.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "A strong current made it difficult for B to see the dolphins clearly.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "observer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "A strong current",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B needed a camera to capture the dolphins.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "a camera",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "B felt a sense of wonder.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "B wanted to take a photo of the dolphins.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N8:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 7,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "the ocean",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N6:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "B used a camera to take a picture of the dolphins.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N9:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "a camera",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "A strong current can be used to generate electricity.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N6:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "A strong current",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "B wanted to capture the moment.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N15:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N21",
+        "text": "B desired to see the dolphins clearly.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N7:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "a coastal bay",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N14:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "B felt frustrated.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N5:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "A used the strong current to generate electricity.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N19:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "the strong current",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "electricity",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "B desired to see the dolphins clearly.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N22:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N29",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 18,
+        "creation_ref": "entity:N28",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "B wanted to preserve a memory of the dolphins.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N15:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N31",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "B was captivated by the sight of the dolphins.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "A decided to take a photo of the dolphins.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N4:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N35",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 21,
+        "creation_ref": "entity:N34",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N36",
+        "text": "A and B waited for their food.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "waiter",
+            "B": "waiter"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N37",
+        "text": "their food",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "entity:N36",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N38",
+        "text": "The food was cold.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N37:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N39",
+        "text": "The food",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 23,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "B desired to see the dolphins.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N3:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N41",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "A ate the food.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "consumer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N43",
+        "text": "the food",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N42",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N44",
+        "text": "a plate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 27,
+        "creation_ref": "step:27:N39:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N45",
+        "text": "B wanted to see the dolphins again.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "step:28:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N46",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "entity:N45",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N47",
+        "text": "A used the dolphins as a subject for a photograph.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 29,
+        "creation_ref": "step:29:N35:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N48",
+        "text": "the dolphins",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 29,
+        "creation_ref": "entity:N47",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N49",
+        "text": "a photograph",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 29,
+        "creation_ref": "entity:N47",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N50",
+        "text": "A and B finished eating their food.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 30,
+        "creation_ref": "step:30:N18:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N51",
+        "text": "their food",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 30,
+        "creation_ref": "entity:N50",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N5",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N11",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N12",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N14",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N15",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N17",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N18",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N20",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N21",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N22",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N23",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N24",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N25",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N28",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N28",
+        "target_id": "N29",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N30",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N32",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N34",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N34",
+        "target_id": "N35",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N36",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N36",
+        "target_id": "N37",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N38",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N40",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N42",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N42",
+        "target_id": "N43",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N39",
+        "target_id": "N44",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N45",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N45",
+        "target_id": "N46",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N47",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N47",
+        "target_id": "N48",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N47",
+        "target_id": "N49",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N50",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 30
+      },
+      {
+        "source_id": "N50",
+        "target_id": "N51",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 30
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "perceived_entity",
+        "origin": "anchored_refinement",
+        "target": "specific species or count of dolphins",
+        "known_constraint": "The claim identifies dolphins but not specific species or number",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "awaited_item",
+        "origin": "anchored_refinement",
+        "target": "specific type of food",
+        "known_constraint": "The claim identifies food but not the specific dish",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N5",
+        "frame_id": "F1",
+        "anchor_role": "hindering_agent",
+        "origin": "anchored_refinement",
+        "target": "specific characteristics of the current",
+        "known_constraint": "The claim identifies a strong current but not its specific properties",
+        "created_at_step": 2
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N5",
+        "frame_id": "F2",
+        "anchor_role": "perceived_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the dolphins",
+        "known_constraint": "The claim identifies dolphins but not their specific identity",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "needed_item",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of camera",
+        "known_constraint": "The claim specifies a camera but not its specific kind",
+        "created_at_step": 5
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N8",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific dolphins or group identity",
+        "known_constraint": "The claim refers to the dolphins but not their specific identity",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N12",
+        "frame_id": "F2",
+        "anchor_role": "photographer",
+        "origin": "anchored_refinement",
+        "target": "specific camera or device used",
+        "known_constraint": "The claim identifies B as the photographer but not the specific tool",
+        "created_at_step": 7
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N15",
+        "frame_id": "F2",
+        "anchor_role": "subject",
+        "origin": "anchored_refinement",
+        "target": "specific identity or count of the dolphins",
+        "known_constraint": "The claim refers to \"the dolphins\" but does not specify which ones or how many",
+        "created_at_step": 9
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific type or magnitude of the current",
+        "known_constraint": "The claim identifies a strong current but not its specific source or intensity",
+        "created_at_step": 10
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N20",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific method or medium of capture",
+        "known_constraint": "The claim specifies capturing the moment but not the specific means (e.g., photo, video)",
+        "created_at_step": 12
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific conditions for clear visibility",
+        "known_constraint": "The claim specifies clear seeing but not the environmental or physical conditions required",
+        "created_at_step": 13
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N21",
+        "frame_id": "F2",
+        "anchor_role": "perceived_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or count of dolphins",
+        "known_constraint": "The claim refers to the dolphins generally without specifying which ones or how many",
+        "created_at_step": 13
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific cause or intensity of frustration",
+        "known_constraint": "The target node states the emotion but not the specific trigger or degree within the node itself",
+        "created_at_step": 15
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N25",
+        "frame_id": "F1",
+        "anchor_role": "energy_source",
+        "origin": "anchored_refinement",
+        "target": "specific mechanism of energy conversion",
+        "known_constraint": "The claim identifies the source but not the technical method",
+        "created_at_step": 16
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N25",
+        "frame_id": "F2",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific characteristics of the current",
+        "known_constraint": "The claim identifies the current but not its magnitude or location",
+        "created_at_step": 16
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N28",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific method or conditions for seeing clearly",
+        "known_constraint": "The target node specifies the goal (seeing clearly) but not the means or specific visual conditions required",
+        "created_at_step": 18
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N30",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific method of preservation",
+        "known_constraint": "The claim states the desire to preserve but not how (e.g., photo, video, mental)",
+        "created_at_step": 19
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N32",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific visual details of the dolphins",
+        "known_constraint": "The claim identifies the sight of the dolphins but not specific visual features",
+        "created_at_step": 20
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N34",
+        "frame_id": "F2",
+        "anchor_role": "photographer",
+        "origin": "anchored_refinement",
+        "target": "specific camera or device used",
+        "known_constraint": "The claim identifies A as the photographer but not the specific tool",
+        "created_at_step": 21
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N36",
+        "frame_id": "F1",
+        "anchor_role": "waiter",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A and B",
+        "known_constraint": "The claim uses participant IDs A and B without naming them",
+        "created_at_step": 22
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N36",
+        "frame_id": "F1",
+        "anchor_role": "awaited_item",
+        "origin": "anchored_refinement",
+        "target": "specific type of food",
+        "known_constraint": "The claim specifies food but not the dish or menu item",
+        "created_at_step": 22
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N38",
+        "frame_id": "F1",
+        "anchor_role": "entity",
+        "origin": "anchored_refinement",
+        "target": "specific type or identity of the food",
+        "known_constraint": "The claim refers to \"The food\" but does not specify the dish or item",
+        "created_at_step": 23
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N40",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific manner or context of seeing",
+        "known_constraint": "The claim specifies seeing dolphins but not the specific visual conditions or manner",
+        "created_at_step": 24
+      },
+      {
+        "id": "S24",
+        "source_node_id": "N42",
+        "frame_id": "F1",
+        "anchor_role": "food",
+        "origin": "anchored_refinement",
+        "target": "specific type or identity of the food",
+        "known_constraint": "The target node specifies \"the food\" but not its specific nature",
+        "created_at_step": 25
+      },
+      {
+        "id": "S25",
+        "source_node_id": "N45",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific context or location of the desired seeing",
+        "known_constraint": "The claim specifies seeing dolphins again but not where or how",
+        "created_at_step": 28
+      },
+      {
+        "id": "S26",
+        "source_node_id": "N45",
+        "frame_id": "F2",
+        "anchor_role": "perceived_entity",
+        "origin": "anchored_refinement",
+        "target": "specific identity or number of dolphins",
+        "known_constraint": "The claim refers to the dolphins generally without specifying which ones",
+        "created_at_step": 28
+      },
+      {
+        "id": "S27",
+        "source_node_id": "N47",
+        "frame_id": "F1",
+        "anchor_role": "subject_entity",
+        "origin": "anchored_refinement",
+        "target": "specific dolphins or group identity",
+        "known_constraint": "The claim identifies the dolphins but not their specific identity or group",
+        "created_at_step": 29
+      },
+      {
+        "id": "S28",
+        "source_node_id": "N50",
+        "frame_id": "F1",
+        "anchor_role": "food",
+        "origin": "anchored_refinement",
+        "target": "specific type of food consumed",
+        "known_constraint": "The claim identifies \"their food\" but not the specific dishes",
+        "created_at_step": 30
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "visual_perception",
+            "evoking_span": "saw",
+            "meaning": "The act of perceiving an entity visually"
+          },
+          {
+            "local_id": "F2",
+            "name": "waiting_activity",
+            "evoking_span": "waited",
+            "meaning": "The state of waiting for a specific item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The individual performing the seeing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_entity",
+            "value": "dolphins",
+            "meaning": "The entities seen"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "in the water",
+            "meaning": "The spatial context of the perception"
+          },
+          {
+            "frame_id": "F2",
+            "role": "waiter",
+            "value": "A and B",
+            "meaning": "The individuals performing the waiting"
+          },
+          {
+            "frame_id": "F2",
+            "role": "awaited_item",
+            "value": "their food",
+            "meaning": "The item for which they waited"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceived_entity",
+            "origin": "anchored_refinement",
+            "target": "specific species or count of dolphins",
+            "known_constraint": "The claim identifies dolphins but not specific species or number"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "awaited_item",
+            "origin": "anchored_refinement",
+            "target": "specific type of food",
+            "known_constraint": "The claim identifies food but not the specific dish"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "dolphins"
+          },
+          {
+            "text": "their food"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of wonder",
+            "meaning": "Experiencing a specific emotion or feeling"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of wonder",
+            "meaning": "The specific feeling experienced"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "hindrance",
+            "evoking_span": "made it difficult",
+            "meaning": "An obstacle or condition impeding an action or state"
+          },
+          {
+            "local_id": "F2",
+            "name": "visual_perception",
+            "evoking_span": "see the dolphins clearly",
+            "meaning": "The act of perceiving visual stimuli"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "hindering_agent",
+            "value": "A strong current",
+            "meaning": "The force or condition causing difficulty"
+          },
+          {
+            "frame_id": "F1",
+            "role": "hindered_entity",
+            "value": "B",
+            "meaning": "The person experiencing the difficulty"
+          },
+          {
+            "frame_id": "F1",
+            "role": "hindered_activity",
+            "value": "see the dolphins clearly",
+            "meaning": "The action that is impeded"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The person performing the seeing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_object",
+            "value": "the dolphins",
+            "meaning": "The entities being seen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "manner",
+            "value": "clearly",
+            "meaning": "The quality or clarity of the perception"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "hindering_agent",
+            "origin": "anchored_refinement",
+            "target": "specific characteristics of the current",
+            "known_constraint": "The claim identifies a strong current but not its specific properties"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the dolphins",
+            "known_constraint": "The claim identifies dolphins but not their specific identity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A strong current"
+          },
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "need",
+            "evoking_span": "needed",
+            "meaning": "The state of requiring a specific item"
+          },
+          {
+            "local_id": "F2",
+            "name": "capture",
+            "evoking_span": "capture",
+            "meaning": "The activity of recording or photographing"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "needed_item",
+            "value": "a camera",
+            "meaning": "The object required"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "to capture the dolphins",
+            "meaning": "The reason for the need"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity performing the capture"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the dolphins",
+            "meaning": "The entities being captured"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "needed_item",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of camera",
+            "known_constraint": "The claim specifies a camera but not its specific kind"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific dolphins or group identity",
+            "known_constraint": "The claim refers to the dolphins but not their specific identity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a camera"
+          },
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of wonder",
+            "meaning": "The experience of a specific emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of wonder",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [],
+        "call_id": "L00010"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "photography",
+            "evoking_span": "take a photo",
+            "meaning": "The activity of capturing an image"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who has the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "take a photo of the dolphins",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "photographer",
+            "value": "B",
+            "meaning": "The person taking the photo"
+          },
+          {
+            "frame_id": "F2",
+            "role": "target",
+            "value": "the dolphins",
+            "meaning": "The subject of the photograph"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "photographer",
+            "origin": "anchored_refinement",
+            "target": "specific camera or device used",
+            "known_constraint": "The claim identifies B as the photographer but not the specific tool"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "camera_use",
+            "evoking_span": "used a camera",
+            "meaning": "Utilizing a device for a specific purpose"
+          },
+          {
+            "local_id": "F2",
+            "name": "photography",
+            "evoking_span": "take a picture",
+            "meaning": "Capturing an image of a subject"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "B",
+            "meaning": "The person operating the device"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "a camera",
+            "meaning": "The tool used"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "take a picture of the dolphins",
+            "meaning": "The intended action performed with the instrument"
+          },
+          {
+            "frame_id": "F2",
+            "role": "photographer",
+            "value": "B",
+            "meaning": "The person taking the picture"
+          },
+          {
+            "frame_id": "F2",
+            "role": "subject",
+            "value": "the dolphins",
+            "meaning": "The entity being photographed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "medium",
+            "value": "a camera",
+            "meaning": "The device used to capture the image"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "subject",
+            "origin": "anchored_refinement",
+            "target": "specific identity or count of the dolphins",
+            "known_constraint": "The claim refers to \"the dolphins\" but does not specify which ones or how many"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a camera"
+          },
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "resource_utilization",
+            "evoking_span": "can be used to generate",
+            "meaning": "The potential application of a resource for a specific purpose"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "A strong current",
+            "meaning": "The physical phenomenon serving as the input"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "generate electricity",
+            "meaning": "The intended outcome or function"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific type or magnitude of the current",
+            "known_constraint": "The claim identifies a strong current but not its specific source or intensity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A strong current"
+          }
+        ],
+        "call_id": "L00017"
+      },
+      "N20": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who has the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "capture the moment",
+            "meaning": "The action or state that is desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific method or medium of capture",
+            "known_constraint": "The claim specifies capturing the moment but not the specific means (e.g., photo, video)"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00020"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for a specific outcome"
+          },
+          {
+            "local_id": "F2",
+            "name": "visual_perception",
+            "evoking_span": "see",
+            "meaning": "The act of perceiving an object visually"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to see the dolphins clearly",
+            "meaning": "The specific outcome or state desired"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The entity performing the seeing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_object",
+            "value": "the dolphins",
+            "meaning": "The entities being seen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "manner",
+            "value": "clearly",
+            "meaning": "The quality or clarity of the perception"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific conditions for clear visibility",
+            "known_constraint": "The claim specifies clear seeing but not the environmental or physical conditions required"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or count of dolphins",
+            "known_constraint": "The claim refers to the dolphins generally without specifying which ones or how many"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00022"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt frustrated",
+            "meaning": "The state of experiencing frustration"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "frustrated",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific cause or intensity of frustration",
+            "known_constraint": "The target node states the emotion but not the specific trigger or degree within the node itself"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00025"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "energy_generation",
+            "evoking_span": "generate electricity",
+            "meaning": "The act of producing electrical power"
+          },
+          {
+            "local_id": "F2",
+            "name": "resource_utilization",
+            "evoking_span": "used the strong current",
+            "meaning": "The act of employing a natural force as a means"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "generator",
+            "value": "A",
+            "meaning": "The agent performing the generation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "energy_source",
+            "value": "the strong current",
+            "meaning": "The physical force providing the energy"
+          },
+          {
+            "frame_id": "F1",
+            "role": "output",
+            "value": "electricity",
+            "meaning": "The product of the generation"
+          },
+          {
+            "frame_id": "F2",
+            "role": "user",
+            "value": "A",
+            "meaning": "The agent utilizing the resource"
+          },
+          {
+            "frame_id": "F2",
+            "role": "resource",
+            "value": "the strong current",
+            "meaning": "The object being utilized"
+          },
+          {
+            "frame_id": "F2",
+            "role": "purpose",
+            "value": "generate electricity",
+            "meaning": "The goal of the utilization"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "energy_source",
+            "origin": "anchored_refinement",
+            "target": "specific mechanism of energy conversion",
+            "known_constraint": "The claim identifies the source but not the technical method"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific characteristics of the current",
+            "known_constraint": "The claim identifies the current but not its magnitude or location"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the strong current"
+          },
+          {
+            "text": "electricity"
+          }
+        ],
+        "call_id": "L00027"
+      },
+      "N28": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to see the dolphins clearly",
+            "meaning": "The specific outcome or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific method or conditions for seeing clearly",
+            "known_constraint": "The target node specifies the goal (seeing clearly) but not the means or specific visual conditions required"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00030"
+      },
+      "N30": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted to preserve",
+            "meaning": "The state of wanting to keep a memory"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "preserve a memory of the dolphins",
+            "meaning": "The specific action or state desired"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object_of_memory",
+            "value": "the dolphins",
+            "meaning": "The entity being remembered"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific method of preservation",
+            "known_constraint": "The claim states the desire to preserve but not how (e.g., photo, video, mental)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00032"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_reaction",
+            "evoking_span": "was captivated by",
+            "meaning": "State of being emotionally engaged or fascinated by a stimulus"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "Person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the sight of the dolphins",
+            "meaning": "The visual perception causing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "captivated",
+            "meaning": "The specific emotional state"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific visual details of the dolphins",
+            "known_constraint": "The claim identifies the sight of the dolphins but not specific visual features"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00034"
+      },
+      "N34": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "decision",
+            "evoking_span": "decided",
+            "meaning": "The act of making a choice or determination"
+          },
+          {
+            "local_id": "F2",
+            "name": "photography",
+            "evoking_span": "take a photo",
+            "meaning": "The activity of capturing an image"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "decider",
+            "value": "A",
+            "meaning": "The person making the decision"
+          },
+          {
+            "frame_id": "F1",
+            "role": "decided_content",
+            "value": "to take a photo of the dolphins",
+            "meaning": "The content of the decision"
+          },
+          {
+            "frame_id": "F2",
+            "role": "photographer",
+            "value": "A",
+            "meaning": "The person taking the photo"
+          },
+          {
+            "frame_id": "F2",
+            "role": "subject",
+            "value": "the dolphins",
+            "meaning": "The entity being photographed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "photographer",
+            "origin": "anchored_refinement",
+            "target": "specific camera or device used",
+            "known_constraint": "The claim identifies A as the photographer but not the specific tool"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00036"
+      },
+      "N36": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "waiting",
+            "evoking_span": "waited for",
+            "meaning": "The act of waiting for a specific item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "waiter",
+            "value": "A and B",
+            "meaning": "The individuals performing the waiting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "awaited_item",
+            "value": "their food",
+            "meaning": "The item being waited for"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "waiter",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A and B",
+            "known_constraint": "The claim uses participant IDs A and B without naming them"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "awaited_item",
+            "origin": "anchored_refinement",
+            "target": "specific type of food",
+            "known_constraint": "The claim specifies food but not the dish or menu item"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "their food"
+          }
+        ],
+        "call_id": "L00038"
+      },
+      "N38": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "temperature_state",
+            "evoking_span": "The food was cold",
+            "meaning": "The state of the food having a low temperature"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "The food",
+            "meaning": "The item possessing the temperature property"
+          },
+          {
+            "frame_id": "F1",
+            "role": "temperature_property",
+            "value": "cold",
+            "meaning": "The specific temperature state described"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "entity",
+            "origin": "anchored_refinement",
+            "target": "specific type or identity of the food",
+            "known_constraint": "The claim refers to \"The food\" but does not specify the dish or item"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The food"
+          }
+        ],
+        "call_id": "L00040"
+      },
+      "N40": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to see the dolphins",
+            "meaning": "The specific activity or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific manner or context of seeing",
+            "known_constraint": "The claim specifies seeing dolphins but not the specific visual conditions or manner"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00042"
+      },
+      "N42": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "eating",
+            "evoking_span": "A ate the food",
+            "meaning": "The act of consuming food"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "eater",
+            "value": "A",
+            "meaning": "The person performing the eating"
+          },
+          {
+            "frame_id": "F1",
+            "role": "food",
+            "value": "the food",
+            "meaning": "The object being consumed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "food",
+            "origin": "anchored_refinement",
+            "target": "specific type or identity of the food",
+            "known_constraint": "The target node specifies \"the food\" but not its specific nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the food"
+          }
+        ],
+        "call_id": "L00044"
+      },
+      "N45": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "perception",
+            "evoking_span": "see",
+            "meaning": "The activity of perceiving the dolphins"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who holds the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to see the dolphins again",
+            "meaning": "The specific content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The person performing the seeing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_entity",
+            "value": "the dolphins",
+            "meaning": "The entities being seen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "temporal_scope",
+            "value": "again",
+            "meaning": "The aspect of repetition in the perception"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific context or location of the desired seeing",
+            "known_constraint": "The claim specifies seeing dolphins again but not where or how"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_entity",
+            "origin": "anchored_refinement",
+            "target": "specific identity or number of dolphins",
+            "known_constraint": "The claim refers to the dolphins generally without specifying which ones"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          }
+        ],
+        "call_id": "L00048"
+      },
+      "N47": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "photographic_subject_selection",
+            "evoking_span": "used the dolphins as a subject for a photograph",
+            "meaning": "Selecting an entity to serve as the main focus of a photograph"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "Person performing the selection"
+          },
+          {
+            "frame_id": "F1",
+            "role": "subject_entity",
+            "value": "the dolphins",
+            "meaning": "Entities selected as the subject"
+          },
+          {
+            "frame_id": "F1",
+            "role": "medium",
+            "value": "a photograph",
+            "meaning": "The photographic medium in which the subject is used"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "subject_entity",
+            "origin": "anchored_refinement",
+            "target": "specific dolphins or group identity",
+            "known_constraint": "The claim identifies the dolphins but not their specific identity or group"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the dolphins"
+          },
+          {
+            "text": "a photograph"
+          }
+        ],
+        "call_id": "L00050"
+      },
+      "N50": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "meal_completion",
+            "evoking_span": "finished eating their food",
+            "meaning": "The act of completing the consumption of a meal"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "eater",
+            "value": "A and B",
+            "meaning": "The individuals who completed the meal"
+          },
+          {
+            "frame_id": "F1",
+            "role": "food",
+            "value": "their food",
+            "meaning": "The items consumed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "food",
+            "origin": "anchored_refinement",
+            "target": "specific type of food consumed",
+            "known_constraint": "The claim identifies \"their food\" but not the specific dishes"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "their food"
+          }
+        ],
+        "call_id": "L00052"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "oEffect"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N14",
+      "AtLocation"
+    ],
+    [
+      "N15",
+      "HasSubEvent"
+    ],
+    [
+      "N15",
+      "xReason"
+    ],
+    [
+      "N15",
+      "xWant"
+    ],
+    [
+      "N18",
+      "isBefore"
+    ],
+    [
+      "N19",
+      "ObjectUse"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N22",
+      "Desires"
+    ],
+    [
+      "N3",
+      "Desires"
+    ],
+    [
+      "N3",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N35",
+      "ObjectUse"
+    ],
+    [
+      "N37",
+      "HasProperty"
+    ],
+    [
+      "N39",
+      "MadeUpOf"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N43",
+      "NotDesires"
+    ],
+    [
+      "N5",
+      "xReact"
+    ],
+    [
+      "N6",
+      "AtLocation"
+    ],
+    [
+      "N6",
+      "ObjectUse"
+    ],
+    [
+      "N7",
+      "Desires"
+    ],
+    [
+      "N7",
+      "HasProperty"
+    ],
+    [
+      "N8",
+      "xWant"
+    ],
+    [
+      "N9",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N14",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N15",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N15",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N15",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N18",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N19",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N22",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N37",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N39",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N43",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N9",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N7",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9",
+        "N10"
+      ],
+      "created_slot_ids": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 7,
+      "action": [
+        "N8",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N9",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16",
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18",
+        "N19"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "failed",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "api_or_format_error: Malformed or extra response text",
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 12,
+      "action": [
+        "N15",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [
+        "L00020"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N7",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [
+        "L00022"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21",
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N14",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N5",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N19",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 4,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N15",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N22",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 4,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [
+        "L00030"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28",
+        "N29"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N15",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [
+        "L00032"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30",
+        "N31"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32",
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 21,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34",
+        "N35"
+      ],
+      "created_slot_ids": [
+        "S19"
+      ]
+    },
+    {
+      "step": 22,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [
+        "L00038"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N36",
+        "N37"
+      ],
+      "created_slot_ids": [
+        "S20",
+        "S21"
+      ]
+    },
+    {
+      "step": 23,
+      "action": [
+        "N37",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [
+        "L00040"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N38",
+        "N39"
+      ],
+      "created_slot_ids": [
+        "S22"
+      ]
+    },
+    {
+      "step": 24,
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [
+        "L00042"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N40",
+        "N41"
+      ],
+      "created_slot_ids": [
+        "S23"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00043",
+      "expansion_call_id": "L00043",
+      "decomposition_call_ids": [
+        "L00044"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N42",
+        "N43"
+      ],
+      "created_slot_ids": [
+        "S24"
+      ]
+    },
+    {
+      "step": 26,
+      "action": [
+        "N43",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00045",
+      "expansion_call_id": "L00045",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 27,
+      "action": [
+        "N39",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 4,
+      "reason": null,
+      "call_id": "L00046",
+      "expansion_call_id": "L00046",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N44"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 28,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00047",
+      "expansion_call_id": "L00047",
+      "decomposition_call_ids": [
+        "L00048"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N45",
+        "N46"
+      ],
+      "created_slot_ids": [
+        "S25",
+        "S26"
+      ]
+    },
+    {
+      "step": 29,
+      "action": [
+        "N35",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00049",
+      "expansion_call_id": "L00049",
+      "decomposition_call_ids": [
+        "L00050"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N47",
+        "N48",
+        "N49"
+      ],
+      "created_slot_ids": [
+        "S27"
+      ]
+    },
+    {
+      "step": 30,
+      "action": [
+        "N18",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00051",
+      "expansion_call_id": "L00051",
+      "decomposition_call_ids": [
+        "L00052"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N50",
+        "N51"
+      ],
+      "created_slot_ids": [
+        "S28"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      2768289399,
+      1950453617,
+      1377229696,
+      589490551,
+      632577565,
+      3709677597,
+      917583687,
+      2059402744,
+      1148801397,
+      279998131,
+      381151834,
+      1719862633,
+      3097538593,
+      1852326258,
+      4110880213,
+      2232256059,
+      915149239,
+      3498733807,
+      640248497,
+      2454656586,
+      3546558445,
+      456322397,
+      803415255,
+      731785251,
+      1201263485,
+      3301484159,
+      3394413583,
+      3963754143,
+      1385975456,
+      4184331658,
+      3432083590,
+      2766895646,
+      1895921232,
+      4159663527,
+      1830387255,
+      3727678842,
+      2062957240,
+      4072114356,
+      3808964561,
+      857303602,
+      706969475,
+      4269984230,
+      2965546393,
+      1167348535,
+      2125278561,
+      2030702399,
+      3253047616,
+      2098664999,
+      1186964123,
+      2677264427,
+      3648684655,
+      2094500191,
+      4136862620,
+      210309323,
+      3345142881,
+      4167129396,
+      2791533986,
+      751551387,
+      2682556411,
+      3618159988,
+      829011613,
+      2349501479,
+      3195214195,
+      1583220688,
+      3795195517,
+      2301639810,
+      2219816647,
+      2258819285,
+      515003526,
+      2273188853,
+      1126312157,
+      373927162,
+      114237575,
+      2805628139,
+      3205816927,
+      4135020780,
+      351730273,
+      1450789513,
+      142563833,
+      4140909720,
+      1711516863,
+      279520824,
+      748428564,
+      1311839985,
+      1496339946,
+      4167750870,
+      2502362120,
+      1398795694,
+      4248647849,
+      2902264873,
+      829623935,
+      3477002536,
+      194170750,
+      1505978813,
+      3832528245,
+      51279056,
+      566672757,
+      1450943601,
+      1411637408,
+      2648706091,
+      247597853,
+      3711030522,
+      1524706642,
+      1865400079,
+      3952460984,
+      3902889526,
+      532005490,
+      3239749310,
+      1121416819,
+      2086119756,
+      3101387438,
+      1284716492,
+      3944689821,
+      1132133164,
+      3825959456,
+      541307234,
+      2278602529,
+      3421910554,
+      1286769445,
+      1319629524,
+      2604002722,
+      2915237138,
+      2165675909,
+      441137680,
+      1876963719,
+      1530936453,
+      1834724522,
+      3846504706,
+      2635065573,
+      2659542660,
+      3413021505,
+      4112210683,
+      1018568018,
+      432644615,
+      1146242673,
+      171224339,
+      823188705,
+      347996157,
+      236031118,
+      1504342526,
+      2057128071,
+      2605524930,
+      3923118416,
+      266450067,
+      1982386676,
+      89297587,
+      2537326228,
+      3609631146,
+      3648872016,
+      1673758681,
+      318139047,
+      3871096825,
+      2991177775,
+      3836972490,
+      4222231514,
+      4202494116,
+      1271926825,
+      297960508,
+      3946011121,
+      3073726990,
+      2565424996,
+      3979445025,
+      3716375395,
+      1940494475,
+      3158505200,
+      1330806735,
+      4079995574,
+      3852271400,
+      860974729,
+      1711427339,
+      4036671343,
+      2658025657,
+      2929991166,
+      357951959,
+      1085402678,
+      1240931874,
+      402040645,
+      155777148,
+      3316221721,
+      1250391523,
+      698653687,
+      1203439602,
+      258647195,
+      717098824,
+      3277785108,
+      943838757,
+      775166669,
+      1893800037,
+      3416062203,
+      2833802765,
+      2535292392,
+      2089764042,
+      3827303813,
+      2674773825,
+      1563106187,
+      3285456450,
+      1076591348,
+      1813554739,
+      3618191417,
+      1944110412,
+      1052317935,
+      2459619516,
+      2857622438,
+      3239831287,
+      3776872298,
+      896713056,
+      1084878932,
+      1378867090,
+      1566866779,
+      2516286797,
+      534144407,
+      3864451520,
+      2018137085,
+      266832687,
+      4225078677,
+      3582631490,
+      1736867858,
+      1272219042,
+      292437905,
+      265679404,
+      1527869461,
+      2191856559,
+      3138740788,
+      4091563679,
+      614485038,
+      3500314831,
+      3460967860,
+      1262705637,
+      509395259,
+      2364900291,
+      2918188171,
+      200119787,
+      1048233896,
+      3138727934,
+      4292123464,
+      782934815,
+      2616000562,
+      517837523,
+      3372971151,
+      3780229832,
+      4129822358,
+      796751696,
+      2483018763,
+      3830060983,
+      1029329749,
+      4009224832,
+      3725744864,
+      459830583,
+      2061647910,
+      3648492388,
+      3275128418,
+      102936599,
+      461405526,
+      2086892757,
+      607364846,
+      3668320408,
+      393109384,
+      2740291586,
+      612424875,
+      3595614663,
+      721222903,
+      1594775197,
+      1263558669,
+      2763843481,
+      3241009248,
+      1531234185,
+      3464173330,
+      959775498,
+      2438233122,
+      3027185465,
+      1194347505,
+      1334892917,
+      1001845964,
+      4252787284,
+      3313384941,
+      1901094517,
+      2403992652,
+      1978287321,
+      310250944,
+      1533190750,
+      2044092892,
+      1864475991,
+      3500074712,
+      325055325,
+      331295293,
+      956484415,
+      1982889603,
+      821405941,
+      1454248228,
+      2503726825,
+      2917418621,
+      1310926860,
+      3770510616,
+      3611881811,
+      16817985,
+      4214146064,
+      978829386,
+      2228921722,
+      1594508991,
+      2046630786,
+      2474280130,
+      2567513946,
+      1004391519,
+      2348725647,
+      619759294,
+      4162968328,
+      1565173893,
+      1561213655,
+      3766235505,
+      3865020667,
+      3328638933,
+      2830459691,
+      1186343973,
+      1821356230,
+      3980835383,
+      2237262929,
+      2448609871,
+      2931782347,
+      599610073,
+      84374597,
+      3180404605,
+      3949794298,
+      1583215247,
+      3759844385,
+      3911073739,
+      4052014225,
+      3270640616,
+      2887639816,
+      2642329369,
+      4095767206,
+      95306347,
+      2824538376,
+      245783411,
+      3374386187,
+      3187216010,
+      896631185,
+      2663955953,
+      564270395,
+      3656022083,
+      2226925069,
+      151047011,
+      3161848342,
+      2419069407,
+      2280596405,
+      300297196,
+      1244726887,
+      2689690914,
+      3125035569,
+      380994133,
+      790664058,
+      1318756504,
+      2188039093,
+      3215824987,
+      3863041177,
+      3573504118,
+      1583287352,
+      984388297,
+      4210098494,
+      1421266652,
+      4093041694,
+      2682144644,
+      2497716611,
+      847227324,
+      2193983767,
+      2305455896,
+      3769686410,
+      3772761192,
+      2234656627,
+      3292504440,
+      3507155652,
+      4156698971,
+      4014438208,
+      1321199833,
+      3442410070,
+      1355861798,
+      1173863932,
+      781542974,
+      3261957404,
+      1162897964,
+      1912589546,
+      3699087044,
+      1136143128,
+      1115107491,
+      3087230180,
+      2621962284,
+      2335707662,
+      1823083425,
+      1056978976,
+      3801001213,
+      2129644610,
+      2067695832,
+      3806345486,
+      2221895662,
+      903441112,
+      2687867406,
+      3540249068,
+      2203888793,
+      217905162,
+      3130652059,
+      191404820,
+      2580366298,
+      3160776064,
+      380106229,
+      3277208914,
+      140264912,
+      1588902287,
+      475694627,
+      3133988662,
+      4076453887,
+      908049467,
+      1812208105,
+      2827854281,
+      3382430973,
+      83920820,
+      82127013,
+      4283105958,
+      3396870445,
+      373141532,
+      2843233425,
+      2057532962,
+      4113428488,
+      862323175,
+      3762621320,
+      3080769647,
+      1941049068,
+      671148715,
+      2284983475,
+      659149258,
+      2467658431,
+      863576249,
+      2535608861,
+      2683049200,
+      2336090165,
+      1598216376,
+      3955113791,
+      3263869747,
+      3566067321,
+      237724585,
+      3434133429,
+      561710887,
+      2317531932,
+      2082185744,
+      3106324028,
+      702354155,
+      4284838606,
+      2463585886,
+      2502863464,
+      4189627878,
+      269801460,
+      841549498,
+      3475851035,
+      3220996770,
+      2403556245,
+      744413836,
+      2222150434,
+      2760003385,
+      2342946835,
+      2378255910,
+      1657621428,
+      4027471006,
+      2071035327,
+      4122478932,
+      2553429582,
+      4040246182,
+      235158403,
+      2456382163,
+      3851158348,
+      1240454710,
+      2276091867,
+      2793598623,
+      1247256354,
+      459958804,
+      3981614721,
+      59683380,
+      3481803321,
+      101186796,
+      3656822317,
+      2155142887,
+      2723059484,
+      96523478,
+      3688414379,
+      412271390,
+      3403629985,
+      2579862337,
+      3613167263,
+      523237324,
+      3118614993,
+      2170279534,
+      106376035,
+      473935664,
+      2006774129,
+      1127111854,
+      837445279,
+      4254259241,
+      3982252852,
+      1512637252,
+      4278574940,
+      341412565,
+      1580008147,
+      3105287865,
+      3256536267,
+      3699309714,
+      2156389389,
+      3304212328,
+      277186838,
+      300340213,
+      3919776636,
+      2841843417,
+      1631795098,
+      3870160180,
+      819309817,
+      689883601,
+      3864111069,
+      3926779891,
+      3643240239,
+      3603144883,
+      711247280,
+      2728263073,
+      926906441,
+      2084056176,
+      922787561,
+      1590329470,
+      1619592520,
+      2406240356,
+      152826739,
+      673399512,
+      3382939365,
+      3690143060,
+      2217413176,
+      37307176,
+      3292186992,
+      2417661580,
+      3789962299,
+      3254619316,
+      574003864,
+      2298715930,
+      2883401844,
+      2538416953,
+      1996999343,
+      4116995279,
+      2342451541,
+      3918440861,
+      3304672548,
+      3322130330,
+      3173528340,
+      2920054674,
+      416079794,
+      406511223,
+      1334334683,
+      3684612902,
+      1374827257,
+      112345464,
+      2695850517,
+      3952953485,
+      1463020772,
+      1854538502,
+      2505757446,
+      799651864,
+      3868382160,
+      649460038,
+      1333186131,
+      2146374741,
+      2039327333,
+      1604260678,
+      3799329026,
+      1514088750,
+      213061611,
+      3097005238,
+      1919235122,
+      1915551949,
+      2146242970,
+      1170192176,
+      1786473277,
+      351082222,
+      2676440857,
+      301179565,
+      1003036380,
+      4150475821,
+      3606188838,
+      1306715174,
+      305183178,
+      488246566,
+      134909783,
+      1896508891,
+      3222871891,
+      1127709362,
+      1750590133,
+      1259244123,
+      856431444,
+      3889397709,
+      2372410996,
+      1420095092,
+      260098146,
+      2749439717,
+      2069226542,
+      1966547889,
+      2319513238,
+      1634817838,
+      3713497871,
+      2849046310,
+      3863527104,
+      497171142,
+      2598194378,
+      888081076,
+      892240829,
+      2091626965,
+      619921269,
+      3959542583,
+      1075034367,
+      2316492817,
+      3296588759,
+      556759094,
+      1189371297,
+      1635823138,
+      2520834265,
+      2834265616,
+      1799749677,
+      2465557570,
+      364361301,
+      3432292916,
+      1952138956,
+      3374062417,
+      1593942378,
+      1221870461,
+      40
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 52,
+    "api_requests": 52,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 22
+    },
+    "input_tokens": 49307,
+    "output_tokens": 4774,
+    "total_tokens": 54081,
+    "usage_missing_calls": 0,
+    "latency_seconds": 86.60082200000761,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23078,
+        "output_tokens": 1352,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 26229,
+        "output_tokens": 3422,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 22,
+        "accepted": 22,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 52,
+    "complete_total_tokens": 54081
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 56472,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 54,
+    "total_tokens": 56472,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23078,
+        "usage_missing_calls": 0,
+        "output_tokens": 1352
+      },
+      "decomposition": {
+        "input_tokens": 27401,
+        "usage_missing_calls": 0,
+        "output_tokens": 3631
+      },
+      "initialization": {
+        "input_tokens": 935,
+        "usage_missing_calls": 0,
+        "output_tokens": 75
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 5058,
+    "api_requests": 54,
+    "calls": 54,
+    "failed_calls": 0,
+    "parser_failed_calls": 1,
+    "input_tokens": 51414,
+    "latency_seconds": 91.66323619999457,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 29,
+        "attempted": 30,
+        "rejected": 1
+      },
+      "decomposition": {
+        "accepted": 23,
+        "attempted": 23,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

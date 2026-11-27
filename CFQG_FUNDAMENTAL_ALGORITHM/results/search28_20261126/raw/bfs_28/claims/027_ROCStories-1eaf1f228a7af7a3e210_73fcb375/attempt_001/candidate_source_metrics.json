@@ -1,0 +1,19 @@
+{
+  "by_source_type": {
+    "anchored_refinement": {
+      "raw": 20,
+      "unique": 20,
+      "evaluated": 20,
+      "failed": 0,
+      "potentially_checkable": 13,
+      "checkable_rate": 0.65,
+      "families_contributed": 6,
+      "generation_attempts": 0,
+      "reused_success": 0,
+      "format_success": null
+    }
+  },
+  "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains.",
+  "generation_enabled": false,
+  "generation_status": "not_run"
+}

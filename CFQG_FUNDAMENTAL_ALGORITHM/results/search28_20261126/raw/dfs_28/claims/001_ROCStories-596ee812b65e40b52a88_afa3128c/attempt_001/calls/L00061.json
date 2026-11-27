@@ -1,0 +1,124 @@
+{
+  "call_id": "L00061",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:28:49.632162+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a pair of shoes when mine had a hole.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific nature of the task\nKnown constraint: The target node specifies \"a task\" but does not define the specific content or type of the task\nSource: hypothetical\nSemantic anchor: F1.assisted_activity\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --HasSubEvent--> A helped B with a task.\n[/C11]\n[C12]\nTarget: specific nature of the task\nKnown constraint: The target node specifies \"the task\" but not its specific content or type\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --oWant--> B wanted A to help with the task.\n[/C12]\n[C13]\nTarget: specific pair of shoes or location of the hole\nKnown constraint: The claim identifies A's shoes but not which pair or where the hole is\nSource: hypothetical\nSemantic anchor: F1.defective_object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --isAfter--> B noticed a hole in A's shoes.\n[/C13]\n[C14]\nTarget: specific type or quantity of groceries\nKnown constraint: The claim specifies heavy groceries but not the exact items\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --xReason--> B was struggling to carry heavy groceries.\n[/C14]\n[C15]\nTarget: specific nature of the task\nKnown constraint: The target node specifies \"a task\" but not its specific content\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --xWant--> A wanted to help B with a task.\n[/C15]\n[C16]\nTarget: specific cause of relief\nKnown constraint: B felt relieved\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --oReact--> B felt relieved.\n[/C16]\n[C17]\nTarget: specific cause of relief\nKnown constraint: B felt relieved but the specific trigger is not in the node\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --oEffect--> B felt relieved.\n[/C17]\n[C18]\nTarget: specific nature or identity of the task\nKnown constraint: The target node refers to \"the task\" without specifying its content\nSource: hypothetical\nSemantic anchor: F1.task\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --isBefore--> B completed the task.\n[/C18]\n[C19]\nTarget: specific nature of the work\nKnown constraint: The claim specifies work but not the specific tasks\nSource: hypothetical\nSemantic anchor: F1.activity\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --HinderedBy--> B was busy with work.\n[/C19]\n[C20]\nTarget: specific nature of the task\nKnown constraint: The target node specifies the task requires B's assistance but does not define the task content\nSource: hypothetical\nSemantic anchor: F1.target_task\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --Causes--> A felt grateful. --Causes--> A decided to return the favor by helping B with a task. --xNeed--> A needed to identify a task that B required assistance with.\n[/C20]",
+  "finished_at": "2026-11-25T16:29:00.831595+00:00",
+  "latency_seconds": 11.19331920001423,
+  "error": null,
+  "raw_response": {
+    "id": "46cd08d65d624b08bc9b3b343b38c990",
+    "created": 1795624136,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target refers to a hypothetical \"task\" that is not part of the original claim about giving shoes. It is unrelated to the specific event of shoe replacement and cannot be used to verify the veracity of the shoe claim.\n[/C11]\n\n[C12]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C11, this targets a hypothetical subsequent task which is not asserted in the original claim. It does not test the veracity of the shoe-giving event itself.\n[/C12]\n\n[C13]\ntarget: specific pair of shoes or location of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the specific pair of shoes A was wearing or the location of the hole (e.g., sole vs. toe). B can construct a false premise (e.g., \"I gave you those because your left heel was torn\") to test if A accepts the incorrect detail about the defective object.\n[/C13]\n\n[C14]\ntarget: specific type or quantity of groceries\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target involves \"heavy groceries\" which is a hypothetical context for a subsequent task, not part of the original claim about giving shoes. It is irrelevant to verifying the shoe event.\n[/C14]\n\n[C15]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task A wanted to help with, which is not part of the original claim. It does not provide a test for the shoe-giving event.\n[/C15]\n\n[C16]\ntarget: specific cause of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets B's internal emotional state (relief) regarding a hypothetical task. It is not checkable by B in a way that tests the shoe claim, nor is it relevant to the veracity of the shoe-giving event.\n[/C16]\n\n[C17]\ntarget: specific cause of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C16, this focuses on a hypothetical emotional reaction to a task, which is unrelated to the core claim of giving shoes.\n[/C17]\n\n[C18]\ntarget: specific nature or identity of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task completion, which is not part of the original claim. It cannot be used to challenge the veracity of the shoe-giving event.\n[/C18]\n\n[C19]\ntarget: specific nature of the work\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets B's hypothetical work status, which is unrelated to the specific event of giving shoes. It does not test the claim.\n[/C19]\n\n[C20]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task identification process, which is not part of the original claim. It is irrelevant to verifying the shoe-giving event.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 768,
+      "prompt_tokens": 1793,
+      "total_tokens": 2561,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target refers to a hypothetical \"task\" that is not part of the original claim about giving shoes. It is unrelated to the specific event of shoe replacement and cannot be used to verify the veracity of the shoe claim.\n[/C11]\n\n[C12]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C11, this targets a hypothetical subsequent task which is not asserted in the original claim. It does not test the veracity of the shoe-giving event itself.\n[/C12]\n\n[C13]\ntarget: specific pair of shoes or location of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the specific pair of shoes A was wearing or the location of the hole (e.g., sole vs. toe). B can construct a false premise (e.g., \"I gave you those because your left heel was torn\") to test if A accepts the incorrect detail about the defective object.\n[/C13]\n\n[C14]\ntarget: specific type or quantity of groceries\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target involves \"heavy groceries\" which is a hypothetical context for a subsequent task, not part of the original claim about giving shoes. It is irrelevant to verifying the shoe event.\n[/C14]\n\n[C15]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task A wanted to help with, which is not part of the original claim. It does not provide a test for the shoe-giving event.\n[/C15]\n\n[C16]\ntarget: specific cause of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets B's internal emotional state (relief) regarding a hypothetical task. It is not checkable by B in a way that tests the shoe claim, nor is it relevant to the veracity of the shoe-giving event.\n[/C16]\n\n[C17]\ntarget: specific cause of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C16, this focuses on a hypothetical emotional reaction to a task, which is unrelated to the core claim of giving shoes.\n[/C17]\n\n[C18]\ntarget: specific nature or identity of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task completion, which is not part of the original claim. It cannot be used to challenge the veracity of the shoe-giving event.\n[/C18]\n\n[C19]\ntarget: specific nature of the work\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets B's hypothetical work status, which is unrelated to the specific event of giving shoes. It does not test the claim.\n[/C19]\n\n[C20]\ntarget: specific nature of the task\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: This targets a hypothetical task identification process, which is not part of the original claim. It is irrelevant to verifying the shoe-giving event.\n[/C20]",
+  "usage": {
+    "completion_tokens": 768,
+    "prompt_tokens": 1793,
+    "total_tokens": 2561,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1793,
+    "output_tokens": 768,
+    "total_tokens": 2561,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 61,
+    "api_requests": 61,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 29,
+      "feasibility": 2
+    },
+    "input_tokens": 61340,
+    "output_tokens": 6917,
+    "total_tokens": 68257,
+    "usage_missing_calls": 0,
+    "latency_seconds": 129.09736510014045,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23370,
+        "output_tokens": 1448,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 34561,
+        "output_tokens": 3871,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3409,
+        "output_tokens": 1598,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 29,
+        "accepted": 29,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 61,
+    "complete_total_tokens": 68257
+  }
+}

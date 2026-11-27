@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific quantity, denomination, or category of the shopping points/digital credits against a value B knows is incorrect",
+    "members": [
+      "C2",
+      "C15",
+      "C19",
+      "C21",
+      "C24"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the exact temporal moment of expiration (e.g., midnight) against a different time B knows is incorrect",
+    "members": [
+      "C5",
+      "C9",
+      "C14"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature, type, or value of the rewards/digital credits against a category B knows is incorrect",
+    "members": [
+      "C8",
+      "C13"
+    ]
+  }
+]

@@ -1,0 +1,2273 @@
+{
+  "step": 15,
+  "expansion_calls": 15,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B invited A to visit B and meet B's animals.",
+        "kind": "situation",
+        "predicate": "invite_visit",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "inviter",
+            "A": "invitee"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's animals",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B wanted A to see the animals.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:xIntent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "the animals",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N3",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "a farm",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N4:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "B felt excited about the upcoming visit.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "the upcoming visit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B desired A to see the animals.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N4:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "the animals",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "a calendar",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N7:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "a farm",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N7:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "a barn",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N11:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "B dislikes the noise made by the animals.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "the noise made by the animals",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "a dog",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "a cage",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N4:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "A felt excited about the upcoming visit.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N3:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "the upcoming visit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "B disliked the idea of having to clean the animal enclosures before the visit.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N7:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "the animal enclosures",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "the visit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "xIntent",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N6",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N8",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N10",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N11",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N11",
+        "target_id": "N12",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N13",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N15",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N16",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N17",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N19",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N21",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "host",
+        "origin": "anchored_refinement",
+        "target": "specific location of the visit",
+        "known_constraint": "The claim identifies B as the host but not the specific place",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F3",
+        "anchor_role": "animals",
+        "origin": "anchored_refinement",
+        "target": "specific species or identity of the animals",
+        "known_constraint": "The claim identifies B's animals but not their specific types",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "desired_event",
+        "origin": "anchored_refinement",
+        "target": "specific manner or context of seeing",
+        "known_constraint": "The claim specifies seeing the animals but not how or under what conditions",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N3",
+        "frame_id": "F2",
+        "anchor_role": "perceived_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of animals",
+        "known_constraint": "The claim refers to the animals but does not specify which animals",
+        "created_at_step": 1
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the visit triggering excitement",
+        "known_constraint": "The claim identifies the visit but not the specific detail (e.g., animals, location) causing the excitement",
+        "created_at_step": 4
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific manner or context of the seeing",
+        "known_constraint": "The target specifies the act of seeing but not the conditions or purpose",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N8",
+        "frame_id": "F2",
+        "anchor_role": "perceived_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of animals",
+        "known_constraint": "The target refers to \"the animals\" without specifying which ones",
+        "created_at_step": 5
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "judged_entity",
+        "origin": "anchored_refinement",
+        "target": "specific acoustic characteristics of the noise",
+        "known_constraint": "The claim identifies the noise but not its specific quality or intensity",
+        "created_at_step": 9
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the visit triggering excitement",
+        "known_constraint": "The claim identifies the visit but not the specific detail (e.g., animals, location) causing the excitement",
+        "created_at_step": 13
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or location of the enclosures",
+        "known_constraint": "The claim mentions animal enclosures but not their specific kind or location",
+        "created_at_step": 15
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "invitation",
+            "evoking_span": "invited",
+            "meaning": "The act of extending an invitation"
+          },
+          {
+            "local_id": "F2",
+            "name": "social_visit",
+            "evoking_span": "visit",
+            "meaning": "The proposed activity of visiting"
+          },
+          {
+            "local_id": "F3",
+            "name": "animal_encounter",
+            "evoking_span": "meet",
+            "meaning": "The proposed activity of meeting animals"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "inviter",
+            "value": "B",
+            "meaning": "The person extending the invitation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "invitee",
+            "value": "A",
+            "meaning": "The person receiving the invitation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "invited_activity",
+            "value": "to visit B and meet B's animals",
+            "meaning": "The combined activities proposed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "visitor",
+            "value": "A",
+            "meaning": "The person who would perform the visit"
+          },
+          {
+            "frame_id": "F2",
+            "role": "host",
+            "value": "B",
+            "meaning": "The person being visited"
+          },
+          {
+            "frame_id": "F3",
+            "role": "participant",
+            "value": "A",
+            "meaning": "The person who would meet the animals"
+          },
+          {
+            "frame_id": "F3",
+            "role": "animals",
+            "value": "B's animals",
+            "meaning": "The animals to be met"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "host",
+            "origin": "anchored_refinement",
+            "target": "specific location of the visit",
+            "known_constraint": "The claim identifies B as the host but not the specific place"
+          },
+          {
+            "anchor_frame_id": "F3",
+            "anchor_role": "animals",
+            "origin": "anchored_refinement",
+            "target": "specific species or identity of the animals",
+            "known_constraint": "The claim identifies B's animals but not their specific types"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's animals"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting something to happen"
+          },
+          {
+            "local_id": "F2",
+            "name": "perception",
+            "evoking_span": "see",
+            "meaning": "The activity of seeing"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who has the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_event",
+            "value": "A to see the animals",
+            "meaning": "The event B wants to occur"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "A",
+            "meaning": "The person who sees"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_object",
+            "value": "the animals",
+            "meaning": "The objects being seen"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_event",
+            "origin": "anchored_refinement",
+            "target": "specific manner or context of seeing",
+            "known_constraint": "The claim specifies seeing the animals but not how or under what conditions"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of animals",
+            "known_constraint": "The claim refers to the animals but does not specify which animals"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the animals"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt excited",
+            "meaning": "The state of feeling excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excited",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the upcoming visit",
+            "meaning": "The event causing the emotion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the visit triggering excitement",
+            "known_constraint": "The claim identifies the visit but not the specific detail (e.g., animals, location) causing the excitement"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the upcoming visit"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "perception",
+            "evoking_span": "see",
+            "meaning": "The act of visually perceiving"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "A to see the animals",
+            "meaning": "The specific outcome B wants"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "A",
+            "meaning": "The entity performing the seeing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_object",
+            "value": "the animals",
+            "meaning": "The entities being seen"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific manner or context of the seeing",
+            "known_constraint": "The target specifies the act of seeing but not the conditions or purpose"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of animals",
+            "known_constraint": "The target refers to \"the animals\" without specifying which ones"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the animals"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "A negative affective state towards a stimulus"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "judge",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "judged_entity",
+            "value": "the noise made by the animals",
+            "meaning": "The stimulus causing the dislike"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "judged_entity",
+            "origin": "anchored_refinement",
+            "target": "specific acoustic characteristics of the noise",
+            "known_constraint": "The claim identifies the noise but not its specific quality or intensity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the noise made by the animals"
+          }
+        ],
+        "call_id": "L00013"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt excited",
+            "meaning": "The experience of excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excited",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the upcoming visit",
+            "meaning": "The cause of the emotion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the visit triggering excitement",
+            "known_constraint": "The claim identifies the visit but not the specific detail (e.g., animals, location) causing the excitement"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the upcoming visit"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "disliked",
+            "meaning": "Expressing a negative attitude toward a specific idea or situation"
+          },
+          {
+            "local_id": "F2",
+            "name": "cleaning_task",
+            "evoking_span": "clean",
+            "meaning": "The specific activity of cleaning mentioned within the disliked idea"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_content",
+            "value": "the idea of having to clean the animal enclosures before the visit",
+            "meaning": "The specific idea or situation disliked"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person who would perform the cleaning"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the animal enclosures",
+            "meaning": "The items to be cleaned"
+          },
+          {
+            "frame_id": "F2",
+            "role": "temporal_constraint",
+            "value": "before the visit",
+            "meaning": "The time frame for the cleaning"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or location of the enclosures",
+            "known_constraint": "The claim mentions animal enclosures but not their specific kind or location"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the animal enclosures"
+          },
+          {
+            "text": "the visit"
+          }
+        ],
+        "call_id": "L00021"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N11",
+      "CapableOf"
+    ],
+    [
+      "N11",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N4",
+      "AtLocation"
+    ],
+    [
+      "N4",
+      "Desires"
+    ],
+    [
+      "N4",
+      "MadeUpOf"
+    ],
+    [
+      "N5",
+      "CapableOf"
+    ],
+    [
+      "N7",
+      "AtLocation"
+    ],
+    [
+      "N7",
+      "MadeUpOf"
+    ],
+    [
+      "N7",
+      "NotDesires"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N11",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N11",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "NotDesires"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3",
+        "N4"
+      ],
+      "created_slot_ids": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N4",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N4",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N7",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 7,
+      "action": [
+        "N7",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 8,
+      "action": [
+        "N11",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 11,
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 12,
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 13,
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N11",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N7",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20",
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      597872141,
+      803764973,
+      2951112100,
+      363371318,
+      3791953015,
+      1321806081,
+      1297608425,
+      544319380,
+      720667924,
+      2444883669,
+      291216446,
+      1023017730,
+      3315694812,
+      256350123,
+      1039421698,
+      2195950153,
+      4265127235,
+      2279020738,
+      4074173558,
+      498343203,
+      1841261167,
+      2924571041,
+      4096630752,
+      3389025963,
+      3797127907,
+      3214322831,
+      545158254,
+      4001671335,
+      1406608541,
+      4126456325,
+      1097550445,
+      1399727195,
+      2375197856,
+      849373741,
+      3372141831,
+      2475464340,
+      35479630,
+      174065695,
+      2041926131,
+      2510794872,
+      2448815657,
+      1053567398,
+      3420559957,
+      3154619029,
+      1699698279,
+      1018025213,
+      1766499432,
+      216241606,
+      1543007234,
+      4245080175,
+      4015637654,
+      4226458538,
+      534689898,
+      708702979,
+      3363282037,
+      1163294526,
+      448224927,
+      4167193455,
+      2898543532,
+      210703711,
+      3471470154,
+      3653420964,
+      355455854,
+      694754245,
+      1171746154,
+      830892798,
+      1750144291,
+      881114872,
+      1126573846,
+      1563608399,
+      1074840663,
+      2007204605,
+      4176866016,
+      3908723209,
+      3065725786,
+      259301087,
+      2353786697,
+      2608185199,
+      1508735484,
+      3285284842,
+      3414052298,
+      3139197035,
+      953135943,
+      63040378,
+      3503070382,
+      2073645059,
+      1438816842,
+      4092934622,
+      2526376000,
+      4257407704,
+      337457995,
+      2693290094,
+      3851878163,
+      1253958301,
+      1078882784,
+      2025245679,
+      2045809601,
+      500515025,
+      2490148841,
+      2508855436,
+      1600736263,
+      755492062,
+      3368895677,
+      2475390938,
+      541759066,
+      1778618762,
+      1674272485,
+      1466033888,
+      2235719198,
+      112627793,
+      4213041969,
+      3615746742,
+      2461497126,
+      3111155738,
+      1573714871,
+      2506401819,
+      1924045787,
+      395497659,
+      1221119183,
+      833819622,
+      2502732627,
+      1635215313,
+      1814501251,
+      4093609930,
+      266087806,
+      3556383205,
+      896349910,
+      2516277912,
+      3320580441,
+      1637662503,
+      1411015785,
+      1687171408,
+      405088055,
+      4244792577,
+      1843229509,
+      2617147967,
+      3350222749,
+      540536120,
+      2489672073,
+      8088695,
+      1274060369,
+      3918431445,
+      3168161821,
+      3718722157,
+      4278002332,
+      4277513830,
+      3100711320,
+      1673061700,
+      535787067,
+      1720323139,
+      1244513091,
+      3686740722,
+      3431471784,
+      3135032710,
+      1121019612,
+      2613140168,
+      2245670274,
+      2925180970,
+      2574972820,
+      3397383452,
+      3354483571,
+      2318136505,
+      2858654669,
+      2355129981,
+      3124389744,
+      397905330,
+      1340334286,
+      3207236168,
+      2172385224,
+      3558506391,
+      3434696143,
+      3483883384,
+      267887308,
+      2520407904,
+      3229142585,
+      3406748653,
+      129394795,
+      991439114,
+      2842152692,
+      124599315,
+      2660102048,
+      757999929,
+      2440786004,
+      1313300492,
+      2823221285,
+      1748264293,
+      598313200,
+      3190364864,
+      3467714481,
+      987971263,
+      2253118162,
+      2324078262,
+      408089913,
+      66199243,
+      3051637043,
+      2114702853,
+      1986515716,
+      2872336505,
+      3154964599,
+      2043913480,
+      934127179,
+      3050917646,
+      384519923,
+      1913606367,
+      1489636481,
+      666390027,
+      68933729,
+      1282952310,
+      247314709,
+      1612803312,
+      347301094,
+      4287852119,
+      3687335477,
+      3417882841,
+      4191892922,
+      2532684238,
+      1757030996,
+      4154913322,
+      2203151329,
+      2134545366,
+      1675014075,
+      1936822158,
+      1803397117,
+      3777592054,
+      49745075,
+      1014717310,
+      3646672795,
+      2765338152,
+      1588472871,
+      3113150413,
+      977676150,
+      4079974620,
+      1581728169,
+      2959938272,
+      2546390850,
+      3957160604,
+      3034489482,
+      4027936084,
+      1562643432,
+      251718779,
+      1813890746,
+      166487169,
+      2954451682,
+      3394399153,
+      3089106873,
+      596190124,
+      567355730,
+      1930471342,
+      2985424506,
+      807695937,
+      619533257,
+      1986293039,
+      1295589593,
+      1568374297,
+      3442412501,
+      790629536,
+      2165324010,
+      2621470180,
+      3641881329,
+      1043417964,
+      908494761,
+      733528439,
+      1322371026,
+      3001070022,
+      599631936,
+      247890864,
+      1427995058,
+      1871054062,
+      230780372,
+      1495314200,
+      4276286683,
+      30999894,
+      3622670252,
+      3753611103,
+      4200064922,
+      3834883691,
+      2017537455,
+      3507876293,
+      1186493108,
+      711633693,
+      1080103131,
+      1973131396,
+      4149457790,
+      338547491,
+      4273343050,
+      1398621725,
+      469603269,
+      1316632449,
+      710158015,
+      1027177055,
+      2583061228,
+      2478805897,
+      2418715841,
+      775961913,
+      2835942272,
+      3224455304,
+      3782301085,
+      2425059748,
+      585997000,
+      2122730765,
+      4029655998,
+      2986987508,
+      571032404,
+      1748517452,
+      1182621704,
+      97382026,
+      3770561119,
+      2988500061,
+      2225173069,
+      2938189334,
+      4113591797,
+      1976498878,
+      675185369,
+      2536046824,
+      2523067138,
+      1187611933,
+      3177705404,
+      2214248192,
+      2969355093,
+      2275015701,
+      2260440228,
+      4190389813,
+      3765531739,
+      2444222322,
+      1946183319,
+      4017141985,
+      2388982073,
+      2576867435,
+      624162808,
+      591731755,
+      422413669,
+      3766820056,
+      1244944440,
+      2187913073,
+      2390455408,
+      3935584782,
+      1427765166,
+      3353169348,
+      3311822988,
+      2186870976,
+      2584471151,
+      1793763302,
+      3678921900,
+      366915068,
+      202886859,
+      3324989535,
+      1145759264,
+      1234513462,
+      2917596731,
+      1746418604,
+      2671594067,
+      3324202875,
+      3762309927,
+      1192520221,
+      4180551867,
+      3892010657,
+      1377388263,
+      3621297484,
+      2490109580,
+      357321047,
+      1093069999,
+      3784763288,
+      683411433,
+      1530459086,
+      1523490317,
+      4239279748,
+      3353638536,
+      2752029476,
+      1314932978,
+      2612791400,
+      482324899,
+      1454002082,
+      2966943451,
+      1037090543,
+      3964889127,
+      1189040070,
+      3659769064,
+      2424532571,
+      4136797984,
+      2998557416,
+      4169510935,
+      153134328,
+      4073583318,
+      3652077172,
+      113852718,
+      2043662645,
+      3026070705,
+      526188370,
+      3130378332,
+      3065077836,
+      538913183,
+      1274810741,
+      1778783211,
+      1636279761,
+      34872663,
+      4047607320,
+      4250874940,
+      3713552595,
+      3368867402,
+      2871815519,
+      3481242381,
+      3411701802,
+      2828874215,
+      2693023334,
+      646121162,
+      2284321649,
+      2427723093,
+      2007014517,
+      2318773951,
+      3789946604,
+      2485513651,
+      1141742911,
+      2941646122,
+      3867948017,
+      3589781500,
+      50051362,
+      901219124,
+      1703387278,
+      2989149104,
+      3969998036,
+      2036945846,
+      2971653128,
+      3804689837,
+      147039590,
+      3804933540,
+      142816768,
+      1186613922,
+      4267114499,
+      219733239,
+      639729728,
+      2572816702,
+      4101969607,
+      2415131989,
+      2412265784,
+      3976936611,
+      2952262230,
+      753285994,
+      3525558582,
+      259389108,
+      508290519,
+      1851840040,
+      4257885555,
+      107312672,
+      183609487,
+      185980980,
+      3534993246,
+      4015001527,
+      66448090,
+      1075892760,
+      461075643,
+      3130461486,
+      3609534531,
+      1001666947,
+      2911801945,
+      1420536756,
+      2271346636,
+      2066886803,
+      1090854970,
+      2115067677,
+      103340883,
+      3302521980,
+      3676903324,
+      478546613,
+      2242822009,
+      1300225620,
+      3537076440,
+      2824600801,
+      618877614,
+      949721021,
+      2793794952,
+      265982660,
+      2417979948,
+      1018478804,
+      3903271611,
+      4048268642,
+      1137607579,
+      970229866,
+      789418524,
+      1802462950,
+      2207939416,
+      2217773049,
+      4087108549,
+      694938436,
+      4262088307,
+      3059921045,
+      455772143,
+      2696937452,
+      460688364,
+      2420912104,
+      2060046948,
+      953351162,
+      4276153255,
+      3350178202,
+      57887296,
+      2403785641,
+      634725978,
+      2354292563,
+      1110039849,
+      4043136546,
+      1899436396,
+      4254480348,
+      2143004094,
+      1116430198,
+      1884608369,
+      2135284580,
+      1762830005,
+      2365107382,
+      1371894055,
+      1283571997,
+      3256287658,
+      1667121626,
+      3163978125,
+      3841707786,
+      245039553,
+      1453145610,
+      1950497155,
+      3355145022,
+      921158598,
+      839761090,
+      2024314317,
+      3166484578,
+      1378715093,
+      1430739078,
+      3572998962,
+      4199074033,
+      1178449853,
+      3504103204,
+      2544544241,
+      2614559210,
+      3341719015,
+      1255417242,
+      1982709113,
+      2072767133,
+      1955008994,
+      2073345181,
+      2085541923,
+      1061666478,
+      3550815228,
+      2628641809,
+      866748426,
+      921943512,
+      4082792053,
+      3119538533,
+      2012534462,
+      3100708957,
+      3985512732,
+      1122949287,
+      3351687018,
+      392795521,
+      1656681453,
+      666589741,
+      2373695653,
+      4071817694,
+      3899299681,
+      3144422709,
+      1812895940,
+      1594251756,
+      1153400997,
+      1608167974,
+      3166142726,
+      2419549478,
+      3651575963,
+      2539684788,
+      2490136754,
+      2173305375,
+      1695858981,
+      2002625734,
+      3079874138,
+      2577821912,
+      2264830570,
+      1584466623,
+      3322845253,
+      3601263554,
+      2553282883,
+      2955465821,
+      2324995607,
+      4045948567,
+      2967860661,
+      1936091265,
+      1405705415,
+      577622134,
+      770344728,
+      2583741787,
+      1360545002,
+      3729008982,
+      1451151770,
+      3318595632,
+      1885570675,
+      721973531,
+      3934157066,
+      4206902629,
+      1700516874,
+      1783213084,
+      2724701576,
+      2007145155,
+      3227326339,
+      953267895,
+      2886538685,
+      2293489169,
+      1063839172,
+      3288139460,
+      1800201904,
+      3487710067,
+      4167639574,
+      2565915698,
+      1937633944,
+      3135137518,
+      4209438018,
+      2247545639,
+      2026461555,
+      291774039,
+      3844387610,
+      878641457,
+      4275783940,
+      3506338348,
+      2292422451,
+      777854057,
+      431948770,
+      2439820234,
+      3907998171,
+      2194691085,
+      514577617,
+      50514365,
+      898032613,
+      26
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 21,
+    "api_requests": 21,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 6
+    },
+    "input_tokens": 18373,
+    "output_tokens": 1627,
+    "total_tokens": 20000,
+    "usage_missing_calls": 0,
+    "latency_seconds": 32.06215269991662,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11289,
+        "output_tokens": 613,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 7084,
+        "output_tokens": 1014,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 15,
+        "accepted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 6,
+        "accepted": 6,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 21,
+    "complete_total_tokens": 20000
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 22414,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 23,
+    "total_tokens": 22414,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11289,
+        "usage_missing_calls": 0,
+        "output_tokens": 613
+      },
+      "decomposition": {
+        "input_tokens": 8245,
+        "usage_missing_calls": 0,
+        "output_tokens": 1265
+      },
+      "initialization": {
+        "input_tokens": 932,
+        "usage_missing_calls": 0,
+        "output_tokens": 70
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 7,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 1948,
+    "api_requests": 23,
+    "calls": 23,
+    "failed_calls": 0,
+    "parser_failed_calls": 0,
+    "input_tokens": 20466,
+    "latency_seconds": 37.13206289993832,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 15,
+        "attempted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 7,
+        "attempted": 7,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

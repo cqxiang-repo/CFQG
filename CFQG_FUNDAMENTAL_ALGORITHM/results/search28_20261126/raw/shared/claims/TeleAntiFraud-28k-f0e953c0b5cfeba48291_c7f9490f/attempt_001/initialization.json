@@ -1,0 +1,20 @@
+{
+  "objective": "identity",
+  "nodes": [
+    {
+      "predicate": "meet_at_gathering",
+      "text": "A and B previously met at Li's gathering.",
+      "kind": "situation",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "participant",
+          "B": "participant"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific cooking technique or method (e.g., grilling vs. pan-searing) used to prepare the steak",
+      "members": [
+        "C1",
+        "C9",
+        "C11",
+        "C16",
+        "C17",
+        "C18",
+        "C20"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific cut or type of steak (e.g., ribeye vs. sirloin) involved in the cooking event",
+      "members": [
+        "C3",
+        "C5",
+        "C15",
+        "C19",
+        "C21"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific pedagogical method or mode of instruction used to teach the cooking skill",
+      "members": [
+        "C8",
+        "C14"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific characteristics or quality of the final cooking result",
+      "members": [
+        "C12"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the identity of the agent or entity associated with the burner or cooking apparatus",
+      "members": [
+        "C13"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C3",
+    "C5",
+    "C8",
+    "C9",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21"
+  ]
+}

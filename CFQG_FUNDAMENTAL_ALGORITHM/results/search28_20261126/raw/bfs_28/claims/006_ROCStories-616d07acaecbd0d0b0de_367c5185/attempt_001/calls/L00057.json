@@ -1,0 +1,124 @@
+{
+  "call_id": "L00057",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:50:26.121838+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You studied with me and helped improve my math grades.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific method of assistance\nKnown constraint: The claim states B wanted to help but does not specify the method\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B studied with A and helped improve A's math grades. --xIntent--> B wanted to help A improve A's math grades.\n[/C11]\n[C12]\nTarget: specific subject or grade level\nKnown constraint: The claim identifies math grades but not the specific course or level\nSource: hypothetical\nSemantic anchor: F3.object\nDiscovery path: B studied with A and helped improve A's math grades. --xIntent--> B wanted to help A improve A's math grades.\n[/C12]\n[C13]\nTarget: specific duration or scope of the continued studying\nKnown constraint: The claim states the desire to continue but not for how long or in what specific context\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B studied with A and helped improve A's math grades. --oWant--> A wanted to continue studying with B.\n[/C13]\n[C14]\nTarget: specific identity of A\nKnown constraint: The node identifies A as the experiencer but does not provide a name or specific descriptor\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B studied with A and helped improve A's math grades. --oEffect--> A felt more confident in their math abilities.\n[/C14]\n[C15]\nTarget: specific mathematical sub-domain\nKnown constraint: The node specifies math abilities generally but not a specific topic like algebra or calculus\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --oEffect--> A felt more confident in their math abilities.\n[/C15]\n[C16]\nTarget: specific trigger or cause of the gratitude\nKnown constraint: The target node states A felt grateful but does not specify the cause within the node\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B studied with A and helped improve A's math grades. --oReact--> A felt grateful.\n[/C16]\n[C17]\nTarget: specific type or difficulty of math problems\nKnown constraint: The claim specifies solving math problems but not the specific sub-domain or difficulty level\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --Causes--> A felt more confident in solving math problems.\n[/C17]\n[C18]\nTarget: specific type or complexity level of the equations\nKnown constraint: The claim specifies complex algebraic equations but not the exact mathematical subfield or difficulty metric\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --HinderedBy--> A struggled with complex algebraic equations.\n[/C18]\n[C19]\nTarget: specific metric or extent of improvement\nKnown constraint: The target node specifies improving grades but not the target score or degree\nSource: hypothetical\nSemantic anchor: F1.desired_outcome\nDiscovery path: B studied with A and helped improve A's math grades. --entity_reference--> A's math grades --Desires--> A desired to improve A's math grades.\n[/C19]\n[C20]\nTarget: specific nature or extent of the difficulty\nKnown constraint: The claim identifies the difficulty but not its specific characteristics\nSource: hypothetical\nSemantic anchor: F1.judged_entity\nDiscovery path: B studied with A and helped improve A's math grades. --entity_reference--> A's math grades --NotDesires--> A disliked the difficulty of the math problems.\n[/C20]",
+  "finished_at": "2026-11-26T00:50:37.364716+00:00",
+  "latency_seconds": 11.236843499995302,
+  "error": null,
+  "raw_response": {
+    "id": "7a0682cd078647c4b4a04cc0b066da6d",
+    "created": 1795654236,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific method of assistance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual method used (e.g., tutoring vs. just sitting together) and fabricate a different one (e.g., \"I used flashcards\") to test if A accepts the false premise.\n[/C11]\n\n[C12]\ntarget: specific subject or grade level\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific course/level they studied. B can substitute a wrong level (e.g., \"Calculus\" instead of \"Algebra\") to see if A corrects the specific context.\n[/C12]\n\n[C13]\ntarget: specific duration or scope of the continued studying\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual duration or frequency of sessions. B can invent a specific duration (e.g., \"every day for a month\") that is false to test A's memory of the scope.\n[/C13]\n\n[C14]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and the person being addressed. B cannot fabricate A's identity in a meaningful way to challenge the claim, as A is the interlocutor.\n[/C14]\n\n[C15]\ntarget: specific mathematical sub-domain\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific topics covered. B can claim a different sub-domain (e.g., \"geometry\" instead of \"algebra\") to test if A accepts the false detail.\n[/C15]\n\n[C16]\ntarget: specific trigger or cause of the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Gratitude is an internal emotional state of A. B cannot independently verify the specific internal trigger or cause of A's gratitude, nor can B fabricate a false cause that A would be expected to correct based on B's knowledge.\n[/C16]\n\n[C17]\ntarget: specific type or difficulty of math problems\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the difficulty level and type of problems worked on. B can fabricate a different difficulty (e.g., \"trivial arithmetic\" vs. \"complex proofs\") to test A's recall of the specific content.\n[/C17]\n\n[C18]\ntarget: specific type or complexity level of the equations\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific type of equations. B can substitute a false type (e.g., \"quadratic\" instead of \"linear\") to create a misleading premise about the specific mathematical content.\n[/C18]\n\n[C19]\ntarget: specific metric or extent of improvement\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check records or recall the specific grade change. B can invent a specific metric (e.g., \"from C to A\") that is false to test if A accepts the fabricated outcome.\n[/C19]\n\n[C20]\ntarget: specific nature or extent of the difficulty\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can assess the actual difficulty level. B can fabricate a specific nature of difficulty (e.g., \"conceptual confusion\" vs. \"calculation errors\") to test if A accepts the false characterization of the struggle.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 806,
+      "prompt_tokens": 1564,
+      "total_tokens": 2370,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific method of assistance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual method used (e.g., tutoring vs. just sitting together) and fabricate a different one (e.g., \"I used flashcards\") to test if A accepts the false premise.\n[/C11]\n\n[C12]\ntarget: specific subject or grade level\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific course/level they studied. B can substitute a wrong level (e.g., \"Calculus\" instead of \"Algebra\") to see if A corrects the specific context.\n[/C12]\n\n[C13]\ntarget: specific duration or scope of the continued studying\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual duration or frequency of sessions. B can invent a specific duration (e.g., \"every day for a month\") that is false to test A's memory of the scope.\n[/C13]\n\n[C14]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant and the person being addressed. B cannot fabricate A's identity in a meaningful way to challenge the claim, as A is the interlocutor.\n[/C14]\n\n[C15]\ntarget: specific mathematical sub-domain\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the specific topics covered. B can claim a different sub-domain (e.g., \"geometry\" instead of \"algebra\") to test if A accepts the false detail.\n[/C15]\n\n[C16]\ntarget: specific trigger or cause of the gratitude\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Gratitude is an internal emotional state of A. B cannot independently verify the specific internal trigger or cause of A's gratitude, nor can B fabricate a false cause that A would be expected to correct based on B's knowledge.\n[/C16]\n\n[C17]\ntarget: specific type or difficulty of math problems\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the difficulty level and type of problems worked on. B can fabricate a different difficulty (e.g., \"trivial arithmetic\" vs. \"complex proofs\") to test A's recall of the specific content.\n[/C17]\n\n[C18]\ntarget: specific type or complexity level of the equations\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific type of equations. B can substitute a false type (e.g., \"quadratic\" instead of \"linear\") to create a misleading premise about the specific mathematical content.\n[/C18]\n\n[C19]\ntarget: specific metric or extent of improvement\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check records or recall the specific grade change. B can invent a specific metric (e.g., \"from C to A\") that is false to test if A accepts the fabricated outcome.\n[/C19]\n\n[C20]\ntarget: specific nature or extent of the difficulty\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can assess the actual difficulty level. B can fabricate a specific nature of difficulty (e.g., \"conceptual confusion\" vs. \"calculation errors\") to test if A accepts the false characterization of the struggle.\n[/C20]",
+  "usage": {
+    "completion_tokens": 806,
+    "prompt_tokens": 1564,
+    "total_tokens": 2370,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1564,
+    "output_tokens": 806,
+    "total_tokens": 2370,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 2
+    },
+    "input_tokens": 55024,
+    "output_tokens": 6526,
+    "total_tokens": 61550,
+    "usage_missing_calls": 0,
+    "latency_seconds": 113.05432870003278,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22693,
+        "output_tokens": 1359,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29312,
+        "output_tokens": 3664,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3019,
+        "output_tokens": 1503,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 23,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 61550
+  }
+}

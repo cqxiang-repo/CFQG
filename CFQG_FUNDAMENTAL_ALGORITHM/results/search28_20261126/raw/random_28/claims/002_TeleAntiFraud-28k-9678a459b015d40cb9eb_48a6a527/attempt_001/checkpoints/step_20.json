@@ -1,0 +1,3235 @@
+{
+  "step": 20,
+  "expansion_calls": 20,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "A and B agreed to meet at the park gate at 2 PM.",
+        "kind": "situation",
+        "predicate": "agree_to_meet",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agreement_party",
+            "B": "agreement_party"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "the park gate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "a bench",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "A and B discussed the meeting time.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "A sat on a bench.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "a bench",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "A and B wanted to have a private conversation.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "A and B discussed the meeting time.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "participant",
+            "B": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "the meeting time",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "B wanted to confirm the location.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N4:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "B felt relieved.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N8:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "A and B wanted to ensure they would not be late for their subsequent appointment.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agent",
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N4:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "their subsequent appointment",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "A traffic jam delayed B's arrival at the park gate.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "affected_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N4:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "A traffic jam",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "the park gate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "B wanted to confirm the location.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N8:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "the location",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 12,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "C felt relieved that the plan was set.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "C",
+          "others": [],
+          "semantic_roles": {
+            "C": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N4:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "A was punctual.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N8:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N21",
+        "text": "A and B felt relieved.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N8:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "B needed to check the traffic conditions before leaving.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N14:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "the traffic conditions",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "A wanted to see B at the park gate.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "object"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N4:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "the park gate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 17,
+        "creation_ref": "entity:N24",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "A needed to check the current time.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N8:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "A used the park gate as a meeting point.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N16:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N28",
+        "text": "the park gate",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "entity:N27",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "B felt reassured about the meeting details.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N17:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N30",
+        "text": "the meeting details",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 20,
+        "creation_ref": "entity:N29",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N3",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N5",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N7",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N10",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N11",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N12",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N14",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N17",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N19",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N20",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N21",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N22",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N24",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N25",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N26",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N16",
+        "target_id": "N27",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N27",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N29",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N29",
+        "target_id": "N30",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "participants",
+        "origin": "anchored_refinement",
+        "target": "specific roles or identities of A and B",
+        "known_constraint": "The claim identifies A and B but not their specific social roles",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific details of the time discussed",
+        "known_constraint": "The claim identifies the meeting time as the topic but not the specific temporal value or format discussed",
+        "created_at_step": 4
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N7",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific topic or purpose of the private conversation",
+        "known_constraint": "The target node specifies the conversation is private but not its subject matter",
+        "created_at_step": 6
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific details of the time discussed",
+        "known_constraint": "The claim identifies the meeting time as the topic but not the specific values debated",
+        "created_at_step": 7
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific location being confirmed",
+        "known_constraint": "The target node mentions \"the location\" but does not specify which location (e.g., park gate)",
+        "created_at_step": 8
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID, not a named entity",
+        "created_at_step": 9
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N12",
+        "frame_id": "F2",
+        "anchor_role": "target_appointment",
+        "origin": "anchored_refinement",
+        "target": "specific identity or time of the subsequent appointment",
+        "known_constraint": "The claim identifies the appointment as subsequent but does not specify its name or exact time",
+        "created_at_step": 10
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "patient",
+        "origin": "anchored_refinement",
+        "target": "specific time of arrival",
+        "known_constraint": "The claim states arrival was delayed but not the new specific time",
+        "created_at_step": 11
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N14",
+        "frame_id": "F2",
+        "anchor_role": "phenomenon",
+        "origin": "anchored_refinement",
+        "target": "specific location of jam",
+        "known_constraint": "The claim mentions a traffic jam but not its specific location",
+        "created_at_step": 11
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N17",
+        "frame_id": "F2",
+        "anchor_role": "confirmed_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the location",
+        "known_constraint": "The target node specifies \"the location\" but does not identify which specific place is being confirmed",
+        "created_at_step": 12
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "cause_event",
+        "origin": "anchored_refinement",
+        "target": "specific details of the plan",
+        "known_constraint": "The plan is identified as set but its specific content is not detailed in the target node",
+        "created_at_step": 13
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N20",
+        "frame_id": "F1",
+        "anchor_role": "agent",
+        "origin": "anchored_refinement",
+        "target": "specific context or event relative to which A was punctual",
+        "known_constraint": "The target node states A was punctual but does not specify the event or deadline",
+        "created_at_step": 14
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A and B",
+        "known_constraint": "The claim uses participant IDs A and B without naming specific individuals",
+        "created_at_step": 15
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "checked_object",
+        "origin": "anchored_refinement",
+        "target": "specific traffic metrics or location",
+        "known_constraint": "The claim identifies traffic conditions but not the specific route or metric",
+        "created_at_step": 16
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N22",
+        "frame_id": "F2",
+        "anchor_role": "constrained_action",
+        "origin": "anchored_refinement",
+        "target": "specific departure point or mode",
+        "known_constraint": "The claim mentions leaving but not from where or how",
+        "created_at_step": 16
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N24",
+        "frame_id": "F2",
+        "anchor_role": "perceived_entity",
+        "origin": "anchored_refinement",
+        "target": "specific identity or description of B",
+        "known_constraint": "B is a participant ID, not a concrete noun phrase in the text",
+        "created_at_step": 17
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "verified_object",
+        "origin": "anchored_refinement",
+        "target": "specific precision or source of the time",
+        "known_constraint": "The claim specifies checking the current time but not the granularity or method",
+        "created_at_step": 18
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "user",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "The node identifies A as the user but does not specify who A is",
+        "created_at_step": 19
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "location",
+        "origin": "anchored_refinement",
+        "target": "specific gate identity",
+        "known_constraint": "The node identifies the park gate but not which specific gate",
+        "created_at_step": 19
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N29",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the meeting details",
+        "known_constraint": "The claim identifies the meeting details but not the specific aspect (e.g., time, location) that caused reassurance",
+        "created_at_step": 20
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "agreement",
+            "evoking_span": "agreed",
+            "meaning": "The act of reaching a mutual decision"
+          },
+          {
+            "local_id": "F2",
+            "name": "meeting",
+            "evoking_span": "meet",
+            "meaning": "The planned social encounter"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "parties",
+            "value": "A and B",
+            "meaning": "The individuals who reached the agreement"
+          },
+          {
+            "frame_id": "F1",
+            "role": "agreed_content",
+            "value": "to meet at the park gate at 2 PM",
+            "meaning": "The specific arrangement decided upon"
+          },
+          {
+            "frame_id": "F2",
+            "role": "participants",
+            "value": "A and B",
+            "meaning": "The individuals involved in the meeting"
+          },
+          {
+            "frame_id": "F2",
+            "role": "location",
+            "value": "the park gate",
+            "meaning": "The physical place of the meeting"
+          },
+          {
+            "frame_id": "F2",
+            "role": "time",
+            "value": "2 PM",
+            "meaning": "The scheduled time of the meeting"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "participants",
+            "origin": "anchored_refinement",
+            "target": "specific roles or identities of A and B",
+            "known_constraint": "The claim identifies A and B but not their specific social roles"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the park gate"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discussion",
+            "evoking_span": "discussed",
+            "meaning": "The act of discussing a specific topic"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "discussers",
+            "value": "A and B",
+            "meaning": "The participants in the discussion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "topic",
+            "value": "the meeting time",
+            "meaning": "The subject matter of the discussion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific details of the time discussed",
+            "known_constraint": "The claim identifies the meeting time as the topic but not the specific temporal value or format discussed"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00005"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "static_positioning",
+            "evoking_span": "sat on",
+            "meaning": "A person is in a seated position on a support"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "sitter",
+            "value": "A",
+            "meaning": "The person sitting"
+          },
+          {
+            "frame_id": "F1",
+            "role": "support",
+            "value": "a bench",
+            "meaning": "The object being sat upon"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "a bench"
+          }
+        ],
+        "call_id": "L00007"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A and B",
+            "meaning": "The entities holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to have a private conversation",
+            "meaning": "The specific activity or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific topic or purpose of the private conversation",
+            "known_constraint": "The target node specifies the conversation is private but not its subject matter"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00009"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discussion",
+            "evoking_span": "discussed",
+            "meaning": "The act of discussing a topic"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participants",
+            "value": "A and B",
+            "meaning": "The individuals engaged in the discussion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "topic",
+            "value": "the meeting time",
+            "meaning": "The subject matter of the discussion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific details of the time discussed",
+            "known_constraint": "The claim identifies the meeting time as the topic but not the specific values debated"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the meeting time"
+          }
+        ],
+        "call_id": "L00011"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of having a desire or intention"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "confirm the location",
+            "meaning": "The specific action or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific location being confirmed",
+            "known_constraint": "The target node mentions \"the location\" but does not specify which location (e.g., park gate)"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00013"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt relieved",
+            "meaning": "The state of feeling relief"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "relieved",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID, not a named entity"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00015"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring a specific outcome"
+          },
+          {
+            "local_id": "F2",
+            "name": "punctuality_ensurance",
+            "evoking_span": "ensure they would not be late",
+            "meaning": "The activity of ensuring punctuality for a future event"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A and B",
+            "meaning": "The agents who hold the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to ensure they would not be late for their subsequent appointment",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A and B",
+            "meaning": "The agents performing the ensuring"
+          },
+          {
+            "frame_id": "F2",
+            "role": "ensured_event",
+            "value": "they would not be late",
+            "meaning": "The event whose punctuality is ensured"
+          },
+          {
+            "frame_id": "F2",
+            "role": "target_appointment",
+            "value": "their subsequent appointment",
+            "meaning": "The appointment for which punctuality is required"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "target_appointment",
+            "origin": "anchored_refinement",
+            "target": "specific identity or time of the subsequent appointment",
+            "known_constraint": "The claim identifies the appointment as subsequent but does not specify its name or exact time"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "their subsequent appointment"
+          }
+        ],
+        "call_id": "L00017"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "delay_event",
+            "evoking_span": "delayed",
+            "meaning": "The act of causing a delay in arrival"
+          },
+          {
+            "local_id": "F2",
+            "name": "traffic_congestion",
+            "evoking_span": "traffic jam",
+            "meaning": "The specific cause of the delay"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A traffic jam",
+            "meaning": "The entity causing the delay"
+          },
+          {
+            "frame_id": "F1",
+            "role": "patient",
+            "value": "B's arrival",
+            "meaning": "The event being delayed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "the park gate",
+            "meaning": "The destination of the arrival"
+          },
+          {
+            "frame_id": "F2",
+            "role": "phenomenon",
+            "value": "traffic jam",
+            "meaning": "The specific type of congestion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "patient",
+            "origin": "anchored_refinement",
+            "target": "specific time of arrival",
+            "known_constraint": "The claim states arrival was delayed but not the new specific time"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "phenomenon",
+            "origin": "anchored_refinement",
+            "target": "specific location of jam",
+            "known_constraint": "The claim mentions a traffic jam but not its specific location"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A traffic jam"
+          },
+          {
+            "text": "the park gate"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "confirmation_activity",
+            "evoking_span": "confirm",
+            "meaning": "The activity of verifying or checking information"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to confirm the location",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "confirmer",
+            "value": "B",
+            "meaning": "The person performing the confirmation"
+          },
+          {
+            "frame_id": "F2",
+            "role": "confirmed_object",
+            "value": "the location",
+            "meaning": "The object being confirmed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "confirmed_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the location",
+            "known_constraint": "The target node specifies \"the location\" but does not identify which specific place is being confirmed"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the location"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt relieved",
+            "meaning": "The state of feeling relief"
+          },
+          {
+            "local_id": "F2",
+            "name": "causal_basis",
+            "evoking_span": "that the plan was set",
+            "meaning": "The condition or fact causing the relief"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "C",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "relieved",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F2",
+            "role": "cause_event",
+            "value": "the plan was set",
+            "meaning": "The event or state serving as the cause"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "cause_event",
+            "origin": "anchored_refinement",
+            "target": "specific details of the plan",
+            "known_constraint": "The plan is identified as set but its specific content is not detailed in the target node"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N20": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "punctuality_state",
+            "evoking_span": "A was punctual",
+            "meaning": "State of being on time or adhering to a schedule"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "Person exhibiting the punctual state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "punctuality",
+            "value": "punctual",
+            "meaning": "The quality of being on time"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "agent",
+            "origin": "anchored_refinement",
+            "target": "specific context or event relative to which A was punctual",
+            "known_constraint": "The target node states A was punctual but does not specify the event or deadline"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00025"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt relieved",
+            "meaning": "The state of experiencing relief"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A and B",
+            "meaning": "The individuals feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "relieved",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A and B",
+            "known_constraint": "The claim uses participant IDs A and B without naming specific individuals"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00027"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "checking_activity",
+            "evoking_span": "needed to check",
+            "meaning": "The act of verifying or inspecting a state"
+          },
+          {
+            "local_id": "F2",
+            "name": "temporal_constraint",
+            "evoking_span": "before leaving",
+            "meaning": "The time limit relative to a subsequent departure"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "checker",
+            "value": "B",
+            "meaning": "The person performing the check"
+          },
+          {
+            "frame_id": "F1",
+            "role": "checked_object",
+            "value": "the traffic conditions",
+            "meaning": "The state being verified"
+          },
+          {
+            "frame_id": "F2",
+            "role": "constrained_action",
+            "value": "leaving",
+            "meaning": "The action that follows the check"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "checked_object",
+            "origin": "anchored_refinement",
+            "target": "specific traffic metrics or location",
+            "known_constraint": "The claim identifies traffic conditions but not the specific route or metric"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "constrained_action",
+            "origin": "anchored_refinement",
+            "target": "specific departure point or mode",
+            "known_constraint": "The claim mentions leaving but not from where or how"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the traffic conditions"
+          }
+        ],
+        "call_id": "L00029"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "visual_perception",
+            "evoking_span": "see",
+            "meaning": "The activity of seeing someone"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who has the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_event",
+            "value": "to see B at the park gate",
+            "meaning": "The event A wants to happen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceiver",
+            "value": "A",
+            "meaning": "The person doing the seeing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "perceived_entity",
+            "value": "B",
+            "meaning": "The person being seen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "location",
+            "value": "the park gate",
+            "meaning": "The place where the seeing occurs"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "perceived_entity",
+            "origin": "anchored_refinement",
+            "target": "specific identity or description of B",
+            "known_constraint": "B is a participant ID, not a concrete noun phrase in the text"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the park gate"
+          }
+        ],
+        "call_id": "L00031"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "time_verification",
+            "evoking_span": "check the current time",
+            "meaning": "The act of verifying the current time"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "verifier",
+            "value": "A",
+            "meaning": "The person performing the check"
+          },
+          {
+            "frame_id": "F1",
+            "role": "verified_object",
+            "value": "the current time",
+            "meaning": "The specific temporal information being checked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "verified_object",
+            "origin": "anchored_refinement",
+            "target": "specific precision or source of the time",
+            "known_constraint": "The claim specifies checking the current time but not the granularity or method"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00033"
+      },
+      "N27": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "location_designation",
+            "evoking_span": "used the park gate as a meeting point",
+            "meaning": "Designating a specific location for a social encounter"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A",
+            "meaning": "The agent performing the designation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "the park gate",
+            "meaning": "The physical place designated"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "meeting point",
+            "meaning": "The intended function of the location"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "user",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "The node identifies A as the user but does not specify who A is"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "location",
+            "origin": "anchored_refinement",
+            "target": "specific gate identity",
+            "known_constraint": "The node identifies the park gate but not which specific gate"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the park gate"
+          }
+        ],
+        "call_id": "L00035"
+      },
+      "N29": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt reassured",
+            "meaning": "The state of feeling reassured"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling reassured"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the meeting details",
+            "meaning": "The content causing the reassurance"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the meeting details",
+            "known_constraint": "The claim identifies the meeting details but not the specific aspect (e.g., time, location) that caused reassurance"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the meeting details"
+          }
+        ],
+        "call_id": "L00037"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N14",
+      "xNeed"
+    ],
+    [
+      "N16",
+      "ObjectUse"
+    ],
+    [
+      "N17",
+      "Causes"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "HinderedBy"
+    ],
+    [
+      "N4",
+      "oEffect"
+    ],
+    [
+      "N4",
+      "oWant"
+    ],
+    [
+      "N4",
+      "xReason"
+    ],
+    [
+      "N4",
+      "xWant"
+    ],
+    [
+      "N8",
+      "Causes"
+    ],
+    [
+      "N8",
+      "oReact"
+    ],
+    [
+      "N8",
+      "oWant"
+    ],
+    [
+      "N8",
+      "xAttr"
+    ],
+    [
+      "N8",
+      "xNeed"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N14",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N16",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N17",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "xNeed"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 2,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00002",
+      "expansion_call_id": "L00002",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [
+        "L00005"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [
+        "L00007"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [
+        "L00009"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [
+        "L00011"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N4",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N8",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14",
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N8",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N4",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N8",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N8",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N14",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [
+        "L00029"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N4",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [
+        "L00031"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24",
+        "N25"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N8",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [
+        "L00033"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N16",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [
+        "L00035"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27",
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N17",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [
+        "L00037"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29",
+        "N30"
+      ],
+      "created_slot_ids": [
+        "S20"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      1692366801,
+      3147821289,
+      1537189891,
+      1731946736,
+      951448419,
+      2518413460,
+      3724102644,
+      3224475873,
+      4022240788,
+      607914182,
+      4202180378,
+      4139375163,
+      4183712716,
+      19369703,
+      2047177195,
+      1168742568,
+      3555390595,
+      3025227332,
+      320110018,
+      3211980118,
+      3629925008,
+      2957448393,
+      81614074,
+      4254953515,
+      3255658255,
+      3542503989,
+      2274023875,
+      1214309046,
+      2734260437,
+      109727737,
+      674056470,
+      2180090816,
+      3933479603,
+      492094018,
+      1920962832,
+      1316554663,
+      4048294781,
+      3035596555,
+      1250459503,
+      705970248,
+      2093722954,
+      1895212546,
+      1803853746,
+      861569424,
+      3208711539,
+      2846645727,
+      2019967095,
+      448373644,
+      2780938104,
+      1193123204,
+      3155654146,
+      2191452157,
+      643337899,
+      1315765629,
+      3608291981,
+      1059884389,
+      4172871336,
+      1382331911,
+      2059644490,
+      1048672444,
+      1382612628,
+      1331029295,
+      2729450880,
+      4122118876,
+      880170444,
+      1916272988,
+      1339629895,
+      2358380571,
+      2831805990,
+      1103788374,
+      3110447635,
+      2066476161,
+      2861511207,
+      1030744669,
+      2989955069,
+      478057839,
+      561073406,
+      58159761,
+      3545763101,
+      1190279743,
+      3068352902,
+      66917249,
+      3968333169,
+      269743499,
+      3175425747,
+      2019519503,
+      3843487846,
+      2509541366,
+      516056832,
+      3737151841,
+      3571360819,
+      3584514657,
+      4118111672,
+      4048799727,
+      1542216355,
+      3889435216,
+      2090747098,
+      3832234929,
+      2354077255,
+      4256224141,
+      1812630813,
+      1914325546,
+      205122417,
+      1036225299,
+      2388426752,
+      4213745720,
+      813267977,
+      1732023069,
+      3101104762,
+      247436799,
+      3064488558,
+      2613184532,
+      1743190820,
+      1192060651,
+      72651690,
+      2278078462,
+      4037531509,
+      2800341667,
+      6231139,
+      499967789,
+      2582426670,
+      22325273,
+      1332801351,
+      180813627,
+      3816804021,
+      4093517249,
+      2697985408,
+      2191257583,
+      2258303111,
+      1502329183,
+      4202135686,
+      3433552941,
+      3572048355,
+      820167423,
+      917759941,
+      3179743833,
+      1017905611,
+      1035703147,
+      4104363653,
+      1894063723,
+      3755575615,
+      4223701218,
+      3179536599,
+      2994282307,
+      2901295160,
+      3321870769,
+      1438100224,
+      3614865551,
+      3459077702,
+      1367475387,
+      2278212667,
+      949055927,
+      2113784476,
+      4275805403,
+      231863643,
+      1688820623,
+      1840349096,
+      608880029,
+      4021427762,
+      1405805543,
+      690343288,
+      3585497536,
+      3786657299,
+      1708870067,
+      3746039839,
+      2766003076,
+      188165406,
+      1292191885,
+      1448553953,
+      102702770,
+      3856011047,
+      533053438,
+      699804805,
+      3571179427,
+      3530685290,
+      642389198,
+      2300054232,
+      1696361216,
+      2118819177,
+      1151622624,
+      932545699,
+      174110708,
+      3982145703,
+      3088155967,
+      1510274953,
+      4137592363,
+      1253772907,
+      1063320877,
+      1096784146,
+      1302388483,
+      127521244,
+      500343309,
+      3792060062,
+      461746688,
+      3712430282,
+      525986881,
+      2036886173,
+      2336024637,
+      3410352209,
+      1858952502,
+      4289997010,
+      3230978842,
+      3231645777,
+      1318292076,
+      2412020245,
+      3477952491,
+      2153335414,
+      382377626,
+      2831288034,
+      3931172839,
+      17543130,
+      4139004288,
+      2688787624,
+      3158208151,
+      1979806571,
+      4048453019,
+      3367649739,
+      251781110,
+      2783646618,
+      3137327253,
+      2950205945,
+      577588013,
+      425895168,
+      2184205375,
+      1300955316,
+      667203939,
+      4000507404,
+      1127222903,
+      4136506267,
+      375601996,
+      926308255,
+      1244171985,
+      642114712,
+      1792821582,
+      2631611219,
+      2497963984,
+      2839407251,
+      302396491,
+      2291721018,
+      3385068703,
+      1393945220,
+      1883516990,
+      2957788156,
+      2964008096,
+      1951660147,
+      1195695636,
+      2856918573,
+      1695549182,
+      3765576141,
+      2195808433,
+      942535968,
+      279663391,
+      3587495589,
+      4010002055,
+      2948784028,
+      4182336811,
+      2270266844,
+      2345421519,
+      1246298196,
+      749428826,
+      2023824654,
+      2403136225,
+      4601993,
+      1569006892,
+      2742482450,
+      1632633989,
+      3115894319,
+      1719243605,
+      1725808663,
+      136731604,
+      1729309781,
+      1667681569,
+      766349413,
+      2612424437,
+      3802071955,
+      2937494248,
+      1189527929,
+      2582030742,
+      1273638642,
+      1142162280,
+      2660094053,
+      3631789807,
+      2645623412,
+      3540569021,
+      403057432,
+      606776211,
+      1927828036,
+      1363648830,
+      2816532367,
+      1384149281,
+      349478567,
+      4177666789,
+      1461919563,
+      119645662,
+      1064635866,
+      3405623976,
+      2178099408,
+      545930017,
+      2402184710,
+      2955442795,
+      3262303071,
+      1885399629,
+      1001377649,
+      1869011006,
+      645956362,
+      90078233,
+      3588163288,
+      1056117538,
+      1176136220,
+      196351802,
+      175735009,
+      747569216,
+      166348240,
+      668850543,
+      2366580195,
+      546259716,
+      1606959051,
+      242997347,
+      3903334481,
+      48925660,
+      169035295,
+      1682262384,
+      834736427,
+      1541331188,
+      2151175106,
+      3538658063,
+      3505884155,
+      1919257190,
+      2681301148,
+      1988084997,
+      89232845,
+      3826668733,
+      2668095126,
+      3578252102,
+      1048514535,
+      593493405,
+      466892043,
+      1841105908,
+      1630891263,
+      1617128154,
+      3167455630,
+      1684048123,
+      148981212,
+      3083177756,
+      583566392,
+      1980987511,
+      3453557239,
+      183624427,
+      4089057988,
+      1873409734,
+      3714104349,
+      212848598,
+      2975669331,
+      3624731020,
+      2144468672,
+      1871863934,
+      1251839091,
+      1210248785,
+      1969255189,
+      410994977,
+      2553226789,
+      2440299985,
+      3343935825,
+      2321340945,
+      2973026816,
+      2888558447,
+      3143419160,
+      1487018855,
+      403413559,
+      920033587,
+      3900773275,
+      2597658485,
+      4068189789,
+      415992378,
+      1660576981,
+      53594925,
+      1456093798,
+      38949918,
+      3997805588,
+      700384079,
+      198837080,
+      422171659,
+      859113019,
+      3514316380,
+      2156402446,
+      2647925835,
+      715414432,
+      3475178982,
+      310478949,
+      654414400,
+      4154075728,
+      3228879647,
+      414597054,
+      3798949377,
+      2832166128,
+      4128339395,
+      1385848905,
+      3621738815,
+      1778117823,
+      4048711236,
+      3475168656,
+      3712845029,
+      2588780906,
+      3502075628,
+      3163677493,
+      3145935734,
+      89928292,
+      3448735768,
+      2944375011,
+      3355718460,
+      1117378108,
+      452517614,
+      1849742047,
+      2213147683,
+      2683722215,
+      3739424654,
+      2068847032,
+      722922683,
+      1673764639,
+      1621008972,
+      1609363626,
+      1564378100,
+      1166365543,
+      1753008138,
+      1096672601,
+      313314791,
+      1247245487,
+      270088089,
+      1063539835,
+      1027551767,
+      1778805624,
+      3009388077,
+      4173965421,
+      2550054894,
+      1709291990,
+      1363545605,
+      2695822210,
+      2137045371,
+      4008278384,
+      1909023335,
+      517246820,
+      459086415,
+      3311213743,
+      3381856158,
+      2399649697,
+      2347293125,
+      1160564248,
+      2154292769,
+      3251857222,
+      3953437473,
+      2559013143,
+      565561256,
+      2607516938,
+      2754313884,
+      3876935738,
+      1128228470,
+      1530836390,
+      684342002,
+      3600583897,
+      2691554848,
+      688676200,
+      1778459636,
+      3014694,
+      3568295703,
+      22061614,
+      2643797636,
+      1091683150,
+      1693690987,
+      1120550309,
+      2241436531,
+      3962344023,
+      2280607792,
+      366705353,
+      3917365425,
+      646084701,
+      1132470547,
+      3348843383,
+      3864141260,
+      2417698641,
+      2600655827,
+      3453082325,
+      2738332872,
+      3949093214,
+      378843510,
+      935596950,
+      1768503405,
+      1552331253,
+      659855679,
+      1450800200,
+      3169383759,
+      1140109726,
+      2642741409,
+      3001470747,
+      455943513,
+      785843242,
+      1380150093,
+      1923769651,
+      2607535566,
+      3092547226,
+      2015394314,
+      1704061148,
+      1762183394,
+      1295223403,
+      1735242297,
+      1332423071,
+      1724029092,
+      738769838,
+      261233991,
+      2843628049,
+      3585358557,
+      2981162573,
+      1645295815,
+      1348374648,
+      893657097,
+      1330712730,
+      2822100431,
+      3321708005,
+      2240299333,
+      3745793157,
+      2939976101,
+      4220614263,
+      1713806734,
+      920123396,
+      2756987847,
+      1090284123,
+      1210790575,
+      196008857,
+      1156428350,
+      257504058,
+      2894391896,
+      3749272164,
+      330295213,
+      2786956156,
+      3855926391,
+      2049042230,
+      2140527157,
+      4204014588,
+      2175273217,
+      2631284437,
+      3156757834,
+      3646092560,
+      830845671,
+      991736805,
+      14089839,
+      429902685,
+      2994038504,
+      385684570,
+      904558793,
+      1737256924,
+      3856287471,
+      1607247388,
+      1390333894,
+      447892537,
+      299335919,
+      1334231576,
+      83608174,
+      3009839792,
+      2940448878,
+      885991580,
+      2228842212,
+      4126931735,
+      1424233553,
+      1376863008,
+      672515239,
+      3853756803,
+      2121643432,
+      3925269339,
+      2709557508,
+      1828114605,
+      2363179658,
+      1010146445,
+      4000888463,
+      3716972307,
+      3908782592,
+      1190537094,
+      999542597,
+      4152748043,
+      3865383723,
+      1570855733,
+      3472014476,
+      2669924750,
+      1665714575,
+      22595211,
+      2719782240,
+      4035773106,
+      2719319348,
+      43577988,
+      531162801,
+      1644912230,
+      3401753088,
+      2926120091,
+      3058542557,
+      4208258575,
+      2967594441,
+      3633917220,
+      1151824297,
+      1250139947,
+      10030110,
+      2863551058,
+      4251989281,
+      914932752,
+      1522853902,
+      2651017769,
+      1513014910,
+      966279089,
+      1720585347,
+      1797422524,
+      404664048,
+      2772222687,
+      790235281,
+      2473940533,
+      4076467799,
+      1720474353,
+      3676300530,
+      1061843107,
+      2762141279,
+      2026540610,
+      552152581,
+      2480839657,
+      1584732490,
+      110549079,
+      2830383299,
+      2598580156,
+      3120393086,
+      24
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 37,
+    "api_requests": 37,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 20,
+      "decomposition": 17
+    },
+    "input_tokens": 35578,
+    "output_tokens": 3394,
+    "total_tokens": 38972,
+    "usage_missing_calls": 0,
+    "latency_seconds": 62.075164500041865,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 15373,
+        "output_tokens": 886,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 20205,
+        "output_tokens": 2508,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 17,
+        "accepted": 17,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 37,
+    "complete_total_tokens": 38972
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 41347,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 39,
+    "total_tokens": 41347,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 15373,
+        "usage_missing_calls": 0,
+        "output_tokens": 886
+      },
+      "decomposition": {
+        "input_tokens": 21377,
+        "usage_missing_calls": 0,
+        "output_tokens": 2699
+      },
+      "initialization": {
+        "input_tokens": 935,
+        "usage_missing_calls": 0,
+        "output_tokens": 77
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 20,
+      "decomposition": 18,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 3662,
+    "api_requests": 39,
+    "calls": 39,
+    "failed_calls": 0,
+    "parser_failed_calls": 0,
+    "input_tokens": 37685,
+    "latency_seconds": 66.68660890002502,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 20,
+        "attempted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 18,
+        "attempted": 18,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

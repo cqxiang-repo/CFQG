@@ -1,0 +1,2189 @@
+{
+  "step": 15,
+  "expansion_calls": 15,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B agreed to teach A how to cook steak.",
+        "kind": "state",
+        "predicate": "agree_to_teach",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agreement_maker_and_teacher",
+            "A": "learner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "A felt confident about preparing a meal.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "A successfully cooked a steak.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N3:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "a steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "a kitchen",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N5:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "A seared the steak in a hot pan.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N4:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "the steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "entity:N7",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N9",
+        "text": "a hot pan",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "entity:N7",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "A served the steak to B.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agent",
+            "B": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N4:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "the steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "a piece of meat",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N5:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "A struggled to find a suitable pan.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N4:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "a suitable pan",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "A needed to learn how to cook steak.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N4:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "a protein",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "A uses a steak to prepare a meal.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "a steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "a meal",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N7",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N8",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N10",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N12",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N13",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N15",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N17",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N18",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "skill_content",
+        "origin": "anchored_refinement",
+        "target": "specific method or type of steak cooking",
+        "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "domain",
+        "origin": "anchored_refinement",
+        "target": "specific meal or preparation details",
+        "known_constraint": "The target node specifies \"preparing a meal\" but not the specific dish or method",
+        "created_at_step": 1
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "food",
+        "origin": "anchored_refinement",
+        "target": "specific cut or preparation of the steak",
+        "known_constraint": "The target node specifies \"a steak\" but not the specific type or cut",
+        "created_at_step": 2
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N7",
+        "frame_id": "F1",
+        "anchor_role": "theme",
+        "origin": "anchored_refinement",
+        "target": "specific cut or type of steak",
+        "known_constraint": "The claim identifies the steak but not its specific cut",
+        "created_at_step": 4
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "target_object",
+        "origin": "anchored_refinement",
+        "target": "specific criteria for suitability",
+        "known_constraint": "The claim identifies a suitable pan but not the specific attributes (size, material, etc.) that define suitability",
+        "created_at_step": 8
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "skill",
+        "origin": "anchored_refinement",
+        "target": "specific techniques or aspects of steak cooking",
+        "known_constraint": "The claim specifies cooking steak but not the detailed method",
+        "created_at_step": 9
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "ingredient",
+        "origin": "anchored_refinement",
+        "target": "specific cut or type of steak",
+        "known_constraint": "The target node specifies \"a steak\" but not the specific cut",
+        "created_at_step": 14
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "output",
+        "origin": "anchored_refinement",
+        "target": "specific type of meal",
+        "known_constraint": "The target node specifies \"a meal\" but not the specific dish",
+        "created_at_step": 14
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "agreement_commitment",
+            "evoking_span": "agreed to",
+            "meaning": "The act of consenting or committing to a future action"
+          },
+          {
+            "local_id": "F2",
+            "name": "instructional_transfer",
+            "evoking_span": "teach A how to cook steak",
+            "meaning": "The specific activity of imparting knowledge or skill"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "committer",
+            "value": "B",
+            "meaning": "The party making the agreement"
+          },
+          {
+            "frame_id": "F1",
+            "role": "committed_action",
+            "value": "teach A how to cook steak",
+            "meaning": "The action B agreed to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "instructor",
+            "value": "B",
+            "meaning": "The person providing the instruction"
+          },
+          {
+            "frame_id": "F2",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The person receiving the instruction"
+          },
+          {
+            "frame_id": "F2",
+            "role": "skill_content",
+            "value": "how to cook steak",
+            "meaning": "The specific knowledge or skill being taught"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "skill_content",
+            "origin": "anchored_refinement",
+            "target": "specific method or type of steak cooking",
+            "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "steak"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "internal_state",
+            "evoking_span": "felt confident",
+            "meaning": "Experiencing a positive self-assessment regarding a capability"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "state",
+            "value": "confident",
+            "meaning": "The specific emotional or cognitive state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "domain",
+            "value": "preparing a meal",
+            "meaning": "The activity or context regarding which the state is held"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "domain",
+            "origin": "anchored_refinement",
+            "target": "specific meal or preparation details",
+            "known_constraint": "The target node specifies \"preparing a meal\" but not the specific dish or method"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "cooking_success",
+            "evoking_span": "successfully cooked",
+            "meaning": "The act of preparing food with a successful outcome"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "cook",
+            "value": "A",
+            "meaning": "The agent performing the cooking"
+          },
+          {
+            "frame_id": "F1",
+            "role": "food",
+            "value": "a steak",
+            "meaning": "The item being cooked"
+          },
+          {
+            "frame_id": "F1",
+            "role": "outcome",
+            "value": "successfully",
+            "meaning": "The result of the cooking action"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "food",
+            "origin": "anchored_refinement",
+            "target": "specific cut or preparation of the steak",
+            "known_constraint": "The target node specifies \"a steak\" but not the specific type or cut"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a steak"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "cooking_action",
+            "evoking_span": "seared the steak in a hot pan",
+            "meaning": "The act of cooking meat by applying high heat"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person performing the searing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "theme",
+            "value": "the steak",
+            "meaning": "The food item being cooked"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "a hot pan",
+            "meaning": "The tool used for searing"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "theme",
+            "origin": "anchored_refinement",
+            "target": "specific cut or type of steak",
+            "known_constraint": "The claim identifies the steak but not its specific cut"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the steak"
+          },
+          {
+            "text": "a hot pan"
+          }
+        ],
+        "call_id": "L00007"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "food_service",
+            "evoking_span": "served the steak to",
+            "meaning": "The act of presenting prepared food to a recipient"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "server",
+            "value": "A",
+            "meaning": "The agent performing the serving action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "food",
+            "value": "the steak",
+            "meaning": "The item being served"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "B",
+            "meaning": "The person receiving the food"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "the steak"
+          }
+        ],
+        "call_id": "L00010"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "search_difficulty",
+            "evoking_span": "struggled to find",
+            "meaning": "The act of searching for an item with difficulty"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "searcher",
+            "value": "A",
+            "meaning": "The person performing the search"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target_object",
+            "value": "a suitable pan",
+            "meaning": "The item being sought"
+          },
+          {
+            "frame_id": "F1",
+            "role": "difficulty",
+            "value": "struggled",
+            "meaning": "The manner of the search indicating effort or trouble"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "target_object",
+            "origin": "anchored_refinement",
+            "target": "specific criteria for suitability",
+            "known_constraint": "The claim identifies a suitable pan but not the specific attributes (size, material, etc.) that define suitability"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a suitable pan"
+          }
+        ],
+        "call_id": "L00013"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "learning_need",
+            "evoking_span": "needed to learn",
+            "meaning": "The state of requiring acquisition of a skill"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The person who needs to learn"
+          },
+          {
+            "frame_id": "F1",
+            "role": "skill",
+            "value": "how to cook steak",
+            "meaning": "The specific skill to be acquired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "skill",
+            "origin": "anchored_refinement",
+            "target": "specific techniques or aspects of steak cooking",
+            "known_constraint": "The claim specifies cooking steak but not the detailed method"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "steak"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "food_preparation",
+            "evoking_span": "prepare a meal",
+            "meaning": "The act of preparing a meal using specific ingredients"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "preparer",
+            "value": "A",
+            "meaning": "The person performing the preparation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "ingredient",
+            "value": "a steak",
+            "meaning": "The food item used in the preparation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "output",
+            "value": "a meal",
+            "meaning": "The resulting food product"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "ingredient",
+            "origin": "anchored_refinement",
+            "target": "specific cut or type of steak",
+            "known_constraint": "The target node specifies \"a steak\" but not the specific cut"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "output",
+            "origin": "anchored_refinement",
+            "target": "specific type of meal",
+            "known_constraint": "The target node specifies \"a meal\" but not the specific dish"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a steak"
+          },
+          {
+            "text": "a meal"
+          }
+        ],
+        "call_id": "L00021"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N17",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N4",
+      "HasSubEvent"
+    ],
+    [
+      "N4",
+      "HinderedBy"
+    ],
+    [
+      "N4",
+      "isBefore"
+    ],
+    [
+      "N4",
+      "xNeed"
+    ],
+    [
+      "N5",
+      "AtLocation"
+    ],
+    [
+      "N5",
+      "CapableOf"
+    ],
+    [
+      "N5",
+      "HasProperty"
+    ],
+    [
+      "N5",
+      "MadeUpOf"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N17",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [
+        "L00007"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7",
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 7,
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 8,
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N4",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 11,
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 12,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 13,
+      "action": [
+        "N17",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      1775804115,
+      2348017390,
+      1020453706,
+      2011419318,
+      4191388370,
+      2083911415,
+      682779211,
+      501001823,
+      653408857,
+      1250787507,
+      267892013,
+      3987334066,
+      2256435073,
+      142389474,
+      590940719,
+      2620178370,
+      3173072549,
+      3215376844,
+      1234347382,
+      60399970,
+      649643642,
+      3271288227,
+      1675065321,
+      2121439927,
+      4114132579,
+      252419144,
+      2819898573,
+      1841056800,
+      4259496353,
+      3479853299,
+      3423104288,
+      4136975345,
+      562763660,
+      2669628758,
+      714476051,
+      375134309,
+      3176696817,
+      1897377752,
+      763358227,
+      3118171904,
+      2412004719,
+      2758538598,
+      390963894,
+      3669897913,
+      2955222746,
+      495058801,
+      639576609,
+      2945595217,
+      518114762,
+      388585558,
+      4113328874,
+      1350737521,
+      369863741,
+      4267541708,
+      1299306491,
+      2523443738,
+      1201056129,
+      405154062,
+      1316866650,
+      1878647745,
+      3395160288,
+      2540625661,
+      2787978162,
+      970728964,
+      314277494,
+      4048914149,
+      659637616,
+      483620073,
+      2781432708,
+      766458035,
+      3403731495,
+      1394629170,
+      3792728403,
+      1303807770,
+      2665193141,
+      1451620669,
+      2631726639,
+      1412305676,
+      2405038351,
+      3324404231,
+      3366621702,
+      1798328047,
+      3537330097,
+      3275138748,
+      1754153163,
+      1545735560,
+      1752492191,
+      3766665051,
+      3993540233,
+      1941244163,
+      2026533291,
+      2881101404,
+      4287275628,
+      3771430129,
+      373527200,
+      3146245353,
+      2548295644,
+      3455875378,
+      1730292428,
+      373357444,
+      1752764752,
+      1102816558,
+      1830345128,
+      3318330582,
+      3404664547,
+      4104234897,
+      902413669,
+      818443553,
+      1160141487,
+      2532102124,
+      1565034557,
+      2272958883,
+      1589400166,
+      4095909881,
+      2293181564,
+      18735760,
+      610948187,
+      1939609777,
+      636548225,
+      1705049220,
+      1246211325,
+      2069804318,
+      138604211,
+      2697986675,
+      1808092524,
+      1792398250,
+      1098295842,
+      3128016540,
+      913423662,
+      3810352390,
+      2812305177,
+      2870930372,
+      1859243812,
+      1327950962,
+      2323416213,
+      274279891,
+      2509338111,
+      1833096800,
+      154930604,
+      2594108491,
+      1040879575,
+      2877807096,
+      3809979365,
+      3392566837,
+      4119623399,
+      2677070844,
+      1573458170,
+      3450718058,
+      3213567488,
+      114765082,
+      2113102481,
+      3138651793,
+      588702853,
+      2229611757,
+      2158633071,
+      966435781,
+      2093957830,
+      2044642858,
+      4026815355,
+      486213808,
+      104130654,
+      2917476952,
+      4214590951,
+      1322923296,
+      2976128799,
+      714010907,
+      4194662253,
+      3542302935,
+      3453467250,
+      1101623356,
+      1597005934,
+      2979965128,
+      3748088863,
+      921303467,
+      2566163062,
+      1377837755,
+      3867367769,
+      923056891,
+      2327413963,
+      3251844233,
+      3044593330,
+      2124194826,
+      2913393194,
+      2351698979,
+      697154023,
+      2339154972,
+      2004465594,
+      763791137,
+      1562658526,
+      3800039611,
+      1849336430,
+      1100987330,
+      2180253192,
+      1217801374,
+      2308582467,
+      2009539976,
+      260414810,
+      2013647287,
+      1898838232,
+      2632096518,
+      328366188,
+      1397048732,
+      3301489539,
+      230589350,
+      2561059547,
+      3690937749,
+      3538373096,
+      1587834441,
+      2124509927,
+      3565503062,
+      1726053713,
+      1320276666,
+      3148208484,
+      1759631302,
+      182739971,
+      149449798,
+      1103981400,
+      4059541465,
+      1649848245,
+      1066144487,
+      4136663652,
+      2025889228,
+      4211115020,
+      869781851,
+      399612633,
+      13149393,
+      2405715965,
+      3885544243,
+      1346139542,
+      2745947578,
+      1573158017,
+      2489663777,
+      2308006547,
+      1512093666,
+      784463793,
+      4188467394,
+      147177884,
+      3250977442,
+      346068918,
+      878338983,
+      3603043371,
+      3436347827,
+      1320977797,
+      560291788,
+      466605301,
+      415691103,
+      3323334560,
+      3335802638,
+      2976345785,
+      188939762,
+      4122719817,
+      1363289276,
+      1931316715,
+      4106698406,
+      669354844,
+      2283712377,
+      2419508310,
+      1805906329,
+      1511581547,
+      4027167218,
+      2042894145,
+      4015485256,
+      904820862,
+      280837023,
+      1951963260,
+      2445806228,
+      4192436997,
+      3405611695,
+      700083258,
+      3377673909,
+      1894997831,
+      1764213577,
+      2494938957,
+      621168185,
+      3534083843,
+      2552748596,
+      1427803930,
+      1995217254,
+      786301316,
+      845946196,
+      4226760392,
+      1331529021,
+      826618100,
+      1604275628,
+      2315813083,
+      2146697700,
+      636663481,
+      360550270,
+      465093103,
+      4149611962,
+      678721893,
+      1950303006,
+      2488040301,
+      2745138878,
+      2119937510,
+      3113480013,
+      1987547874,
+      361162571,
+      1922306692,
+      3932173564,
+      2820237024,
+      359357097,
+      4258269998,
+      3721757459,
+      2574976430,
+      3458643096,
+      3753821860,
+      1173240799,
+      855804953,
+      1389147562,
+      404759037,
+      4072521780,
+      3676811420,
+      1444751217,
+      2149497829,
+      2006822570,
+      818387049,
+      3022460751,
+      1889446268,
+      1214327463,
+      681475144,
+      4153419402,
+      300043122,
+      3075663627,
+      296560938,
+      3991120194,
+      2150612068,
+      1361157041,
+      671169534,
+      3943608231,
+      1774353979,
+      1409371211,
+      2625174114,
+      4275178932,
+      4264106031,
+      398017071,
+      2227049407,
+      1939711593,
+      582619991,
+      2069610856,
+      129118699,
+      3418552577,
+      2820429308,
+      612948799,
+      2178894363,
+      111973735,
+      2307297519,
+      124559799,
+      3416639994,
+      1432882645,
+      3479297663,
+      3368616209,
+      734265722,
+      2276108620,
+      2916965052,
+      2558550575,
+      2866323825,
+      74786405,
+      4121004303,
+      3411420714,
+      2156704129,
+      2017841779,
+      163294904,
+      1154885163,
+      92265149,
+      1604096020,
+      2932923613,
+      554527364,
+      2688009480,
+      3195595529,
+      4201778199,
+      1443794798,
+      3541529294,
+      435466651,
+      4202122782,
+      3437300947,
+      3056514923,
+      3749501417,
+      2906631095,
+      2852541654,
+      2429884400,
+      2930766088,
+      3043936498,
+      1649049113,
+      2459979885,
+      3914275394,
+      3245839896,
+      1931275853,
+      570617211,
+      1927670352,
+      3527173423,
+      1792687779,
+      497546377,
+      3866926041,
+      1385221302,
+      3014167528,
+      412244233,
+      2894255856,
+      2131682545,
+      168953801,
+      1688606056,
+      2649263400,
+      1202507038,
+      2808761116,
+      176114747,
+      3264408988,
+      133079310,
+      1272060553,
+      2962687367,
+      2030333920,
+      1624050650,
+      1710683831,
+      2707479218,
+      3336808713,
+      2450724531,
+      4132710722,
+      3680203299,
+      3651822112,
+      3486840996,
+      248828593,
+      1754542294,
+      3110889779,
+      10490996,
+      4161084284,
+      3916048529,
+      1956926179,
+      2628004300,
+      3486169947,
+      367414682,
+      1796271397,
+      176051712,
+      3447736483,
+      1704328077,
+      3908437502,
+      224078454,
+      2312425190,
+      1664417213,
+      1788046017,
+      1589188349,
+      1508680297,
+      1927604224,
+      888595504,
+      988608555,
+      2501833246,
+      263014327,
+      3846364308,
+      1976686836,
+      1265067688,
+      3939386051,
+      266742978,
+      407771581,
+      3496585651,
+      2005402114,
+      3356445874,
+      1755215199,
+      362190851,
+      511206747,
+      1024350542,
+      3401079825,
+      2247785356,
+      366560690,
+      734678405,
+      2992624629,
+      2629595851,
+      2741192491,
+      3370650526,
+      671662596,
+      523623375,
+      160088011,
+      2041848361,
+      2034867883,
+      3316388907,
+      1612388883,
+      1898441807,
+      3386467958,
+      1802224693,
+      1719893309,
+      2786620986,
+      1301783523,
+      4253402704,
+      3654341400,
+      431480605,
+      3796362287,
+      1786596021,
+      1337971922,
+      2557643910,
+      1212571443,
+      1299501265,
+      2227600884,
+      2991845829,
+      3792477453,
+      2259381936,
+      717784683,
+      1870672251,
+      1301044456,
+      229461921,
+      924725155,
+      1883845323,
+      1408688200,
+      320971770,
+      2845424326,
+      3739628439,
+      3903614938,
+      3077715397,
+      1022476941,
+      2282101154,
+      1807465748,
+      3718940103,
+      1686982378,
+      1262650193,
+      1328545352,
+      3212007518,
+      1580791137,
+      1739327503,
+      2725410322,
+      3372761578,
+      3320671061,
+      3260625329,
+      2011405972,
+      1533852640,
+      3311271579,
+      1578845299,
+      3292257790,
+      1094844443,
+      1806391547,
+      1681808617,
+      4091689474,
+      45355613,
+      2751025486,
+      427130245,
+      1232048476,
+      4217130133,
+      398595993,
+      3083668176,
+      2673256802,
+      2508451752,
+      839635772,
+      1296891214,
+      368986169,
+      1118623264,
+      3960682960,
+      1901401538,
+      461604797,
+      269982238,
+      2526321356,
+      132937,
+      3303532751,
+      3148404230,
+      1898396131,
+      3903545862,
+      1728908735,
+      13120496,
+      2502106349,
+      4223567441,
+      2041181388,
+      31150377,
+      3278578739,
+      4192084881,
+      1762727649,
+      3138993248,
+      3333032296,
+      3738794899,
+      3368366320,
+      3344924294,
+      4147615246,
+      2974908280,
+      907308004,
+      192172699,
+      673227935,
+      1806666439,
+      3617183877,
+      2920083820,
+      696789980,
+      498152053,
+      1189037516,
+      1227894871,
+      649086513,
+      3982793785,
+      937055926,
+      14300485,
+      2612995598,
+      2051919564,
+      2268578549,
+      856763178,
+      4035027535,
+      2837327000,
+      3733219591,
+      2033204506,
+      3386763674,
+      1561946558,
+      2661691031,
+      1470540156,
+      3169968710,
+      2179638909,
+      1845564110,
+      2754865505,
+      4263936671,
+      1147730822,
+      2610234659,
+      2111697084,
+      3084959649,
+      3222282115,
+      2282992199,
+      3283877336,
+      3872414030,
+      4195194146,
+      4089206734,
+      3801392104,
+      1447850955,
+      3287388135,
+      3371906487,
+      110392394,
+      1749209726,
+      1475456985,
+      2629421584,
+      3379979063,
+      584677632,
+      2168044929,
+      2240182145,
+      1116016388,
+      3479144401,
+      3124620629,
+      3314433318,
+      4118193855,
+      18
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 22,
+    "api_requests": 22,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 7
+    },
+    "input_tokens": 19562,
+    "output_tokens": 1643,
+    "total_tokens": 21205,
+    "usage_missing_calls": 0,
+    "latency_seconds": 33.01586760004284,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11291,
+        "output_tokens": 671,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 8271,
+        "output_tokens": 972,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 15,
+        "accepted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 7,
+        "accepted": 7,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 22,
+    "complete_total_tokens": 21205
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 23574,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 24,
+    "total_tokens": 23574,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11291,
+        "usage_missing_calls": 0,
+        "output_tokens": 671
+      },
+      "decomposition": {
+        "input_tokens": 9430,
+        "usage_missing_calls": 0,
+        "output_tokens": 1178
+      },
+      "initialization": {
+        "input_tokens": 932,
+        "usage_missing_calls": 0,
+        "output_tokens": 72
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 8,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 1921,
+    "api_requests": 24,
+    "calls": 24,
+    "failed_calls": 0,
+    "parser_failed_calls": 0,
+    "input_tokens": 21653,
+    "latency_seconds": 38.848493800032884,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 15,
+        "attempted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 8,
+        "attempted": 8,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

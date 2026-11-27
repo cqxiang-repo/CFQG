@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:19:42.318503+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You helped me change a flat tire after our trip to the fair.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific fair identity\nKnown constraint: The claim mentions the fair but does not specify which fair\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isAfter--> A and B went to the fair.\n[/C11]\n[C12]\nTarget: specific make or model of the car\nKnown constraint: The target node specifies \"the car\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isBefore--> A drove the car to the nearest gas station.\n[/C12]\n[C13]\nTarget: specific name or address of the gas station\nKnown constraint: The target node specifies \"the nearest gas station\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isBefore--> A drove the car to the nearest gas station.\n[/C13]\n[C14]\nTarget: specific part of the tire involved in the adhesion\nKnown constraint: The claim specifies the tire generally but not the specific component (e.g., tread, sidewall)\nSource: hypothetical\nSemantic anchor: F1.adherent\nDiscovery path: B helped A change a flat tire after their trip to the fair. --HinderedBy--> The tire was stuck to the rim.\n[/C14]\n[C15]\nTarget: specific part of the car lifted\nKnown constraint: The claim identifies the car but not the specific wheel or section lifted\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --ObjectUse--> A used a jack to lift the car.\n[/C15]\n[C16]\nTarget: specific type or location of the tire\nKnown constraint: The claim identifies the tire but not its specific model or position on the vehicle\nSource: hypothetical\nSemantic anchor: F1.punctured_object\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --HasProperty--> The tire was punctured.\n[/C16]\n[C17]\nTarget: specific method of fixing the tire\nKnown constraint: The claim specifies fixing but not the specific repair technique\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --Desires--> A desired to fix the tire.\n[/C17]\n[C18]\nTarget: specific aspect of the process disliked\nKnown constraint: The claim identifies the process but not which part (e.g., physical effort, time) caused the dislike\nSource: hypothetical\nSemantic anchor: F1.evaluated_process\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --NotDesires--> A disliked the process of changing a flat tire.\n[/C18]\n[C19]\nTarget: specific location or vehicle of the tire\nKnown constraint: The claim mentions a flat tire but not which vehicle or position it was on\nSource: hypothetical\nSemantic anchor: F2.tire\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --NotDesires--> A disliked the process of changing a flat tire.\n[/C19]\n[C20]\nTarget: specific aspect of attending the fair\nKnown constraint: The claim identifies attending the fair but not the specific role or extent of participation\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> the fair --Desires--> A desired to attend the fair.\n[/C20]",
+  "finished_at": "2026-11-26T01:19:56.180963+00:00",
+  "latency_seconds": 13.854723699972965,
+  "error": null,
+  "raw_response": {
+    "id": "85b47fc45d84432da58178a02b42c63c",
+    "created": 1795655994,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific fair identity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which fair they actually attended; if B substitutes a different fair name, A can correct or accept, testing the specific event context.\n[/C11]\n\n[C12]\ntarget: specific make or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the car used; if B claims it was a different make/model (e.g., \"that red sedan\" vs actual truck), A can verify against their own vehicle knowledge.\n[/C12]\n\n[C13]\ntarget: specific name or address of the gas station\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the location where the tire was changed or the subsequent stop; if B invents a specific gas station name that is wrong, A can correct it based on shared memory of the location.\n[/C13]\n\n[C14]\ntarget: specific part of the tire involved in the adhesion\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about changing a flat tire, not a tire stuck to a rim; this target introduces an unrelated mechanical failure mode not implied by the original claim.\n[/C14]\n\n[C15]\ntarget: specific part of the car lifted\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B participated in the physical act; if B claims the jack was placed under the wrong axle or wheel position, A can correct based on the physical reality of the repair.\n[/C15]\n\n[C16]\ntarget: specific type or location of the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows which wheel went flat (e.g., front left); if B claims it was a different wheel (e.g., rear right), A can correct based on the specific incident details.\n[/C16]\n\n[C17]\ntarget: specific method of fixing the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows if they used a spare, a plug kit, or called a tow; if B claims a specific repair method (e.g., \"we plugged it\") that didn't happen, A can correct the procedural detail.\n[/C17]\n\n[C18]\ntarget: specific aspect of the process disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not assert that A disliked the process; this target relies on a negative emotional state not present in the atomic claim, making it an unrelated speculative addition.\n[/C18]\n\n[C19]\ntarget: specific location or vehicle of the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C12/C16, B can verify the vehicle and wheel position; if B asserts the flat was on a different vehicle or wheel than what actually occurred, A can correct the factual error.\n[/C19]\n\n[C20]\ntarget: specific aspect of attending the fair\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the tire change *after* the trip; the specific role or extent of participation at the fair is not a meaningful test of the tire-changing event itself and is too broad to generate a specific counterfactual challenge to the core claim.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 787,
+      "prompt_tokens": 1617,
+      "total_tokens": 2404,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific fair identity\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm which fair they actually attended; if B substitutes a different fair name, A can correct or accept, testing the specific event context.\n[/C11]\n\n[C12]\ntarget: specific make or model of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the car used; if B claims it was a different make/model (e.g., \"that red sedan\" vs actual truck), A can verify against their own vehicle knowledge.\n[/C12]\n\n[C13]\ntarget: specific name or address of the gas station\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the location where the tire was changed or the subsequent stop; if B invents a specific gas station name that is wrong, A can correct it based on shared memory of the location.\n[/C13]\n\n[C14]\ntarget: specific part of the tire involved in the adhesion\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about changing a flat tire, not a tire stuck to a rim; this target introduces an unrelated mechanical failure mode not implied by the original claim.\n[/C14]\n\n[C15]\ntarget: specific part of the car lifted\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B participated in the physical act; if B claims the jack was placed under the wrong axle or wheel position, A can correct based on the physical reality of the repair.\n[/C15]\n\n[C16]\ntarget: specific type or location of the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows which wheel went flat (e.g., front left); if B claims it was a different wheel (e.g., rear right), A can correct based on the specific incident details.\n[/C16]\n\n[C17]\ntarget: specific method of fixing the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows if they used a spare, a plug kit, or called a tow; if B claims a specific repair method (e.g., \"we plugged it\") that didn't happen, A can correct the procedural detail.\n[/C17]\n\n[C18]\ntarget: specific aspect of the process disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not assert that A disliked the process; this target relies on a negative emotional state not present in the atomic claim, making it an unrelated speculative addition.\n[/C18]\n\n[C19]\ntarget: specific location or vehicle of the tire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C12/C16, B can verify the vehicle and wheel position; if B asserts the flat was on a different vehicle or wheel than what actually occurred, A can correct the factual error.\n[/C19]\n\n[C20]\ntarget: specific aspect of attending the fair\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the tire change *after* the trip; the specific role or extent of participation at the fair is not a meaningful test of the tire-changing event itself and is too broad to generate a specific counterfactual challenge to the core claim.\n[/C20]",
+  "usage": {
+    "completion_tokens": 787,
+    "prompt_tokens": 1617,
+    "total_tokens": 2404,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1617,
+    "output_tokens": 787,
+    "total_tokens": 2404,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 2
+    },
+    "input_tokens": 50525,
+    "output_tokens": 5660,
+    "total_tokens": 56185,
+    "usage_missing_calls": 0,
+    "latency_seconds": 113.89244420002797,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22714,
+        "output_tokens": 1252,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24689,
+        "output_tokens": 2927,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3122,
+        "output_tokens": 1481,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 19,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 56185
+  }
+}

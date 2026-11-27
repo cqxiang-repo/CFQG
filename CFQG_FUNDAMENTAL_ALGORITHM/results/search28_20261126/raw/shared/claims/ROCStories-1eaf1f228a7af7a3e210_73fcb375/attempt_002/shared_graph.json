@@ -1,0 +1,147 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B pulled A out of A's friends' group and argued with A.",
+      "kind": "situation",
+      "predicate": "pull_out_of_group_and_argue",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "actor",
+          "A": "affected_party"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "A's friends' group",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "group",
+      "origin": "anchored_refinement",
+      "target": "specific identity of the friends in the group",
+      "known_constraint": "The group is defined as A's friends' group but specific members are not listed",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "counterpart",
+      "origin": "anchored_refinement",
+      "target": "specific topic of the argument",
+      "known_constraint": "The argument is stated but the subject matter is not specified",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "group_membership_removal",
+          "evoking_span": "pulled A out of A's friends' group",
+          "meaning": "Removing a member from a social group"
+        },
+        {
+          "local_id": "F2",
+          "name": "verbal_confrontation",
+          "evoking_span": "argued with A",
+          "meaning": "Engaging in a dispute or argument with another person"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "remover",
+          "value": "B",
+          "meaning": "The agent performing the removal"
+        },
+        {
+          "frame_id": "F1",
+          "role": "removed_member",
+          "value": "A",
+          "meaning": "The person being removed"
+        },
+        {
+          "frame_id": "F1",
+          "role": "group",
+          "value": "A's friends' group",
+          "meaning": "The social group from which the member is removed"
+        },
+        {
+          "frame_id": "F2",
+          "role": "arguer",
+          "value": "B",
+          "meaning": "The person initiating or participating in the argument"
+        },
+        {
+          "frame_id": "F2",
+          "role": "counterpart",
+          "value": "A",
+          "meaning": "The person with whom the argument occurs"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "group",
+          "origin": "anchored_refinement",
+          "target": "specific identity of the friends in the group",
+          "known_constraint": "The group is defined as A's friends' group but specific members are not listed"
+        },
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "counterpart",
+          "origin": "anchored_refinement",
+          "target": "specific topic of the argument",
+          "known_constraint": "The argument is stated but the subject matter is not specified"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "A's friends' group"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

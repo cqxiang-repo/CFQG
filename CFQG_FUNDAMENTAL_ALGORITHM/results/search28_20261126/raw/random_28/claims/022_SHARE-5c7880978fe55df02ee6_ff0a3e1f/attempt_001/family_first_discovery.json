@@ -1,0 +1,80 @@
+[
+  {
+    "family_id": "F1",
+    "first_step": 0,
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "family_id": "F2",
+    "first_step": 0,
+    "members": [
+      "C2",
+      "C20"
+    ]
+  },
+  {
+    "family_id": "F3",
+    "first_step": 1,
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "family_id": "F4",
+    "first_step": 2,
+    "members": [
+      "C4",
+      "C14",
+      "C22"
+    ]
+  },
+  {
+    "family_id": "F5",
+    "first_step": 4,
+    "members": [
+      "C5",
+      "C23"
+    ]
+  },
+  {
+    "family_id": "F6",
+    "first_step": 5,
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "family_id": "F7",
+    "first_step": 6,
+    "members": [
+      "C7"
+    ]
+  },
+  {
+    "family_id": "F8",
+    "first_step": 8,
+    "members": [
+      "C9",
+      "C13",
+      "C17",
+      "C21"
+    ]
+  },
+  {
+    "family_id": "F9",
+    "first_step": 10,
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "family_id": "F10",
+    "first_step": 10,
+    "members": [
+      "C11",
+      "C18"
+    ]
+  }
+]

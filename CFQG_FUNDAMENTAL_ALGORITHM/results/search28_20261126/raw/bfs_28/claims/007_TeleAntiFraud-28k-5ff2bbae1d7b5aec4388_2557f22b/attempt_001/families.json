@@ -1,0 +1,64 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or role of the referred person (A) against an incorrect identity or role",
+    "members": [
+      "C1",
+      "C11",
+      "C13",
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific identity or role of the recipient (B) against an incorrect identity or role",
+    "members": [
+      "C2",
+      "C4",
+      "C10",
+      "C14",
+      "C18"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or role of the referrer/initiator (C) against an incorrect identity or role",
+    "members": [
+      "C3",
+      "C17",
+      "C23"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific context or purpose of the meeting against an incorrect context or purpose",
+    "members": [
+      "C6",
+      "C27"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific professional field or criteria of the suitable contact against an incorrect field or criteria",
+    "members": [
+      "C7",
+      "C9",
+      "C20"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific type or format of the contact information against an incorrect type or format",
+    "members": [
+      "C12"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific method or criteria used to verify the identity of the referred person against an incorrect method or criteria",
+    "members": [
+      "C19"
+    ]
+  }
+]

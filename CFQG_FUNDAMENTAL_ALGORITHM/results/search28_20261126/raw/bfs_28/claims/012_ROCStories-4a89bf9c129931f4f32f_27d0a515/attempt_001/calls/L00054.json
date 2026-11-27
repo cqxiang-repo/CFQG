@@ -1,0 +1,119 @@
+{
+  "call_id": "L00054",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:04:04.906265+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You saw me trying to sneak out with coffee in a water bottle.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific method of sneaking\nKnown constraint: The claim states sneaking out but not the specific physical actions taken\nSource: asserted\nSemantic anchor: F2.action\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle.\n[/C1]\n[C2]\nTarget: specific type of water bottle\nKnown constraint: The claim identifies a water bottle but not its brand or size\nSource: asserted\nSemantic anchor: F3.container\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle.\n[/C2]\n[C3]\nTarget: specific physical characteristics or identity of the exit\nKnown constraint: The target node specifies \"the exit\" but not which exit or its physical details\nSource: hypothetical\nSemantic anchor: F1.blocked_location\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --HinderedBy--> A security guard blocked the exit.\n[/C3]\n[C4]\nTarget: specific identity of A\nKnown constraint: The node uses the placeholder A without defining the specific individual\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --xEffect--> A felt a sense of embarrassment.\n[/C4]\n[C5]\nTarget: specific identity of A\nKnown constraint: A is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --oEffect--> A felt embarrassed.\n[/C5]\n[C6]\nTarget: specific details of the incident\nKnown constraint: The incident is referenced but not described in the target node\nSource: hypothetical\nSemantic anchor: F2.topic\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --oWant--> B wanted to confront A about the incident.\n[/C6]\n[C7]\nTarget: specific identity of A\nKnown constraint: A is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --xReason--> A was dehydrated.\n[/C7]\n[C8]\nTarget: specific nature of the capture\nKnown constraint: The claim identifies A as the captured entity but not the specific manner of capture\nSource: hypothetical\nSemantic anchor: F1.captured_entity\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --isBefore--> A was caught by B.\n[/C8]\n[C9]\nTarget: specific cause or intensity of the guilt\nKnown constraint: The target node states the emotion is guilt but does not specify the intensity or the precise cognitive trigger within the state itself\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --xReact--> A felt a sense of guilt.\n[/C9]\n[C10]\nTarget: specific destination or exit point\nKnown constraint: The claim specifies leaving but not where to\nSource: hypothetical\nSemantic anchor: F1.departure_activity\nDiscovery path: B saw A trying to sneak out with coffee in a water bottle. --xWant--> A wanted to leave without being noticed.\n[/C10]",
+  "finished_at": "2026-11-26T01:04:15.247540+00:00",
+  "latency_seconds": 10.335107899998548,
+  "error": null,
+  "raw_response": {
+    "id": "14a36bdcd6bd4547a00b522e67d25bb2",
+    "created": 1795655054,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific physical actions used to conceal the bottle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual method (e.g., under a jacket vs. in a bag) and construct a false premise about a different method to test A's memory of the event.\n[/C1]\n\n[C2]\ntarget: brand or visual appearance of the water bottle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe the bottle's specific features (color, brand, size) and fabricate a different description to challenge the claim's accuracy.\n[/C2]\n\n[C3]\ntarget: physical characteristics of the exit used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify which exit was used and its features (e.g., side door vs. main entrance) to construct a false premise about the location of the attempt.\n[/C3]\n\n[C4]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is the subject of the claim, not a variable detail within the event; B knows who A is, so this does not provide a testable false premise about the event's details.\n[/C4]\n\n[C5]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C4, the identity of A is fixed in the context of the claim; B cannot fabricate a false identity for A to test the veracity of the sneaking event itself.\n[/C5]\n\n[C6]\ntarget: specific details of the confrontation or incident\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target focuses on B's internal desire to confront, which is a private mental state not directly observable or checkable by B as a factual premise about the sneaking event.\n[/C6]\n\n[C7]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is not a variable detail that can be falsified to test the event; B knows who A is.\n[/C7]\n\n[C8]\ntarget: specific manner or timing of being caught\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify how and when A was caught (e.g., immediately vs. after walking away) and construct a false premise about the capture sequence to test A's account.\n[/C8]\n\n[C9]\ntarget: intensity or cause of guilt\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Guilt is a private mental state of A; B cannot independently verify the intensity or specific cognitive trigger of A's guilt to construct a checkable false premise.\n[/C9]\n\n[C10]\ntarget: specific destination or exit point\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific exit or direction A was heading and fabricate a different destination to challenge the claim's spatial details.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 722,
+      "prompt_tokens": 1486,
+      "total_tokens": 2208,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific physical actions used to conceal the bottle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual method (e.g., under a jacket vs. in a bag) and construct a false premise about a different method to test A's memory of the event.\n[/C1]\n\n[C2]\ntarget: brand or visual appearance of the water bottle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe the bottle's specific features (color, brand, size) and fabricate a different description to challenge the claim's accuracy.\n[/C2]\n\n[C3]\ntarget: physical characteristics of the exit used\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify which exit was used and its features (e.g., side door vs. main entrance) to construct a false premise about the location of the attempt.\n[/C3]\n\n[C4]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is the subject of the claim, not a variable detail within the event; B knows who A is, so this does not provide a testable false premise about the event's details.\n[/C4]\n\n[C5]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C4, the identity of A is fixed in the context of the claim; B cannot fabricate a false identity for A to test the veracity of the sneaking event itself.\n[/C5]\n\n[C6]\ntarget: specific details of the confrontation or incident\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target focuses on B's internal desire to confront, which is a private mental state not directly observable or checkable by B as a factual premise about the sneaking event.\n[/C6]\n\n[C7]\ntarget: identity of the person attempting to sneak out\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The identity of A is not a variable detail that can be falsified to test the event; B knows who A is.\n[/C7]\n\n[C8]\ntarget: specific manner or timing of being caught\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify how and when A was caught (e.g., immediately vs. after walking away) and construct a false premise about the capture sequence to test A's account.\n[/C8]\n\n[C9]\ntarget: intensity or cause of guilt\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Guilt is a private mental state of A; B cannot independently verify the intensity or specific cognitive trigger of A's guilt to construct a checkable false premise.\n[/C9]\n\n[C10]\ntarget: specific destination or exit point\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific exit or direction A was heading and fabricate a different destination to challenge the claim's spatial details.\n[/C10]",
+  "usage": {
+    "completion_tokens": 722,
+    "prompt_tokens": 1486,
+    "total_tokens": 2208,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1486,
+    "output_tokens": 722,
+    "total_tokens": 2208,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 54,
+    "api_requests": 54,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 1
+    },
+    "input_tokens": 51174,
+    "output_tokens": 4859,
+    "total_tokens": 56033,
+    "usage_missing_calls": 0,
+    "latency_seconds": 93.77453509997576,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22670,
+        "output_tokens": 1211,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27018,
+        "output_tokens": 2926,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1486,
+        "output_tokens": 722,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 54,
+    "complete_total_tokens": 56033
+  }
+}

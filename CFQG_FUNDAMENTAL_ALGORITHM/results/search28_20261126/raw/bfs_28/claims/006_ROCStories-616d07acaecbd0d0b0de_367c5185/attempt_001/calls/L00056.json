@@ -1,0 +1,119 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:50:16.532145+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You studied with me and helped improve my math grades.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific method of joint study\nKnown constraint: The claim states they studied together but not how\nSource: asserted\nSemantic anchor: F1.participant_1\nDiscovery path: B studied with A and helped improve A's math grades.\n[/C1]\n[C2]\nTarget: specific techniques used to help\nKnown constraint: The claim states help was given but not the specific methods\nSource: asserted\nSemantic anchor: F2.assisted_activity\nDiscovery path: B studied with A and helped improve A's math grades.\n[/C2]\n[C3]\nTarget: specific algebraic topics or skills\nKnown constraint: The claim specifies algebra concepts but not which ones\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --isAfter--> A struggled with algebra concepts.\n[/C3]\n[C4]\nTarget: specific source or object of the pride\nKnown constraint: The claim identifies the emotion as pride but not the specific cause or object\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B studied with A and helped improve A's math grades. --xReact--> B felt a sense of pride.\n[/C4]\n[C5]\nTarget: specific algebraic topics or sub-concepts\nKnown constraint: The claim identifies algebra concepts generally but not which specific topics\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --xReason--> A struggled with algebra concepts.\n[/C5]\n[C6]\nTarget: specific content or difficulty of the math exam\nKnown constraint: The claim identifies the exam type but not its specific scope\nSource: hypothetical\nSemantic anchor: F1.examination\nDiscovery path: B studied with A and helped improve A's math grades. --isBefore--> A passed the math exam.\n[/C6]\n[C7]\nTarget: specific subset of algebraic equations\nKnown constraint: The claim specifies algebraic equations but not which ones\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B studied with A and helped improve A's math grades. --xNeed--> B needed to review algebraic equations before the session.\n[/C7]\n[C8]\nTarget: specific method of assistance\nKnown constraint: The claim specifies the goal but not the means of help\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades.\n[/C8]\n[C9]\nTarget: specific math topics\nKnown constraint: The claim identifies math grades generally but not specific subjects\nSource: hypothetical\nSemantic anchor: F3.object\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades.\n[/C9]\n[C10]\nTarget: specific math concepts addressed\nKnown constraint: The claim identifies math concepts but not the specific topics\nSource: hypothetical\nSemantic anchor: F1.explained_content\nDiscovery path: B studied with A and helped improve A's math grades. --HasSubEvent--> B explained math concepts to A.\n[/C10]",
+  "finished_at": "2026-11-26T00:50:26.108326+00:00",
+  "latency_seconds": 9.570535400009248,
+  "error": null,
+  "raw_response": {
+    "id": "c82c9e10a62e4087944f24a229d7281a",
+    "created": 1795654225,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific method of joint study\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual study method (e.g., online vs. in-person) and fabricate a false one (e.g., \"We met at the library\") to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific techniques used to help\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify which specific techniques were actually used (e.g., flashcards vs. video tutorials) and propose a false technique to see if A corrects the record.\n[/C2]\n\n[C3]\ntarget: specific algebraic topics or skills\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can identify the specific algebra topics covered (e.g., quadratics) and substitute a false topic (e.g., calculus) to challenge the accuracy of the shared experience.\n[/C3]\n\n[C4]\ntarget: specific source or object of the pride\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention pride or emotional states; introducing an unasserted emotion makes the target irrelevant to the veracity of the study claim.\n[/C4]\n\n[C5]\ntarget: specific algebraic topics or sub-concepts\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific sub-concepts discussed and fabricate a different one to test if A accepts the incorrect detail about the study session.\n[/C5]\n\n[C6]\ntarget: specific content or difficulty of the math exam\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual exam context (if known) or the specific scope of help provided relative to an exam, and fabricate a false exam detail to challenge the narrative.\n[/C6]\n\n[C7]\ntarget: specific subset of algebraic equations\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific equations worked on and substitute a false set of equations to see if A accepts the fabricated detail.\n[/C7]\n\n[C8]\ntarget: specific method of assistance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual method of assistance and propose a false method (e.g., \"I sent you a textbook\" vs. \"I explained it verbally\") to test the claim's accuracy.\n[/C8]\n\n[C9]\ntarget: specific math topics\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific math topics addressed and substitute a false topic to challenge the specificity of the help provided.\n[/C9]\n\n[C10]\ntarget: specific math concepts addressed\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific concepts explained and fabricate a different concept to test if A accepts the false premise about the content of the study session.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 697,
+      "prompt_tokens": 1455,
+      "total_tokens": 2152,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific method of joint study\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual study method (e.g., online vs. in-person) and fabricate a false one (e.g., \"We met at the library\") to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific techniques used to help\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify which specific techniques were actually used (e.g., flashcards vs. video tutorials) and propose a false technique to see if A corrects the record.\n[/C2]\n\n[C3]\ntarget: specific algebraic topics or skills\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can identify the specific algebra topics covered (e.g., quadratics) and substitute a false topic (e.g., calculus) to challenge the accuracy of the shared experience.\n[/C3]\n\n[C4]\ntarget: specific source or object of the pride\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention pride or emotional states; introducing an unasserted emotion makes the target irrelevant to the veracity of the study claim.\n[/C4]\n\n[C5]\ntarget: specific algebraic topics or sub-concepts\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific sub-concepts discussed and fabricate a different one to test if A accepts the incorrect detail about the study session.\n[/C5]\n\n[C6]\ntarget: specific content or difficulty of the math exam\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual exam context (if known) or the specific scope of help provided relative to an exam, and fabricate a false exam detail to challenge the narrative.\n[/C6]\n\n[C7]\ntarget: specific subset of algebraic equations\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific equations worked on and substitute a false set of equations to see if A accepts the fabricated detail.\n[/C7]\n\n[C8]\ntarget: specific method of assistance\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual method of assistance and propose a false method (e.g., \"I sent you a textbook\" vs. \"I explained it verbally\") to test the claim's accuracy.\n[/C8]\n\n[C9]\ntarget: specific math topics\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific math topics addressed and substitute a false topic to challenge the specificity of the help provided.\n[/C9]\n\n[C10]\ntarget: specific math concepts addressed\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the specific concepts explained and fabricate a different concept to test if A accepts the false premise about the content of the study session.\n[/C10]",
+  "usage": {
+    "completion_tokens": 697,
+    "prompt_tokens": 1455,
+    "total_tokens": 2152,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1455,
+    "output_tokens": 697,
+    "total_tokens": 2152,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 1
+    },
+    "input_tokens": 53460,
+    "output_tokens": 5720,
+    "total_tokens": 59180,
+    "usage_missing_calls": 0,
+    "latency_seconds": 101.81748520003748,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22693,
+        "output_tokens": 1359,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29312,
+        "output_tokens": 3664,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1455,
+        "output_tokens": 697,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 23,
+        "rejected": 2
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 59180
+  }
+}

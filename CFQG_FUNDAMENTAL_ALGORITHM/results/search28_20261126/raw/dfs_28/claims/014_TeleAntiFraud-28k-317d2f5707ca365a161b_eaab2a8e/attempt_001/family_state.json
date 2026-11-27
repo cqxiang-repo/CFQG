@@ -1,0 +1,66 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identity, type, or contents of the delivered package against a description B knows is incorrect",
+      "members": [
+        "C1",
+        "C6",
+        "C7",
+        "C10",
+        "C11",
+        "C22"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific type, extent, or variety of the tape used to seal the package against a description B knows is incorrect",
+      "members": [
+        "C12"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific manner, method, or purpose behind the act of opening the package against a description B knows is incorrect",
+      "members": [
+        "C13"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the identity of the entity that sent the delivery notification against an agent B knows is incorrect",
+      "members": [
+        "C16"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the identity of the delivery agent who left the package against an agent B knows is incorrect",
+      "members": [
+        "C17"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific physical location where the package was dropped off against a location B knows is incorrect",
+      "members": [
+        "C18",
+        "C21"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C6",
+    "C7",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22"
+  ]
+}

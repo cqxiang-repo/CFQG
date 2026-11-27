@@ -1,0 +1,103 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B's headphones are only working on one side.",
+      "kind": "state",
+      "predicate": "headphones_functioning_one_sided",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "owner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "B's headphones",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "device",
+      "origin": "anchored_refinement",
+      "target": "specific model or type of headphones",
+      "known_constraint": "The claim identifies B's headphones but not the specific model",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "device_partial_function",
+          "evoking_span": "working on one side",
+          "meaning": "The state of a device operating with only one functional component"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "device",
+          "value": "B's headphones",
+          "meaning": "The object in the state"
+        },
+        {
+          "frame_id": "F1",
+          "role": "functional_scope",
+          "value": "one side",
+          "meaning": "The limited extent of functionality"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "device",
+          "origin": "anchored_refinement",
+          "target": "specific model or type of headphones",
+          "known_constraint": "The claim identifies B's headphones but not the specific model"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "B's headphones"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

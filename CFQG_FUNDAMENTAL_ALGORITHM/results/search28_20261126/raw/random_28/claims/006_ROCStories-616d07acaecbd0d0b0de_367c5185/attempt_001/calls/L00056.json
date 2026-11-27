@@ -1,0 +1,135 @@
+{
+  "call_id": "L00056",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:34:22.749961+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You studied with me and helped improve my math grades.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific pedagogical methods or techniques used for joint study and assistance against methods B knows were not employed\nF2 | Contrast the specific mathematical sub-domain, course, or topic of the grades against a different subject or scope\nF3 | Contrast the specific subject or date of the subsequent exam against an incorrect exam instance\nF4 | Contrast the specific domain or context of the resulting success/motivation against a different field\nNew eligible candidates in this batch:\n[C20]\nTarget: specific context or duration of patience\nKnown constraint: The claim identifies B as patient but not the specific situation or time frame\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B studied with A and helped improve A's math grades. --xAttr--> B was patient.\n[/C20]\n[C21]\nTarget: specific numerical value or percentage of improvement\nKnown constraint: The claim states improvement but not the exact score\nSource: hypothetical\nSemantic anchor: F1.grades\nDiscovery path: B studied with A and helped improve A's math grades. --entity_reference--> A's math grades --ObjectUse--> A used A's math grades to demonstrate academic progress to a scholarship committee. --Causes--> A's math grades improved.\n[/C21]\n[C23]\nTarget: specific branch or level of mathematics\nKnown constraint: The target node specifies mathematics generally but not the specific topic or grade level\nSource: hypothetical\nSemantic anchor: F1.subject\nDiscovery path: B studied with A and helped improve A's math grades. --entity_reference--> A's math grades --ObjectUse--> A used A's math grades to demonstrate academic progress to a scholarship committee. --isAfter--> B tutored A in mathematics.\n[/C23]\n[C24]\nTarget: specific algebraic topics or sub-concepts\nKnown constraint: The claim specifies algebraic concepts but not which ones\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --entity_reference--> A's math grades --ObjectUse--> A used A's math grades to demonstrate academic progress to a scholarship committee. --isAfter--> B tutored A in mathematics. --xReason--> A struggled with algebraic concepts.\n[/C24]\n[C25]\nTarget: specific subject or course context\nKnown constraint: The claim specifies math grades but not the specific course or term\nSource: hypothetical\nSemantic anchor: F1.grades\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades. --Causes--> A's math grades improved.\n[/C25]\n[C26]\nTarget: specific subject or course context\nKnown constraint: The claim identifies math grades but not the specific course or term\nSource: hypothetical\nSemantic anchor: F1.grades\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades. --entity_reference--> A's math grades --Desires--> B wanted to help A improve A's math grades. --entity_reference--> A's math grades --HasProperty--> A's math grades were low.\n[/C26]",
+  "finished_at": "2026-11-25T15:34:24.717655+00:00",
+  "latency_seconds": 1.962202900002012,
+  "error": null,
+  "raw_response": {
+    "id": "291da3128ef9464d84160167b786c041",
+    "created": 1795620860,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC20 | N1\nC21 | N2\nC23 | F2\nC24 | F2\nC25 | F2\nC26 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific situational context or time frame in which B displayed patience against a context or duration B knows is incorrect\nN2 | Contrast the specific numerical value or percentage of grade improvement against a different quantitative result\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 114,
+      "prompt_tokens": 1313,
+      "total_tokens": 1427,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC20 | N1\nC21 | N2\nC23 | F2\nC24 | F2\nC25 | F2\nC26 | F2\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific situational context or time frame in which B displayed patience against a context or duration B knows is incorrect\nN2 | Contrast the specific numerical value or percentage of grade improvement against a different quantitative result\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 114,
+    "prompt_tokens": 1313,
+    "total_tokens": 1427,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1313,
+    "output_tokens": 114,
+    "total_tokens": 1427,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 55444,
+    "output_tokens": 7004,
+    "total_tokens": 62448,
+    "usage_missing_calls": 0,
+    "latency_seconds": 121.75352539983578,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23020,
+        "output_tokens": 1450,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24960,
+        "output_tokens": 3233,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4677,
+        "output_tokens": 2028,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2787,
+        "output_tokens": 293,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 20,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 62448
+  }
+}

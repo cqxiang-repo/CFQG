@@ -1,0 +1,130 @@
+{
+  "call_id": "L00055",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:20:00.587295+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You helped me change a flat tire after our trip to the fair.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific vehicle or location of the tire\nKnown constraint: The claim identifies a flat tire but not the vehicle\nSource: asserted\nSemantic anchor: F2.object\nDiscovery path: B helped A change a flat tire after their trip to the fair.\n[/C1]\n[C2]\nTarget: specific details of the trip\nKnown constraint: The claim mentions a trip to the fair but not the route or duration\nSource: asserted\nSemantic anchor: F3.event\nDiscovery path: B helped A change a flat tire after their trip to the fair.\n[/C2]\n[C4]\nTarget: specific route or method of driving home\nKnown constraint: The claim specifies the goal of driving home safely but not the specific path or vehicle condition\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B helped A change a flat tire after their trip to the fair. --oWant--> A wanted to drive home safely.\n[/C4]\n[C5]\nTarget: specific type or size of the jack\nKnown constraint: The claim specifies a jack but not its model or capacity\nSource: hypothetical\nSemantic anchor: F1.required_item\nDiscovery path: B helped A change a flat tire after their trip to the fair. --xNeed--> B needed a jack to lift the car.\n[/C5]\n[C7]\nTarget: specific section or type of road\nKnown constraint: The claim specifies \"on the road\" but not the exact location\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: B helped A change a flat tire after their trip to the fair. --xReason--> The tire was punctured by a sharp rock on the road.\n[/C7]\n[C11]\nTarget: specific fair identity\nKnown constraint: The claim mentions the fair but does not specify which fair\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isAfter--> A and B went to the fair.\n[/C11]\n[C12]\nTarget: specific make or model of the car\nKnown constraint: The target node specifies \"the car\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isBefore--> A drove the car to the nearest gas station.\n[/C12]\n[C13]\nTarget: specific name or address of the gas station\nKnown constraint: The target node specifies \"the nearest gas station\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.destination\nDiscovery path: B helped A change a flat tire after their trip to the fair. --isBefore--> A drove the car to the nearest gas station.\n[/C13]\n[C15]\nTarget: specific part of the car lifted\nKnown constraint: The claim identifies the car but not the specific wheel or section lifted\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --ObjectUse--> A used a jack to lift the car.\n[/C15]\n[C16]\nTarget: specific type or location of the tire\nKnown constraint: The claim identifies the tire but not its specific model or position on the vehicle\nSource: hypothetical\nSemantic anchor: F1.punctured_object\nDiscovery path: B helped A change a flat tire after their trip to the fair. --entity_reference--> a flat tire --HasProperty--> The tire was punctured.\n[/C16]",
+  "finished_at": "2026-11-26T01:20:04.926512+00:00",
+  "latency_seconds": 4.333169400022598,
+  "error": null,
+  "raw_response": {
+    "id": "b2126be52dd6481688676361a0cac510",
+    "created": 1795656004,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC5 | N4\nC7 | N5\nC11 | N6\nC12 | N7\nC13 | N8\nC15 | N9\nC16 | N10\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific vehicle or location where the flat tire was changed against an incorrect vehicle or location\nN2 | Contrast the specific details (route or duration) of the trip to the fair against incorrect trip details\nN3 | Contrast the specific route or method of driving home against an incorrect route or method\nN4 | Contrast the specific type or size of the jack used against an incorrect jack model or capacity\nN5 | Contrast the specific section or type of road where the tire was punctured against an incorrect road location\nN6 | Contrast the specific identity of the fair attended against an incorrect fair\nN7 | Contrast the specific make or model of the car involved against an incorrect vehicle identity\nN8 | Contrast the specific name or address of the gas station visited against an incorrect gas station\nN9 | Contrast the specific part of the car lifted by the jack against an incorrect wheel or section\nN10 | Contrast the specific type or location of the punctured tire against an incorrect tire model or position\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 1411,
+      "total_tokens": 1710,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC4 | N3\nC5 | N4\nC7 | N5\nC11 | N6\nC12 | N7\nC13 | N8\nC15 | N9\nC16 | N10\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific vehicle or location where the flat tire was changed against an incorrect vehicle or location\nN2 | Contrast the specific details (route or duration) of the trip to the fair against incorrect trip details\nN3 | Contrast the specific route or method of driving home against an incorrect route or method\nN4 | Contrast the specific type or size of the jack used against an incorrect jack model or capacity\nN5 | Contrast the specific section or type of road where the tire was punctured against an incorrect road location\nN6 | Contrast the specific identity of the fair attended against an incorrect fair\nN7 | Contrast the specific make or model of the car involved against an incorrect vehicle identity\nN8 | Contrast the specific name or address of the gas station visited against an incorrect gas station\nN9 | Contrast the specific part of the car lifted by the jack against an incorrect wheel or section\nN10 | Contrast the specific type or location of the punctured tire against an incorrect tire model or position\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 299,
+    "prompt_tokens": 1411,
+    "total_tokens": 1710,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1411,
+    "output_tokens": 299,
+    "total_tokens": 1710,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 52773,
+    "output_tokens": 6068,
+    "total_tokens": 58841,
+    "usage_missing_calls": 0,
+    "latency_seconds": 122.55972900005872,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22714,
+        "output_tokens": 1252,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24689,
+        "output_tokens": 2927,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3959,
+        "output_tokens": 1590,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1411,
+        "output_tokens": 299,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 19,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 58841
+  }
+}

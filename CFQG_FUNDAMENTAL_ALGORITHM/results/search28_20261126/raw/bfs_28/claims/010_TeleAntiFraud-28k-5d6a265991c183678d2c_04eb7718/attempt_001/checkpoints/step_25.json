@@ -1,0 +1,3327 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B currently holds an unused loan quota with Zhongcheng Bank.",
+        "kind": "state",
+        "predicate": "hold_unused_loan_quota",
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "quota_holder"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "Zhongcheng Bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B is eligible to apply for a new loan.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "eligible_applicant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "a credit limit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "a bank branch",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "Zhongcheng Bank offers personal loans to eligible customers.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N2:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "Zhongcheng Bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "personal loans",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N9",
+        "text": "eligible customers",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "B dislikes the unused loan quota.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "the unused loan quota",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B applied for a personal loan from Zhongcheng Bank.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "applicant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "Zhongcheng Bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "personal loan",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "B received a notification from Zhongcheng Bank regarding the available credit limit.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N3:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "Zhongcheng Bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "A borrower utilizes the credit limit to obtain a personal loan.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N4:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "A borrower",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "the credit limit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "personal loan",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "a financial instrument",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N4:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N22",
+        "text": "a bank branch",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N4:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "B desires to utilize the unused loan quota.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N4:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "the unused loan quota",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 16,
+        "creation_ref": "entity:N23",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "A customer visits a bank branch to apply for a loan.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N5:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "A customer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "a bank branch",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "a financial district",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N5:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "a metal vault",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N5:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "A bank branch processes loan applications.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N5:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N31",
+        "text": "A bank branch",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "loan applications",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "B is eligible to apply for a personal loan.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "beneficiary"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N6:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N34",
+        "text": "personal loan",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N33",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "B's credit score is below the minimum threshold required by Zhongcheng Bank.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N6:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "B's credit score",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "Zhongcheng Bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N4",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N5",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N6",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N8",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N10",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N12",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N15",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N17",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N21",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N22",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N23",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N23",
+        "target_id": "N24",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N25",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N28",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N29",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N30",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N33",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N33",
+        "target_id": "N34",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N35",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N37",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "quota_type",
+        "origin": "anchored_refinement",
+        "target": "specific loan product or limit amount",
+        "known_constraint": "The claim identifies a loan quota but not the specific product or monetary value",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "eligible_action",
+        "origin": "anchored_refinement",
+        "target": "specific type or terms of the new loan",
+        "known_constraint": "The target node specifies \"a new loan\" but not the specific product or conditions",
+        "created_at_step": 1
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "recipient",
+        "origin": "anchored_refinement",
+        "target": "specific criteria for eligibility",
+        "known_constraint": "The claim identifies eligible customers but not the specific criteria",
+        "created_at_step": 6
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "evaluated_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the quota disliked",
+        "known_constraint": "The target node identifies the quota but not the specific feature (e.g., size, terms) causing the dislike",
+        "created_at_step": 7
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "applicant",
+        "origin": "anchored_refinement",
+        "target": "specific identity or details of applicant B",
+        "known_constraint": "B is identified only by the placeholder B",
+        "created_at_step": 8
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "lender",
+        "origin": "anchored_refinement",
+        "target": "specific branch or department of Zhongcheng Bank",
+        "known_constraint": "Zhongcheng Bank is identified only by its general name",
+        "created_at_step": 8
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N15",
+        "frame_id": "F2",
+        "anchor_role": "amount",
+        "origin": "unexpressed_element",
+        "target": "specific numerical value of the credit limit",
+        "known_constraint": "The target node mentions the limit but does not specify the amount",
+        "created_at_step": 9
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific amount or terms of the credit limit",
+        "known_constraint": "The target node mentions the credit limit but not its specific value or conditions",
+        "created_at_step": 10
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N17",
+        "frame_id": "F2",
+        "anchor_role": "loan_type",
+        "origin": "anchored_refinement",
+        "target": "specific amount or interest rate of the personal loan",
+        "known_constraint": "The target node identifies the loan type but not the specific financial details",
+        "created_at_step": 10
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N23",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific amount or terms of the loan quota",
+        "known_constraint": "The target node specifies the quota is unused but not its specific value",
+        "created_at_step": 16
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N25",
+        "frame_id": "F1",
+        "anchor_role": "applicant",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the customer",
+        "known_constraint": "The claim identifies A customer but not their name or ID",
+        "created_at_step": 18
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N25",
+        "frame_id": "F2",
+        "anchor_role": "destination",
+        "origin": "anchored_refinement",
+        "target": "specific branch location",
+        "known_constraint": "The claim identifies a bank branch but not which one",
+        "created_at_step": 18
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N30",
+        "frame_id": "F1",
+        "anchor_role": "processed_items",
+        "origin": "anchored_refinement",
+        "target": "specific type or status of the loan applications",
+        "known_constraint": "The claim specifies loan applications but not their specific category or current status",
+        "created_at_step": 22
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N33",
+        "frame_id": "F1",
+        "anchor_role": "target_activity",
+        "origin": "anchored_refinement",
+        "target": "specific loan product or terms",
+        "known_constraint": "The claim specifies a personal loan but not the exact product variant",
+        "created_at_step": 24
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "metric",
+        "origin": "anchored_refinement",
+        "target": "specific numerical value of the credit score",
+        "known_constraint": "The claim states the score is below the threshold but does not specify the exact score",
+        "created_at_step": 25
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "threshold",
+        "origin": "anchored_refinement",
+        "target": "specific numerical value of the minimum threshold",
+        "known_constraint": "The claim identifies the threshold as required by the bank but does not specify the exact number",
+        "created_at_step": 25
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "financial_quota_state",
+            "evoking_span": "holds an unused loan quota",
+            "meaning": "The state of possessing an available but unutilized credit limit"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "holder",
+            "value": "B",
+            "meaning": "The entity possessing the quota"
+          },
+          {
+            "frame_id": "F1",
+            "role": "quota_type",
+            "value": "loan quota",
+            "meaning": "The specific type of financial limit held"
+          },
+          {
+            "frame_id": "F1",
+            "role": "quota_status",
+            "value": "unused",
+            "meaning": "The current utilization status of the quota"
+          },
+          {
+            "frame_id": "F1",
+            "role": "financial_institution",
+            "value": "Zhongcheng Bank",
+            "meaning": "The institution providing the quota"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "quota_type",
+            "origin": "anchored_refinement",
+            "target": "specific loan product or limit amount",
+            "known_constraint": "The claim identifies a loan quota but not the specific product or monetary value"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Zhongcheng Bank"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "eligibility_state",
+            "evoking_span": "is eligible to apply",
+            "meaning": "State of being qualified to perform an action"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "eligible_entity",
+            "value": "B",
+            "meaning": "The entity holding the eligibility"
+          },
+          {
+            "frame_id": "F1",
+            "role": "eligible_action",
+            "value": "apply for a new loan",
+            "meaning": "The action for which the entity is qualified"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "eligible_action",
+            "origin": "anchored_refinement",
+            "target": "specific type or terms of the new loan",
+            "known_constraint": "The target node specifies \"a new loan\" but not the specific product or conditions"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "financial_service_provision",
+            "evoking_span": "offers personal loans to eligible customers",
+            "meaning": "A financial institution provides a specific loan product to a defined group of customers"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "provider",
+            "value": "Zhongcheng Bank",
+            "meaning": "The entity offering the service"
+          },
+          {
+            "frame_id": "F1",
+            "role": "service",
+            "value": "personal loans",
+            "meaning": "The specific financial product being offered"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "eligible customers",
+            "meaning": "The group of people qualified to receive the service"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "recipient",
+            "origin": "anchored_refinement",
+            "target": "specific criteria for eligibility",
+            "known_constraint": "The claim identifies eligible customers but not the specific criteria"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Zhongcheng Bank"
+          },
+          {
+            "text": "personal loans"
+          },
+          {
+            "text": "eligible customers"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "B holds a negative attitude toward the unused loan quota"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "B",
+            "meaning": "The person expressing the dislike"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_entity",
+            "value": "the unused loan quota",
+            "meaning": "The object of the negative evaluation"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "evaluated_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the quota disliked",
+            "known_constraint": "The target node identifies the quota but not the specific feature (e.g., size, terms) causing the dislike"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the unused loan quota"
+          }
+        ],
+        "call_id": "L00010"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "loan_application",
+            "evoking_span": "applied for a personal loan",
+            "meaning": "The act of requesting a personal loan"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "applicant",
+            "value": "B",
+            "meaning": "The person making the application"
+          },
+          {
+            "frame_id": "F1",
+            "role": "lender",
+            "value": "Zhongcheng Bank",
+            "meaning": "The financial institution receiving the application"
+          },
+          {
+            "frame_id": "F1",
+            "role": "loan_type",
+            "value": "personal loan",
+            "meaning": "The specific category of loan requested"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "applicant",
+            "origin": "anchored_refinement",
+            "target": "specific identity or details of applicant B",
+            "known_constraint": "B is identified only by the placeholder B"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "lender",
+            "origin": "anchored_refinement",
+            "target": "specific branch or department of Zhongcheng Bank",
+            "known_constraint": "Zhongcheng Bank is identified only by its general name"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Zhongcheng Bank"
+          },
+          {
+            "text": "personal loan"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "notification_event",
+            "evoking_span": "received a notification",
+            "meaning": "The act of receiving a message or alert"
+          },
+          {
+            "local_id": "F2",
+            "name": "credit_status",
+            "evoking_span": "available credit limit",
+            "meaning": "The state of having a specific amount of credit accessible"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "B",
+            "meaning": "The person who received the notification"
+          },
+          {
+            "frame_id": "F1",
+            "role": "sender",
+            "value": "Zhongcheng Bank",
+            "meaning": "The entity that sent the notification"
+          },
+          {
+            "frame_id": "F1",
+            "role": "content",
+            "value": "regarding the available credit limit",
+            "meaning": "The subject matter of the notification"
+          },
+          {
+            "frame_id": "F2",
+            "role": "holder",
+            "value": "B",
+            "meaning": "The person holding the credit limit"
+          },
+          {
+            "frame_id": "F2",
+            "role": "institution",
+            "value": "Zhongcheng Bank",
+            "meaning": "The financial institution providing the credit"
+          },
+          {
+            "frame_id": "F2",
+            "role": "amount",
+            "value": null,
+            "meaning": "The specific numerical value of the limit is not stated"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "amount",
+            "origin": "unexpressed_element",
+            "target": "specific numerical value of the credit limit",
+            "known_constraint": "The target node mentions the limit but does not specify the amount"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Zhongcheng Bank"
+          }
+        ],
+        "call_id": "L00014"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "credit_utilization",
+            "evoking_span": "utilizes the credit limit",
+            "meaning": "Using a credit facility to access funds"
+          },
+          {
+            "local_id": "F2",
+            "name": "loan_acquisition",
+            "evoking_span": "obtain a personal loan",
+            "meaning": "The act of receiving a specific type of loan"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A borrower",
+            "meaning": "The entity performing the utilization"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "the credit limit",
+            "meaning": "The financial limit being used"
+          },
+          {
+            "frame_id": "F2",
+            "role": "acquirer",
+            "value": "A borrower",
+            "meaning": "The entity obtaining the loan"
+          },
+          {
+            "frame_id": "F2",
+            "role": "loan_type",
+            "value": "personal loan",
+            "meaning": "The specific category of loan obtained"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific amount or terms of the credit limit",
+            "known_constraint": "The target node mentions the credit limit but not its specific value or conditions"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "loan_type",
+            "origin": "anchored_refinement",
+            "target": "specific amount or interest rate of the personal loan",
+            "known_constraint": "The target node identifies the loan type but not the specific financial details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A borrower"
+          },
+          {
+            "text": "the credit limit"
+          },
+          {
+            "text": "personal loan"
+          }
+        ],
+        "call_id": "L00016"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desires",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "utilization",
+            "evoking_span": "utilize",
+            "meaning": "The intended action of using a resource"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "utilize the unused loan quota",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity performing the utilization"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the unused loan quota",
+            "meaning": "The resource being utilized"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific amount or terms of the loan quota",
+            "known_constraint": "The target node specifies the quota is unused but not its specific value"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the unused loan quota"
+          }
+        ],
+        "call_id": "L00023"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "loan_application",
+            "evoking_span": "apply for a loan",
+            "meaning": "The act of requesting a loan"
+          },
+          {
+            "local_id": "F2",
+            "name": "physical_visit",
+            "evoking_span": "visits",
+            "meaning": "The act of going to a location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "applicant",
+            "value": "A customer",
+            "meaning": "The person applying"
+          },
+          {
+            "frame_id": "F1",
+            "role": "loan_type",
+            "value": "loan",
+            "meaning": "The financial product requested"
+          },
+          {
+            "frame_id": "F2",
+            "role": "visitor",
+            "value": "A customer",
+            "meaning": "The person moving"
+          },
+          {
+            "frame_id": "F2",
+            "role": "destination",
+            "value": "a bank branch",
+            "meaning": "The location visited"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "applicant",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the customer",
+            "known_constraint": "The claim identifies A customer but not their name or ID"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "destination",
+            "origin": "anchored_refinement",
+            "target": "specific branch location",
+            "known_constraint": "The claim identifies a bank branch but not which one"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A customer"
+          },
+          {
+            "text": "a bank branch"
+          }
+        ],
+        "call_id": "L00026"
+      },
+      "N30": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "loan_application_processing",
+            "evoking_span": "processes loan applications",
+            "meaning": "The activity of handling loan applications at a bank branch"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "processor",
+            "value": "A bank branch",
+            "meaning": "The entity performing the processing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "processed_items",
+            "value": "loan applications",
+            "meaning": "The items being processed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "processed_items",
+            "origin": "anchored_refinement",
+            "target": "specific type or status of the loan applications",
+            "known_constraint": "The claim specifies loan applications but not their specific category or current status"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A bank branch"
+          },
+          {
+            "text": "loan applications"
+          }
+        ],
+        "call_id": "L00031"
+      },
+      "N33": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "eligibility_state",
+            "evoking_span": "is eligible to apply",
+            "meaning": "The state of being qualified to submit an application"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "eligible_entity",
+            "value": "B",
+            "meaning": "The person holding the eligibility status"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target_activity",
+            "value": "apply for a personal loan",
+            "meaning": "The specific action for which eligibility is granted"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "target_activity",
+            "origin": "anchored_refinement",
+            "target": "specific loan product or terms",
+            "known_constraint": "The claim specifies a personal loan but not the exact product variant"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "personal loan"
+          }
+        ],
+        "call_id": "L00034"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "credit_evaluation",
+            "evoking_span": "B's credit score is below the minimum threshold required by Zhongcheng Bank",
+            "meaning": "The state of a credit score being lower than a required standard"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "subject",
+            "value": "B",
+            "meaning": "The entity whose credit score is evaluated"
+          },
+          {
+            "frame_id": "F1",
+            "role": "metric",
+            "value": "credit score",
+            "meaning": "The specific financial metric being assessed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "threshold",
+            "value": "minimum threshold required by Zhongcheng Bank",
+            "meaning": "The standard against which the metric is compared"
+          },
+          {
+            "frame_id": "F1",
+            "role": "relation",
+            "value": "below",
+            "meaning": "The comparative relationship between the metric and the threshold"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "metric",
+            "origin": "anchored_refinement",
+            "target": "specific numerical value of the credit score",
+            "known_constraint": "The claim states the score is below the threshold but does not specify the exact score"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "threshold",
+            "origin": "anchored_refinement",
+            "target": "specific numerical value of the minimum threshold",
+            "known_constraint": "The claim identifies the threshold as required by the bank but does not specify the exact number"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's credit score"
+          },
+          {
+            "text": "Zhongcheng Bank"
+          }
+        ],
+        "call_id": "L00036"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N4",
+      "AtLocation"
+    ],
+    [
+      "N4",
+      "CapableOf"
+    ],
+    [
+      "N4",
+      "Desires"
+    ],
+    [
+      "N4",
+      "HasProperty"
+    ],
+    [
+      "N4",
+      "MadeUpOf"
+    ],
+    [
+      "N4",
+      "NotDesires"
+    ],
+    [
+      "N4",
+      "ObjectUse"
+    ],
+    [
+      "N5",
+      "AtLocation"
+    ],
+    [
+      "N5",
+      "CapableOf"
+    ],
+    [
+      "N5",
+      "Desires"
+    ],
+    [
+      "N5",
+      "HasProperty"
+    ],
+    [
+      "N5",
+      "MadeUpOf"
+    ],
+    [
+      "N5",
+      "NotDesires"
+    ],
+    [
+      "N5",
+      "ObjectUse"
+    ],
+    [
+      "N6",
+      "Causes"
+    ],
+    [
+      "N6",
+      "HinderedBy"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "HinderedBy"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7",
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N4",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N4",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 12,
+      "action": [
+        "N4",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 13,
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N4",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N4",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 16,
+      "action": [
+        "N4",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23",
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "failed",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "api_or_format_error: Mismatched block tags",
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N5",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [
+        "L00026"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N5",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 20,
+      "action": [
+        "N5",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 21,
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [
+        "L00031"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30",
+        "N31",
+        "N32"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 23,
+      "action": [
+        "N5",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 24,
+      "action": [
+        "N6",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N33",
+        "N34"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N6",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36",
+        "N37"
+      ],
+      "created_slot_ids": [
+        "S15",
+        "S16"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      402910654,
+      2410108648,
+      3325411242,
+      938171833,
+      1053142410,
+      3459131819,
+      3371023309,
+      4019803509,
+      3246392708,
+      4144691147,
+      706381893,
+      641061102,
+      1841395414,
+      644004244,
+      2971081181,
+      774310210,
+      577357782,
+      1789175942,
+      221350102,
+      2471726048,
+      1272892747,
+      2444707186,
+      2017113277,
+      1805641038,
+      1857858566,
+      1902574329,
+      420909164,
+      3630723910,
+      3955378436,
+      1185268677,
+      462019960,
+      3712243629,
+      101131076,
+      1972871209,
+      3925794214,
+      1524375815,
+      2025706456,
+      881725015,
+      3957779586,
+      4278171751,
+      2665200080,
+      2263450131,
+      2652228918,
+      1202733014,
+      3991584589,
+      3725891774,
+      380566761,
+      284296920,
+      4210795918,
+      3948688691,
+      3806753611,
+      2352197501,
+      4090599881,
+      3968685680,
+      3155391988,
+      4144504425,
+      3460594980,
+      1286237164,
+      3116160634,
+      1162606053,
+      552322320,
+      338351908,
+      3321452943,
+      2061009653,
+      190268009,
+      1349470604,
+      116898920,
+      2607419727,
+      3641503015,
+      3006892541,
+      3835625157,
+      3269720225,
+      589414855,
+      3715304416,
+      614630464,
+      685825104,
+      1189805455,
+      1376069108,
+      3868093521,
+      489445828,
+      1871041758,
+      1665900528,
+      769168599,
+      3152759100,
+      2538256292,
+      1028374919,
+      914113809,
+      3472238451,
+      1291605481,
+      1778535582,
+      2348532449,
+      1279201478,
+      485532403,
+      2519321223,
+      3197668407,
+      3595390115,
+      3258236102,
+      1095553097,
+      1312375076,
+      429383464,
+      1799454099,
+      3715173945,
+      1903865684,
+      3130894396,
+      2616601289,
+      2859822904,
+      2798378252,
+      127638284,
+      2067643941,
+      1409888647,
+      4142237548,
+      641068181,
+      3251436771,
+      243420827,
+      4023152934,
+      3563371747,
+      4114682870,
+      152298796,
+      2412788794,
+      1658703574,
+      1298418881,
+      3890444345,
+      762430984,
+      3549528217,
+      2750989344,
+      1324467823,
+      3571185126,
+      390006642,
+      1509435792,
+      683039314,
+      2404440707,
+      208274180,
+      981606714,
+      4122211625,
+      2269578289,
+      1995413586,
+      2664953819,
+      3431032109,
+      3159326442,
+      1867194555,
+      1120847677,
+      1175838566,
+      690353312,
+      2279884005,
+      1360956751,
+      461802466,
+      2533759015,
+      3659272573,
+      2794295295,
+      963845685,
+      3145687012,
+      2684074294,
+      529903908,
+      1360415579,
+      2138466782,
+      1987348959,
+      1623753491,
+      1267200511,
+      3950551573,
+      593209918,
+      1284329939,
+      1866364985,
+      2757774015,
+      4237767376,
+      215744343,
+      2442117994,
+      2972776751,
+      3054310778,
+      3708358826,
+      180755032,
+      2452707330,
+      3681479557,
+      128026301,
+      3624822640,
+      3819040300,
+      1357697227,
+      3384273169,
+      1611804183,
+      1035118933,
+      993261328,
+      3079450723,
+      4092011657,
+      1682812877,
+      163421111,
+      3411707126,
+      1774967159,
+      2264079476,
+      3400973391,
+      4175273346,
+      249375096,
+      4002837753,
+      2063206862,
+      2381821840,
+      2720974497,
+      366207116,
+      2503260092,
+      1076527923,
+      2089156823,
+      2308427952,
+      1606250624,
+      1626575805,
+      1094248340,
+      3788174763,
+      2872537274,
+      3534896286,
+      1707899649,
+      3507652045,
+      2788659909,
+      718023562,
+      467414559,
+      3948302099,
+      2124299630,
+      2086300175,
+      749827553,
+      1826037625,
+      3072755341,
+      3970528993,
+      3299630403,
+      578106880,
+      2660439504,
+      1687730571,
+      3873684892,
+      964130566,
+      4033511747,
+      1373858859,
+      2488990433,
+      682663409,
+      229712308,
+      2909927281,
+      4245952654,
+      762406529,
+      2465940890,
+      1011688657,
+      947686041,
+      78630057,
+      1745715650,
+      1027969656,
+      3645122065,
+      3735424991,
+      2302202977,
+      1698646509,
+      2355313024,
+      4000926199,
+      642618268,
+      1638322124,
+      1845777409,
+      1463099754,
+      1257141288,
+      2291642533,
+      2111803844,
+      1080879344,
+      1907516760,
+      2610687471,
+      2647349447,
+      852038903,
+      2734247493,
+      2931692700,
+      3916639277,
+      3684973884,
+      2306431221,
+      1593191289,
+      3072835188,
+      35223492,
+      1419397258,
+      454146755,
+      1570935643,
+      1959585422,
+      3712715581,
+      408302649,
+      3539935704,
+      1000448283,
+      3263922279,
+      3717059920,
+      89656408,
+      2463297870,
+      383175949,
+      191541545,
+      2536870776,
+      3223419857,
+      721826066,
+      2490223058,
+      572638850,
+      1000975913,
+      2248266401,
+      968152999,
+      1329390499,
+      4122029277,
+      621045422,
+      4241030296,
+      4124056502,
+      632533137,
+      1581363017,
+      683174612,
+      420114534,
+      827051305,
+      1012860420,
+      743696216,
+      803766153,
+      3503960722,
+      3830273714,
+      2232826880,
+      458943353,
+      312902211,
+      1540690230,
+      3678534490,
+      1799984215,
+      3804816414,
+      3780786949,
+      558743024,
+      3624962030,
+      233067361,
+      3656237246,
+      1069683347,
+      584448249,
+      2484638955,
+      1793933266,
+      3085380122,
+      4082364637,
+      1428698521,
+      3881854027,
+      183252368,
+      3632512067,
+      571636520,
+      1025238952,
+      1746675879,
+      946871997,
+      773291597,
+      2031365231,
+      4129695272,
+      1090141734,
+      2964056651,
+      367848967,
+      1450228940,
+      63011730,
+      9886248,
+      1364444133,
+      3440867749,
+      2317706577,
+      1930511121,
+      2718498352,
+      2085018031,
+      694973221,
+      546786921,
+      2800950613,
+      313728858,
+      2425384680,
+      1618121735,
+      1073623380,
+      598749223,
+      3993741798,
+      135549972,
+      1623146207,
+      335264026,
+      3480481203,
+      91375572,
+      335461690,
+      2107292754,
+      660167407,
+      1466826254,
+      3734776452,
+      3097682342,
+      2181921934,
+      3648142437,
+      3717089935,
+      354627357,
+      2215417000,
+      1867732279,
+      3835217182,
+      742928334,
+      3096985258,
+      113178005,
+      2217239388,
+      2471539249,
+      1643903650,
+      3617332935,
+      3232336304,
+      737823461,
+      3189103683,
+      741202038,
+      1376460545,
+      705191530,
+      3911508619,
+      3125894645,
+      3433000681,
+      359541717,
+      224845283,
+      3869106887,
+      3328386696,
+      4192756477,
+      2328495495,
+      3554199851,
+      1941671385,
+      2795380024,
+      1365057426,
+      1679951593,
+      3144889431,
+      2967092965,
+      4200783183,
+      664474765,
+      2295331808,
+      3759083485,
+      2135419499,
+      2492967942,
+      397146363,
+      2182284085,
+      252491164,
+      713763414,
+      4077070644,
+      1213206988,
+      2752317753,
+      2908341477,
+      3468989004,
+      2515774077,
+      1475917326,
+      1100785826,
+      3498342545,
+      1099656386,
+      662065232,
+      161773088,
+      2734639092,
+      4019997370,
+      3455065293,
+      4167924537,
+      2327204869,
+      1144873668,
+      961427136,
+      326022856,
+      776268998,
+      2064538897,
+      1568281956,
+      72292003,
+      3964934586,
+      2514861407,
+      2840915981,
+      733924993,
+      3896503536,
+      3699350110,
+      1250337366,
+      2317317874,
+      2581024161,
+      1224781934,
+      3549434800,
+      2031010627,
+      2206526731,
+      3085745159,
+      2216809757,
+      1817356969,
+      26170398,
+      1373681097,
+      909403147,
+      2514828946,
+      1816391767,
+      1513379880,
+      1691488646,
+      3733966138,
+      1141152188,
+      4088904126,
+      2588340858,
+      3925325925,
+      856870609,
+      3352266134,
+      2049618497,
+      110488185,
+      3201662551,
+      263269612,
+      261143067,
+      2228985301,
+      3017295748,
+      1379206569,
+      1123160040,
+      2032049391,
+      276894983,
+      3517830837,
+      1649281207,
+      1070015403,
+      705820800,
+      2167544908,
+      327912249,
+      2529111371,
+      1518322568,
+      746307948,
+      2725863312,
+      634698035,
+      982809905,
+      863964675,
+      365960142,
+      4147524682,
+      3423244461,
+      347908420,
+      730671793,
+      1283025998,
+      527852277,
+      1615869951,
+      2101110210,
+      1601864995,
+      365657667,
+      4261573497,
+      1501983422,
+      2380087025,
+      269735091,
+      2031846978,
+      2660280788,
+      4247079278,
+      1404654728,
+      1102951031,
+      1748693151,
+      137768737,
+      193583608,
+      2770694347,
+      2860059533,
+      1419918916,
+      2156941560,
+      1072289933,
+      1988159658,
+      3577172892,
+      3389870080,
+      2129017664,
+      3131862700,
+      1869981614,
+      4164561574,
+      1900575051,
+      1603575563,
+      1889411419,
+      3490525574,
+      3294480008,
+      4044605198,
+      461688993,
+      1326256206,
+      2249227859,
+      945052788,
+      284630224,
+      194108251,
+      2217672790,
+      2099976639,
+      2413662871,
+      3358972897,
+      2555385837,
+      3855682827,
+      1936655711,
+      1560464403,
+      3887365532,
+      3543900389,
+      32230152,
+      2973398949,
+      1175280439,
+      3836341508,
+      591394751,
+      4233656493,
+      833336033,
+      2113646276,
+      3156539062,
+      1734521954,
+      3368814520,
+      537251597,
+      1400885917,
+      241806479,
+      632776444,
+      502280846,
+      3931937195,
+      922727945,
+      2744394020,
+      748198761,
+      2391594550,
+      1866639773,
+      3220706561,
+      3732092369,
+      296693639,
+      3052028439,
+      2626268539,
+      2901217170,
+      3476309263,
+      3832353195,
+      2836147281,
+      1113331486,
+      681540994,
+      2242757952,
+      823960785,
+      339096501,
+      3178552039,
+      1531933941,
+      934904364,
+      980175086,
+      1120182457,
+      3379423896,
+      1221651982,
+      2716281995,
+      3156372941,
+      2876756008,
+      603516873,
+      395428455,
+      4061347460,
+      2942882517,
+      1243374107,
+      70081025,
+      3851907685,
+      2521419039,
+      3182054892,
+      578385277,
+      1033800957,
+      1987362654,
+      2071926392,
+      45744248,
+      1251579614,
+      521569077,
+      1012691707,
+      3922308728,
+      3826498058,
+      1919375525,
+      3969052285,
+      3462194060,
+      615615169,
+      2151230051,
+      879698139,
+      1179805285,
+      1380199014,
+      3783493770,
+      3144721638,
+      2809961789,
+      2708944419,
+      2741037885,
+      2598770673,
+      3103285380,
+      1700112047,
+      4242262074,
+      48
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 36,
+    "api_requests": 36,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 11
+    },
+    "input_tokens": 31976,
+    "output_tokens": 3426,
+    "total_tokens": 35402,
+    "usage_missing_calls": 0,
+    "latency_seconds": 84.51246339993668,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 18866,
+        "output_tokens": 1547,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 13110,
+        "output_tokens": 1879,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 24,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 11,
+        "accepted": 11,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 36,
+    "complete_total_tokens": 35402
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 935,
+        "usage_missing_calls": 0,
+        "output_tokens": 68
+      },
+      "expansion": {
+        "input_tokens": 18866,
+        "usage_missing_calls": 0,
+        "output_tokens": 1547
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 2048,
+        "input_tokens": 14278
+      }
+    },
+    "complete_total_tokens": 37742,
+    "input_tokens": 34079,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 24,
+        "attempted": 25,
+        "rejected": 1
+      },
+      "decomposition": {
+        "accepted": 12,
+        "rejected": 0,
+        "attempted": 12
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 3663,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 25,
+      "decomposition": 12
+    },
+    "latency_seconds": 88.84745349991135,
+    "failed_calls": 0,
+    "total_tokens": 37742,
+    "api_requests": 38,
+    "reasoning_tokens_not_reported_calls": 38,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 1,
+    "calls": 38
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

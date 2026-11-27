@@ -1,0 +1,124 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:31:31.137768+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: We agreed to meet at the park gate at 2 PM.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific aspect of the meeting triggering excitement\nKnown constraint: The claim identifies the meeting but not the specific aspect (e.g., location, time, or person) causing the excitement\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting.\n[/C11]\n[C12]\nTarget: specific types of items to bring\nKnown constraint: The claim specifies the act of planning what to bring but not the specific items\nSource: hypothetical\nSemantic anchor: F2.items\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park.\n[/C12]\n[C13]\nTarget: specific intensity or duration of the anticipation\nKnown constraint: The target node specifies the type of emotion but not its magnitude or temporal extent\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --xReact--> B felt a sense of anticipation.\n[/C13]\n[C14]\nTarget: specific time or manner of bringing\nKnown constraint: The claim states the intent to bring but not when or how\nSource: hypothetical\nSemantic anchor: F1.intended_content\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --xIntent--> B intended to bring a picnic basket.\n[/C14]\n[C15]\nTarget: specific identities of A and B\nKnown constraint: The node uses placeholders A and B without specifying their real-world identities\nSource: hypothetical\nSemantic anchor: F2.participants\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --isAfter--> A and B agreed to meet at the park gate at 2 PM.\n[/C15]\n[C16]\nTarget: specific time or location scope of the forecast\nKnown constraint: The target is the weather forecast, but the specific temporal or spatial scope is not specified\nSource: hypothetical\nSemantic anchor: F1.information_target\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --xNeed--> B needed to check the weather forecast.\n[/C16]\n[C17]\nTarget: specific types or quantities of snacks\nKnown constraint: The claim identifies snacks generally but not specific items\nSource: hypothetical\nSemantic anchor: F1.list_content\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --Causes--> B made a list of snacks.\n[/C17]\n[C18]\nTarget: specific contents or identity of the basket\nKnown constraint: The claim specifies a picnic basket but not its specific contents or unique identity\nSource: hypothetical\nSemantic anchor: F2.theme\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --oReact--> B felt excited about the upcoming meeting. --Causes--> B started planning what to bring to the park. --xWant--> B wanted to bring a picnic basket.\n[/C18]",
+  "finished_at": "2026-11-25T16:31:39.197194+00:00",
+  "latency_seconds": 8.054556200018851,
+  "error": null,
+  "raw_response": {
+    "id": "e529e59d61e845e68222fd6d9c1103aa",
+    "created": 1795624295,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific aspect of the meeting triggering excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private emotional reaction (excitement) and its specific trigger, which B cannot independently verify as a false premise in a way that challenges the factual claim of the meeting agreement.\n[/C11]\n\n[C12]\ntarget: specific types of items to bring\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private planning process and specific items B intended to bring, which are not part of the original claim about the meeting agreement and cannot be used to challenge the veracity of the meeting itself.\n[/C12]\n\n[C13]\ntarget: specific intensity or duration of the anticipation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private internal state (intensity/duration of anticipation), which is not checkable by B as a false premise and is unrelated to the factual claim of the meeting agreement.\n[/C13]\n\n[C14]\ntarget: specific time or manner of bringing\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private intent regarding when/how to bring a picnic basket, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C14]\n\n[C15]\ntarget: specific identities of A and B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns the real-world identities of the participants, which are known to both parties in the context of the claim and cannot be used to construct a counterfactual challenge to the meeting agreement itself.\n[/C15]\n\n[C16]\ntarget: specific time or location scope of the forecast\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private need to check a weather forecast and its scope, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C16]\n\n[C17]\ntarget: specific types or quantities of snacks\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private list of snacks, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C17]\n\n[C18]\ntarget: specific contents or identity of the basket\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private desire to bring a specific picnic basket, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C18]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 613,
+      "prompt_tokens": 1588,
+      "total_tokens": 2201,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific aspect of the meeting triggering excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private emotional reaction (excitement) and its specific trigger, which B cannot independently verify as a false premise in a way that challenges the factual claim of the meeting agreement.\n[/C11]\n\n[C12]\ntarget: specific types of items to bring\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private planning process and specific items B intended to bring, which are not part of the original claim about the meeting agreement and cannot be used to challenge the veracity of the meeting itself.\n[/C12]\n\n[C13]\ntarget: specific intensity or duration of the anticipation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private internal state (intensity/duration of anticipation), which is not checkable by B as a false premise and is unrelated to the factual claim of the meeting agreement.\n[/C13]\n\n[C14]\ntarget: specific time or manner of bringing\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private intent regarding when/how to bring a picnic basket, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C14]\n\n[C15]\ntarget: specific identities of A and B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns the real-world identities of the participants, which are known to both parties in the context of the claim and cannot be used to construct a counterfactual challenge to the meeting agreement itself.\n[/C15]\n\n[C16]\ntarget: specific time or location scope of the forecast\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private need to check a weather forecast and its scope, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C16]\n\n[C17]\ntarget: specific types or quantities of snacks\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private list of snacks, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C17]\n\n[C18]\ntarget: specific contents or identity of the basket\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The target concerns B's private desire to bring a specific picnic basket, which is not part of the original claim and cannot be used to challenge the meeting agreement.\n[/C18]",
+  "usage": {
+    "completion_tokens": 613,
+    "prompt_tokens": 1588,
+    "total_tokens": 2201,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1588,
+    "output_tokens": 613,
+    "total_tokens": 2201,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 2
+    },
+    "input_tokens": 55366,
+    "output_tokens": 6021,
+    "total_tokens": 61387,
+    "usage_missing_calls": 0,
+    "latency_seconds": 111.51648539997404,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23280,
+        "output_tokens": 1324,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28746,
+        "output_tokens": 3198,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3340,
+        "output_tokens": 1499,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 23,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 61387
+  }
+}

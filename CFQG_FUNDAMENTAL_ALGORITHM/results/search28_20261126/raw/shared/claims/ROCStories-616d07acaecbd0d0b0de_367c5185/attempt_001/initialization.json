@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "help_improve_math_grades",
+      "text": "B studied with A and helped improve A's math grades.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "helper_and_study_partner",
+          "A": "beneficiary"
+        }
+      }
+    }
+  ]
+}

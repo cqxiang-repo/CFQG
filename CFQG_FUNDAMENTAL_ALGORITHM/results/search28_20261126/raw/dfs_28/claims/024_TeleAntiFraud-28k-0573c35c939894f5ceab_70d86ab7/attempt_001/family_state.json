@@ -1,0 +1,46 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific make, model, or class of the reserved car against a vehicle B knows was not booked",
+      "members": [
+        "C1"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific URL or domain of the booking platform against a website B knows is incorrect",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific type or content of the notification sent against a notification type B knows was not generated",
+      "members": [
+        "C12"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific format or channel (e.g., email, SMS) of the booking confirmation against a medium B knows was not used",
+      "members": [
+        "C18"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific content or format of the confirmation email against an email body B knows is incorrect",
+      "members": [
+        "C20"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C12",
+    "C18",
+    "C20"
+  ]
+}

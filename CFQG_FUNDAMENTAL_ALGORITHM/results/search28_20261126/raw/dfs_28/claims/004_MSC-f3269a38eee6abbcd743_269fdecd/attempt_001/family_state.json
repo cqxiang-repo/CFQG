@@ -1,0 +1,82 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific sub-sector, type, or business model of the candy business suggested against a different confectionery domain or operational structure",
+      "members": [
+        "C1",
+        "C3",
+        "C18",
+        "C20",
+        "C21",
+        "C23",
+        "C25"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific job title, role, or position A sought or was suggested to take within the candy industry against a different employment level or function",
+      "members": [
+        "C9",
+        "C11",
+        "C13",
+        "C17",
+        "C22"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific nature or details of the opportunity A reacted to against a different set of conditions or incentives",
+      "members": [
+        "C12"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific job or details on the application form A filled out against a different position or document type",
+      "members": [
+        "C14"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific type of business A lacked resources to start against a different industry or entity",
+      "members": [
+        "C15"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific aspect of candy factory work A disliked (e.g., labor, environment) against a different attribute of the job",
+      "members": [
+        "C16"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific identity or physical location of the candy factory against a different facility or site",
+      "members": [
+        "C19"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C3",
+    "C9",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C25"
+  ]
+}

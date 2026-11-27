@@ -1,0 +1,147 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B agreed to meet with A so that A could learn from B's real estate experience.",
+      "kind": "situation",
+      "predicate": "agree_to_meet",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreement_party",
+          "A": "meeting_counterpart_and_learner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "B's real estate experience",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "beneficiary",
+      "origin": "anchored_refinement",
+      "target": "specific identity of A",
+      "known_constraint": "The claim identifies A as a participant but not their specific name or role",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "source",
+      "origin": "anchored_refinement",
+      "target": "specific details of the experience",
+      "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "agreement_to_meet",
+          "evoking_span": "agreed to meet",
+          "meaning": "The act of consenting to a meeting"
+        },
+        {
+          "local_id": "F2",
+          "name": "learning",
+          "evoking_span": "learn from",
+          "meaning": "The act of acquiring knowledge or skills"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "agent",
+          "value": "B",
+          "meaning": "The person who agreed"
+        },
+        {
+          "frame_id": "F1",
+          "role": "beneficiary",
+          "value": "A",
+          "meaning": "The person with whom the meeting is to occur"
+        },
+        {
+          "frame_id": "F1",
+          "role": "purpose",
+          "value": "so that A could learn from B's real estate experience",
+          "meaning": "The stated reason for the agreement"
+        },
+        {
+          "frame_id": "F2",
+          "role": "learner",
+          "value": "A",
+          "meaning": "The person acquiring knowledge"
+        },
+        {
+          "frame_id": "F2",
+          "role": "source",
+          "value": "B's real estate experience",
+          "meaning": "The origin of the knowledge"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "beneficiary",
+          "origin": "anchored_refinement",
+          "target": "specific identity of A",
+          "known_constraint": "The claim identifies A as a participant but not their specific name or role"
+        },
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "source",
+          "origin": "anchored_refinement",
+          "target": "specific details of the experience",
+          "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "B's real estate experience"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

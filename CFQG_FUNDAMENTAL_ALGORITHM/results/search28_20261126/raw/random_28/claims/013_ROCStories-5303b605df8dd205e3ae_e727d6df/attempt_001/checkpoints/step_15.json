@@ -1,0 +1,2660 @@
+{
+  "step": 15,
+  "expansion_calls": 15,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B's headphones are only working on one side.",
+        "kind": "state",
+        "predicate": "headphones_functioning_one_sided",
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "owner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "A person uses B's headphones to listen to music.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "possessor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N3",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "music",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N3",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "B's headphones can play audio.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N4:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B noticed the audio imbalance.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "perceiver"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "B wanted to fix the headphones.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N3:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "the headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 4,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "B desired to listen to music.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N5:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "music",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "entity:N11",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "A person uses B's headphones to listen to music.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "B": "owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N7:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "music",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "The music can be heard clearly.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N5:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "The music",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 7,
+        "creation_ref": "entity:N16",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "B felt frustrated.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N3:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "B wanted to fix the headphones.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N8:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "the headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 10,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "The internal wiring of B's headphones was damaged.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "possessor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N3:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "The internal wiring of B's headphones",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "B's frustration increased.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N9:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "a desk",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "a speaker driver",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "a pocket",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N26:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N3",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N6",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N9",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N11",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N11",
+        "target_id": "N12",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N13",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N16",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N16",
+        "target_id": "N17",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N18",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N19",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N21",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N22",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N24",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N25",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N26",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N27",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "device",
+        "origin": "anchored_refinement",
+        "target": "specific model or type of headphones",
+        "known_constraint": "The claim identifies B's headphones but not the specific model",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific functional state of the headphones during use",
+        "known_constraint": "The target node identifies B's headphones but does not specify if the one-sided defect is active during this specific use instance",
+        "created_at_step": 1
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N3",
+        "frame_id": "F2",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific genre or source of the music",
+        "known_constraint": "The target node mentions music generally but not the specific type or origin",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "device",
+        "origin": "anchored_refinement",
+        "target": "specific model or brand of headphones",
+        "known_constraint": "The claim identifies B's headphones but not the specific model",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "perceived_content",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the imbalance",
+        "known_constraint": "The claim identifies the audio imbalance but not the specific technical fault or channel status",
+        "created_at_step": 3
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N9",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific defect or component to be fixed",
+        "known_constraint": "The claim identifies the headphones but not the specific side or part",
+        "created_at_step": 4
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific music genre or source",
+        "known_constraint": "The claim specifies listening to music but not the type or source",
+        "created_at_step": 5
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific functional state of the headphones",
+        "known_constraint": "The claim identifies B's headphones but not their operational status in this specific use instance",
+        "created_at_step": 6
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N13",
+        "frame_id": "F2",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific musical content or genre",
+        "known_constraint": "The claim identifies music generally but not the specific track or style",
+        "created_at_step": 6
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N16",
+        "frame_id": "F1",
+        "anchor_role": "perceiver",
+        "origin": "unexpressed_element",
+        "target": "identity of the person hearing the music",
+        "known_constraint": "The target node does not specify who is hearing the music",
+        "created_at_step": 7
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID without further description",
+        "created_at_step": 9
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the defect",
+        "known_constraint": "The target node specifies the object but not the specific fault (e.g., one side not working)",
+        "created_at_step": 10
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "damaged_entity",
+        "origin": "anchored_refinement",
+        "target": "specific type of wiring damage",
+        "known_constraint": "The claim identifies the wiring but not the specific nature of the damage (e.g., cut, frayed)",
+        "created_at_step": 11
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "The claim identifies B as the experiencer but not their specific name or role",
+        "created_at_step": 12
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity level of frustration",
+        "known_constraint": "The claim states frustration increased but not to what degree",
+        "created_at_step": 12
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "device_partial_function",
+            "evoking_span": "working on one side",
+            "meaning": "The state of a device operating with only one functional component"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "device",
+            "value": "B's headphones",
+            "meaning": "The object in the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "functional_scope",
+            "value": "one side",
+            "meaning": "The limited extent of functionality"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "device",
+            "origin": "anchored_refinement",
+            "target": "specific model or type of headphones",
+            "known_constraint": "The claim identifies B's headphones but not the specific model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's headphones"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "uses",
+            "meaning": "The act of employing an object for a specific purpose"
+          },
+          {
+            "local_id": "F2",
+            "name": "auditory_perception",
+            "evoking_span": "listen to music",
+            "meaning": "The act of attending to musical sound"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A person",
+            "meaning": "The individual performing the use"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "B's headphones",
+            "meaning": "The device being used"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "listen to music",
+            "meaning": "The intended function of the use"
+          },
+          {
+            "frame_id": "F2",
+            "role": "listener",
+            "value": "A person",
+            "meaning": "The individual perceiving the sound"
+          },
+          {
+            "frame_id": "F2",
+            "role": "stimulus",
+            "value": "music",
+            "meaning": "The auditory content being perceived"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific functional state of the headphones during use",
+            "known_constraint": "The target node identifies B's headphones but does not specify if the one-sided defect is active during this specific use instance"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific genre or source of the music",
+            "known_constraint": "The target node mentions music generally but not the specific type or origin"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's headphones"
+          },
+          {
+            "text": "music"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "audio_playback",
+            "evoking_span": "can play audio",
+            "meaning": "The capability of the device to produce sound"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "device",
+            "value": "B's headphones",
+            "meaning": "The object capable of the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "output",
+            "value": "audio",
+            "meaning": "The type of signal produced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "device",
+            "origin": "anchored_refinement",
+            "target": "specific model or brand of headphones",
+            "known_constraint": "The claim identifies B's headphones but not the specific model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's headphones"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "perception",
+            "evoking_span": "noticed",
+            "meaning": "The act of becoming aware of a state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The entity performing the noticing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_content",
+            "value": "the audio imbalance",
+            "meaning": "The state or phenomenon perceived"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceived_content",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the imbalance",
+            "known_constraint": "The claim identifies the audio imbalance but not the specific technical fault or channel status"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00006"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "repair",
+            "evoking_span": "fix",
+            "meaning": "The activity of repairing the object"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who wants to act"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_activity",
+            "value": "fix the headphones",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person performing the repair"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the headphones",
+            "meaning": "The item being repaired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific defect or component to be fixed",
+            "known_constraint": "The claim identifies the headphones but not the specific side or part"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the headphones"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or desiring something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to listen to music",
+            "meaning": "The activity or state that is desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific music genre or source",
+            "known_constraint": "The claim specifies listening to music but not the type or source"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "music"
+          }
+        ],
+        "call_id": "L00010"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "uses",
+            "meaning": "The act of employing an object for a specific purpose"
+          },
+          {
+            "local_id": "F2",
+            "name": "auditory_perception",
+            "evoking_span": "listen to music",
+            "meaning": "The act of attending to musical sound"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A person",
+            "meaning": "The agent performing the use"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "B's headphones",
+            "meaning": "The instrument being used"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "listen to music",
+            "meaning": "The intended activity facilitated by the object"
+          },
+          {
+            "frame_id": "F2",
+            "role": "listener",
+            "value": "A person",
+            "meaning": "The agent perceiving the sound"
+          },
+          {
+            "frame_id": "F2",
+            "role": "stimulus",
+            "value": "music",
+            "meaning": "The auditory content being perceived"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific functional state of the headphones",
+            "known_constraint": "The claim identifies B's headphones but not their operational status in this specific use instance"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific musical content or genre",
+            "known_constraint": "The claim identifies music generally but not the specific track or style"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's headphones"
+          },
+          {
+            "text": "music"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "auditory_perception",
+            "evoking_span": "can be heard clearly",
+            "meaning": "The state of sound being perceived distinctly"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "The music",
+            "meaning": "The sound source being perceived"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceptual_quality",
+            "value": "clearly",
+            "meaning": "The manner of perception"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": null,
+            "meaning": "The entity doing the hearing is not expressed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceiver",
+            "origin": "unexpressed_element",
+            "target": "identity of the person hearing the music",
+            "known_constraint": "The target node does not specify who is hearing the music"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The music"
+          }
+        ],
+        "call_id": "L00014"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt frustrated",
+            "meaning": "The state of experiencing frustration"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "frustrated",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID without further description"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00017"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "repair",
+            "evoking_span": "fix",
+            "meaning": "The intended activity of repairing"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "fix the headphones",
+            "meaning": "The action B wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The intended performer of the repair"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the headphones",
+            "meaning": "The item to be repaired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the defect",
+            "known_constraint": "The target node specifies the object but not the specific fault (e.g., one side not working)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the headphones"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_damage",
+            "evoking_span": "was damaged",
+            "meaning": "The state of physical harm to an object"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "damaged_entity",
+            "value": "The internal wiring of B's headphones",
+            "meaning": "The specific part that is damaged"
+          },
+          {
+            "frame_id": "F1",
+            "role": "damage_state",
+            "value": "damaged",
+            "meaning": "The condition of the entity"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "damaged_entity",
+            "origin": "anchored_refinement",
+            "target": "specific type of wiring damage",
+            "known_constraint": "The claim identifies the wiring but not the specific nature of the damage (e.g., cut, frayed)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's headphones"
+          },
+          {
+            "text": "The internal wiring of B's headphones"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state_change",
+            "evoking_span": "B's frustration increased",
+            "meaning": "The intensification of a negative emotional state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "frustration",
+            "meaning": "The specific negative emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "change_direction",
+            "value": "increased",
+            "meaning": "The direction of the state change"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "The claim identifies B as the experiencer but not their specific name or role"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity level of frustration",
+            "known_constraint": "The claim states frustration increased but not to what degree"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N12",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N26",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "xReact"
+    ],
+    [
+      "N3",
+      "xReason"
+    ],
+    [
+      "N3",
+      "xWant"
+    ],
+    [
+      "N4",
+      "CapableOf"
+    ],
+    [
+      "N5",
+      "CapableOf"
+    ],
+    [
+      "N5",
+      "Desires"
+    ],
+    [
+      "N7",
+      "ObjectUse"
+    ],
+    [
+      "N8",
+      "xWant"
+    ],
+    [
+      "N9",
+      "Causes"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N12",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N26",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N8",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N9",
+        "Causes"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3",
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S2",
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N4",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N3",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9",
+        "N10"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N5",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11",
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N7",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 5,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14",
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S8",
+        "S9"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16",
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N12",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 5,
+      "reason": "no_tail",
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N3",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N8",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N3",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21",
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N9",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N26",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27"
+      ],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      3213714612,
+      3755780186,
+      1947264830,
+      2452319561,
+      334350805,
+      3460766028,
+      1182328741,
+      3288443194,
+      458759598,
+      1639377919,
+      2833592352,
+      970832581,
+      2391671570,
+      158674937,
+      291954150,
+      4012762437,
+      1964798817,
+      1879622621,
+      2225732676,
+      3024948612,
+      945118210,
+      276603718,
+      387031770,
+      4179425374,
+      1583646484,
+      43980996,
+      384510044,
+      2397209893,
+      3761796943,
+      1968537805,
+      28629938,
+      1525763767,
+      2868945028,
+      149802488,
+      1035520824,
+      3500010450,
+      1443738619,
+      1942275866,
+      2681080320,
+      944604390,
+      1035169195,
+      196535085,
+      117253918,
+      4152037714,
+      3969501630,
+      3830642321,
+      576416049,
+      70758114,
+      2920406353,
+      163277166,
+      436219012,
+      1069275680,
+      519416518,
+      628044041,
+      3643361838,
+      4013569092,
+      3663390262,
+      3922678756,
+      3982282410,
+      2061958447,
+      3296833872,
+      1913984555,
+      912301544,
+      1112299159,
+      2619026387,
+      65472354,
+      3121499344,
+      3104428021,
+      2034203712,
+      4103085964,
+      303523567,
+      1273839453,
+      385967556,
+      3944798536,
+      2540607224,
+      2578478068,
+      3514519192,
+      3403654360,
+      371810724,
+      961845628,
+      3650167808,
+      1290045986,
+      2165350479,
+      613446815,
+      531575786,
+      340177301,
+      3089235997,
+      161610260,
+      2431317098,
+      2701621999,
+      3980840457,
+      2388678956,
+      3721454411,
+      3925944846,
+      1457015444,
+      1728796684,
+      961041469,
+      2436434626,
+      2515408858,
+      3976126551,
+      2343540076,
+      577870344,
+      3023231393,
+      183345074,
+      4205928162,
+      3358351871,
+      150886764,
+      3217770118,
+      263385993,
+      1549672884,
+      2411107811,
+      3553469954,
+      1561176017,
+      222625216,
+      40039343,
+      2426999459,
+      1234368000,
+      3437401108,
+      4100452923,
+      2212798209,
+      2307716750,
+      2745412361,
+      3700200988,
+      3201596090,
+      9358551,
+      730286291,
+      777096928,
+      3812161943,
+      854302736,
+      479207933,
+      428686225,
+      3219120487,
+      579862226,
+      2316417167,
+      482931964,
+      3767880741,
+      4017397789,
+      1006683104,
+      947889292,
+      1584981011,
+      1739161472,
+      1735589917,
+      1429844264,
+      1598216075,
+      96204766,
+      3193789997,
+      2444919344,
+      3202892258,
+      2446095815,
+      3628917508,
+      3596845331,
+      1416483304,
+      2867326817,
+      3005708059,
+      970086893,
+      1377398425,
+      4033696435,
+      2587606049,
+      3516715804,
+      1805623495,
+      3045309889,
+      1602786786,
+      3550704264,
+      2650161232,
+      525671545,
+      3034958814,
+      581242307,
+      1049257661,
+      104767023,
+      506732376,
+      995668468,
+      262565736,
+      2634775945,
+      1169004497,
+      3575511649,
+      4124607615,
+      3231978317,
+      2189525445,
+      2333535393,
+      2540774492,
+      1292888763,
+      404486836,
+      1969757544,
+      2964218940,
+      2681610230,
+      1251617724,
+      2305583019,
+      3764769088,
+      2988000833,
+      1167783070,
+      1203763811,
+      1359803138,
+      2168721700,
+      1440416778,
+      3690499435,
+      456552300,
+      2286393411,
+      1113101017,
+      1275475088,
+      3213928679,
+      1391013730,
+      804308521,
+      270937193,
+      509182342,
+      1912720469,
+      4222561491,
+      3123112684,
+      1395719340,
+      2689881803,
+      1320790443,
+      3004030330,
+      984246271,
+      1657018755,
+      422184724,
+      1694512038,
+      2165586713,
+      1175917475,
+      1508296940,
+      1473377170,
+      1069851009,
+      2312754340,
+      275381257,
+      3169837663,
+      3451743770,
+      1965487819,
+      2838241344,
+      2579839070,
+      3093569469,
+      881839279,
+      3187018551,
+      3115755209,
+      715456983,
+      2579515787,
+      2823681319,
+      3761830988,
+      1658447671,
+      667196526,
+      3237129983,
+      2178909824,
+      50102851,
+      246054848,
+      4154968518,
+      786904081,
+      486052392,
+      1517533659,
+      265907197,
+      3535296654,
+      1052997417,
+      382874729,
+      1802639296,
+      3362050154,
+      3196076024,
+      2957698324,
+      3035383402,
+      1565089838,
+      969296727,
+      3428114362,
+      2207167809,
+      181521068,
+      3473398800,
+      3970088230,
+      966064164,
+      526519956,
+      3637161971,
+      1903340820,
+      610127057,
+      899668731,
+      1009404220,
+      844347714,
+      4154866890,
+      2859719712,
+      597359879,
+      522571406,
+      3251995663,
+      1147120410,
+      1353491275,
+      3924411892,
+      383975725,
+      1976909305,
+      23228843,
+      559765036,
+      3411852530,
+      3834456340,
+      1550169758,
+      789083971,
+      514996023,
+      2133030714,
+      3078106103,
+      3411251205,
+      1096699459,
+      937159177,
+      1609902397,
+      1197194920,
+      3571768279,
+      4035705358,
+      786048415,
+      268208447,
+      843179559,
+      3568804513,
+      185167305,
+      588530078,
+      110646084,
+      3874030890,
+      4290539014,
+      3578881446,
+      962749466,
+      3317048862,
+      623545153,
+      2212208376,
+      2281960128,
+      971856968,
+      852801584,
+      2540614432,
+      2752635404,
+      2496874541,
+      2249772218,
+      46949220,
+      719042802,
+      1886681054,
+      1775034490,
+      3878305334,
+      199533442,
+      3678392887,
+      1140673141,
+      1231353319,
+      1233759799,
+      3597232071,
+      3123416928,
+      272917750,
+      1941631245,
+      2661025484,
+      493536478,
+      4156936598,
+      3426499272,
+      673017401,
+      998805772,
+      3115241338,
+      1863933093,
+      2976620405,
+      3566522189,
+      3826812526,
+      3884752031,
+      61832739,
+      1493473063,
+      2231960527,
+      4172572045,
+      2058436075,
+      3846694711,
+      230684063,
+      51430839,
+      1135279555,
+      1249046304,
+      863998227,
+      2268920271,
+      3267103038,
+      2834500825,
+      3303128567,
+      4111646108,
+      1006080823,
+      3152849845,
+      684931374,
+      3661558791,
+      1712844938,
+      621255037,
+      1421772442,
+      3513450203,
+      1223006099,
+      1214360821,
+      3342242662,
+      1999373864,
+      2106587333,
+      3038405348,
+      754963817,
+      1117247852,
+      996986871,
+      3328245342,
+      3285765493,
+      3241264413,
+      1723127214,
+      1471889422,
+      2504828508,
+      1244001151,
+      1613004375,
+      3205772505,
+      1240391622,
+      2411100721,
+      1680630729,
+      1609251758,
+      2682533204,
+      4210420272,
+      4183767514,
+      1950642362,
+      1403422166,
+      1837072447,
+      3112395245,
+      1132091543,
+      773653015,
+      3863408966,
+      3477593270,
+      2302439837,
+      1156300971,
+      1399733704,
+      558820601,
+      3870472199,
+      1859758413,
+      4118807465,
+      1179751035,
+      809062065,
+      3262114824,
+      3562496791,
+      175595478,
+      2523832576,
+      4151685148,
+      4051162438,
+      389655110,
+      133257734,
+      3865422594,
+      34104268,
+      2967694286,
+      1678006422,
+      3114603177,
+      2459061742,
+      2845289549,
+      845650545,
+      3578223726,
+      839418740,
+      2564638642,
+      3965765200,
+      1204787758,
+      3122045941,
+      2880949698,
+      1816105157,
+      2580887524,
+      2957974303,
+      4206760288,
+      4206341345,
+      1951566807,
+      2940494026,
+      2846383792,
+      1376682087,
+      190657324,
+      33894934,
+      1097270951,
+      3547876106,
+      2029030697,
+      3654259563,
+      2489005397,
+      1547328216,
+      3994472421,
+      1690036889,
+      3792004291,
+      1332133544,
+      3314724806,
+      1775717474,
+      4292070484,
+      2603227908,
+      2548425807,
+      3909564458,
+      522461653,
+      1623715007,
+      2621736767,
+      3013685684,
+      3847810540,
+      3524469151,
+      2551033474,
+      3274931769,
+      3529217687,
+      857654562,
+      2599761753,
+      1258494284,
+      2748537222,
+      3277963871,
+      3883242461,
+      532144630,
+      3177630811,
+      3525515566,
+      3045567599,
+      2830958568,
+      453613962,
+      18697638,
+      1705936833,
+      942573833,
+      2425492852,
+      3874873161,
+      2822512472,
+      2470893242,
+      2211894154,
+      1680563131,
+      3280935803,
+      3515518149,
+      2395807110,
+      3964337708,
+      2477671522,
+      527013946,
+      4253961558,
+      3678409586,
+      1681824973,
+      2083959162,
+      2028727676,
+      3606007574,
+      2730403528,
+      4079979959,
+      1999644939,
+      4092282684,
+      4228755511,
+      981892653,
+      2154975109,
+      304492769,
+      600172372,
+      525019012,
+      3480641367,
+      2928027813,
+      604736970,
+      2644015687,
+      3433672662,
+      2282281077,
+      2007358960,
+      394010168,
+      3761210968,
+      3832130237,
+      4198107147,
+      12412962,
+      3827732216,
+      704769227,
+      1868832012,
+      2528248791,
+      1703418518,
+      3522562806,
+      3999053020,
+      1413254744,
+      1699891988,
+      568884133,
+      3484858309,
+      2355487525,
+      1778724528,
+      3805855805,
+      460814556,
+      281941851,
+      1450349329,
+      2884994712,
+      1347612671,
+      1352149036,
+      19675969,
+      1941135515,
+      4116839341,
+      1117106424,
+      1506547492,
+      3858577817,
+      4065908191,
+      3321769001,
+      1549567695,
+      3615891348,
+      654804516,
+      2669646069,
+      1188207028,
+      2061310536,
+      225341725,
+      3706128199,
+      3317695560,
+      772392287,
+      549149950,
+      2910169828,
+      804019638,
+      3958942662,
+      527908394,
+      2869408364,
+      2214787774,
+      4139651146,
+      3920598448,
+      1724906717,
+      2536720077,
+      1778591962,
+      401770561,
+      183405500,
+      177958034,
+      367892855,
+      787305562,
+      64054544,
+      1425845345,
+      4099237598,
+      2449881967,
+      2310813378,
+      3583432098,
+      1508737311,
+      960590846,
+      3334869263,
+      2402015834,
+      3775372461,
+      4028015977,
+      3103054092,
+      2676446026,
+      2751769256,
+      1120763530,
+      529042346,
+      519927107,
+      554043925,
+      3366182563,
+      374357867,
+      3387309186,
+      1566455,
+      2768743274,
+      1269777202,
+      3989971432,
+      492868459,
+      3219201268,
+      3040361255,
+      1502699119,
+      885055475,
+      2769337379,
+      906378298,
+      3890304526,
+      1156448640,
+      273740425,
+      1409609014,
+      2677759344,
+      1440434528,
+      3731593220,
+      1063421667,
+      328377925,
+      1965396272,
+      529741840,
+      36179714,
+      3766921582,
+      1910222925,
+      20
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 26,
+    "api_requests": 26,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 11
+    },
+    "input_tokens": 24442,
+    "output_tokens": 2309,
+    "total_tokens": 26751,
+    "usage_missing_calls": 0,
+    "latency_seconds": 42.99940150001203,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11379,
+        "output_tokens": 602,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 13063,
+        "output_tokens": 1707,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 15,
+        "accepted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 11,
+        "accepted": 11,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 26,
+    "complete_total_tokens": 26751
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 29037,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 28,
+    "total_tokens": 29037,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11379,
+        "usage_missing_calls": 0,
+        "output_tokens": 602
+      },
+      "decomposition": {
+        "input_tokens": 14224,
+        "usage_missing_calls": 0,
+        "output_tokens": 1834
+      },
+      "initialization": {
+        "input_tokens": 932,
+        "usage_missing_calls": 0,
+        "output_tokens": 66
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 12,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 2502,
+    "api_requests": 28,
+    "calls": 28,
+    "failed_calls": 0,
+    "parser_failed_calls": 0,
+    "input_tokens": 26535,
+    "latency_seconds": 46.5357164000161,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 15,
+        "attempted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 12,
+        "attempted": 12,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "A and B agreed to meet at the park gate at 2 PM.",
+      "kind": "situation",
+      "predicate": "agree_to_meet",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "agreement_party",
+          "B": "agreement_party"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "the park gate",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "participants",
+      "origin": "anchored_refinement",
+      "target": "specific roles or identities of A and B",
+      "known_constraint": "The claim identifies A and B but not their specific social roles",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "agreement",
+          "evoking_span": "agreed",
+          "meaning": "The act of reaching a mutual decision"
+        },
+        {
+          "local_id": "F2",
+          "name": "meeting",
+          "evoking_span": "meet",
+          "meaning": "The planned social encounter"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "parties",
+          "value": "A and B",
+          "meaning": "The individuals who reached the agreement"
+        },
+        {
+          "frame_id": "F1",
+          "role": "agreed_content",
+          "value": "to meet at the park gate at 2 PM",
+          "meaning": "The specific arrangement decided upon"
+        },
+        {
+          "frame_id": "F2",
+          "role": "participants",
+          "value": "A and B",
+          "meaning": "The individuals involved in the meeting"
+        },
+        {
+          "frame_id": "F2",
+          "role": "location",
+          "value": "the park gate",
+          "meaning": "The physical place of the meeting"
+        },
+        {
+          "frame_id": "F2",
+          "role": "time",
+          "value": "2 PM",
+          "meaning": "The scheduled time of the meeting"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "participants",
+          "origin": "anchored_refinement",
+          "target": "specific roles or identities of A and B",
+          "known_constraint": "The claim identifies A and B but not their specific social roles"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "the park gate"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "call_id": "L00059",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:50:42.958928+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You studied with me and helped improve my math grades.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific method of joint study\nKnown constraint: The claim states they studied together but not how\nSource: asserted\nSemantic anchor: F1.participant_1\nDiscovery path: B studied with A and helped improve A's math grades.\n[/C1]\n[C2]\nTarget: specific techniques used to help\nKnown constraint: The claim states help was given but not the specific methods\nSource: asserted\nSemantic anchor: F2.assisted_activity\nDiscovery path: B studied with A and helped improve A's math grades.\n[/C2]\n[C3]\nTarget: specific algebraic topics or skills\nKnown constraint: The claim specifies algebra concepts but not which ones\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --isAfter--> A struggled with algebra concepts.\n[/C3]\n[C5]\nTarget: specific algebraic topics or sub-concepts\nKnown constraint: The claim identifies algebra concepts generally but not which specific topics\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B studied with A and helped improve A's math grades. --xReason--> A struggled with algebra concepts.\n[/C5]\n[C6]\nTarget: specific content or difficulty of the math exam\nKnown constraint: The claim identifies the exam type but not its specific scope\nSource: hypothetical\nSemantic anchor: F1.examination\nDiscovery path: B studied with A and helped improve A's math grades. --isBefore--> A passed the math exam.\n[/C6]\n[C7]\nTarget: specific subset of algebraic equations\nKnown constraint: The claim specifies algebraic equations but not which ones\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B studied with A and helped improve A's math grades. --xNeed--> B needed to review algebraic equations before the session.\n[/C7]\n[C8]\nTarget: specific method of assistance\nKnown constraint: The claim specifies the goal but not the means of help\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades.\n[/C8]\n[C9]\nTarget: specific math topics\nKnown constraint: The claim identifies math grades generally but not specific subjects\nSource: hypothetical\nSemantic anchor: F3.object\nDiscovery path: B studied with A and helped improve A's math grades. --xWant--> B wanted to help A improve A's math grades.\n[/C9]\n[C10]\nTarget: specific math concepts addressed\nKnown constraint: The claim identifies math concepts but not the specific topics\nSource: hypothetical\nSemantic anchor: F1.explained_content\nDiscovery path: B studied with A and helped improve A's math grades. --HasSubEvent--> B explained math concepts to A.\n[/C10]\n[C11]\nTarget: specific method of assistance\nKnown constraint: The claim states B wanted to help but does not specify the method\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B studied with A and helped improve A's math grades. --xIntent--> B wanted to help A improve A's math grades.\n[/C11]",
+  "finished_at": "2026-11-26T00:50:45.548610+00:00",
+  "latency_seconds": 2.5843129999993835,
+  "error": null,
+  "raw_response": {
+    "id": "8210f08dc972496c854f6519b29103c2",
+    "created": 1795654245,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N1\nC3 | N2\nC5 | N2\nC6 | N3\nC7 | N2\nC8 | N1\nC9 | N2\nC10 | N2\nC11 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific method or technique used for joint study and assistance against a method B knows was not used\nN2 | Contrast the specific algebraic topics, math concepts, or exam content addressed against a topic B knows was not covered\nN3 | Contrast the specific scope or difficulty of the math exam against a scope B knows is incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 159,
+      "prompt_tokens": 1337,
+      "total_tokens": 1496,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N1\nC3 | N2\nC5 | N2\nC6 | N3\nC7 | N2\nC8 | N1\nC9 | N2\nC10 | N2\nC11 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific method or technique used for joint study and assistance against a method B knows was not used\nN2 | Contrast the specific algebraic topics, math concepts, or exam content addressed against a topic B knows was not covered\nN3 | Contrast the specific scope or difficulty of the math exam against a scope B knows is incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 159,
+    "prompt_tokens": 1337,
+    "total_tokens": 1496,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1337,
+    "output_tokens": 159,
+    "total_tokens": 1496,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 57546,
+    "output_tokens": 7075,
+    "total_tokens": 64621,
+    "usage_missing_calls": 0,
+    "latency_seconds": 121.15433470002608,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22693,
+        "output_tokens": 1359,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29312,
+        "output_tokens": 3664,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4204,
+        "output_tokens": 1893,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1337,
+        "output_tokens": 159,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 23,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 64621
+  }
+}

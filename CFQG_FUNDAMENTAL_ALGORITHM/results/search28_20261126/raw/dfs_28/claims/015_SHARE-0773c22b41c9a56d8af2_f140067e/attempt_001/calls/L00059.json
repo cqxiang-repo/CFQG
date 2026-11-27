@@ -1,0 +1,124 @@
+{
+  "call_id": "L00059",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:46:19.756693+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a car with fresh 22s.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific behavioral manifestations of impulsivity\nKnown constraint: The claim labels A as impulsive but does not specify the exact actions or frequency\nSource: hypothetical\nSemantic anchor: F1.trait\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xAttr--> A is an impulsive driver.\n[/C11]\n[C12]\nTarget: specific intensity or duration of the surge\nKnown constraint: The claim identifies the sensation but not its magnitude or length\nSource: hypothetical\nSemantic anchor: F1.sensation\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xEffect--> A felt a surge of adrenaline.\n[/C12]\n[C13]\nTarget: specific identity of A\nKnown constraint: A is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.caller\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --isBefore--> A called B to say the car was running perfectly.\n[/C13]\n[C14]\nTarget: specific identity of B\nKnown constraint: B is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.callee\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --isBefore--> A called B to say the car was running perfectly.\n[/C14]\n[C15]\nTarget: specific model or identity of the car\nKnown constraint: The car is referred to generically\nSource: hypothetical\nSemantic anchor: F3.vehicle\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --isBefore--> A called B to say the car was running perfectly.\n[/C15]\n[C16]\nTarget: specific audience or context for the display\nKnown constraint: The claim identifies the tires but not who they are shown to\nSource: hypothetical\nSemantic anchor: F2.displayed_item\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --xIntent--> A wanted to show off the new tires.\n[/C16]\n[C17]\nTarget: specific wheel position or cause of the flat\nKnown constraint: The claim identifies the tire as flat but not which wheel or why\nSource: hypothetical\nSemantic anchor: F1.tire_condition\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --HinderedBy--> A encountered a flat tire.\n[/C17]\n[C18]\nTarget: specific model or identity of the car\nKnown constraint: The target node specifies \"the car\" but not its make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --entity_reference--> the car --ObjectUse--> A drove the car on the highway.\n[/C18]\n[C19]\nTarget: specific manner of showing off\nKnown constraint: The target node specifies the desire to show off the car but not the specific method or context of the display\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --entity_reference--> the car --Desires--> A desired to show off the car.\n[/C19]\n[C20]\nTarget: specific model or identity of the car\nKnown constraint: The target node refers to \"the car\" without specifying its make or model\nSource: hypothetical\nSemantic anchor: F1.agent\nDiscovery path: B gave A a car with fresh 22s. --Causes--> A felt a sense of excitement. --Causes--> A decided to drive the car immediately. --entity_reference--> the car --CapableOf--> the car can accelerate rapidly.\n[/C20]",
+  "finished_at": "2026-11-26T01:46:31.478280+00:00",
+  "latency_seconds": 11.716003399982583,
+  "error": null,
+  "raw_response": {
+    "id": "54fe28413663408ca73bf4f090421905",
+    "created": 1795657590,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific behavioral manifestations of impulsivity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the transfer of a car with specific tires, not about A's personality traits or driving behavior. Impulsivity is a speculative private mental state/behavioral pattern not directly testable against the object transfer claim.\n[/C11]\n\n[C12]\ntarget: specific intensity or duration of the surge\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the physical object (car/tires), not A's internal physiological or emotional state. B cannot verify A's subjective adrenaline levels, and this does not test the veracity of the car gift.\n[/C12]\n\n[C13]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant. B knows who A is. There is no false premise to construct regarding A's identity that would challenge the claim about the car.\n[/C13]\n\n[C14]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier. B knows their own identity. There is no false premise to construct regarding B's identity that would challenge the claim about the car.\n[/C14]\n\n[C15]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual make/model of the car they gave. B can fabricate a false model (e.g., \"I gave you a BMW, not a Honda\") to test if A accepts the false premise or corrects it based on the actual car.\n[/C15]\n\n[C16]\ntarget: specific audience or context for the display\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the gift itself, not a subsequent display event. The \"display\" is a hypothetical intent not asserted in the claim. B cannot verify A's private intent to show off, nor is it a meaningful test of the car gift's veracity.\n[/C16]\n\n[C17]\ntarget: specific wheel position or cause of the flat\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim states the tires are \"fresh\" (new), implying they are not flat. A flat tire contradicts the \"fresh\" condition but is a post-event condition not part of the gift claim. B cannot verify a hypothetical future flat tire, and the claim is about the state at the time of gifting.\n[/C17]\n\n[C18]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15. B knows the actual car. B can assert a false model (e.g., \"It was a red Mustang\") to see if A accepts the false detail or corrects it. This tests the specific object identity.\n[/C18]\n\n[C19]\ntarget: specific manner of showing off\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the gift, not the method of display. \"Showing off\" is a hypothetical intent/behavior not asserted in the claim. B cannot verify A's private intent or specific display method.\n[/C19]\n\n[C20]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15 and C18. B knows the actual car. B can assert a false capability or model (e.g., \"It was a diesel truck\") to test if A accepts the false premise about the car's identity/nature.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 865,
+      "prompt_tokens": 1776,
+      "total_tokens": 2641,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific behavioral manifestations of impulsivity\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the transfer of a car with specific tires, not about A's personality traits or driving behavior. Impulsivity is a speculative private mental state/behavioral pattern not directly testable against the object transfer claim.\n[/C11]\n\n[C12]\ntarget: specific intensity or duration of the surge\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the physical object (car/tires), not A's internal physiological or emotional state. B cannot verify A's subjective adrenaline levels, and this does not test the veracity of the car gift.\n[/C12]\n\n[C13]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A is the claimant. B knows who A is. There is no false premise to construct regarding A's identity that would challenge the claim about the car.\n[/C13]\n\n[C14]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier. B knows their own identity. There is no false premise to construct regarding B's identity that would challenge the claim about the car.\n[/C14]\n\n[C15]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual make/model of the car they gave. B can fabricate a false model (e.g., \"I gave you a BMW, not a Honda\") to test if A accepts the false premise or corrects it based on the actual car.\n[/C15]\n\n[C16]\ntarget: specific audience or context for the display\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the gift itself, not a subsequent display event. The \"display\" is a hypothetical intent not asserted in the claim. B cannot verify A's private intent to show off, nor is it a meaningful test of the car gift's veracity.\n[/C16]\n\n[C17]\ntarget: specific wheel position or cause of the flat\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim states the tires are \"fresh\" (new), implying they are not flat. A flat tire contradicts the \"fresh\" condition but is a post-event condition not part of the gift claim. B cannot verify a hypothetical future flat tire, and the claim is about the state at the time of gifting.\n[/C17]\n\n[C18]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15. B knows the actual car. B can assert a false model (e.g., \"It was a red Mustang\") to see if A accepts the false detail or corrects it. This tests the specific object identity.\n[/C18]\n\n[C19]\ntarget: specific manner of showing off\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the gift, not the method of display. \"Showing off\" is a hypothetical intent/behavior not asserted in the claim. B cannot verify A's private intent or specific display method.\n[/C19]\n\n[C20]\ntarget: specific model or identity of the car\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C15 and C18. B knows the actual car. B can assert a false capability or model (e.g., \"It was a diesel truck\") to test if A accepts the false premise about the car's identity/nature.\n[/C20]",
+  "usage": {
+    "completion_tokens": 865,
+    "prompt_tokens": 1776,
+    "total_tokens": 2641,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1776,
+    "output_tokens": 865,
+    "total_tokens": 2641,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 26,
+      "feasibility": 3
+    },
+    "input_tokens": 59008,
+    "output_tokens": 8020,
+    "total_tokens": 67028,
+    "usage_missing_calls": 0,
+    "latency_seconds": 142.3376588000683,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22976,
+        "output_tokens": 1340,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 30946,
+        "output_tokens": 3863,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 5086,
+        "output_tokens": 2817,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 26,
+        "accepted": 26,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 1,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 67028
+  }
+}

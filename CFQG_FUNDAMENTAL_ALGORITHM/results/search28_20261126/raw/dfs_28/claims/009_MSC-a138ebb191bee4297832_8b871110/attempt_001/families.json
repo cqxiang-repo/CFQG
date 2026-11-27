@@ -1,0 +1,69 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or physical location of the potato farm against a farm B knows is incorrect",
+    "members": [
+      "C1",
+      "C12",
+      "C15",
+      "C16",
+      "C26"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific type or location of the land parcel against a land type B knows is incorrect",
+    "members": [
+      "C13"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific monetary threshold for \"enough capital\" against an amount B knows is incorrect",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific institution or product type of the savings account against an account B knows is incorrect",
+    "members": [
+      "C17"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific agricultural sub-sector or asset type against a sector B knows is incorrect",
+    "members": [
+      "C21"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific assets or sectors in the investment portfolio against a composition B knows is incorrect",
+    "members": [
+      "C22"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific agricultural sub-sectors or regions researched against a scope B knows is incorrect",
+    "members": [
+      "C23"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific type or source of financing (e.g., loan vs. equity, specific lender) against a financing instrument B knows is incorrect",
+    "members": [
+      "C27"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific financial terms or scope of the potential investment against a scope B knows is incorrect",
+    "members": [
+      "C29"
+    ]
+  }
+]

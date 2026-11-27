@@ -1,0 +1,19 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "package_arrive",
+      "text": "B's package arrived at B's door.",
+      "kind": "situation",
+      "roles": {
+        "x": "none",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "B": "owner_and_recipient"
+        }
+      }
+    }
+  ]
+}

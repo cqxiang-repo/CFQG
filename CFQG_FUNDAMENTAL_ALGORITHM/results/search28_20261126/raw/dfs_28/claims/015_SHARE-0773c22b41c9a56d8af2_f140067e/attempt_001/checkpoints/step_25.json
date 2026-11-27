@@ -1,0 +1,3989 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B gave A a car with fresh 22s.",
+        "kind": "situation",
+        "predicate": "give_car",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "giver",
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "a car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "fresh 22s",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "A felt a sense of excitement.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "A decided to drive the car immediately.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N4:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 3,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "A was eager to test the new tires.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N5:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "new tires",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "entity:N7",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N9",
+        "text": "A felt a surge of adrenaline.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N5:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "A wanted to show off the car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N5:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "A needed to check the tire pressure.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N5:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "tire pressure",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "A started the engine.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N5:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "the engine",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 8,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "A felt a surge of adrenaline.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N5:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "B handed A the keys to the car.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agent",
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N5:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "the keys",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "A is an impulsive driver.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N5:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N21",
+        "text": "A felt a surge of adrenaline.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N5:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "A called B to say the car was running perfectly.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "caller",
+            "B": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N5:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 13,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "A wanted to show off the new tires.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N5:xIntent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "the new tires",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 14,
+        "creation_ref": "entity:N24",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "A encountered a flat tire.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N5:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "flat tire",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "entity:N26",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "A felt a sense of dread about the car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N6:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N29",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N28",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "A drove the car on the highway.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N6:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N31",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 17,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "A desired to show off the car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N6:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "a driveway",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N6:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "the car can accelerate rapidly.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N6:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 21,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "a tire",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N6:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N38",
+        "text": "A wanted to drive the car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N39",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 23,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "A drove the car.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N38:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N41",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "A felt a surge of excitement.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N40:xEffect:1",
+        "decomposition_status": "completed"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N8",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N9",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N10",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N12",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N14",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N16",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N17",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N20",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N21",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N22",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N24",
+        "relation": "xIntent",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N25",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N26",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N28",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N28",
+        "target_id": "N29",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N30",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N32",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N34",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N35",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N37",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N38",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N40",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N42",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or model of the car",
+        "known_constraint": "The claim specifies a car but not its make or model",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "equipment",
+        "origin": "anchored_refinement",
+        "target": "specific brand or type of 22s",
+        "known_constraint": "The claim specifies fresh 22s but not the tire brand",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the excitement",
+        "known_constraint": "The claim identifies excitement but not its degree or length",
+        "created_at_step": 2
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N5",
+        "frame_id": "F2",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the car",
+        "known_constraint": "The car is referenced but its specific model or identity is not detailed in this node",
+        "created_at_step": 3
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N7",
+        "frame_id": "F1",
+        "anchor_role": "target_activity",
+        "origin": "anchored_refinement",
+        "target": "specific method or context of testing",
+        "known_constraint": "The claim specifies testing tires but not the specific driving conditions or tests",
+        "created_at_step": 4
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N9",
+        "frame_id": "F1",
+        "anchor_role": "arousal_type",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the surge",
+        "known_constraint": "The claim identifies the type of arousal but not its magnitude or temporal extent",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N10",
+        "frame_id": "F2",
+        "anchor_role": "displayed_object",
+        "origin": "anchored_refinement",
+        "target": "specific features of the car highlighted",
+        "known_constraint": "The target node specifies the car but not which features (e.g., the 22s) are the focus of the display",
+        "created_at_step": 6
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N12",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific tires or wheels being checked",
+        "known_constraint": "The claim mentions tire pressure but does not specify which tires (e.g., front, rear, or all)",
+        "created_at_step": 7
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "engine",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of the engine",
+        "known_constraint": "The target node specifies \"the engine\" but not its technical specifications",
+        "created_at_step": 8
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "associated_entity",
+        "origin": "anchored_refinement",
+        "target": "specific condition or features of the car",
+        "known_constraint": "The target node identifies the car but does not specify its condition or features",
+        "created_at_step": 10
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N20",
+        "frame_id": "F1",
+        "anchor_role": "trait",
+        "origin": "anchored_refinement",
+        "target": "specific behavioral manifestations of impulsivity",
+        "known_constraint": "The claim labels A as impulsive but does not specify the exact actions or frequency",
+        "created_at_step": 11
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "sensation",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the surge",
+        "known_constraint": "The claim identifies the sensation but not its magnitude or length",
+        "created_at_step": 12
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "caller",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "A is a participant ID, not a named entity",
+        "created_at_step": 13
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "callee",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID, not a named entity",
+        "created_at_step": 13
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N22",
+        "frame_id": "F3",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific model or identity of the car",
+        "known_constraint": "The car is referred to generically",
+        "created_at_step": 13
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N24",
+        "frame_id": "F2",
+        "anchor_role": "displayed_item",
+        "origin": "anchored_refinement",
+        "target": "specific audience or context for the display",
+        "known_constraint": "The claim identifies the tires but not who they are shown to",
+        "created_at_step": 14
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "tire_condition",
+        "origin": "anchored_refinement",
+        "target": "specific wheel position or cause of the flat",
+        "known_constraint": "The claim identifies the tire as flat but not which wheel or why",
+        "created_at_step": 15
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N30",
+        "frame_id": "F1",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific model or identity of the car",
+        "known_constraint": "The target node specifies \"the car\" but not its make or model",
+        "created_at_step": 17
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N32",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific manner of showing off",
+        "known_constraint": "The target node specifies the desire to show off the car but not the specific method or context of the display",
+        "created_at_step": 19
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "agent",
+        "origin": "anchored_refinement",
+        "target": "specific model or identity of the car",
+        "known_constraint": "The target node refers to \"the car\" without specifying its make or model",
+        "created_at_step": 21
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N38",
+        "frame_id": "F2",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific identity or model of the car",
+        "known_constraint": "The target node refers to \"the car\" without specifying its make or model",
+        "created_at_step": 23
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N40",
+        "frame_id": "F1",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific identity or model of the car",
+        "known_constraint": "The target node refers to \"the car\" but does not specify which car or its model",
+        "created_at_step": 24
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N42",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or cause of the excitement",
+        "known_constraint": "The node states the emotion but not the specific internal cause within the state description",
+        "created_at_step": 25
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "transfer_of_possession",
+            "evoking_span": "B gave A a car",
+            "meaning": "The act of transferring ownership or possession of an object"
+          },
+          {
+            "local_id": "F2",
+            "name": "vehicle_equipment",
+            "evoking_span": "a car with fresh 22s",
+            "meaning": "The state of the vehicle having specific new tires"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "giver",
+            "value": "B",
+            "meaning": "The agent performing the giving"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person receiving the object"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "a car",
+            "meaning": "The item being transferred"
+          },
+          {
+            "frame_id": "F2",
+            "role": "vehicle",
+            "value": "a car",
+            "meaning": "The vehicle possessing the equipment"
+          },
+          {
+            "frame_id": "F2",
+            "role": "equipment",
+            "value": "fresh 22s",
+            "meaning": "The specific tires on the vehicle"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or model of the car",
+            "known_constraint": "The claim specifies a car but not its make or model"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "equipment",
+            "origin": "anchored_refinement",
+            "target": "specific brand or type of 22s",
+            "known_constraint": "The claim specifies fresh 22s but not the tire brand"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car"
+          },
+          {
+            "text": "fresh 22s"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of excitement",
+            "meaning": "The internal state of experiencing excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excitement",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the excitement",
+            "known_constraint": "The claim identifies excitement but not its degree or length"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00003"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "decision",
+            "evoking_span": "decided",
+            "meaning": "The act of making a choice or determination"
+          },
+          {
+            "local_id": "F2",
+            "name": "driving",
+            "evoking_span": "drive",
+            "meaning": "The activity of operating a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "decider",
+            "value": "A",
+            "meaning": "The person making the decision"
+          },
+          {
+            "frame_id": "F1",
+            "role": "decided_content",
+            "value": "to drive the car immediately",
+            "meaning": "The specific action chosen"
+          },
+          {
+            "frame_id": "F2",
+            "role": "driver",
+            "value": "A",
+            "meaning": "The person operating the vehicle"
+          },
+          {
+            "frame_id": "F2",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being driven"
+          },
+          {
+            "frame_id": "F2",
+            "role": "time_manner",
+            "value": "immediately",
+            "meaning": "The temporal aspect of the driving"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the car",
+            "known_constraint": "The car is referenced but its specific model or identity is not detailed in this node"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00005"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "eagerness_state",
+            "evoking_span": "A was eager to test the new tires",
+            "meaning": "State of being eager to perform an action"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "Person feeling eagerness"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target_activity",
+            "value": "test the new tires",
+            "meaning": "Activity the experiencer is eager to perform"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "target_activity",
+            "origin": "anchored_refinement",
+            "target": "specific method or context of testing",
+            "known_constraint": "The claim specifies testing tires but not the specific driving conditions or tests"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "new tires"
+          }
+        ],
+        "call_id": "L00007"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physiological_arousal",
+            "evoking_span": "felt a surge of adrenaline",
+            "meaning": "The experience of a sudden increase in physiological alertness"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "arousal_type",
+            "value": "surge of adrenaline",
+            "meaning": "The specific physiological sensation"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "arousal_type",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the surge",
+            "known_constraint": "The claim identifies the type of arousal but not its magnitude or temporal extent"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00009"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted to show off",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "display_activity",
+            "evoking_span": "show off",
+            "meaning": "The activity of displaying something to others"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "show off the car",
+            "meaning": "The specific action desired"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person performing the display"
+          },
+          {
+            "frame_id": "F2",
+            "role": "displayed_object",
+            "value": "the car",
+            "meaning": "The object being displayed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "displayed_object",
+            "origin": "anchored_refinement",
+            "target": "specific features of the car highlighted",
+            "known_constraint": "The target node specifies the car but not which features (e.g., the 22s) are the focus of the display"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00011"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "necessity",
+            "evoking_span": "needed to",
+            "meaning": "The state of requiring an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "tire_inspection",
+            "evoking_span": "check the tire pressure",
+            "meaning": "The specific activity of verifying tire pressure"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who needs to perform the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "required_action",
+            "value": "check the tire pressure",
+            "meaning": "The action that is necessary"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person performing the check"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "tire pressure",
+            "meaning": "The specific attribute being checked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific tires or wheels being checked",
+            "known_constraint": "The claim mentions tire pressure but does not specify which tires (e.g., front, rear, or all)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "tire pressure"
+          }
+        ],
+        "call_id": "L00013"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "engine_activation",
+            "evoking_span": "started the engine",
+            "meaning": "The act of initiating the engine's operation"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person performing the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "engine",
+            "value": "the engine",
+            "meaning": "The mechanical component being activated"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "engine",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of the engine",
+            "known_constraint": "The target node specifies \"the engine\" but not its technical specifications"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the engine"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physiological_arousal",
+            "evoking_span": "felt a surge of adrenaline",
+            "meaning": "The experience of a sudden increase in physiological excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "sensation",
+            "value": "a surge of adrenaline",
+            "meaning": "The specific physiological state felt"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [],
+        "call_id": "L00017"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "transfer_of_possession",
+            "evoking_span": "handed A the keys",
+            "meaning": "The act of transferring control or possession of an object"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person performing the handing action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person receiving the keys"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "the keys",
+            "meaning": "The physical items being transferred"
+          },
+          {
+            "frame_id": "F1",
+            "role": "associated_entity",
+            "value": "the car",
+            "meaning": "The vehicle the keys are for"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "associated_entity",
+            "origin": "anchored_refinement",
+            "target": "specific condition or features of the car",
+            "known_constraint": "The target node identifies the car but does not specify its condition or features"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the keys"
+          },
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N20": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "personal_disposition",
+            "evoking_span": "A is an impulsive driver",
+            "meaning": "Characterization of a person's behavioral tendency"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "person",
+            "value": "A",
+            "meaning": "The individual possessing the trait"
+          },
+          {
+            "frame_id": "F1",
+            "role": "trait",
+            "value": "impulsive",
+            "meaning": "The specific behavioral characteristic"
+          },
+          {
+            "frame_id": "F1",
+            "role": "domain",
+            "value": "driver",
+            "meaning": "The context or role in which the trait is manifested"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "trait",
+            "origin": "anchored_refinement",
+            "target": "specific behavioral manifestations of impulsivity",
+            "known_constraint": "The claim labels A as impulsive but does not specify the exact actions or frequency"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00021"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physiological_arousal",
+            "evoking_span": "felt a surge of adrenaline",
+            "meaning": "The experience of a sudden increase in physiological excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "sensation",
+            "value": "a surge of adrenaline",
+            "meaning": "The specific physiological sensation felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "sensation",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the surge",
+            "known_constraint": "The claim identifies the sensation but not its magnitude or length"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "communication",
+            "evoking_span": "called",
+            "meaning": "The act of initiating a phone call"
+          },
+          {
+            "local_id": "F2",
+            "name": "reporting",
+            "evoking_span": "to say",
+            "meaning": "The act of conveying information via speech"
+          },
+          {
+            "local_id": "F3",
+            "name": "vehicle_state",
+            "evoking_span": "running perfectly",
+            "meaning": "The condition of the car's operation"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "caller",
+            "value": "A",
+            "meaning": "The person making the call"
+          },
+          {
+            "frame_id": "F1",
+            "role": "callee",
+            "value": "B",
+            "meaning": "The person receiving the call"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "to say the car was running perfectly",
+            "meaning": "The reason for the call"
+          },
+          {
+            "frame_id": "F2",
+            "role": "reporter",
+            "value": "A",
+            "meaning": "The person speaking"
+          },
+          {
+            "frame_id": "F2",
+            "role": "reported_content",
+            "value": "the car was running perfectly",
+            "meaning": "The information conveyed"
+          },
+          {
+            "frame_id": "F3",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object in the state"
+          },
+          {
+            "frame_id": "F3",
+            "role": "state",
+            "value": "running perfectly",
+            "meaning": "The specific condition of the vehicle"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "caller",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "A is a participant ID, not a named entity"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "callee",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID, not a named entity"
+          },
+          {
+            "anchor_frame_id": "F3",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific model or identity of the car",
+            "known_constraint": "The car is referred to generically"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00025"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted to",
+            "meaning": "The state of wanting or desiring to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "display",
+            "evoking_span": "show off",
+            "meaning": "The activity of displaying something to others"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The person who has the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_activity",
+            "value": "show off the new tires",
+            "meaning": "The activity A wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "displayer",
+            "value": "A",
+            "meaning": "The person performing the display"
+          },
+          {
+            "frame_id": "F2",
+            "role": "displayed_item",
+            "value": "the new tires",
+            "meaning": "The object being displayed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "displayed_item",
+            "origin": "anchored_refinement",
+            "target": "specific audience or context for the display",
+            "known_constraint": "The claim identifies the tires but not who they are shown to"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the new tires"
+          }
+        ],
+        "call_id": "L00027"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "flat_tire_encounter",
+            "evoking_span": "encountered a flat tire",
+            "meaning": "The situation of coming upon a tire with no air"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who encountered the situation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "tire_condition",
+            "value": "flat tire",
+            "meaning": "The specific state of the tire"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "tire_condition",
+            "origin": "anchored_refinement",
+            "target": "specific wheel position or cause of the flat",
+            "known_constraint": "The claim identifies the tire as flat but not which wheel or why"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "flat tire"
+          }
+        ],
+        "call_id": "L00029"
+      },
+      "N28": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of dread",
+            "meaning": "Experiencing a negative emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "Person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "dread",
+            "meaning": "Specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the car",
+            "meaning": "Object causing the emotion"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00031"
+      },
+      "N30": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "vehicle_operation",
+            "evoking_span": "drove the car",
+            "meaning": "The act of operating a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "driver",
+            "value": "A",
+            "meaning": "The person operating the vehicle"
+          },
+          {
+            "frame_id": "F1",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being driven"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "on the highway",
+            "meaning": "The path or area of travel"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific model or identity of the car",
+            "known_constraint": "The target node specifies \"the car\" but not its make or model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00033"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired to show off",
+            "meaning": "The state of wanting to display something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "show off the car",
+            "meaning": "The specific action or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific manner of showing off",
+            "known_constraint": "The target node specifies the desire to show off the car but not the specific method or context of the display"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00036"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "rapid_acceleration",
+            "evoking_span": "can accelerate rapidly",
+            "meaning": "The capability of the vehicle to increase speed quickly"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "the car",
+            "meaning": "The vehicle performing the acceleration"
+          },
+          {
+            "frame_id": "F1",
+            "role": "action",
+            "value": "accelerate",
+            "meaning": "The act of increasing speed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "manner",
+            "value": "rapidly",
+            "meaning": "The speed or rate of the acceleration"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "agent",
+            "origin": "anchored_refinement",
+            "target": "specific model or identity of the car",
+            "known_constraint": "The target node refers to \"the car\" without specifying its make or model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00039"
+      },
+      "N38": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "driving",
+            "evoking_span": "drive",
+            "meaning": "The activity of operating a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "drive the car",
+            "meaning": "The action A wants to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "driver",
+            "value": "A",
+            "meaning": "The person operating the vehicle"
+          },
+          {
+            "frame_id": "F2",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being driven"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific identity or model of the car",
+            "known_constraint": "The target node refers to \"the car\" without specifying its make or model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00042"
+      },
+      "N40": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "vehicle_operation",
+            "evoking_span": "drove the car",
+            "meaning": "The act of operating a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "driver",
+            "value": "A",
+            "meaning": "The person performing the driving"
+          },
+          {
+            "frame_id": "F1",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being driven"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific identity or model of the car",
+            "known_constraint": "The target node refers to \"the car\" but does not specify which car or its model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00044"
+      },
+      "N42": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a surge of excitement",
+            "meaning": "Experiencing a sudden increase in positive emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excitement",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "intensity",
+            "value": "surge",
+            "meaning": "The sudden, high-intensity nature of the feeling"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or cause of the excitement",
+            "known_constraint": "The node states the emotion but not the specific internal cause within the state description"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00046"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N38",
+      "Causes"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N40",
+      "xEffect"
+    ],
+    [
+      "N5",
+      "Causes"
+    ],
+    [
+      "N5",
+      "HasSubEvent"
+    ],
+    [
+      "N5",
+      "HinderedBy"
+    ],
+    [
+      "N5",
+      "isAfter"
+    ],
+    [
+      "N5",
+      "isBefore"
+    ],
+    [
+      "N5",
+      "xAttr"
+    ],
+    [
+      "N5",
+      "xEffect"
+    ],
+    [
+      "N5",
+      "xIntent"
+    ],
+    [
+      "N5",
+      "xNeed"
+    ],
+    [
+      "N5",
+      "xReact"
+    ],
+    [
+      "N5",
+      "xReason"
+    ],
+    [
+      "N5",
+      "xWant"
+    ],
+    [
+      "N6",
+      "AtLocation"
+    ],
+    [
+      "N6",
+      "CapableOf"
+    ],
+    [
+      "N6",
+      "Desires"
+    ],
+    [
+      "N6",
+      "HasProperty"
+    ],
+    [
+      "N6",
+      "MadeUpOf"
+    ],
+    [
+      "N6",
+      "NotDesires"
+    ],
+    [
+      "N6",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N38",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N40",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": "no_tail",
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00002",
+      "expansion_call_id": "L00002",
+      "decomposition_call_ids": [
+        "L00003"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [
+        "L00005"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N5",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [
+        "L00007"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7",
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N5",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [
+        "L00009"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N5",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [
+        "L00011"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N5",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N5",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14",
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N5",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 10,
+      "action": [
+        "N5",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18",
+        "N19"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N5",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N5",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N5",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S13",
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N5",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24",
+        "N25"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N5",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [
+        "L00029"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N6",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [
+        "L00031"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28",
+        "N29"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [
+        "L00033"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30",
+        "N31"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N6",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N6",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32",
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S19"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 21,
+      "action": [
+        "N6",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00038",
+      "expansion_call_id": "L00038",
+      "decomposition_call_ids": [
+        "L00039"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36"
+      ],
+      "created_slot_ids": [
+        "S20"
+      ]
+    },
+    {
+      "step": 22,
+      "action": [
+        "N6",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00040",
+      "expansion_call_id": "L00040",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 23,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [
+        "L00042"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N38",
+        "N39"
+      ],
+      "created_slot_ids": [
+        "S21"
+      ]
+    },
+    {
+      "step": 24,
+      "action": [
+        "N38",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00043",
+      "expansion_call_id": "L00043",
+      "decomposition_call_ids": [
+        "L00044"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N40",
+        "N41"
+      ],
+      "created_slot_ids": [
+        "S22"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N40",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00045",
+      "expansion_call_id": "L00045",
+      "decomposition_call_ids": [
+        "L00046"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N42"
+      ],
+      "created_slot_ids": [
+        "S23"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      3302229586,
+      3103267782,
+      1832666648,
+      2072727265,
+      2671023870,
+      2083738232,
+      3095361835,
+      619677953,
+      1265997711,
+      3519049241,
+      2634863250,
+      2103737035,
+      838649745,
+      2113127644,
+      516833517,
+      1647240091,
+      3217510761,
+      866758215,
+      601609042,
+      2874320529,
+      134319733,
+      974168906,
+      2205602746,
+      4125851320,
+      4265949244,
+      2285555210,
+      3219169927,
+      982489809,
+      4180021333,
+      3116843800,
+      3481414342,
+      94565104,
+      3965569003,
+      3215318170,
+      1914137432,
+      3276256697,
+      1485240826,
+      3965515878,
+      932717623,
+      3346000784,
+      1343299552,
+      1729279796,
+      3988085313,
+      2899711962,
+      2533817473,
+      721290052,
+      2399560710,
+      371100886,
+      1329586888,
+      2554315862,
+      2445413129,
+      2950804325,
+      3098707684,
+      2445655210,
+      4237491680,
+      312942920,
+      478358733,
+      4015394622,
+      1757639716,
+      1433292854,
+      292115599,
+      114926146,
+      3598686754,
+      3568030753,
+      1509970130,
+      3630932161,
+      2273545224,
+      2075725584,
+      2478769753,
+      2980940002,
+      255930628,
+      2461465820,
+      1123354327,
+      213841649,
+      4044318591,
+      4260219056,
+      1252094062,
+      1878736420,
+      1291045920,
+      3320891277,
+      2099507066,
+      2565615131,
+      1695963807,
+      341664096,
+      1625051193,
+      3714793526,
+      1175979354,
+      467815945,
+      808536325,
+      2322728444,
+      1855660742,
+      1767926418,
+      605324566,
+      3113108062,
+      3106778238,
+      4241828942,
+      3820156258,
+      1286041150,
+      1595826866,
+      1998763576,
+      925339170,
+      2948709251,
+      1047108494,
+      430667097,
+      1740290557,
+      2731953904,
+      1453743070,
+      3913019248,
+      3081002433,
+      3409744868,
+      2184870367,
+      1820794603,
+      2355168818,
+      112362038,
+      2321700873,
+      2612426704,
+      3525398585,
+      2026141861,
+      1272780468,
+      2789151519,
+      3287174834,
+      2376913124,
+      758945842,
+      942962329,
+      317644432,
+      2863733698,
+      2011899064,
+      3873037580,
+      832142287,
+      2844084275,
+      1369583255,
+      1060164564,
+      2813289251,
+      2955107430,
+      2816079495,
+      359456448,
+      2037726961,
+      648711677,
+      508044215,
+      83509085,
+      742306647,
+      856704751,
+      4224646876,
+      828930016,
+      1205249731,
+      133185797,
+      184840165,
+      2972300763,
+      2454123693,
+      893814132,
+      2266090050,
+      1479517280,
+      2370769639,
+      714062371,
+      3393385799,
+      2926546127,
+      1494996536,
+      3257946864,
+      4174757592,
+      3458756965,
+      3036907917,
+      3624515298,
+      905973130,
+      680547952,
+      2641719521,
+      2310161107,
+      2948790909,
+      1631402002,
+      3828508755,
+      2952063572,
+      3414500497,
+      1496198720,
+      146560161,
+      1173047246,
+      3431958940,
+      3712532008,
+      3984080183,
+      3413943890,
+      1474226068,
+      2029884527,
+      3498674711,
+      3633203741,
+      1789944114,
+      3709769027,
+      1256848150,
+      376474596,
+      1462206695,
+      1057567898,
+      2163012021,
+      282625323,
+      420576565,
+      3560204960,
+      204031188,
+      2532079292,
+      3894449229,
+      1175764900,
+      1987225609,
+      3573776228,
+      3646653312,
+      2235512169,
+      2119401209,
+      1185759742,
+      3129565959,
+      4128160770,
+      34866313,
+      2548606858,
+      1884216232,
+      3748440959,
+      2157875296,
+      167972516,
+      1910725292,
+      96616007,
+      1148250274,
+      3966476561,
+      1164918264,
+      1603185921,
+      2629866678,
+      452341449,
+      2013310408,
+      4003198614,
+      2974031138,
+      2127536983,
+      3250904289,
+      2876412027,
+      2140029550,
+      1331052792,
+      2166696775,
+      3305980147,
+      1552627065,
+      836073467,
+      244869955,
+      1898285371,
+      2777000462,
+      447488877,
+      3651912005,
+      1154171650,
+      752731919,
+      882677344,
+      2397655561,
+      3447582001,
+      1535562712,
+      3743881298,
+      2637188216,
+      897213897,
+      165626323,
+      252092271,
+      1016447681,
+      3857559219,
+      4095920053,
+      2699183585,
+      95078071,
+      3992136404,
+      2951982073,
+      2075183378,
+      906043046,
+      721357065,
+      3544565490,
+      3750050088,
+      1836324070,
+      2891396585,
+      50865928,
+      1464066487,
+      1530331384,
+      361014098,
+      3339888008,
+      3264338593,
+      585805341,
+      2608596052,
+      3657623142,
+      349630049,
+      3767224185,
+      1421346450,
+      537344739,
+      3410163789,
+      2573745168,
+      1626369543,
+      416790778,
+      721979417,
+      438531244,
+      3477308201,
+      916572577,
+      1389290803,
+      1303330525,
+      1399540398,
+      2208664330,
+      4149390987,
+      1266750736,
+      1052235546,
+      1825904395,
+      2233157061,
+      2638977775,
+      1635712211,
+      1447706447,
+      513584981,
+      1916901813,
+      767007355,
+      2763142745,
+      724010148,
+      3426036269,
+      1443494751,
+      906340400,
+      367852110,
+      3931374550,
+      389553986,
+      3732571894,
+      3522053369,
+      858785012,
+      2186344398,
+      2024712618,
+      1438354149,
+      1747281143,
+      2329029557,
+      1321098728,
+      2715973404,
+      3649633337,
+      1639597196,
+      828186537,
+      3320860009,
+      2503000494,
+      3851866880,
+      1320076922,
+      3555694699,
+      3285387265,
+      328929974,
+      3609945268,
+      2090573479,
+      1389621902,
+      3492029198,
+      1005503774,
+      4239330882,
+      1197484238,
+      2865216645,
+      1247537594,
+      2744127046,
+      2849093400,
+      492537028,
+      1120325736,
+      4161043895,
+      472940569,
+      1452095483,
+      2503615864,
+      2792085591,
+      2303068549,
+      2578264188,
+      2209222519,
+      27924039,
+      2322165071,
+      1966646888,
+      760070949,
+      3882261294,
+      884413670,
+      3219638792,
+      3133972032,
+      3621336336,
+      2396184773,
+      1453995788,
+      844794699,
+      1185358700,
+      4246852394,
+      2899777180,
+      1828151752,
+      1200114711,
+      2021281641,
+      933165229,
+      4174639405,
+      1250827959,
+      1893106555,
+      132312959,
+      528749469,
+      1474565692,
+      3535315964,
+      962869193,
+      2774449713,
+      243035652,
+      3374747689,
+      3283697687,
+      3603782106,
+      1392227601,
+      4125189287,
+      1044928306,
+      3754188161,
+      3766777375,
+      3050620852,
+      367637795,
+      3232151192,
+      1776651180,
+      519144242,
+      150585221,
+      1956195861,
+      743604578,
+      4239631851,
+      1407306230,
+      2566812179,
+      1142834883,
+      1413772318,
+      3812199976,
+      3975955655,
+      3120645951,
+      107376005,
+      3385949843,
+      3703208728,
+      1902257142,
+      2323536529,
+      1608632213,
+      3785825356,
+      3902115826,
+      3863814918,
+      1043786525,
+      3911546350,
+      1706643710,
+      3534183049,
+      3004682882,
+      2673041449,
+      48556720,
+      165949490,
+      1609309707,
+      3561293721,
+      4064112278,
+      1535600812,
+      1667605544,
+      2633683238,
+      2395713727,
+      4247308670,
+      1646391463,
+      3674916312,
+      2947166148,
+      3753870441,
+      3210056708,
+      2036675397,
+      3953202705,
+      607108773,
+      2428928114,
+      2900342480,
+      14792357,
+      667912071,
+      1799715830,
+      1955903704,
+      1176303482,
+      27053664,
+      925167715,
+      1147120480,
+      2204676953,
+      2214435400,
+      479108543,
+      2884062696,
+      2738053621,
+      1624869944,
+      2070971526,
+      1161860361,
+      2673688179,
+      911912252,
+      4160587772,
+      1616838026,
+      1757842357,
+      2810677170,
+      3845533700,
+      3878253744,
+      2535179240,
+      2927502784,
+      1216053826,
+      738808260,
+      1097063003,
+      2172169830,
+      274775809,
+      2477516263,
+      3081565808,
+      858962342,
+      1793587841,
+      3675060180,
+      4094332079,
+      3696940424,
+      1613771521,
+      1229078594,
+      1380659137,
+      3579242188,
+      2386960040,
+      2976250604,
+      370309171,
+      803920190,
+      2783518907,
+      1000484776,
+      294999268,
+      2062919086,
+      469364940,
+      922471156,
+      3548845492,
+      1933462802,
+      705647256,
+      1010209152,
+      394132422,
+      42943705,
+      325740031,
+      2255023772,
+      3399362127,
+      1179015272,
+      148617584,
+      577717769,
+      1635325205,
+      4083167805,
+      2888362004,
+      2297633102,
+      3390169638,
+      4105559220,
+      765155897,
+      2596125045,
+      2832205894,
+      2959053008,
+      1973376148,
+      182775511,
+      3294238061,
+      2245152713,
+      4263641574,
+      1513049439,
+      1548544869,
+      208185783,
+      334786848,
+      160741763,
+      2968562116,
+      4217456106,
+      215747065,
+      3447410517,
+      1886146053,
+      1485512827,
+      1275548360,
+      2040171146,
+      2054345386,
+      121170354,
+      3769837927,
+      4095760893,
+      4136788736,
+      588412546,
+      2292865217,
+      1707230833,
+      1643691721,
+      125316349,
+      1384064024,
+      4071835497,
+      4256668440,
+      2610688459,
+      647673443,
+      2734812195,
+      4201643368,
+      627521959,
+      927281817,
+      2018947747,
+      3191321193,
+      1154521879,
+      2313291839,
+      1883093164,
+      717452260,
+      1083717871,
+      4008401395,
+      1196351439,
+      110564461,
+      4013902888,
+      713925715,
+      898462032,
+      2368369637,
+      292087822,
+      2127775508,
+      3196669594,
+      1087235423,
+      2131644772,
+      2048525724,
+      3192349612,
+      2821900484,
+      2962003945,
+      3435506132,
+      3647291252,
+      974520320,
+      863853241,
+      3430819522,
+      3509696306,
+      2796306952,
+      3114057483,
+      1007482773,
+      317146934,
+      1587231225,
+      4243401447,
+      2126928162,
+      3905072846,
+      2523837155,
+      501083705,
+      193642997,
+      3640259101,
+      4239213681,
+      2114718254,
+      2608682558,
+      3154297334,
+      972082341,
+      1777386908,
+      1038527428,
+      2637328933,
+      583801835,
+      3891592661,
+      2710050220,
+      1651237602,
+      3632547176,
+      895969948,
+      2515569066,
+      1098797315,
+      2730425264,
+      419798093,
+      4175449567,
+      1562988441,
+      3512490518,
+      3041214814,
+      3004509493,
+      1559316277,
+      2341885762,
+      1920568007,
+      3016982017,
+      2941172519,
+      3841963791,
+      1764312596,
+      1125679370,
+      1496182881,
+      3200677188,
+      2933634479,
+      3835276659,
+      206465906,
+      1477265728,
+      1665090545,
+      3465955310,
+      44
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 46,
+    "api_requests": 46,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 21
+    },
+    "input_tokens": 44149,
+    "output_tokens": 4221,
+    "total_tokens": 48370,
+    "usage_missing_calls": 0,
+    "latency_seconds": 83.37512990011601,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 19159,
+        "output_tokens": 1121,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24990,
+        "output_tokens": 3100,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 46,
+    "complete_total_tokens": 48370
+  },
+  "logical_cumulative_totals": {
+    "calls": 48,
+    "latency_seconds": 88.48794330013334,
+    "parser_failed_calls": 0,
+    "usage_missing_calls": 0,
+    "reported_reasoning_tokens": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 22,
+      "initialization": 1
+    },
+    "output_tokens": 4524,
+    "input_tokens": 46246,
+    "total_tokens": 50770,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "rejected": 0,
+        "accepted": 25
+      },
+      "decomposition": {
+        "attempted": 22,
+        "rejected": 0,
+        "accepted": 22
+      },
+      "initialization": {
+        "attempted": 1,
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    "failed_calls": 0,
+    "estimated_cost": null,
+    "complete_total_tokens": 50770,
+    "reasoning_tokens_not_reported_calls": 48,
+    "api_requests": 48,
+    "tokens_by_stage": {
+      "expansion": {
+        "output_tokens": 1121,
+        "input_tokens": 19159,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 26153,
+        "usage_missing_calls": 0,
+        "output_tokens": 3335
+      },
+      "initialization": {
+        "output_tokens": 68,
+        "input_tokens": 934,
+        "usage_missing_calls": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "dfs",
+    "frontier": [
+      "N3",
+      "N2",
+      "N1",
+      "N39",
+      "N38",
+      "N41",
+      "N40"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N4",
+      "N40",
+      "N41",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific type, brand, or style of the shoes B gave A against a model B knows is incorrect",
+    "members": [
+      "C1",
+      "C23",
+      "C28"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific location or size of the hole in A's old shoes against a position B knows is incorrect",
+    "members": [
+      "C2",
+      "C13",
+      "C27"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific pair or material of A's old shoes against a pair B knows is incorrect",
+    "members": [
+      "C22"
+    ]
+  }
+]

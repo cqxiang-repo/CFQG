@@ -1,0 +1,94 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific vehicle or mode of transport involved in the flat tire incident against an incorrect vehicle type or identity",
+    "members": [
+      "C1",
+      "C6",
+      "C16",
+      "C22"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific details of the trip to the fair (such as route or duration) against incorrect trip parameters",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific cause or reason for being stranded (e.g., flat tire vs. engine failure) against an incorrect causal event",
+    "members": [
+      "C3",
+      "C8",
+      "C14"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific rescuer or method of rescue against an incorrect helper identity or rescue mechanism",
+    "members": [
+      "C4",
+      "C9"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific circumstances of being stranded (such as location or duration) against incorrect situational details",
+    "members": [
+      "C5"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific segment or side of the road where the vehicle was parked against an incorrect physical location",
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific identity of the gas station visited against an incorrect business location",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific location of the puncture on the tire against an incorrect physical position on the tire surface",
+    "members": [
+      "C17"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific type, model, or mechanism of the lifting equipment (jack) used against an incorrect tool specification",
+    "members": [
+      "C18",
+      "C19",
+      "C20"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific safety criteria or conditions for the parking location against incorrect situational requirements",
+    "members": [
+      "C21"
+    ]
+  },
+  {
+    "id": "F11",
+    "description": "Contrast the specific physical condition or damage type of the tire (e.g., punctured vs. shredded) against an incorrect state description",
+    "members": [
+      "C23"
+    ]
+  },
+  {
+    "id": "F12",
+    "description": "Contrast the specific method or technique used to repair or fix the tire against an incorrect repair mechanism",
+    "members": [
+      "C24"
+    ]
+  }
+]

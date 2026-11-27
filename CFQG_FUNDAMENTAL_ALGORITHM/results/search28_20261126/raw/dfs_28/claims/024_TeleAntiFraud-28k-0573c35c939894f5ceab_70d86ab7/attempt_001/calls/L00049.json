@@ -1,0 +1,119 @@
+{
+  "call_id": "L00049",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:07:31.841387+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: I booked a car on your website yesterday.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific type or model of car\nKnown constraint: The claim specifies a car but not its make, model, or class\nSource: asserted\nSemantic anchor: F1.reserved_item\nDiscovery path: A booked a car on B's website yesterday.\n[/C1]\n[C2]\nTarget: specific URL or domain of the website\nKnown constraint: The claim identifies B's website but not the specific address\nSource: asserted\nSemantic anchor: F2.platform\nDiscovery path: A booked a car on B's website yesterday.\n[/C2]\n[C3]\nTarget: specific details of the booking notification\nKnown constraint: The claim identifies the booking but not the specific details of the notification\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking.\n[/C3]\n[C4]\nTarget: specific technical cause of the outage\nKnown constraint: The claim states the server was down but not why\nSource: hypothetical\nSemantic anchor: F1.system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down.\n[/C4]\n[C5]\nTarget: specific format or channel of the confirmation\nKnown constraint: The claim identifies the item as a booking confirmation but not its specific medium (e.g., email, SMS)\nSource: hypothetical\nSemantic anchor: F1.item\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --Causes--> C failed to receive the booking confirmation.\n[/C5]\n[C6]\nTarget: specific nature of the technical issue\nKnown constraint: The target node specifies \"the technical issue\" but not the exact technical failure\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --xAttr--> C was frustrated by the technical issue.\n[/C6]\n[C7]\nTarget: specific content or recipient of the email\nKnown constraint: The target node specifies the type of email but not its detailed content or addressee\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --isAfter--> C attempted to send a confirmation email.\n[/C7]\n[C8]\nTarget: specific method or channel for checking\nKnown constraint: The claim specifies checking the confirmation but not how\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --xWant--> C wanted to check the booking confirmation.\n[/C8]\n[C9]\nTarget: specific failure mode or extent of damage\nKnown constraint: The claim identifies the email server but not the specific issue requiring restoration\nSource: hypothetical\nSemantic anchor: F1.target_system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --xNeed--> C needed to restore the email server.\n[/C9]\n[C10]\nTarget: specific content or subject of the notification\nKnown constraint: The claim identifies the message as a notification email but not its specific content\nSource: hypothetical\nSemantic anchor: F1.message\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --isBefore--> C received the notification email.\n[/C10]",
+  "finished_at": "2026-11-26T02:07:39.866825+00:00",
+  "latency_seconds": 8.019574800040573,
+  "error": null,
+  "raw_response": {
+    "id": "28a0bf014de049b4b61e6d352384e1f4",
+    "created": 1795658859,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific make or model of the reserved vehicle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual car model in their booking records and use a different, incorrect model to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific domain or URL of the booking platform\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own website address and can substitute a different, incorrect domain to challenge the claim.\n[/C2]\n\n[C3]\ntarget: specific details of the booking notification\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not assert a notification occurred, and B cannot verify A's private receipt of a notification that may not have been sent or received.\n[/C3]\n\n[C4]\ntarget: specific technical cause of the outage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention an outage or server down; this target is unrelated to the simple booking assertion.\n[/C4]\n\n[C5]\ntarget: specific format or channel of the confirmation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not specify a confirmation channel, and B cannot verify A's private experience of receiving a specific type of confirmation.\n[/C5]\n\n[C6]\ntarget: specific nature of the technical issue\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not involve a technical issue; this target is irrelevant to the booking assertion.\n[/C6]\n\n[C7]\ntarget: specific content or recipient of the email\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention an email; this target is irrelevant to the booking assertion.\n[/C7]\n\n[C8]\ntarget: specific method or channel for checking\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention checking a confirmation; this target is irrelevant to the booking assertion.\n[/C8]\n\n[C9]\ntarget: specific failure mode or extent of damage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention an email server failure; this target is irrelevant to the booking assertion.\n[/C9]\n\n[C10]\ntarget: specific content or subject of the notification\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention a notification email; this target is irrelevant to the booking assertion.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 602,
+      "prompt_tokens": 1604,
+      "total_tokens": 2206,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific make or model of the reserved vehicle\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual car model in their booking records and use a different, incorrect model to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific domain or URL of the booking platform\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own website address and can substitute a different, incorrect domain to challenge the claim.\n[/C2]\n\n[C3]\ntarget: specific details of the booking notification\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not assert a notification occurred, and B cannot verify A's private receipt of a notification that may not have been sent or received.\n[/C3]\n\n[C4]\ntarget: specific technical cause of the outage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention an outage or server down; this target is unrelated to the simple booking assertion.\n[/C4]\n\n[C5]\ntarget: specific format or channel of the confirmation\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not specify a confirmation channel, and B cannot verify A's private experience of receiving a specific type of confirmation.\n[/C5]\n\n[C6]\ntarget: specific nature of the technical issue\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not involve a technical issue; this target is irrelevant to the booking assertion.\n[/C6]\n\n[C7]\ntarget: specific content or recipient of the email\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention an email; this target is irrelevant to the booking assertion.\n[/C7]\n\n[C8]\ntarget: specific method or channel for checking\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention checking a confirmation; this target is irrelevant to the booking assertion.\n[/C8]\n\n[C9]\ntarget: specific failure mode or extent of damage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention an email server failure; this target is irrelevant to the booking assertion.\n[/C9]\n\n[C10]\ntarget: specific content or subject of the notification\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim does not mention a notification email; this target is irrelevant to the booking assertion.\n[/C10]",
+  "usage": {
+    "completion_tokens": 602,
+    "prompt_tokens": 1604,
+    "total_tokens": 2206,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1604,
+    "output_tokens": 602,
+    "total_tokens": 2206,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 49,
+    "api_requests": 49,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 18,
+      "feasibility": 1
+    },
+    "input_tokens": 45885,
+    "output_tokens": 5528,
+    "total_tokens": 51413,
+    "usage_missing_calls": 0,
+    "latency_seconds": 112.50252200005343,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22928,
+        "output_tokens": 2446,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 21353,
+        "output_tokens": 2480,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1604,
+        "output_tokens": 602,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 18,
+        "accepted": 18,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 49,
+    "complete_total_tokens": 51413
+  }
+}

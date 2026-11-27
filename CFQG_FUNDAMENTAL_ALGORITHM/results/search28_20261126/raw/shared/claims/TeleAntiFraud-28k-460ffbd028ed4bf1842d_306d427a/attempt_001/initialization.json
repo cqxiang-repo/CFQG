@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "purchase_items",
+      "text": "A purchased items on B's platform that have not yet arrived.",
+      "kind": "situation",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "buyer",
+          "B": "platform_owner"
+        }
+      }
+    }
+  ]
+}

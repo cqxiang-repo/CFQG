@@ -1,0 +1,2556 @@
+{
+  "step": 15,
+  "expansion_calls": 15,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "A purchased items on B's platform that have not yet arrived.",
+        "kind": "situation",
+        "predicate": "purchase_items",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "buyer",
+            "B": "platform_owner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "items",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B's platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "a cardboard box",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "a warehouse",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N3:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "a warehouse",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "a concrete floor",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N5:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B's platform can process online orders.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N3:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "B's platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "A browsed product listings on B's platform.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agent",
+            "B": "platform_owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "product listings",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B's platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "B's platform can process online orders.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N9:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "B's platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 9,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "A shipping delay hindered the delivery of the items.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "affected_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N13:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "A shipping delay",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "the items",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "A selected items from B's platform.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agent",
+            "B": "platform_owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N10:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "B's platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 11,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "A desired to receive the purchased items.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N11:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N21",
+        "text": "the purchased items",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 12,
+        "creation_ref": "entity:N20",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N22",
+        "text": "A's payment was delayed due to a bank processing error.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "account_holder"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "bank",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "B felt concerned about the delayed delivery.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N10:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "A received the items.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N18:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "the items",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 15,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N4",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N5",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N6",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N8",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N10",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N12",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N13",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N15",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N17",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N18",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N11",
+        "target_id": "N20",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N20",
+        "target_id": "N21",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N22",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N24",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N25",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "purchased_items",
+        "origin": "anchored_refinement",
+        "target": "specific type or identity of the items",
+        "known_constraint": "The claim specifies \"items\" but not their nature",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "destination",
+        "origin": "unexpressed_element",
+        "target": "specific location of non-arrival",
+        "known_constraint": "The frame implies a destination but the target node does not specify it",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "capability",
+        "origin": "anchored_refinement",
+        "target": "specific types of orders or processing steps",
+        "known_constraint": "The claim states general processing capability but not the specific scope or steps",
+        "created_at_step": 6
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "browser",
+        "origin": "anchored_refinement",
+        "target": "specific identity or role of A",
+        "known_constraint": "A is identified only as a participant in the hypothetical scenario",
+        "created_at_step": 7
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "platform",
+        "origin": "anchored_refinement",
+        "target": "specific name or type of B's platform",
+        "known_constraint": "B's platform is referenced generically without specific identification",
+        "created_at_step": 7
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "capability",
+        "origin": "anchored_refinement",
+        "target": "specific types of online orders or processing steps",
+        "known_constraint": "The claim states general processing capability but not specific order types or workflow details",
+        "created_at_step": 9
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "hindering_entity",
+        "origin": "anchored_refinement",
+        "target": "specific cause of the shipping delay",
+        "known_constraint": "The claim identifies a shipping delay but not its specific origin (e.g., weather, logistics error)",
+        "created_at_step": 10
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N15",
+        "frame_id": "F2",
+        "anchor_role": "delivered_items",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the items",
+        "known_constraint": "The claim refers to 'the items' without specifying their nature or quantity",
+        "created_at_step": 10
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "selected_items",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of the items",
+        "known_constraint": "The target node specifies \"items\" but not their specific nature",
+        "created_at_step": 11
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N20",
+        "frame_id": "F1",
+        "anchor_role": "desired_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or quantity of the items",
+        "known_constraint": "The target node specifies \"the purchased items\" but does not detail which specific items or how many",
+        "created_at_step": 12
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "payment",
+        "origin": "anchored_refinement",
+        "target": "specific amount or transaction ID of the payment",
+        "known_constraint": "The claim identifies A's payment but not the specific value",
+        "created_at_step": 13
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N22",
+        "frame_id": "F2",
+        "anchor_role": "agent",
+        "origin": "anchored_refinement",
+        "target": "specific bank name or institution",
+        "known_constraint": "The claim identifies a bank but not which one",
+        "created_at_step": 13
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N24",
+        "frame_id": "F2",
+        "anchor_role": "event",
+        "origin": "anchored_refinement",
+        "target": "specific items or order details",
+        "known_constraint": "The claim mentions delayed delivery but not which specific items",
+        "created_at_step": 14
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N25",
+        "frame_id": "F1",
+        "anchor_role": "items",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of the items",
+        "known_constraint": "The target node refers to \"the items\" without specifying their nature",
+        "created_at_step": 15
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "purchase",
+            "evoking_span": "purchased",
+            "meaning": "The act of buying goods"
+          },
+          {
+            "local_id": "F2",
+            "name": "non_arrival",
+            "evoking_span": "have not yet arrived",
+            "meaning": "The state of goods not having reached the destination"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "buyer",
+            "value": "A",
+            "meaning": "The person who bought the items"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purchased_items",
+            "value": "items",
+            "meaning": "The goods that were bought"
+          },
+          {
+            "frame_id": "F1",
+            "role": "platform",
+            "value": "B's platform",
+            "meaning": "The venue where the purchase occurred"
+          },
+          {
+            "frame_id": "F2",
+            "role": "non_arrived_items",
+            "value": "items",
+            "meaning": "The goods that have not arrived"
+          },
+          {
+            "frame_id": "F2",
+            "role": "destination",
+            "value": null,
+            "meaning": "The location where the items were expected to arrive"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "purchased_items",
+            "origin": "anchored_refinement",
+            "target": "specific type or identity of the items",
+            "known_constraint": "The claim specifies \"items\" but not their nature"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "destination",
+            "origin": "unexpressed_element",
+            "target": "specific location of non-arrival",
+            "known_constraint": "The frame implies a destination but the target node does not specify it"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "items"
+          },
+          {
+            "text": "B's platform"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "order_processing_capability",
+            "evoking_span": "can process online orders",
+            "meaning": "The platform's ability to handle online transactions"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B's platform",
+            "meaning": "The entity possessing the capability"
+          },
+          {
+            "frame_id": "F1",
+            "role": "capability",
+            "value": "process online orders",
+            "meaning": "The specific function or activity the agent can perform"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "capability",
+            "origin": "anchored_refinement",
+            "target": "specific types of orders or processing steps",
+            "known_constraint": "The claim states general processing capability but not the specific scope or steps"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's platform"
+          }
+        ],
+        "call_id": "L00007"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "online_browsing",
+            "evoking_span": "browsed product listings",
+            "meaning": "The act of viewing product information on a digital platform"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "browser",
+            "value": "A",
+            "meaning": "The person performing the browsing action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "platform",
+            "value": "B's platform",
+            "meaning": "The digital environment where listings are located"
+          },
+          {
+            "frame_id": "F1",
+            "role": "listings",
+            "value": "product listings",
+            "meaning": "The specific items or information being viewed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "browser",
+            "origin": "anchored_refinement",
+            "target": "specific identity or role of A",
+            "known_constraint": "A is identified only as a participant in the hypothetical scenario"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "platform",
+            "origin": "anchored_refinement",
+            "target": "specific name or type of B's platform",
+            "known_constraint": "B's platform is referenced generically without specific identification"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "product listings"
+          },
+          {
+            "text": "B's platform"
+          }
+        ],
+        "call_id": "L00009"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "order_processing_capability",
+            "evoking_span": "can process online orders",
+            "meaning": "The platform's ability to handle online transactions"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B's platform",
+            "meaning": "The entity possessing the capability"
+          },
+          {
+            "frame_id": "F1",
+            "role": "capability",
+            "value": "process online orders",
+            "meaning": "The specific function or action the agent can perform"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "capability",
+            "origin": "anchored_refinement",
+            "target": "specific types of online orders or processing steps",
+            "known_constraint": "The claim states general processing capability but not specific order types or workflow details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's platform"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "hindrance",
+            "evoking_span": "hindered",
+            "meaning": "An event or state obstructing or slowing down another process"
+          },
+          {
+            "local_id": "F2",
+            "name": "delivery_process",
+            "evoking_span": "delivery",
+            "meaning": "The act of transporting and handing over goods"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "hindering_entity",
+            "value": "A shipping delay",
+            "meaning": "The specific cause of the obstruction"
+          },
+          {
+            "frame_id": "F1",
+            "role": "hindered_process",
+            "value": "the delivery of the items",
+            "meaning": "The process that was obstructed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "delivered_items",
+            "value": "the items",
+            "meaning": "The objects being transported"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "hindering_entity",
+            "origin": "anchored_refinement",
+            "target": "specific cause of the shipping delay",
+            "known_constraint": "The claim identifies a shipping delay but not its specific origin (e.g., weather, logistics error)"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "delivered_items",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the items",
+            "known_constraint": "The claim refers to 'the items' without specifying their nature or quantity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A shipping delay"
+          },
+          {
+            "text": "the items"
+          }
+        ],
+        "call_id": "L00014"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "item_selection",
+            "evoking_span": "selected items",
+            "meaning": "The act of choosing specific items"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "selector",
+            "value": "A",
+            "meaning": "The person performing the selection"
+          },
+          {
+            "frame_id": "F1",
+            "role": "selected_items",
+            "value": "items",
+            "meaning": "The objects chosen"
+          },
+          {
+            "frame_id": "F1",
+            "role": "source_platform",
+            "value": "B's platform",
+            "meaning": "The platform from which items were selected"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "selected_items",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of the items",
+            "known_constraint": "The target node specifies \"items\" but not their specific nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's platform"
+          }
+        ],
+        "call_id": "L00016"
+      },
+      "N20": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_object",
+            "value": "the purchased items",
+            "meaning": "The items that are the target of the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_action",
+            "value": "receive",
+            "meaning": "The action A wishes to perform or undergo"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or quantity of the items",
+            "known_constraint": "The target node specifies \"the purchased items\" but does not detail which specific items or how many"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the purchased items"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "payment_delay",
+            "evoking_span": "A's payment was delayed",
+            "meaning": "The state of a payment being late"
+          },
+          {
+            "local_id": "F2",
+            "name": "processing_error",
+            "evoking_span": "bank processing error",
+            "meaning": "The specific technical failure causing the delay"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "payment",
+            "value": "A's payment",
+            "meaning": "The financial transaction involved"
+          },
+          {
+            "frame_id": "F1",
+            "role": "cause",
+            "value": "bank processing error",
+            "meaning": "The reason for the delay"
+          },
+          {
+            "frame_id": "F2",
+            "role": "error_type",
+            "value": "processing error",
+            "meaning": "The nature of the failure"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "bank",
+            "meaning": "The entity responsible for the processing"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "payment",
+            "origin": "anchored_refinement",
+            "target": "specific amount or transaction ID of the payment",
+            "known_constraint": "The claim identifies A's payment but not the specific value"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "agent",
+            "origin": "anchored_refinement",
+            "target": "specific bank name or institution",
+            "known_constraint": "The claim identifies a bank but not which one"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "bank"
+          }
+        ],
+        "call_id": "L00020"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt concerned",
+            "meaning": "The experience of worry or anxiety"
+          },
+          {
+            "local_id": "F2",
+            "name": "delivery_delay",
+            "evoking_span": "delayed delivery",
+            "meaning": "The late arrival of goods"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "concerned",
+            "meaning": "The specific feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the delayed delivery",
+            "meaning": "The cause of the concern"
+          },
+          {
+            "frame_id": "F2",
+            "role": "event",
+            "value": "delivery",
+            "meaning": "The act of delivering"
+          },
+          {
+            "frame_id": "F2",
+            "role": "status",
+            "value": "delayed",
+            "meaning": "The state of being late"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "event",
+            "origin": "anchored_refinement",
+            "target": "specific items or order details",
+            "known_constraint": "The claim mentions delayed delivery but not which specific items"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00022"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "item_receipt",
+            "evoking_span": "A received the items",
+            "meaning": "The act of obtaining or being given the items"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person who receives the items"
+          },
+          {
+            "frame_id": "F1",
+            "role": "items",
+            "value": "the items",
+            "meaning": "The objects being received"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "items",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of the items",
+            "known_constraint": "The target node refers to \"the items\" without specifying their nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the items"
+          }
+        ],
+        "call_id": "L00024"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N10",
+      "HasSubEvent"
+    ],
+    [
+      "N10",
+      "oReact"
+    ],
+    [
+      "N11",
+      "Desires"
+    ],
+    [
+      "N13",
+      "HinderedBy"
+    ],
+    [
+      "N18",
+      "isBefore"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "CapableOf"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "HasProperty"
+    ],
+    [
+      "N5",
+      "MadeUpOf"
+    ],
+    [
+      "N9",
+      "CapableOf"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N10",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N10",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N11",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N13",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N18",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N9",
+        "CapableOf"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 2,
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00002",
+      "expansion_call_id": "L00002",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 4,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [
+        "L00007"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [
+        "L00009"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N4",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N9",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N13",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 4,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16",
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N10",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18",
+        "N19"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N11",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N20",
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [
+        "L00020"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N10",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [
+        "L00022"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N18",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [
+        "L00024"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      1648090512,
+      1847367086,
+      2841748471,
+      3248229336,
+      3508059267,
+      3235259236,
+      2875879847,
+      21617319,
+      154113235,
+      2886783139,
+      237640015,
+      2499351428,
+      507442267,
+      712438889,
+      4162006994,
+      4034998435,
+      3643782737,
+      1990167389,
+      2939145624,
+      3168963225,
+      3686908505,
+      183701100,
+      3622181718,
+      3380492719,
+      3932347083,
+      627610215,
+      1849073422,
+      2533985348,
+      3630129785,
+      1600875427,
+      3381417004,
+      3558457825,
+      3345056016,
+      560110908,
+      2785513132,
+      4066333510,
+      1129043808,
+      1313614356,
+      222298882,
+      2897650358,
+      2494778759,
+      3379018411,
+      3819290747,
+      32795780,
+      2642106646,
+      3622344050,
+      1881478481,
+      1809623590,
+      3793963464,
+      1869779663,
+      3286821019,
+      3607795407,
+      3097318576,
+      3159323544,
+      241083423,
+      1251559625,
+      1039139163,
+      2168111229,
+      190687737,
+      1744579856,
+      3936434854,
+      4118547829,
+      1436182845,
+      2460241709,
+      3825554217,
+      4114304897,
+      762987923,
+      1582899161,
+      3843655097,
+      1303907716,
+      3682594021,
+      532806366,
+      2227979919,
+      1863295435,
+      4065991664,
+      1821482391,
+      3700084337,
+      3900780972,
+      2293539843,
+      4088759671,
+      713140633,
+      310932699,
+      621453620,
+      2311897193,
+      3091523913,
+      768958379,
+      3360381848,
+      2622806357,
+      1011461689,
+      1952758117,
+      782189640,
+      1277089691,
+      4156425378,
+      291321024,
+      3927133801,
+      3202083659,
+      312399957,
+      2958098660,
+      4217823711,
+      2712002546,
+      765863160,
+      165061155,
+      3483286986,
+      3280525418,
+      361110759,
+      3331667997,
+      2736853790,
+      2256226500,
+      3293737939,
+      203696886,
+      368207732,
+      3689829681,
+      289386100,
+      2209815517,
+      1079491884,
+      3992913581,
+      3262919896,
+      1859052038,
+      914548814,
+      3086501936,
+      3381872653,
+      297854907,
+      2231011994,
+      3369156526,
+      282516274,
+      2060417053,
+      1374473588,
+      2559535337,
+      2922270866,
+      978014365,
+      3845517455,
+      3896206348,
+      2937236126,
+      4036377795,
+      2900503768,
+      3797432802,
+      839695495,
+      3295797551,
+      4289538205,
+      2542889382,
+      4042284107,
+      271786478,
+      748701696,
+      1532186968,
+      3114954482,
+      2443456001,
+      2283751204,
+      1166382545,
+      1336951577,
+      3584798212,
+      3969086069,
+      3877719003,
+      3893646032,
+      1871436524,
+      2748369638,
+      1239579046,
+      1150823809,
+      1369968897,
+      328046924,
+      4258216029,
+      3881470301,
+      1391973882,
+      3584408918,
+      313469108,
+      1340457685,
+      2465341781,
+      2504291852,
+      1978600280,
+      1138751415,
+      1632758486,
+      367842862,
+      2865011590,
+      3936844529,
+      2951238204,
+      2188148732,
+      2908314705,
+      3510044458,
+      940369727,
+      66057502,
+      2230811928,
+      3930620316,
+      799115645,
+      2635860688,
+      4184863325,
+      2833737488,
+      779276931,
+      3346776035,
+      4289486264,
+      1237124269,
+      3897862546,
+      4239399457,
+      3957426780,
+      1657964201,
+      3087640546,
+      900524644,
+      665004074,
+      1819564835,
+      1367466003,
+      836054892,
+      1228790558,
+      408626940,
+      562033074,
+      2181653864,
+      1313162025,
+      2480649639,
+      3264037125,
+      792043551,
+      3251350478,
+      1483924679,
+      2530074590,
+      2722325346,
+      68075158,
+      410571252,
+      1875899418,
+      328070794,
+      1441514836,
+      256227679,
+      3939027006,
+      1681810079,
+      96106238,
+      2930114889,
+      2156057357,
+      4113086112,
+      840378768,
+      2958222368,
+      149653133,
+      2275883106,
+      4178128640,
+      3487597538,
+      28180266,
+      3135225548,
+      2703265317,
+      3630635013,
+      1374785724,
+      1780543892,
+      2911308659,
+      2346896287,
+      4088902375,
+      3443986352,
+      25119613,
+      1132940778,
+      1996926745,
+      724735848,
+      1684025475,
+      1900035929,
+      1463027861,
+      4015626845,
+      4237867215,
+      3550290541,
+      1769650626,
+      555110206,
+      945585008,
+      1933199282,
+      2721210991,
+      303113920,
+      1790539986,
+      3576137264,
+      1349563206,
+      274612790,
+      4082388314,
+      1413626808,
+      3589766049,
+      1448736862,
+      3812322681,
+      668985359,
+      343509013,
+      1464820747,
+      2381970687,
+      2865144352,
+      569392579,
+      3897171504,
+      2582994365,
+      4247101487,
+      3694014367,
+      3279647224,
+      919863242,
+      1367725522,
+      3214345919,
+      310094805,
+      4021575948,
+      3231467092,
+      241996509,
+      1032515255,
+      2743151467,
+      3883608494,
+      2060719004,
+      3498587038,
+      433217919,
+      3823302941,
+      3293609273,
+      1639529484,
+      2894040227,
+      1501690519,
+      641872080,
+      1091425082,
+      1100017235,
+      178942258,
+      810147664,
+      828537938,
+      3821893679,
+      397152215,
+      2864373408,
+      1784631716,
+      2609182611,
+      2567720546,
+      1131757248,
+      922093580,
+      1110139857,
+      2514273195,
+      1611200010,
+      2941845237,
+      1982210415,
+      3827598133,
+      2852589384,
+      4080978064,
+      2965365600,
+      1873999363,
+      695526351,
+      4185754925,
+      4039002437,
+      1893371210,
+      2205259738,
+      561207124,
+      227625388,
+      1993807973,
+      2044402634,
+      3497205008,
+      3971447694,
+      3897667020,
+      2617936238,
+      2650115706,
+      265744038,
+      3755457097,
+      583957834,
+      517579128,
+      2526729972,
+      2063546630,
+      2575539829,
+      3108754292,
+      511933923,
+      631494838,
+      3004216401,
+      3841798396,
+      3453267613,
+      2605208537,
+      1033906267,
+      3953789694,
+      3409153214,
+      1081788584,
+      848484549,
+      2601261710,
+      2167489142,
+      3834021898,
+      3864739199,
+      284317717,
+      2145557709,
+      2253141993,
+      3992914519,
+      1671203380,
+      2013975549,
+      1288350473,
+      777193084,
+      865095690,
+      388182846,
+      973387287,
+      2423923034,
+      3585272131,
+      1982437707,
+      1316747028,
+      4229130477,
+      3107969882,
+      2678601638,
+      4192668208,
+      1910234533,
+      130513600,
+      3735576421,
+      372215740,
+      1773983829,
+      354822028,
+      2221111841,
+      2351967271,
+      2879258751,
+      4222906626,
+      3360929498,
+      2253352186,
+      2661545746,
+      518821799,
+      1282129277,
+      798670989,
+      3808146788,
+      2283847897,
+      3917026440,
+      2286654841,
+      4121820789,
+      1127778849,
+      2157030766,
+      3936696347,
+      4053087961,
+      2039425339,
+      301166669,
+      3610372662,
+      904497713,
+      2778700210,
+      2940823105,
+      4122117944,
+      324843478,
+      1688715592,
+      3324909038,
+      2382154758,
+      4111315218,
+      1036505675,
+      3084686144,
+      2723825828,
+      3911799439,
+      606145812,
+      2023096488,
+      2276736411,
+      3573576471,
+      3278093964,
+      1299330305,
+      927926426,
+      571498255,
+      4241432589,
+      2612652117,
+      1733348043,
+      1321139153,
+      644692632,
+      3878973579,
+      553003910,
+      1347310785,
+      3197000665,
+      267956734,
+      644356772,
+      3338935067,
+      961250614,
+      4207552122,
+      1204542175,
+      2802831931,
+      3267146922,
+      3937863123,
+      2954922273,
+      4103947716,
+      2983885504,
+      3138168307,
+      3988374202,
+      2047333947,
+      2531858031,
+      390107570,
+      1338398068,
+      1132533453,
+      2141637490,
+      4044614523,
+      744043941,
+      95606702,
+      2586891102,
+      3213177930,
+      886273149,
+      314025537,
+      3318348230,
+      3415017984,
+      2822713664,
+      3004190584,
+      670811520,
+      1140745757,
+      1712318791,
+      900396403,
+      1300460817,
+      1052119249,
+      2192428547,
+      4073928919,
+      2938042929,
+      2508022663,
+      3765026808,
+      555670821,
+      1414979903,
+      4213930212,
+      1742938210,
+      2868940644,
+      1230983596,
+      1082644290,
+      2724718422,
+      259719855,
+      1933157032,
+      2164036944,
+      1842720851,
+      1905071372,
+      954083821,
+      2925445011,
+      1863325857,
+      2228022832,
+      2422441543,
+      1587301841,
+      3571311491,
+      3755541556,
+      864627789,
+      256985143,
+      3923928446,
+      2402891315,
+      305180670,
+      283477574,
+      2604206981,
+      2228115263,
+      657689322,
+      2570372101,
+      3285810833,
+      3133833045,
+      2752470782,
+      162974059,
+      493402834,
+      4096916435,
+      3690280219,
+      3177142239,
+      708417000,
+      3045266389,
+      1292801472,
+      2059762740,
+      883218401,
+      2464093780,
+      719746331,
+      3736938017,
+      926758488,
+      2613921103,
+      173423510,
+      1994181510,
+      3357974959,
+      3516411004,
+      2059478228,
+      3561909287,
+      7023063,
+      3102534083,
+      2342512212,
+      1227273608,
+      3069328338,
+      2699161196,
+      1313796722,
+      4077954691,
+      2823124548,
+      2260188227,
+      98111908,
+      531076618,
+      2463147075,
+      2281372336,
+      2427994619,
+      2141525217,
+      1893408674,
+      1415881534,
+      1792915828,
+      4178637528,
+      2663301086,
+      931958904,
+      1397183656,
+      1734470426,
+      2762560433,
+      1941341166,
+      3786595745,
+      834420891,
+      2484017103,
+      1769737619,
+      4257813010,
+      958519070,
+      1918750499,
+      623297447,
+      2965736647,
+      2031399122,
+      1753336021,
+      3385832041,
+      3410820649,
+      873773679,
+      831022321,
+      93667207,
+      1076640023,
+      2914463370,
+      2805245448,
+      493560234,
+      2302301353,
+      2872792029,
+      3875201214,
+      700950967,
+      253729544,
+      4107260873,
+      3160804611,
+      801504077,
+      1833448113,
+      3295452230,
+      688620389,
+      954190398,
+      1036700723,
+      3557086943,
+      2473177136,
+      3862076780,
+      1835412408,
+      3080699000,
+      1257167161,
+      122499852,
+      3449836558,
+      3497363969,
+      376713994,
+      1308146263,
+      1932522213,
+      2099559852,
+      2063618146,
+      3852965479,
+      4158890690,
+      2843326672,
+      344469749,
+      825342773,
+      2502223945,
+      1283403011,
+      3602428740,
+      3729826235,
+      3554941120,
+      2281589102,
+      3767532251,
+      1696393897,
+      219971319,
+      1954454617,
+      563505979,
+      2375235355,
+      1150510233,
+      2436386758,
+      3928502586,
+      3750784085,
+      4186150415,
+      2612582099,
+      22
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 24,
+    "api_requests": 24,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 9
+    },
+    "input_tokens": 22144,
+    "output_tokens": 2038,
+    "total_tokens": 24182,
+    "usage_missing_calls": 0,
+    "latency_seconds": 40.07453549990896,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11396,
+        "output_tokens": 620,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 10748,
+        "output_tokens": 1418,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 15,
+        "accepted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 9,
+        "accepted": 9,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 24,
+    "complete_total_tokens": 24182
+  },
+  "logical_cumulative_totals": {
+    "usage_missing_calls": 0,
+    "complete_total_tokens": 26573,
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 26,
+    "total_tokens": 26573,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 11396,
+        "usage_missing_calls": 0,
+        "output_tokens": 620
+      },
+      "decomposition": {
+        "input_tokens": 11914,
+        "usage_missing_calls": 0,
+        "output_tokens": 1638
+      },
+      "initialization": {
+        "input_tokens": 935,
+        "usage_missing_calls": 0,
+        "output_tokens": 70
+      }
+    },
+    "calls_by_stage": {
+      "expansion": 15,
+      "decomposition": 10,
+      "initialization": 1
+    },
+    "estimated_cost": null,
+    "output_tokens": 2328,
+    "api_requests": 26,
+    "calls": 26,
+    "failed_calls": 0,
+    "parser_failed_calls": 0,
+    "input_tokens": 24245,
+    "latency_seconds": 45.18035959993722,
+    "parser_results_by_stage": {
+      "expansion": {
+        "accepted": 15,
+        "attempted": 15,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 10,
+        "attempted": 10,
+        "rejected": 0
+      },
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "random",
+    "frontier": null,
+    "seen": []
+  }
+}

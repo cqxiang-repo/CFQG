@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "A and B previously met at Li's gathering.",
+      "kind": "situation",
+      "predicate": "meet_at_gathering",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "participant",
+          "B": "participant"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

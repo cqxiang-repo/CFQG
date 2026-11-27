@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B's shopping points will expire tonight at midnight.",
+      "kind": "state",
+      "predicate": "points_expire",
+      "roles": {
+        "x": "none",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "B": "owner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "B's shopping points",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "expiration",
+          "evoking_span": "expire",
+          "meaning": "The state of validity ending for the points"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "expiring_entity",
+          "value": "B's shopping points",
+          "meaning": "The specific points that are expiring"
+        },
+        {
+          "frame_id": "F1",
+          "role": "expiration_time",
+          "value": "tonight at midnight",
+          "meaning": "The specific time when the expiration occurs"
+        }
+      ],
+      "open_slots": [],
+      "entity_mentions": [
+        {
+          "text": "B's shopping points"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

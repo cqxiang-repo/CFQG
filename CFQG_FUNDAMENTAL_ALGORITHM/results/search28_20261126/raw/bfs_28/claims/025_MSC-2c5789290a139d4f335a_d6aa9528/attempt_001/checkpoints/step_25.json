@@ -1,0 +1,3578 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B saw Justin Bieber live twice.",
+        "kind": "situation",
+        "predicate": "see_artist_live",
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "viewer"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B felt a surge of excitement.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "B had a severe migraine.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "severe migraine",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "B saw Justin Bieber live a third time.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "viewer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B is a devoted fan of Justin Bieber.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "B watched Justin Bieber perform.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "viewer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B bought tickets to see Justin Bieber.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "buyer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:isAfter:1",
+        "decomposition_status": "failed"
+      },
+      {
+        "id": "N13",
+        "text": "B wanted to see Justin Bieber live again.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "B was a devoted fan of Justin Bieber.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "B needed to purchase tickets.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "tickets",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "B felt excitement.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "B felt a sense of excitement.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N21",
+        "text": "a stadium",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N22",
+        "text": "Justin Bieber is a Canadian singer.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N2:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "a guitar",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "B dislikes the loud crowds at Justin Bieber concerts.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "Justin Bieber concerts",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "the loud crowds",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "A watched a concert performance by Justin Bieber.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "observer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N30",
+        "text": "Justin Bieber",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N29",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "concert performance",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N29",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "B decided to buy a concert ticket.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N3:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "a concert ticket",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 20,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "a blood vessel",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N5:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "A used a cold compress to relieve the severe migraine.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N5:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "cold compress",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "severe migraine",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N6",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N10",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N13",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N15",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N17",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N19",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N20",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N21",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N22",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N24",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N25",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N29",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N29",
+        "target_id": "N30",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N29",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N32",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N34",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N35",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N37",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "performer",
+        "origin": "anchored_refinement",
+        "target": "specific identity verification of the performer",
+        "known_constraint": "The claim names Justin Bieber but does not verify identity beyond the name",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "event_type",
+        "origin": "anchored_refinement",
+        "target": "specific venue or context of the live performance",
+        "known_constraint": "The claim specifies live but not the location or specific show",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or context of the excitement",
+        "known_constraint": "The claim identifies excitement but not the specific aspect of the concert causing it",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "affliction",
+        "origin": "anchored_refinement",
+        "target": "specific physiological symptoms or duration",
+        "known_constraint": "The claim identifies the condition as a severe migraine but not its specific symptoms or duration",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "occurrence_count",
+        "origin": "anchored_refinement",
+        "target": "specific date or location of the third attendance",
+        "known_constraint": "The claim specifies the ordinal count but not the temporal or spatial details",
+        "created_at_step": 3
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "fan",
+        "origin": "anchored_refinement",
+        "target": "specific identity or background of B",
+        "known_constraint": "B is identified only as a participant",
+        "created_at_step": 4
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "celebrity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of Justin Bieber admired",
+        "known_constraint": "The claim identifies the celebrity but not the specific attribute (music, looks, etc.)",
+        "created_at_step": 4
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "performance_activity",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the performance",
+        "known_constraint": "The target node specifies \"perform\" but not the specific type of performance (e.g., concert, show)",
+        "created_at_step": 6
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N13",
+        "frame_id": "F2",
+        "anchor_role": "performer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the performer",
+        "known_constraint": "The claim identifies Justin Bieber but not the specific tour or event",
+        "created_at_step": 8
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "object_of_fandom",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of Justin Bieber admired",
+        "known_constraint": "The claim identifies Justin Bieber but not the specific qualities (e.g., music, appearance) that constitute the fandom",
+        "created_at_step": 9
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N17",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or event of tickets",
+        "known_constraint": "The claim identifies tickets but not the specific event or tier",
+        "created_at_step": 10
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N19",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the excitement",
+        "known_constraint": "The claim identifies excitement but not its degree or temporal extent",
+        "created_at_step": 11
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N20",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the excitement",
+        "known_constraint": "The claim identifies excitement but not its degree or temporal extent",
+        "created_at_step": 12
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N25",
+        "frame_id": "F1",
+        "anchor_role": "evaluated_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the crowds disliked",
+        "known_constraint": "The claim identifies the loud crowds but not the specific behavior or noise level",
+        "created_at_step": 18
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N25",
+        "frame_id": "F3",
+        "anchor_role": "event",
+        "origin": "anchored_refinement",
+        "target": "specific instance or location of the concerts",
+        "known_constraint": "The claim refers to concerts generally, not a specific date or venue",
+        "created_at_step": 18
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N29",
+        "frame_id": "F1",
+        "anchor_role": "performance_type",
+        "origin": "anchored_refinement",
+        "target": "specific concert details or location",
+        "known_constraint": "The claim identifies a concert performance but not the specific venue or date",
+        "created_at_step": 19
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N32",
+        "frame_id": "F2",
+        "anchor_role": "item",
+        "origin": "anchored_refinement",
+        "target": "specific concert or event associated with the ticket",
+        "known_constraint": "The claim identifies a concert ticket but not the specific event",
+        "created_at_step": 20
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "instrument",
+        "origin": "anchored_refinement",
+        "target": "specific type or temperature of the cold compress",
+        "known_constraint": "The claim specifies a cold compress but not its exact physical properties",
+        "created_at_step": 24
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "condition",
+        "origin": "anchored_refinement",
+        "target": "specific severity metrics or duration of the migraine",
+        "known_constraint": "The claim specifies severe migraine but not the exact clinical severity or duration",
+        "created_at_step": 24
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "live_performance_attendance",
+            "evoking_span": "saw Justin Bieber live",
+            "meaning": "Attending a live performance by a specific artist"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "attendee",
+            "value": "B",
+            "meaning": "The person who attended the event"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The artist performing live"
+          },
+          {
+            "frame_id": "F1",
+            "role": "event_type",
+            "value": "live",
+            "meaning": "The mode of the performance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "frequency",
+            "value": "twice",
+            "meaning": "The number of times the event occurred"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "performer",
+            "origin": "anchored_refinement",
+            "target": "specific identity verification of the performer",
+            "known_constraint": "The claim names Justin Bieber but does not verify identity beyond the name"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "event_type",
+            "origin": "anchored_refinement",
+            "target": "specific venue or context of the live performance",
+            "known_constraint": "The claim specifies live but not the location or specific show"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a surge of excitement",
+            "meaning": "Experiencing a sudden increase in positive emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excitement",
+            "meaning": "The specific emotion felt"
+          },
+          {
+            "frame_id": "F1",
+            "role": "intensity",
+            "value": "surge",
+            "meaning": "The sudden and strong nature of the feeling"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or context of the excitement",
+            "known_constraint": "The claim identifies excitement but not the specific aspect of the concert causing it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "bodily_affliction",
+            "evoking_span": "had a severe migraine",
+            "meaning": "The state of suffering from a severe headache"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the affliction"
+          },
+          {
+            "frame_id": "F1",
+            "role": "affliction",
+            "value": "severe migraine",
+            "meaning": "The specific medical condition"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "affliction",
+            "origin": "anchored_refinement",
+            "target": "specific physiological symptoms or duration",
+            "known_constraint": "The claim identifies the condition as a severe migraine but not its specific symptoms or duration"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "severe migraine"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "live_performance_attendance",
+            "evoking_span": "saw Justin Bieber live",
+            "meaning": "Attending a live performance by a specific artist"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "attendee",
+            "value": "B",
+            "meaning": "The person attending the event"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The artist performing live"
+          },
+          {
+            "frame_id": "F1",
+            "role": "occurrence_count",
+            "value": "a third time",
+            "meaning": "The ordinal frequency of the attendance"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "occurrence_count",
+            "origin": "anchored_refinement",
+            "target": "specific date or location of the third attendance",
+            "known_constraint": "The claim specifies the ordinal count but not the temporal or spatial details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "fan_status",
+            "evoking_span": "devoted fan",
+            "meaning": "The state of being a dedicated admirer of a celebrity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "fan",
+            "value": "B",
+            "meaning": "The person holding the fan status"
+          },
+          {
+            "frame_id": "F1",
+            "role": "celebrity",
+            "value": "Justin Bieber",
+            "meaning": "The person being admired"
+          },
+          {
+            "frame_id": "F1",
+            "role": "degree",
+            "value": "devoted",
+            "meaning": "The intensity or quality of the fandom"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "fan",
+            "origin": "anchored_refinement",
+            "target": "specific identity or background of B",
+            "known_constraint": "B is identified only as a participant"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "celebrity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of Justin Bieber admired",
+            "known_constraint": "The claim identifies the celebrity but not the specific attribute (music, looks, etc.)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "live_performance_viewing",
+            "evoking_span": "watched Justin Bieber perform",
+            "meaning": "The act of observing a live musical performance"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "viewer",
+            "value": "B",
+            "meaning": "The person performing the watching"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The person performing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performance_activity",
+            "value": "perform",
+            "meaning": "The activity being observed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "performance_activity",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the performance",
+            "known_constraint": "The target node specifies \"perform\" but not the specific type of performance (e.g., concert, show)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00011"
+      },
+      "N12": {
+        "status": "failed",
+        "call_id": "L00013",
+        "error": "Unknown slot anchor"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring"
+          },
+          {
+            "local_id": "F2",
+            "name": "live_performance_viewing",
+            "evoking_span": "see Justin Bieber live",
+            "meaning": "The activity of watching a live performance"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "see Justin Bieber live again",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "viewer",
+            "value": "B",
+            "meaning": "The person who would see the performance"
+          },
+          {
+            "frame_id": "F2",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The person performing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "performance_mode",
+            "value": "live",
+            "meaning": "The mode of the performance"
+          },
+          {
+            "frame_id": "F2",
+            "role": "frequency",
+            "value": "again",
+            "meaning": "The temporal aspect of the desired viewing"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "performer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the performer",
+            "known_constraint": "The claim identifies Justin Bieber but not the specific tour or event"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "fandom_state",
+            "evoking_span": "was a devoted fan of",
+            "meaning": "State of being a dedicated admirer of a person"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "fan",
+            "value": "B",
+            "meaning": "The person holding the fan status"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object_of_fandom",
+            "value": "Justin Bieber",
+            "meaning": "The person being admired"
+          },
+          {
+            "frame_id": "F1",
+            "role": "degree",
+            "value": "devoted",
+            "meaning": "The intensity or quality of the fandom"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object_of_fandom",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of Justin Bieber admired",
+            "known_constraint": "The claim identifies Justin Bieber but not the specific qualities (e.g., music, appearance) that constitute the fandom"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00017"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "necessity",
+            "evoking_span": "needed",
+            "meaning": "The state of requiring an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "ticket_purchase",
+            "evoking_span": "purchase tickets",
+            "meaning": "The specific commercial transaction required"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity experiencing the necessity"
+          },
+          {
+            "frame_id": "F1",
+            "role": "necessary_action",
+            "value": "purchase tickets",
+            "meaning": "The action that is required"
+          },
+          {
+            "frame_id": "F2",
+            "role": "buyer",
+            "value": "B",
+            "meaning": "The entity performing the purchase"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "tickets",
+            "meaning": "The items being purchased"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or event of tickets",
+            "known_constraint": "The claim identifies tickets but not the specific event or tier"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "tickets"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt excitement",
+            "meaning": "The state of experiencing a positive emotion"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "excitement",
+            "meaning": "The specific emotion experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the excitement",
+            "known_constraint": "The claim identifies excitement but not its degree or temporal extent"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00021"
+      },
+      "N20": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of excitement",
+            "meaning": "The state of experiencing excitement"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of excitement",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the excitement",
+            "known_constraint": "The claim identifies excitement but not its degree or temporal extent"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "person_description",
+            "evoking_span": "Justin Bieber is a Canadian singer",
+            "meaning": "Describing the nationality and profession of a person"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "person",
+            "value": "Justin Bieber",
+            "meaning": "The individual being described"
+          },
+          {
+            "frame_id": "F1",
+            "role": "nationality",
+            "value": "Canadian",
+            "meaning": "The nationality attributed to the person"
+          },
+          {
+            "frame_id": "F1",
+            "role": "profession",
+            "value": "singer",
+            "meaning": "The profession attributed to the person"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          }
+        ],
+        "call_id": "L00026"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "B's negative attitude toward the loud crowds"
+          },
+          {
+            "local_id": "F2",
+            "name": "crowd_presence",
+            "evoking_span": "loud crowds",
+            "meaning": "The specific group of people characterized as loud"
+          },
+          {
+            "local_id": "F3",
+            "name": "musical_event",
+            "evoking_span": "Justin Bieber concerts",
+            "meaning": "The event context where the crowds are present"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_entity",
+            "value": "the loud crowds",
+            "meaning": "The entity being disliked"
+          },
+          {
+            "frame_id": "F2",
+            "role": "crowd",
+            "value": "the loud crowds",
+            "meaning": "The group of people"
+          },
+          {
+            "frame_id": "F2",
+            "role": "attribute",
+            "value": "loud",
+            "meaning": "The characteristic of the crowd"
+          },
+          {
+            "frame_id": "F3",
+            "role": "event",
+            "value": "Justin Bieber concerts",
+            "meaning": "The concert events"
+          },
+          {
+            "frame_id": "F3",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The artist performing at the concerts"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "evaluated_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the crowds disliked",
+            "known_constraint": "The claim identifies the loud crowds but not the specific behavior or noise level"
+          },
+          {
+            "anchor_frame_id": "F3",
+            "anchor_role": "event",
+            "origin": "anchored_refinement",
+            "target": "specific instance or location of the concerts",
+            "known_constraint": "The claim refers to concerts generally, not a specific date or venue"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          },
+          {
+            "text": "Justin Bieber concerts"
+          },
+          {
+            "text": "the loud crowds"
+          }
+        ],
+        "call_id": "L00031"
+      },
+      "N29": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "live_performance_attendance",
+            "evoking_span": "watched a concert performance",
+            "meaning": "Attending a live musical performance"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "audience",
+            "value": "A",
+            "meaning": "The person who watched the performance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performer",
+            "value": "Justin Bieber",
+            "meaning": "The artist performing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "performance_type",
+            "value": "concert performance",
+            "meaning": "The specific type of event attended"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "performance_type",
+            "origin": "anchored_refinement",
+            "target": "specific concert details or location",
+            "known_constraint": "The claim identifies a concert performance but not the specific venue or date"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "Justin Bieber"
+          },
+          {
+            "text": "concert performance"
+          }
+        ],
+        "call_id": "L00033"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "decision",
+            "evoking_span": "decided to",
+            "meaning": "The act of making a choice"
+          },
+          {
+            "local_id": "F2",
+            "name": "purchase",
+            "evoking_span": "buy",
+            "meaning": "The act of acquiring something in exchange for payment"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "decider",
+            "value": "B",
+            "meaning": "The person making the decision"
+          },
+          {
+            "frame_id": "F1",
+            "role": "decided_content",
+            "value": "to buy a concert ticket",
+            "meaning": "The content of the decision"
+          },
+          {
+            "frame_id": "F2",
+            "role": "buyer",
+            "value": "B",
+            "meaning": "The person performing the purchase"
+          },
+          {
+            "frame_id": "F2",
+            "role": "item",
+            "value": "a concert ticket",
+            "meaning": "The object being purchased"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "item",
+            "origin": "anchored_refinement",
+            "target": "specific concert or event associated with the ticket",
+            "known_constraint": "The claim identifies a concert ticket but not the specific event"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a concert ticket"
+          }
+        ],
+        "call_id": "L00035"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "medical_treatment",
+            "evoking_span": "used a cold compress to relieve the severe migraine",
+            "meaning": "Applying a physical remedy to alleviate a medical condition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "Person applying the treatment"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "cold compress",
+            "meaning": "Object used for treatment"
+          },
+          {
+            "frame_id": "F1",
+            "role": "condition",
+            "value": "severe migraine",
+            "meaning": "Medical condition being treated"
+          },
+          {
+            "frame_id": "F1",
+            "role": "goal",
+            "value": "relieve",
+            "meaning": "Intended outcome of the treatment"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "instrument",
+            "origin": "anchored_refinement",
+            "target": "specific type or temperature of the cold compress",
+            "known_constraint": "The claim specifies a cold compress but not its exact physical properties"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "condition",
+            "origin": "anchored_refinement",
+            "target": "specific severity metrics or duration of the migraine",
+            "known_constraint": "The claim specifies severe migraine but not the exact clinical severity or duration"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "cold compress"
+          },
+          {
+            "text": "severe migraine"
+          }
+        ],
+        "call_id": "L00040"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N5",
+      "CapableOf"
+    ],
+    [
+      "N5",
+      "HasProperty"
+    ],
+    [
+      "N5",
+      "MadeUpOf"
+    ],
+    [
+      "N5",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": "no_tail",
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [
+        "L00011"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [
+        "L00026"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "failed",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "api_or_format_error: unanchored_x",
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "failed",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "api_or_format_error: unanchored_x",
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [
+        "L00031"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26",
+        "N27",
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [
+        "L00033"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29",
+        "N30",
+        "N31"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [
+        "L00035"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32",
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 21,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N5",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 23,
+      "action": [
+        "N5",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00038",
+      "expansion_call_id": "L00038",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 24,
+      "action": [
+        "N5",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [
+        "L00040"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36",
+        "N37"
+      ],
+      "created_slot_ids": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N5",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": "no_tail",
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      4039112640,
+      373589102,
+      1787923090,
+      575030454,
+      1422812072,
+      3853128659,
+      150156668,
+      3005814138,
+      956336716,
+      3355353592,
+      2265520993,
+      693568338,
+      2058685762,
+      657941905,
+      3676293012,
+      1556579811,
+      940955623,
+      2401756314,
+      3744416780,
+      3288111398,
+      3425097310,
+      3937033209,
+      990464598,
+      3409427030,
+      3348442718,
+      3094661212,
+      3594536497,
+      2320396618,
+      3851648302,
+      3383072858,
+      2643282897,
+      1712022040,
+      3486253152,
+      957132060,
+      1500700052,
+      520668268,
+      319176525,
+      90328783,
+      1679173568,
+      999270592,
+      3117675144,
+      1390728468,
+      3147686187,
+      4194015865,
+      1528336504,
+      2886913051,
+      584206469,
+      2557688478,
+      3262598612,
+      600093007,
+      3907692971,
+      902101263,
+      2753200589,
+      3431240175,
+      2973725606,
+      1536796145,
+      2329036298,
+      3542808019,
+      1514697694,
+      1553999649,
+      2729028899,
+      4121420155,
+      196479510,
+      656986814,
+      468406872,
+      1232156818,
+      1637688469,
+      2695057756,
+      2202672227,
+      317484875,
+      37826506,
+      2177944926,
+      2107963901,
+      1682168506,
+      1193219365,
+      84602777,
+      1834896911,
+      1929174511,
+      3382501637,
+      3354165671,
+      1058577189,
+      2600006040,
+      190568537,
+      903042521,
+      2581750807,
+      3521815900,
+      763418678,
+      1142934985,
+      1240530214,
+      3355196752,
+      2964042210,
+      141978385,
+      3305069553,
+      3251105171,
+      1503868087,
+      2570103238,
+      2304104938,
+      1844169370,
+      226045765,
+      1608252470,
+      810854257,
+      3160099947,
+      3646759998,
+      2404897799,
+      3616109404,
+      713545554,
+      1937049857,
+      797093695,
+      2590889670,
+      3910444873,
+      2656447178,
+      189303042,
+      1669419493,
+      2561637508,
+      3970859760,
+      889212860,
+      1372308173,
+      4196619588,
+      3155749032,
+      1260516966,
+      3699242629,
+      3536509230,
+      217664501,
+      3090500143,
+      379649938,
+      2570650722,
+      4123372773,
+      874172254,
+      1044130476,
+      4192865772,
+      963430200,
+      2249036159,
+      4213152661,
+      2423383210,
+      2081612376,
+      2686231627,
+      1282687397,
+      2939266942,
+      1927770725,
+      840639645,
+      1631709742,
+      2587590218,
+      1044768238,
+      3394788593,
+      2304759093,
+      1705064432,
+      893612570,
+      3772136629,
+      1619301797,
+      4224862732,
+      1443691947,
+      117043678,
+      875776462,
+      3934275916,
+      2432647014,
+      3023809107,
+      2317592915,
+      3788083309,
+      1614593929,
+      801742605,
+      178393940,
+      3481026512,
+      1902773106,
+      1361957652,
+      3187483288,
+      2879086776,
+      1385215377,
+      3252356688,
+      128269902,
+      3982324666,
+      1320166246,
+      3483914297,
+      3229406437,
+      2169921401,
+      3913604699,
+      3008443449,
+      1298271922,
+      3513320477,
+      533703663,
+      3787339825,
+      2834116964,
+      562241965,
+      1875207663,
+      3953845330,
+      1102544172,
+      2350750519,
+      3533998223,
+      1709576264,
+      1534315742,
+      3613453516,
+      2803684817,
+      2895748929,
+      1369539491,
+      3666868498,
+      1806152291,
+      2786035452,
+      3935506205,
+      2094970317,
+      1952953753,
+      4028039651,
+      4056423738,
+      3345642263,
+      1378894423,
+      581588994,
+      495951773,
+      405749783,
+      445983318,
+      1585376909,
+      3940058839,
+      543291487,
+      2356569470,
+      2610950203,
+      526238567,
+      228494626,
+      3644690430,
+      619549121,
+      2121624446,
+      471874142,
+      3233714543,
+      996137366,
+      1277185557,
+      1878919277,
+      1434641130,
+      2390258612,
+      3517849381,
+      1795128204,
+      1834699559,
+      1398228884,
+      3042174107,
+      1678246281,
+      2374668582,
+      3642864579,
+      4117834843,
+      1667926464,
+      2951223722,
+      343827824,
+      3327080740,
+      1209254043,
+      4199601319,
+      2347492174,
+      572510194,
+      607624225,
+      640622437,
+      3614651616,
+      47841649,
+      1393046591,
+      71224717,
+      1316852271,
+      335850682,
+      3233576923,
+      1492525834,
+      3638884590,
+      3846163037,
+      3972200847,
+      1528379205,
+      1355769113,
+      2749461131,
+      2884397983,
+      1198739225,
+      700282810,
+      4047706786,
+      2211963178,
+      3925254942,
+      82797880,
+      3147303489,
+      1728418305,
+      1214796634,
+      1711804264,
+      3863792893,
+      3908800944,
+      2007941374,
+      43821163,
+      4075093279,
+      504242251,
+      1393028173,
+      4040183025,
+      2875753958,
+      2580023974,
+      3395795264,
+      846552367,
+      1172811884,
+      747907809,
+      497216983,
+      2465409969,
+      2130814234,
+      3934447177,
+      1189097774,
+      999439146,
+      564281048,
+      1302894559,
+      452513407,
+      3583915672,
+      997155373,
+      1960385724,
+      286967346,
+      3418432548,
+      489121714,
+      1457816563,
+      3461283812,
+      4281285948,
+      3487095905,
+      1206793844,
+      88424532,
+      1291210872,
+      1727606407,
+      3689689903,
+      528162396,
+      3656748677,
+      3419441045,
+      3323847574,
+      2907222737,
+      3539537609,
+      1213647620,
+      1696048652,
+      1453629698,
+      1198528359,
+      2486921507,
+      3444770776,
+      2263138549,
+      3471072538,
+      4012967116,
+      1925038110,
+      2298964009,
+      2723232190,
+      2925022271,
+      784274886,
+      3296038197,
+      3417914070,
+      112759069,
+      3901085059,
+      1666208818,
+      1220674946,
+      2166490328,
+      3319285883,
+      4235156095,
+      1787030570,
+      1054770652,
+      2453166487,
+      877772297,
+      3371074187,
+      1083360131,
+      1896466317,
+      2656462148,
+      2954367949,
+      741629581,
+      2310824405,
+      271855712,
+      12447278,
+      1817428286,
+      1457686671,
+      1360807149,
+      1093696910,
+      1896643846,
+      3362894229,
+      4130800501,
+      1755857659,
+      2507762811,
+      165338032,
+      2914298951,
+      473160796,
+      2835365356,
+      856357637,
+      4058991542,
+      2369426459,
+      1900148426,
+      2773839975,
+      2000298052,
+      1549903025,
+      1663378101,
+      4154812149,
+      1470551571,
+      999628531,
+      4000933477,
+      3126640815,
+      1102962190,
+      1253598935,
+      632744979,
+      3352691212,
+      1101920762,
+      14908970,
+      226832763,
+      60979796,
+      945209165,
+      1508488394,
+      1291269297,
+      103099283,
+      2521043344,
+      1241375032,
+      925977765,
+      3463858450,
+      1697472486,
+      3495764151,
+      2781679476,
+      3613101513,
+      3967886518,
+      4269862089,
+      1797553574,
+      732250264,
+      3485403532,
+      2830669830,
+      959061031,
+      3263921891,
+      2454856398,
+      1089790287,
+      3712526927,
+      1034012084,
+      2108528245,
+      3781683472,
+      2090470468,
+      1132024248,
+      3855937316,
+      3559746873,
+      549876463,
+      3414658896,
+      2550279030,
+      3638352896,
+      793740391,
+      2505196132,
+      2668422806,
+      1305960804,
+      4234491876,
+      50060304,
+      1547423122,
+      2352700641,
+      1893064662,
+      3235398802,
+      1001093900,
+      3729396314,
+      75535897,
+      776248105,
+      498504129,
+      1543659286,
+      564112387,
+      4187552962,
+      2999112033,
+      892170217,
+      896747972,
+      2812204500,
+      3646979206,
+      2366143266,
+      1273593370,
+      632993814,
+      1169565762,
+      1289035771,
+      1841542324,
+      2579448766,
+      1980568315,
+      887698260,
+      502663927,
+      2829374204,
+      2790365777,
+      1521833792,
+      4234616386,
+      4034752736,
+      3377496075,
+      3972571969,
+      2989334691,
+      107460737,
+      3384777901,
+      2496531092,
+      3314220663,
+      131467593,
+      3799453771,
+      1557722704,
+      110370811,
+      1971095226,
+      22247601,
+      3445235250,
+      1130743667,
+      4151462006,
+      769590274,
+      3293420680,
+      68462070,
+      1970214293,
+      917881857,
+      423455324,
+      3734762597,
+      1481377621,
+      1244551919,
+      196194756,
+      2583920319,
+      554624087,
+      1234493712,
+      163819793,
+      2433925496,
+      604833469,
+      1657983840,
+      339793726,
+      1962321252,
+      3607646912,
+      2870827841,
+      2077078417,
+      152720115,
+      2266578831,
+      836115257,
+      2231048958,
+      3263475978,
+      2479909350,
+      3405970749,
+      2634572799,
+      588450236,
+      1907733768,
+      1742637518,
+      2870833360,
+      2499509410,
+      3550318532,
+      1867773338,
+      1247467451,
+      2486846652,
+      1389652337,
+      67959440,
+      902721909,
+      699938597,
+      2863218713,
+      2175576028,
+      1885811476,
+      2048552784,
+      1600251634,
+      3847366323,
+      4287467040,
+      3974828594,
+      1979058160,
+      3137663100,
+      925499355,
+      610552203,
+      1640000931,
+      3583233490,
+      524523503,
+      1764842745,
+      97128566,
+      1515297406,
+      3888489352,
+      3186372638,
+      2376321088,
+      1074177678,
+      3534721179,
+      3679164481,
+      223729941,
+      874232824,
+      264525809,
+      4248676969,
+      2783319791,
+      2182604067,
+      2552917910,
+      1063459893,
+      531634469,
+      1475745407,
+      2087761955,
+      2550224835,
+      2895575602,
+      1450674737,
+      1172900804,
+      2600191082,
+      2978043595,
+      2074621843,
+      1704637242,
+      761859809,
+      2299474960,
+      4058058045,
+      3784058010,
+      374986897,
+      3489963883,
+      10522914,
+      3786172123,
+      2937384978,
+      248433738,
+      2404455095,
+      1415603887,
+      3373294232,
+      2395492602,
+      2934598017,
+      4074965633,
+      2852464928,
+      2620746631,
+      510442971,
+      266249245,
+      1390775137,
+      3877829315,
+      1548910337,
+      719308086,
+      2980867484,
+      2012135731,
+      1831425679,
+      1021319539,
+      3740271043,
+      777724852,
+      1044041817,
+      839350780,
+      3876652269,
+      49571707,
+      389877914,
+      1181915092,
+      2038136813,
+      4099535471,
+      3155338317,
+      914421133,
+      2887696978,
+      902604240,
+      2764445405,
+      1305205755,
+      2447600555,
+      3444076523,
+      1199770772,
+      3811110272,
+      3309462987,
+      1529072976,
+      2017086331,
+      1499832583,
+      2729034466,
+      2581842434,
+      3803220331,
+      3518128051,
+      423244967,
+      1819188243,
+      275626983,
+      225009086,
+      3354786814,
+      3467586664,
+      1219346589,
+      2035112693,
+      1741256509,
+      2754042278,
+      137094844,
+      326862406,
+      28
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 41,
+    "api_requests": 41,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 16
+    },
+    "input_tokens": 37067,
+    "output_tokens": 3663,
+    "total_tokens": 40730,
+    "usage_missing_calls": 0,
+    "latency_seconds": 79.57412780006416,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 18448,
+        "output_tokens": 1126,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 18619,
+        "output_tokens": 2537,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 23,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 16,
+        "accepted": 15,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 41,
+    "complete_total_tokens": 40730
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 930,
+        "usage_missing_calls": 0,
+        "output_tokens": 60
+      },
+      "expansion": {
+        "input_tokens": 18448,
+        "usage_missing_calls": 0,
+        "output_tokens": 1126
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 2721,
+        "input_tokens": 19769
+      }
+    },
+    "complete_total_tokens": 43054,
+    "input_tokens": 39147,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 23,
+        "attempted": 25,
+        "rejected": 2
+      },
+      "decomposition": {
+        "accepted": 16,
+        "rejected": 1,
+        "attempted": 17
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 3907,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 25,
+      "decomposition": 17
+    },
+    "latency_seconds": 84.16740920007578,
+    "failed_calls": 0,
+    "total_tokens": 43054,
+    "api_requests": 43,
+    "reasoning_tokens_not_reported_calls": 43,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 3,
+    "calls": 43
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

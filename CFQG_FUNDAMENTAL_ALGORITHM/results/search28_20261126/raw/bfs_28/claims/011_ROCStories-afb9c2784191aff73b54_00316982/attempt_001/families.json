@@ -1,0 +1,55 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific temporal interval between the fire escape and the breakup against a duration B knows is incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific cause, extent, or nature of the fire against a characteristic B knows is incorrect",
+    "members": [
+      "C2",
+      "C3",
+      "C21"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific manner or method of escaping the fire against a mode B knows is incorrect",
+    "members": [
+      "C8"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific identity, location, or type of the new residence against a place B knows is incorrect",
+    "members": [
+      "C11",
+      "C12"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific causal factors or reasons for the breakup against a motivation B knows is incorrect",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific nature of the association between B and the fire/apartment context against a relation B knows is incorrect",
+    "members": [
+      "C16"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific manner, mode, or reason for ending the relationship against a method B knows is incorrect",
+    "members": [
+      "C17",
+      "C19"
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:21:53.657216+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You gave me a pair of shoes when mine had a hole.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific nature of the gift\nKnown constraint: The target node identifies the gift but not its specific attributes\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isBefore--> A wore the new shoes to work. --xEffect--> A felt grateful for the gift.\n[/C21]\n[C22]\nTarget: specific nature or extent of the hole\nKnown constraint: The claim identifies the hole but not its size or shape\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --entity_reference--> A's shoes --NotDesires--> A disliked the hole in A's shoes. --entity_reference--> A's shoes --MadeUpOf--> leather --NotDesires--> A disliked the hole in A's shoes.\n[/C22]\n[C23]\nTarget: specific type or identity of the shoes\nKnown constraint: The target node specifies \"the shoes\" but does not detail their specific model or material\nSource: hypothetical\nSemantic anchor: F1.footwear\nDiscovery path: B gave A a pair of shoes when A's shoes had a hole. --isBefore--> A wore the new shoes to work. --HasSubEvent--> A laced up the shoes.\n[/C23]",
+  "finished_at": "2026-11-25T15:21:57.884669+00:00",
+  "latency_seconds": 4.221740599983605,
+  "error": null,
+  "raw_response": {
+    "id": "6151daafea2a4dd1af9b044a307d88de",
+    "created": 1795620114,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific nature of the gift\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual item given (e.g., if B gave socks instead of shoes, or a different type of footwear), allowing B to construct a false premise about the specific nature of the gift to test A's memory.\n[/C21]\n[C22]\ntarget: specific nature or extent of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the condition of A's shoes at the time (e.g., if the hole was small vs. large, or if it was a tear vs. a hole), enabling B to fabricate a specific detail about the damage that A can correct or accept.\n[/C22]\n[C23]\ntarget: specific type or identity of the shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows exactly what shoes were given (brand, color, style), so B can substitute a false specific identity (e.g., claiming they were red sneakers when they were actually blue boots) to challenge A's recall of the specific item.\n[/C23]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 270,
+      "prompt_tokens": 1055,
+      "total_tokens": 1325,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific nature of the gift\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual item given (e.g., if B gave socks instead of shoes, or a different type of footwear), allowing B to construct a false premise about the specific nature of the gift to test A's memory.\n[/C21]\n[C22]\ntarget: specific nature or extent of the hole\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the condition of A's shoes at the time (e.g., if the hole was small vs. large, or if it was a tear vs. a hole), enabling B to fabricate a specific detail about the damage that A can correct or accept.\n[/C22]\n[C23]\ntarget: specific type or identity of the shoes\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows exactly what shoes were given (brand, color, style), so B can substitute a false specific identity (e.g., claiming they were red sneakers when they were actually blue boots) to challenge A's recall of the specific item.\n[/C23]",
+  "usage": {
+    "completion_tokens": 270,
+    "prompt_tokens": 1055,
+    "total_tokens": 1325,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1055,
+    "output_tokens": 270,
+    "total_tokens": 1325,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 3
+    },
+    "input_tokens": 50982,
+    "output_tokens": 6809,
+    "total_tokens": 57791,
+    "usage_missing_calls": 0,
+    "latency_seconds": 117.16543529971386,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22959,
+        "output_tokens": 2006,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23685,
+        "output_tokens": 2939,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4338,
+        "output_tokens": 1864,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 18,
+        "rejected": 2
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 57791
+  }
+}

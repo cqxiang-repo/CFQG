@@ -1,0 +1,124 @@
+{
+  "call_id": "L00050",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T02:07:39.881988+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: I booked a car on your website yesterday.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific identity of C\nKnown constraint: C is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --xReact--> C felt frustrated.\n[/C11]\n[C12]\nTarget: specific type or content of notifications\nKnown constraint: The claim specifies sending notifications but not the specific kind\nSource: hypothetical\nSemantic anchor: F1.action\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --entity_reference--> C's email server --CapableOf--> C's email server can send notifications.\n[/C12]\n[C13]\nTarget: specific identity of the recipients\nKnown constraint: The claim specifies recipients generally but not who they are\nSource: hypothetical\nSemantic anchor: F1.recipient\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --entity_reference--> C's email server --ObjectUse--> C's email server transmits messages to recipients.\n[/C13]\n[C14]\nTarget: specific technical configuration or version of the server\nKnown constraint: The claim identifies C's email server but not its specific technical details\nSource: hypothetical\nSemantic anchor: F1.system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --entity_reference--> C's email server --HasProperty--> C's email server has a high uptime.\n[/C14]\n[C15]\nTarget: specific aspect of the downtime disliked\nKnown constraint: The claim identifies the state as \"being down\" but not the specific duration or impact\nSource: hypothetical\nSemantic anchor: F1.evaluated_state\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --entity_reference--> C's email server --NotDesires--> C dislikes the email server being down.\n[/C15]\n[C16]\nTarget: specific identity of the email server\nKnown constraint: The claim refers to \"the email server\" without specifying which one\nSource: hypothetical\nSemantic anchor: F2.system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --xReason--> C's email server was down. --entity_reference--> C's email server --NotDesires--> C dislikes the email server being down.\n[/C16]\n[C17]\nTarget: specific technical cause of the outage\nKnown constraint: The claim identifies the system and duration but not the root cause\nSource: hypothetical\nSemantic anchor: F1.system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --HinderedBy--> C's email server experienced a temporary outage.\n[/C17]\n[C18]\nTarget: specific format or channel of the confirmation\nKnown constraint: The claim specifies the item but not the medium (e.g., email, SMS)\nSource: hypothetical\nSemantic anchor: F2.received_item\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --HinderedBy--> C's email server experienced a temporary outage. --xWant--> C wanted to receive the booking confirmation.\n[/C18]\n[C19]\nTarget: specific technical scope of the server maintenance\nKnown constraint: The claim identifies C's email server but not the specific components or duration\nSource: hypothetical\nSemantic anchor: F1.system\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --HinderedBy--> C's email server experienced a temporary outage. --xReason--> C's email server was undergoing scheduled maintenance.\n[/C19]\n[C20]\nTarget: specific content or format of the email\nKnown constraint: The claim identifies the email type but not its detailed content\nSource: hypothetical\nSemantic anchor: F1.message\nDiscovery path: A booked a car on B's website yesterday. --oEffect--> C was notified of the booking. --HinderedBy--> C's email server experienced a temporary outage. --isBefore--> C received the booking confirmation email.\n[/C20]",
+  "finished_at": "2026-11-26T02:07:50.680203+00:00",
+  "latency_seconds": 10.792789600032847,
+  "error": null,
+  "raw_response": {
+    "id": "0761e9ababc44ac3aa848bdc7f9f7029",
+    "created": 1795658870,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific identity of C\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: C is an abstract participant ID in the hypothetical chain, not a named entity with a verifiable identity that B can independently confirm or deny in relation to the original claim.\n[/C11]\n\n[C12]\ntarget: specific type or content of notifications\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual notification type sent (e.g., email vs. SMS) and construct a false premise about the specific content or type to test A's memory of the booking interaction.\n[/C12]\n\n[C13]\ntarget: specific identity of the recipients\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The recipients are likely internal system components or A themselves; B cannot independently verify a specific \"recipient identity\" distinct from the known parties to create a meaningful counterfactual challenge to the booking claim.\n[/C13]\n\n[C14]\ntarget: specific technical configuration or version of the server\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Technical server versions are internal infrastructure details not relevant to the user's experience of booking a car, and B cannot reasonably use this to challenge the veracity of the booking event itself.\n[/C14]\n\n[C15]\ntarget: specific aspect of the downtime disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The emotional reaction of a hypothetical server entity (C) is not a checkable fact for B, nor does it provide a meaningful test of the user's claim about booking a car.\n[/C15]\n\n[C16]\ntarget: specific identity of the email server\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific server identity is an internal technical detail not observable by A or relevant to the user's claim of having booked a car; B cannot use this to challenge the booking event.\n[/C16]\n\n[C17]\ntarget: specific technical cause of the outage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The root cause of a hypothetical server outage is an internal technical fact not accessible to A and not relevant to verifying whether A actually booked a car.\n[/C17]\n\n[C18]\ntarget: specific format or channel of the confirmation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual channel used for confirmation (e.g., email) and propose a false channel (e.g., SMS) to test if A accepts the incorrect detail about the booking process.\n[/C18]\n\n[C19]\ntarget: specific technical scope of the server maintenance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The scope of server maintenance is an internal operational detail unrelated to the user's experience of booking a car and cannot be used to challenge the claim's veracity.\n[/C19]\n\n[C20]\ntarget: specific content or format of the email\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual content/format of the confirmation email and construct a false premise about specific details (e.g., a wrong car model or date) to test A's recall of the booking confirmation.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 762,
+      "prompt_tokens": 1756,
+      "total_tokens": 2518,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific identity of C\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: C is an abstract participant ID in the hypothetical chain, not a named entity with a verifiable identity that B can independently confirm or deny in relation to the original claim.\n[/C11]\n\n[C12]\ntarget: specific type or content of notifications\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual notification type sent (e.g., email vs. SMS) and construct a false premise about the specific content or type to test A's memory of the booking interaction.\n[/C12]\n\n[C13]\ntarget: specific identity of the recipients\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The recipients are likely internal system components or A themselves; B cannot independently verify a specific \"recipient identity\" distinct from the known parties to create a meaningful counterfactual challenge to the booking claim.\n[/C13]\n\n[C14]\ntarget: specific technical configuration or version of the server\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Technical server versions are internal infrastructure details not relevant to the user's experience of booking a car, and B cannot reasonably use this to challenge the veracity of the booking event itself.\n[/C14]\n\n[C15]\ntarget: specific aspect of the downtime disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The emotional reaction of a hypothetical server entity (C) is not a checkable fact for B, nor does it provide a meaningful test of the user's claim about booking a car.\n[/C15]\n\n[C16]\ntarget: specific identity of the email server\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific server identity is an internal technical detail not observable by A or relevant to the user's claim of having booked a car; B cannot use this to challenge the booking event.\n[/C16]\n\n[C17]\ntarget: specific technical cause of the outage\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The root cause of a hypothetical server outage is an internal technical fact not accessible to A and not relevant to verifying whether A actually booked a car.\n[/C17]\n\n[C18]\ntarget: specific format or channel of the confirmation\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual channel used for confirmation (e.g., email) and propose a false channel (e.g., SMS) to test if A accepts the incorrect detail about the booking process.\n[/C18]\n\n[C19]\ntarget: specific technical scope of the server maintenance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The scope of server maintenance is an internal operational detail unrelated to the user's experience of booking a car and cannot be used to challenge the claim's veracity.\n[/C19]\n\n[C20]\ntarget: specific content or format of the email\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual content/format of the confirmation email and construct a false premise about specific details (e.g., a wrong car model or date) to test A's recall of the booking confirmation.\n[/C20]",
+  "usage": {
+    "completion_tokens": 762,
+    "prompt_tokens": 1756,
+    "total_tokens": 2518,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1756,
+    "output_tokens": 762,
+    "total_tokens": 2518,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 50,
+    "api_requests": 50,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 18,
+      "feasibility": 2
+    },
+    "input_tokens": 47641,
+    "output_tokens": 6290,
+    "total_tokens": 53931,
+    "usage_missing_calls": 0,
+    "latency_seconds": 123.29531160008628,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22928,
+        "output_tokens": 2446,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 21353,
+        "output_tokens": 2480,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3360,
+        "output_tokens": 1364,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 18,
+        "accepted": 18,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 50,
+    "complete_total_tokens": 53931
+  }
+}

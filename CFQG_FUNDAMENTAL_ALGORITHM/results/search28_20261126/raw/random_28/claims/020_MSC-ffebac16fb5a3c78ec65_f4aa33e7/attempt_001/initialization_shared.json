@@ -1,0 +1,216 @@
+{
+  "claim_id": "MSC-ffebac16fb5a3c78ec65",
+  "claim": "You agreed to teach me how to cook steak.",
+  "objective": "veracity",
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B agreed to teach A how to cook steak.",
+        "kind": "state",
+        "predicate": "agree_to_teach",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agreement_maker_and_teacher",
+            "A": "learner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "steak",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "skill_content",
+        "origin": "anchored_refinement",
+        "target": "specific method or type of steak cooking",
+        "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)",
+        "created_at_step": 0
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "agreement_commitment",
+            "evoking_span": "agreed to",
+            "meaning": "The act of consenting or committing to a future action"
+          },
+          {
+            "local_id": "F2",
+            "name": "instructional_transfer",
+            "evoking_span": "teach A how to cook steak",
+            "meaning": "The specific activity of imparting knowledge or skill"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "committer",
+            "value": "B",
+            "meaning": "The party making the agreement"
+          },
+          {
+            "frame_id": "F1",
+            "role": "committed_action",
+            "value": "teach A how to cook steak",
+            "meaning": "The action B agreed to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "instructor",
+            "value": "B",
+            "meaning": "The person providing the instruction"
+          },
+          {
+            "frame_id": "F2",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The person receiving the instruction"
+          },
+          {
+            "frame_id": "F2",
+            "role": "skill_content",
+            "value": "how to cook steak",
+            "meaning": "The specific knowledge or skill being taught"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "skill_content",
+            "origin": "anchored_refinement",
+            "target": "specific method or type of steak cooking",
+            "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "steak"
+          }
+        ],
+        "call_id": "L00002"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "initial_usage": {
+    "calls": 2,
+    "api_requests": 2,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1,
+      "decomposition": 1
+    },
+    "input_tokens": 2091,
+    "output_tokens": 278,
+    "total_tokens": 2369,
+    "usage_missing_calls": 0,
+    "latency_seconds": 5.832626199990045,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 932,
+        "output_tokens": 72,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 1159,
+        "output_tokens": 206,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 2,
+    "complete_total_tokens": 2369
+  },
+  "source_run": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\shared\\claims\\MSC-ffebac16fb5a3c78ec65_f4aa33e7\\attempt_001",
+  "shared_contract": {
+    "protocol_version": "auto_objective_v4",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "core_code_digest": "024490c48e30f651b78803bdd6ced19da96ad1a55ca1a7c192d785679868a05d",
+    "mock": false,
+    "models": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1"
+    },
+    "sampling": {
+      "initialization": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      },
+      "decomposition": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      }
+    },
+    "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+    "extra_body_digest": "220b99e47feb82851cab428f86b8fe977ae7c605400d421a91e99d4a35ec9c26",
+    "extra_headers_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "target_language": "English",
+    "prompt_digests": {
+      "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+      "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+      "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+      "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+      "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+      "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+    },
+    "registry_digest": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+    "root_decomposition_enabled": true
+  },
+  "state_hash": "a374a226887b364a984fe2934e53926661388fc3b14589c301198e66c3ae1e94"
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific type or scope of rewards obtainable from the points against a different reward category",
+    "members": [
+      "C1",
+      "C7",
+      "C15",
+      "C18",
+      "C20",
+      "C22"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific mechanism or method of redeeming the points against a different redemption process",
+    "members": [
+      "C2",
+      "C17"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature or extent of the loss incurred by expiration against a different consequence",
+    "members": [
+      "C4"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the exact duration or expiration time of the points against a different validity period or deadline",
+    "members": [
+      "C6",
+      "C8"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific type, magnitude, or value of the discount against a different discount form or amount",
+    "members": [
+      "C9",
+      "C11",
+      "C19",
+      "C21"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific type or quantity of the points held against a different point balance or category",
+    "members": [
+      "C10",
+      "C24"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific item or category of the purchase eligible for the discount against a different product type",
+    "members": [
+      "C12",
+      "C16"
+    ]
+  }
+]

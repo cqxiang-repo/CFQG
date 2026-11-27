@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "agree_to_date",
+      "text": "B agreed to go out on a date with A after A and B hung out at the high school reunion.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreer",
+          "A": "partner"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "call_id": "L00061",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T00:46:18.722938+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You suggested I could join the candy business.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific sub-sector, business model, or aspect of the candy industry against a generic or incorrect domain description\nF2 | Contrast the specific terms, conditions, or details of the proposal against a vague or incorrect set of entry requirements\nF3 | Contrast the specific content of the stimulus (the suggestion/possibility) against a generic or incorrect reference to the event\nF4 | Contrast the specific role, position, or capacity of A within the business against a generic or incorrect participant status\nF5 | Contrast the specific entity or company within the candy domain against a generic or incorrect business identifier\nNew eligible candidates in this batch:\n[C17]\nTarget: specific role or capacity of A in the business\nKnown constraint: A is identified as joining but the specific role is not defined\nSource: hypothetical\nSemantic anchor: F2.participant\nDiscovery path: B suggested that A could join the candy business. --HasSubEvent--> B proposed that A join the candy business.\n[/C17]\n[C19]\nTarget: specific aspect of the candy business\nKnown constraint: The claim identifies the candy business but not the specific role or aspect\nSource: hypothetical\nSemantic anchor: F1.interest_target\nDiscovery path: B suggested that A could join the candy business. --isAfter--> A expressed interest in the candy business.\n[/C19]\n[C21]\nTarget: specific role or capacity of entry\nKnown constraint: The claim states A joins the business but not the specific role (e.g., owner, employee)\nSource: hypothetical\nSemantic anchor: F2.participant\nDiscovery path: B suggested that A could join the candy business. --entity_reference--> candy business --Desires--> A desired to join the candy business.\n[/C21]\n[C25]\nTarget: specific role or capacity of entry\nKnown constraint: The claim identifies A as the participant but not the specific role (e.g., owner, employee)\nSource: hypothetical\nSemantic anchor: F2.participant\nDiscovery path: B suggested that A could join the candy business. --Causes--> A considered joining the candy business. --isAfter--> B suggested that A could join the candy business.\n[/C25]\n[C27]\nTarget: specific type of candy or business model\nKnown constraint: The claim specifies candy business but not the exact product or structure\nSource: hypothetical\nSemantic anchor: F2.business_domain\nDiscovery path: B suggested that A could join the candy business. --Causes--> A considered joining the candy business. --xWant--> A wanted to join the candy business.\n[/C27]\n[C28]\nTarget: specific role or capacity of A in the business\nKnown constraint: The claim states A joined but does not specify if as owner, employee, or partner\nSource: hypothetical\nSemantic anchor: F1.participant\nDiscovery path: B suggested that A could join the candy business. --Causes--> A considered joining the candy business. --isBefore--> A joined the candy business.\n[/C28]",
+  "finished_at": "2026-11-26T00:46:20.259404+00:00",
+  "latency_seconds": 1.5307225000287872,
+  "error": null,
+  "raw_response": {
+    "id": "3a683edfd3644e3681aacc2d3105a346",
+    "created": 1795653979,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC17 | F4\nC19 | F1\nC21 | F4\nC25 | F4\nC27 | F1\nC28 | F4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1264,
+      "total_tokens": 1334,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC17 | F4\nC19 | F1\nC21 | F4\nC25 | F4\nC27 | F1\nC28 | F4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 1264,
+    "total_tokens": 1334,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1264,
+    "output_tokens": 70,
+    "total_tokens": 1334,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 61,
+    "api_requests": 61,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 26,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 60128,
+    "output_tokens": 7872,
+    "total_tokens": 68000,
+    "usage_missing_calls": 0,
+    "latency_seconds": 176.60492469993187,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22504,
+        "output_tokens": 1325,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 30420,
+        "output_tokens": 4002,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4567,
+        "output_tokens": 2261,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2637,
+        "output_tokens": 284,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 26,
+        "accepted": 26,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 61,
+    "complete_total_tokens": 68000
+  }
+}

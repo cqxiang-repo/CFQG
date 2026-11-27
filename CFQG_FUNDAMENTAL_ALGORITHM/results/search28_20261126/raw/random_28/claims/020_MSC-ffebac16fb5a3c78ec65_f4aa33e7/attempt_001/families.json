@@ -1,0 +1,47 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific cooking technique or method (e.g., grilling vs. pan-searing) against an incorrect technique",
+    "members": [
+      "C1",
+      "C6",
+      "C9",
+      "C12",
+      "C18"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific cut or type of steak (e.g., ribeye vs. sirloin) against an incorrect cut",
+    "members": [
+      "C3",
+      "C4",
+      "C7",
+      "C13",
+      "C14",
+      "C16",
+      "C20"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific instructional method or setting of the lesson against an incorrect setting",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific material or type of cooking vessel (e.g., cast iron vs. non-stick) used for searing against an incorrect vessel type",
+    "members": [
+      "C17"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific dish or meal outcome (e.g., steak dinner vs. steak salad) prepared using the steak against an incorrect meal type",
+    "members": [
+      "C21"
+    ]
+  }
+]

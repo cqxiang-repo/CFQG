@@ -1,0 +1,43 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific content, details, or aspects of the real estate knowledge/experience shared against a generic or incorrect domain",
+    "members": [
+      "C2",
+      "C4",
+      "C5",
+      "C6",
+      "C8",
+      "C10",
+      "C11",
+      "C19",
+      "C21",
+      "C23",
+      "C24",
+      "C25",
+      "C26"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific agenda or topic of the meeting against a different meeting purpose",
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific location or time of the meeting against an incorrect physical or temporal setting",
+    "members": [
+      "C14",
+      "C20"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific format or medium (e.g., digital, paper, verbal) of the drafted list of inquiries against an incorrect medium",
+    "members": [
+      "C22"
+    ]
+  }
+]

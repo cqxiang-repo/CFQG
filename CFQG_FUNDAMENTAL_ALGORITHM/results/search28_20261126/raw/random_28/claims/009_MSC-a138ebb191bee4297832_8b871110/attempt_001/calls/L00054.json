@@ -1,0 +1,124 @@
+{
+  "call_id": "L00054",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:41:34.563857+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You previously told me you were planning to buy a potato farm.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific identity or location of the farm\nKnown constraint: The target node specifies \"a potato farm\" but not which specific farm\nSource: hypothetical\nSemantic anchor: F2.possessed_asset\nDiscovery path: B told A that B was planning to buy a potato farm. --isBefore--> B bought a potato farm. --isAfter--> B told A that B was planning to buy a potato farm. --xWant--> B wanted to own a potato farm.\n[/C21]\n[C22]\nTarget: specific aspect of the idea disliked\nKnown constraint: The claim identifies the idea of buying but not the specific reason for dislike\nSource: hypothetical\nSemantic anchor: F1.evaluated_object\nDiscovery path: B told A that B was planning to buy a potato farm. --entity_reference--> a potato farm --NotDesires--> B dislikes the idea of buying a potato farm.\n[/C22]\n[C23]\nTarget: specific location or size of the farm\nKnown constraint: The claim identifies the type of farm but not its specific identity\nSource: hypothetical\nSemantic anchor: F2.purchased_item\nDiscovery path: B told A that B was planning to buy a potato farm. --entity_reference--> a potato farm --NotDesires--> B dislikes the idea of buying a potato farm.\n[/C23]\n[C24]\nTarget: specific type or identity of the income source\nKnown constraint: The claim specifies \"a new source of income\" but not the specific nature or identity of that source\nSource: hypothetical\nSemantic anchor: F1.needed_item\nDiscovery path: B told A that B was planning to buy a potato farm. --isBefore--> B bought a potato farm. --xReason--> B needed a new source of income.\n[/C24]\n[C25]\nTarget: specific cause or intensity of the excitement\nKnown constraint: The target node states B felt excited but does not specify the trigger or degree\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B told A that B was planning to buy a potato farm. --Causes--> B felt motivated to save money. --Causes--> B started a savings account. --xReact--> B felt excited.\n[/C25]",
+  "finished_at": "2026-11-25T15:41:42.084528+00:00",
+  "latency_seconds": 7.515574499993818,
+  "error": null,
+  "raw_response": {
+    "id": "0cf69e14de884472b8004cc546c59170",
+    "created": 1795621298,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific identity or location of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual location or name of the farm (or that no specific one was identified) and use a false specific detail to challenge the claim's specificity.\n[/C21]\n\n[C22]\ntarget: specific aspect of the idea disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's plan to buy, not B's dislike of the idea. The target introduces a negative evaluation (\"dislikes\") that contradicts the premise of the claim (planning to buy implies desire/intent), making it an irrelevant and incoherent test for the veracity of the stated plan.\n[/C22]\n\n[C23]\ntarget: specific location or size of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C21, B can verify the actual size or location (or lack thereof) and construct a false premise about these specific attributes to test if A accepts the fabricated detail.\n[/C23]\n\n[C24]\ntarget: specific type or identity of the income source\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual motivation or income source (or that it was not specified) and use a false specific income source (e.g., \"the farm was for your rental income\") to challenge the claim's causal context.\n[/C24]\n\n[C25]\ntarget: specific cause or intensity of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the statement of a plan, not B's emotional state. While B knows their own feelings, the \"excitement\" is a private mental state not directly asserted in the atomic claim \"You previously told me you were planning to buy...\". Challenging the *intensity* of excitement is not a meaningful test of the veracity of the *statement* made.\n[/C25]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 463,
+      "prompt_tokens": 1236,
+      "total_tokens": 1699,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific identity or location of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual location or name of the farm (or that no specific one was identified) and use a false specific detail to challenge the claim's specificity.\n[/C21]\n\n[C22]\ntarget: specific aspect of the idea disliked\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's plan to buy, not B's dislike of the idea. The target introduces a negative evaluation (\"dislikes\") that contradicts the premise of the claim (planning to buy implies desire/intent), making it an irrelevant and incoherent test for the veracity of the stated plan.\n[/C22]\n\n[C23]\ntarget: specific location or size of the farm\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C21, B can verify the actual size or location (or lack thereof) and construct a false premise about these specific attributes to test if A accepts the fabricated detail.\n[/C23]\n\n[C24]\ntarget: specific type or identity of the income source\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual motivation or income source (or that it was not specified) and use a false specific income source (e.g., \"the farm was for your rental income\") to challenge the claim's causal context.\n[/C24]\n\n[C25]\ntarget: specific cause or intensity of the excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the statement of a plan, not B's emotional state. While B knows their own feelings, the \"excitement\" is a private mental state not directly asserted in the atomic claim \"You previously told me you were planning to buy...\". Challenging the *intensity* of excitement is not a meaningful test of the veracity of the *statement* made.\n[/C25]",
+  "usage": {
+    "completion_tokens": 463,
+    "prompt_tokens": 1236,
+    "total_tokens": 1699,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1236,
+    "output_tokens": 463,
+    "total_tokens": 1699,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 54,
+    "api_requests": 54,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 3
+    },
+    "input_tokens": 52278,
+    "output_tokens": 7115,
+    "total_tokens": 59393,
+    "usage_missing_calls": 0,
+    "latency_seconds": 124.15343840006972,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22958,
+        "output_tokens": 1767,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24798,
+        "output_tokens": 3282,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4522,
+        "output_tokens": 2066,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 54,
+    "complete_total_tokens": 59393
+  }
+}

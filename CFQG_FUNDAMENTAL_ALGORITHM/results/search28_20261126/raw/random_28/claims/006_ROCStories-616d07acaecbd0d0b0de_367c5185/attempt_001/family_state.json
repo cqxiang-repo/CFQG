@@ -1,0 +1,74 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific pedagogical methods or techniques used for joint study and assistance against methods B knows were not employed",
+      "members": [
+        "C1",
+        "C2",
+        "C5",
+        "C13"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific mathematical sub-domain, course, or topic of the grades against a different subject or scope",
+      "members": [
+        "C3",
+        "C6",
+        "C12",
+        "C14",
+        "C23",
+        "C24",
+        "C25",
+        "C26"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific subject or date of the subsequent exam against an incorrect exam instance",
+      "members": [
+        "C8"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific domain or context of the resulting success/motivation against a different field",
+      "members": [
+        "C19"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific situational context or time frame in which B displayed patience against a context or duration B knows is incorrect",
+      "members": [
+        "C20"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific numerical value or percentage of grade improvement against a different quantitative result",
+      "members": [
+        "C21"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C8",
+    "C12",
+    "C13",
+    "C14",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C24",
+    "C25",
+    "C26"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "call_id": "L00051",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:20:55.719096+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You pulled me out of my friends' group and argued with me.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific identity of the friends in the group\nKnown constraint: The group is defined as A's friends' group but specific members are not listed\nSource: asserted\nSemantic anchor: F1.group\nDiscovery path: B pulled A out of A's friends' group and argued with A.\n[/C1]\n[C2]\nTarget: specific topic of the argument\nKnown constraint: The argument is stated but the subject matter is not specified\nSource: asserted\nSemantic anchor: F2.counterpart\nDiscovery path: B pulled A out of A's friends' group and argued with A.\n[/C2]\n[C3]\nTarget: specific composition or identity of the friends\nKnown constraint: The claim identifies the group as friends' group but not the specific individuals\nSource: hypothetical\nSemantic anchor: F1.group\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isAfter--> A was a member of the friends' group.\n[/C3]\n[C4]\nTarget: specific nature of the actions\nKnown constraint: The target node specifies B's actions but not the specific acts (pulling out, arguing)\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: B pulled A out of A's friends' group and argued with A. --Causes--> A felt hurt by B's actions.\n[/C4]\n[C5]\nTarget: specific social context of isolation\nKnown constraint: A is identified but the specific group or situation causing isolation is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B pulled A out of A's friends' group and argued with A. --oEffect--> A felt isolated.\n[/C5]\n[C6]\nTarget: specific type or identity of the social media platform\nKnown constraint: The claim specifies a generic social media platform\nSource: hypothetical\nSemantic anchor: F1.platform\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isAfter--> A was a member of the friends' group. --entity_reference--> friends' group --AtLocation--> a social media platform --CapableOf--> A social media platform can host user groups.\n[/C6]\n[C8]\nTarget: specific method of resistance\nKnown constraint: The claim states A resisted but not how\nSource: hypothetical\nSemantic anchor: F1.resisted_action\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group.\n[/C8]\n[C10]\nTarget: specific identity of the group\nKnown constraint: The text refers to \"the group\" but does not specify which group\nSource: hypothetical\nSemantic anchor: F1.group\nDiscovery path: B pulled A out of A's friends' group and argued with A. --entity_reference--> A's friends' group --NotDesires--> A disliked being isolated from the group.\n[/C10]\n[C11]\nTarget: specific topic or content of the argument\nKnown constraint: The claim states B argued with A but does not specify the subject matter\nSource: hypothetical\nSemantic anchor: F1.arguer_1\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --HasSubEvent--> B argued with A.\n[/C11]\n[C12]\nTarget: specific nature of A's previous behavior\nKnown constraint: The target node identifies A's previous behavior as the cause but does not specify which behaviors\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --xReason--> B felt frustrated by A's previous behavior.\n[/C12]",
+  "finished_at": "2026-11-25T16:20:59.516077+00:00",
+  "latency_seconds": 3.7911790999933146,
+  "error": null,
+  "raw_response": {
+    "id": "6b9eb31320bb4a3d8a7e16c17ca13b35",
+    "created": 1795623655,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N1\nC4 | N3\nC5 | N4\nC6 | N5\nC8 | N6\nC10 | N1\nC11 | N2\nC12 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or composition of the friends' group against a group B knows is incorrect\nN2 | Contrast the specific topic or subject matter of the argument against a topic B knows is incorrect\nN3 | Contrast the specific nature or type of B's actions (pulling out, arguing) against actions B knows did not occur\nN4 | Contrast the specific social context or situation causing A's isolation against a context B knows is incorrect\nN5 | Contrast the specific identity or type of the social media platform hosting the group against a platform B knows is incorrect\nN6 | Contrast the specific method or manner of A's resistance against a method B knows is incorrect\nN7 | Contrast the specific nature of A's previous behavior that caused B's frustration against behaviors B knows did not occur\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 253,
+      "prompt_tokens": 1482,
+      "total_tokens": 1735,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N1\nC4 | N3\nC5 | N4\nC6 | N5\nC8 | N6\nC10 | N1\nC11 | N2\nC12 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or composition of the friends' group against a group B knows is incorrect\nN2 | Contrast the specific topic or subject matter of the argument against a topic B knows is incorrect\nN3 | Contrast the specific nature or type of B's actions (pulling out, arguing) against actions B knows did not occur\nN4 | Contrast the specific social context or situation causing A's isolation against a context B knows is incorrect\nN5 | Contrast the specific identity or type of the social media platform hosting the group against a platform B knows is incorrect\nN6 | Contrast the specific method or manner of A's resistance against a method B knows is incorrect\nN7 | Contrast the specific nature of A's previous behavior that caused B's frustration against behaviors B knows did not occur\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 253,
+    "prompt_tokens": 1482,
+    "total_tokens": 1735,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1482,
+    "output_tokens": 253,
+    "total_tokens": 1735,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 51,
+    "api_requests": 51,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 18,
+      "feasibility": 2,
+      "family": 1
+    },
+    "input_tokens": 49268,
+    "output_tokens": 6287,
+    "total_tokens": 55555,
+    "usage_missing_calls": 0,
+    "latency_seconds": 113.02247080000234,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23136,
+        "output_tokens": 2375,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 21458,
+        "output_tokens": 2487,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3192,
+        "output_tokens": 1172,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1482,
+        "output_tokens": 253,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 18,
+        "accepted": 17,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 51,
+    "complete_total_tokens": 55555
+  }
+}

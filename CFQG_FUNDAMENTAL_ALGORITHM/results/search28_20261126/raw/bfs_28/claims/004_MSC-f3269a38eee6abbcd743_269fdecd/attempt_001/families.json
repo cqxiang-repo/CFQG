@@ -1,0 +1,48 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific sub-sector, business model, or aspect of the candy industry against a generic or incorrect domain description",
+    "members": [
+      "C1",
+      "C3",
+      "C14",
+      "C19",
+      "C27"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific terms, conditions, or details of the proposal against a vague or incorrect set of entry requirements",
+    "members": [
+      "C2",
+      "C16"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific content of the stimulus (the suggestion/possibility) against a generic or incorrect reference to the event",
+    "members": [
+      "C4",
+      "C12"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific role, position, or capacity of A within the business against a generic or incorrect participant status",
+    "members": [
+      "C5",
+      "C8",
+      "C17",
+      "C21",
+      "C25",
+      "C28"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific entity or company within the candy domain against a generic or incorrect business identifier",
+    "members": [
+      "C11"
+    ]
+  }
+]

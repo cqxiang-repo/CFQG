@@ -1,0 +1,34 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the identity of the performer against a different artist or impersonator",
+    "members": [
+      "C1",
+      "C6",
+      "C14"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the physical location or venue of the live performance against an incorrect location",
+    "members": [
+      "C2",
+      "C20"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific event instance (date, tour, or show) of the concert against a different event instance",
+    "members": [
+      "C9",
+      "C11",
+      "C13",
+      "C17",
+      "C18",
+      "C19",
+      "C22",
+      "C25",
+      "C26"
+    ]
+  }
+]

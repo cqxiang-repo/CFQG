@@ -1,0 +1,102 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific type of candy business or sub-sector (e.g., manufacturing vs. retail) against an incorrect business model",
+      "members": [
+        "C1",
+        "C8",
+        "C18",
+        "C22",
+        "C27"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific details or terms of the career opportunity offered against incorrect terms",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific industry or field of the career opportunity against an incorrect field",
+      "members": [
+        "C3",
+        "C19",
+        "C20",
+        "C23"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific confectionery skill or talent domain attributed to A against an incorrect skill",
+      "members": [
+        "C4"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific aspect or facet of the idea that caused dislike (e.g., workload, profit) against an incorrect facet",
+      "members": [
+        "C6"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific role, capacity, or operational function of A within the candy business against an incorrect role",
+      "members": [
+        "C7",
+        "C9",
+        "C11",
+        "C17",
+        "C26",
+        "C28"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific aspect or sub-topic of the candy business discussed against an incorrect topic",
+      "members": [
+        "C14"
+      ]
+    },
+    {
+      "id": "F8",
+      "description": "Contrast the specific manner or method of observation used by B to witness A's confectionery activity against an incorrect observation method",
+      "members": [
+        "C15"
+      ]
+    },
+    {
+      "id": "F9",
+      "description": "Contrast the specific type or variety of chocolate A was making against an incorrect chocolate type",
+      "members": [
+        "C16"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C11",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C22",
+    "C23",
+    "C26",
+    "C27",
+    "C28"
+  ]
+}

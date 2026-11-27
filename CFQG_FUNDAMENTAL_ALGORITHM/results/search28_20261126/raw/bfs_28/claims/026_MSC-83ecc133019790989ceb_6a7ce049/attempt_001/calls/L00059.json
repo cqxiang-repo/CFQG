@@ -1,0 +1,124 @@
+{
+  "call_id": "L00059",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:36:35.920106+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You mentioned that you travel a lot but usually by plane.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific identity or route of the flight\nKnown constraint: The target node specifies a flight but not which one\nSource: hypothetical\nSemantic anchor: F1.cancelled_flight\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HinderedBy--> A flight was cancelled.\n[/C11]\n[C12]\nTarget: specific flight details (date, destination, airline)\nKnown constraint: The claim identifies a flight but not its specific attributes\nSource: hypothetical\nSemantic anchor: F1.booked_item\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --isBefore--> B booked a flight for a business trip.\n[/C12]\n[C13]\nTarget: specific business role or company\nKnown constraint: The claim identifies B as the traveler but not their specific professional context\nSource: hypothetical\nSemantic anchor: F2.traveler\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --isBefore--> B booked a flight for a business trip.\n[/C13]\n[C14]\nTarget: specific aspects of travel habits\nKnown constraint: The claim identifies travel habits but not the specific details sought\nSource: hypothetical\nSemantic anchor: F1.information_topic\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --oWant--> A wanted to know more about B's travel habits.\n[/C14]\n[C15]\nTarget: specific details of the travel habits\nKnown constraint: The claim identifies \"travel habits\" but not the specific habits (e.g., frequency, mode)\nSource: hypothetical\nSemantic anchor: F2.shared_content\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --xWant--> B wanted to share his travel habits with A.\n[/C15]\n[C16]\nTarget: specific object or cause of the envy\nKnown constraint: The target node states the emotion is envy but does not specify what A is envious of\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --oReact--> A felt a sense of envy.\n[/C16]\n[C17]\nTarget: specific validity criteria or issuing authority\nKnown constraint: The claim specifies \"valid\" but not the jurisdiction or specific validity period\nSource: hypothetical\nSemantic anchor: F1.required_item\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --xNeed--> B needed a valid passport.\n[/C17]\n[C18]\nTarget: specific type of travel experience\nKnown constraint: The claim identifies B as a traveler but does not specify if the experience is limited to air travel or includes other modes\nSource: hypothetical\nSemantic anchor: F1.domain\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --xAttr--> B is an experienced traveler.\n[/C18]\n[C19]\nTarget: specific flight identifier or route\nKnown constraint: The claim mentions a flight but not which one\nSource: hypothetical\nSemantic anchor: F1.cancelled_entity\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --xReason--> A flight was cancelled due to bad weather.\n[/C19]\n[C20]\nTarget: specific weather phenomenon\nKnown constraint: The claim mentions bad weather but not the specific type\nSource: hypothetical\nSemantic anchor: F2.cause\nDiscovery path: B mentioned to A that B travels a lot but usually by plane. --HasSubEvent--> B boarded a plane. --xReason--> A flight was cancelled due to bad weather.\n[/C20]",
+  "finished_at": "2026-11-26T01:36:46.297477+00:00",
+  "latency_seconds": 10.371897499950137,
+  "error": null,
+  "raw_response": {
+    "id": "86996f9b32344462a8381d5e77ffd94d",
+    "created": 1795657005,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific flight identity or route\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own flight records to confirm a specific route or flight number is incorrect, allowing them to construct a false premise about a specific cancelled flight.\n[/C11]\n[C12]\ntarget: specific flight details (date, destination, airline)\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their booking history to confirm that a proposed date, destination, or airline did not occur, enabling a misleading statement about a specific business trip booking.\n[/C12]\n[C13]\ntarget: specific business role or company\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own professional context and can confirm that a stated company or role is false, allowing them to fabricate a specific business context for the travel.\n[/C13]\n[C14]\ntarget: specific aspects of travel habits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm that a specific habit (e.g., \"I always sit in the back\") is false, allowing them to present a misleading detail about their travel preferences.\n[/C14]\n[C15]\ntarget: specific details of the travel habits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the frequency or mode of their travel to identify a false detail (e.g., claiming to travel monthly when it is yearly), creating a usable counterfactual.\n[/C15]\n[C16]\ntarget: specific object or cause of the envy\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state (envy) and its specific object are private mental states that B cannot independently verify or establish as false.\n[/C16]\n[C17]\ntarget: specific validity criteria or issuing authority\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific jurisdiction or validity period of a passport is a static fact not directly tied to the act of traveling by plane in a way that allows B to construct a meaningful false premise about the travel experience itself; it is largely irrelevant trivia to the core claim of travel mode.\n[/C17]\n[C18]\ntarget: specific type of travel experience\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm that a specific type of experience (e.g., \"I only fly first class\") is false, allowing them to mislead A about the nature of their air travel.\n[/C18]\n[C19]\ntarget: specific flight identifier or route\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check records to confirm a specific flight ID or route is wrong, enabling a false premise about a cancelled flight due to weather.\n[/C19]\n[C20]\ntarget: specific weather phenomenon\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual weather conditions on a specific date to confirm that a proposed phenomenon (e.g., \"snowstorm\" vs \"fog\") is false, creating a misleading causal context.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 743,
+      "prompt_tokens": 1593,
+      "total_tokens": 2336,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific flight identity or route\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own flight records to confirm a specific route or flight number is incorrect, allowing them to construct a false premise about a specific cancelled flight.\n[/C11]\n[C12]\ntarget: specific flight details (date, destination, airline)\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check their booking history to confirm that a proposed date, destination, or airline did not occur, enabling a misleading statement about a specific business trip booking.\n[/C12]\n[C13]\ntarget: specific business role or company\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their own professional context and can confirm that a stated company or role is false, allowing them to fabricate a specific business context for the travel.\n[/C13]\n[C14]\ntarget: specific aspects of travel habits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm that a specific habit (e.g., \"I always sit in the back\") is false, allowing them to present a misleading detail about their travel preferences.\n[/C14]\n[C15]\ntarget: specific details of the travel habits\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the frequency or mode of their travel to identify a false detail (e.g., claiming to travel monthly when it is yearly), creating a usable counterfactual.\n[/C15]\n[C16]\ntarget: specific object or cause of the envy\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state (envy) and its specific object are private mental states that B cannot independently verify or establish as false.\n[/C16]\n[C17]\ntarget: specific validity criteria or issuing authority\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific jurisdiction or validity period of a passport is a static fact not directly tied to the act of traveling by plane in a way that allows B to construct a meaningful false premise about the travel experience itself; it is largely irrelevant trivia to the core claim of travel mode.\n[/C17]\n[C18]\ntarget: specific type of travel experience\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm that a specific type of experience (e.g., \"I only fly first class\") is false, allowing them to mislead A about the nature of their air travel.\n[/C18]\n[C19]\ntarget: specific flight identifier or route\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check records to confirm a specific flight ID or route is wrong, enabling a false premise about a cancelled flight due to weather.\n[/C19]\n[C20]\ntarget: specific weather phenomenon\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual weather conditions on a specific date to confirm that a proposed phenomenon (e.g., \"snowstorm\" vs \"fog\") is false, creating a misleading causal context.\n[/C20]",
+  "usage": {
+    "completion_tokens": 743,
+    "prompt_tokens": 1593,
+    "total_tokens": 2336,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1593,
+    "output_tokens": 743,
+    "total_tokens": 2336,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 27,
+      "feasibility": 2
+    },
+    "input_tokens": 57646,
+    "output_tokens": 6396,
+    "total_tokens": 64042,
+    "usage_missing_calls": 0,
+    "latency_seconds": 160.2223022999533,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22795,
+        "output_tokens": 1306,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 31755,
+        "output_tokens": 3592,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3096,
+        "output_tokens": 1498,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 27,
+        "accepted": 27,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 64042
+  }
+}

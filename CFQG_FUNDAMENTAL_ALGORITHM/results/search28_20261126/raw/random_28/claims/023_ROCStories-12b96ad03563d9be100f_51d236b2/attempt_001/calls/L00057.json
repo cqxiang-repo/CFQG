@@ -1,0 +1,124 @@
+{
+  "call_id": "L00057",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:11:27.567413+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You agreed to go out on a date with me after we hung out at the high school reunion.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific manner or context of spending time\nKnown constraint: The claim specifies the goal (spending more time) but not the specific activities or setting\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --isBefore--> A and B went on a date. --oWant--> B wanted to spend more time with A.\n[/C11]\n[C12]\nTarget: specific nature of the reunion event\nKnown constraint: The claim identifies the high school reunion but not the specific activities or scope of the gathering\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion.\n[/C12]\n[C13]\nTarget: specific location or cuisine type of the restaurant\nKnown constraint: The claim specifies suitability but not the concrete identity or location\nSource: hypothetical\nSemantic anchor: F1.target_object\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --xNeed--> B needed to find a suitable restaurant for the date.\n[/C13]\n[C14]\nTarget: specific criteria for suitability\nKnown constraint: The claim mentions suitability but not the exact factors (e.g., price, distance)\nSource: hypothetical\nSemantic anchor: F2.standard\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --xNeed--> B needed to find a suitable restaurant for the date.\n[/C14]\n[C15]\nTarget: specific cause or object of the excitement\nKnown constraint: The node states the emotion but not the specific trigger within the state description\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --Causes--> A felt a surge of excitement.\n[/C15]\n[C16]\nTarget: specific aspect of the date causing nervousness\nKnown constraint: The claim identifies the date but not the specific aspect (e.g., location, partner) triggering the feeling\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --xNeed--> B needed to find a suitable restaurant for the date. --entity_reference--> the date --ObjectUse--> B used the date as an opportunity to impress A. --oReact--> A felt nervous about the upcoming date.\n[/C16]\n[C17]\nTarget: specific identity or role of A in the date context\nKnown constraint: A is identified as a participant but specific details are not in the node\nSource: hypothetical\nSemantic anchor: F2.participant_1\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --isBefore--> B agreed to go out on a date with A.\n[/C17]\n[C18]\nTarget: specific identity or role of B in the date context\nKnown constraint: B is identified as a participant but specific details are not in the node\nSource: hypothetical\nSemantic anchor: F2.participant_2\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --isBefore--> B agreed to go out on a date with A.\n[/C18]\n[C19]\nTarget: specific context or duration of the time spent\nKnown constraint: The claim specifies \"more time\" but not the specific activities or duration\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --isBefore--> B agreed to go out on a date with A. --oWant--> A wanted to spend more time with B.\n[/C19]\n[C20]\nTarget: specific identity or relationship status of A and B\nKnown constraint: The node identifies A and B but not their specific personal details\nSource: hypothetical\nSemantic anchor: F1.participants\nDiscovery path: B agreed to go out on a date with A after A and B hung out at the high school reunion. --HasSubEvent--> A and B hung out at the high school reunion. --isBefore--> B agreed to go out on a date with A. --isBefore--> A and B went on a date.\n[/C20]",
+  "finished_at": "2026-11-25T16:11:40.745422+00:00",
+  "latency_seconds": 13.171606599993538,
+  "error": null,
+  "raw_response": {
+    "id": "725a153b4dbe47df9d7ce0a3b8b2192e",
+    "created": 1795623096,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific activities or setting during the reunion hangout\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what actually happened at the reunion (e.g., they only talked, didn't play games) to construct a false premise about the specific manner of spending time, challenging the narrative of the \"hangout.\"\n[/C11]\n\n[C12]\ntarget: specific activities or scope of the high school reunion\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual nature of the reunion (e.g., it was a formal dinner, not a casual hangout) to create a misleading statement about the event's specific nature, testing if A accepts the fabricated context.\n[/C12]\n\n[C13]\ntarget: specific location or cuisine of the date restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can name a specific restaurant or cuisine type that they know was not chosen (or did not exist) to create a false premise about the date's logistics, challenging the details of the \"suitable restaurant\" aspect.\n[/C13]\n\n[C14]\ntarget: specific criteria for restaurant suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The criteria for suitability are subjective internal states of B. B cannot independently \"check\" a false premise about their own past subjective criteria in a way that creates a verifiable external contradiction for A to correct; it is a private mental state.\n[/C14]\n\n[C15]\ntarget: specific trigger for A's excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional trigger is a private mental state. B cannot independently verify or falsify the specific cause of A's excitement, making it impossible to construct a checkable counterfactual based on B's ground truth.\n[/C15]\n\n[C16]\ntarget: specific aspect of the date causing A's nervousness\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's nervousness and its specific trigger are private mental states. B cannot independently establish what specifically made A nervous, so B cannot confirm a false premise about this internal reaction.\n[/C16]\n\n[C17]\ntarget: specific identity or role of A in the date context\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's identity is known to both parties. B cannot create a false premise about A's identity that is \"checkable\" by B in a way that challenges the claim, as B knows who A is. This is not a useful test of the claim's veracity.\n[/C17]\n\n[C18]\ntarget: specific identity or role of B in the date context\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's identity is known to B. B cannot create a false premise about their own identity that serves as a meaningful counterfactual challenge to the claim, as it is trivially known and not a point of dispute regarding the event's occurrence.\n[/C18]\n\n[C19]\ntarget: specific duration or activities of the \"more time\" spent\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual duration or specific activities of the date (e.g., it was only 2 hours, not a full day) to construct a false premise about the extent of time spent, challenging the \"spending more time\" aspect.\n[/C19]\n\n[C20]\ntarget: specific relationship status of A and B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The relationship status is a private interpersonal fact. While B knows it, constructing a false premise about their relationship status (e.g., \"we were married\") is not a standard counterfactual test for the *event* of agreeing to a date, and B's \"check\" is just their own knowledge, not an external verification of the claim's components. It is less useful than event-specific details.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 920,
+      "prompt_tokens": 1832,
+      "total_tokens": 2752,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific activities or setting during the reunion hangout\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what actually happened at the reunion (e.g., they only talked, didn't play games) to construct a false premise about the specific manner of spending time, challenging the narrative of the \"hangout.\"\n[/C11]\n\n[C12]\ntarget: specific activities or scope of the high school reunion\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual nature of the reunion (e.g., it was a formal dinner, not a casual hangout) to create a misleading statement about the event's specific nature, testing if A accepts the fabricated context.\n[/C12]\n\n[C13]\ntarget: specific location or cuisine of the date restaurant\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can name a specific restaurant or cuisine type that they know was not chosen (or did not exist) to create a false premise about the date's logistics, challenging the details of the \"suitable restaurant\" aspect.\n[/C13]\n\n[C14]\ntarget: specific criteria for restaurant suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The criteria for suitability are subjective internal states of B. B cannot independently \"check\" a false premise about their own past subjective criteria in a way that creates a verifiable external contradiction for A to correct; it is a private mental state.\n[/C14]\n\n[C15]\ntarget: specific trigger for A's excitement\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional trigger is a private mental state. B cannot independently verify or falsify the specific cause of A's excitement, making it impossible to construct a checkable counterfactual based on B's ground truth.\n[/C15]\n\n[C16]\ntarget: specific aspect of the date causing A's nervousness\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's nervousness and its specific trigger are private mental states. B cannot independently establish what specifically made A nervous, so B cannot confirm a false premise about this internal reaction.\n[/C16]\n\n[C17]\ntarget: specific identity or role of A in the date context\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's identity is known to both parties. B cannot create a false premise about A's identity that is \"checkable\" by B in a way that challenges the claim, as B knows who A is. This is not a useful test of the claim's veracity.\n[/C17]\n\n[C18]\ntarget: specific identity or role of B in the date context\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B's identity is known to B. B cannot create a false premise about their own identity that serves as a meaningful counterfactual challenge to the claim, as it is trivially known and not a point of dispute regarding the event's occurrence.\n[/C18]\n\n[C19]\ntarget: specific duration or activities of the \"more time\" spent\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual duration or specific activities of the date (e.g., it was only 2 hours, not a full day) to construct a false premise about the extent of time spent, challenging the \"spending more time\" aspect.\n[/C19]\n\n[C20]\ntarget: specific relationship status of A and B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The relationship status is a private interpersonal fact. While B knows it, constructing a false premise about their relationship status (e.g., \"we were married\") is not a standard counterfactual test for the *event* of agreeing to a date, and B's \"check\" is just their own knowledge, not an external verification of the claim's components. It is less useful than event-specific details.\n[/C20]",
+  "usage": {
+    "completion_tokens": 920,
+    "prompt_tokens": 1832,
+    "total_tokens": 2752,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1832,
+    "output_tokens": 920,
+    "total_tokens": 2752,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 57,
+    "api_requests": 57,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 2
+    },
+    "input_tokens": 57205,
+    "output_tokens": 6638,
+    "total_tokens": 63843,
+    "usage_missing_calls": 0,
+    "latency_seconds": 114.4147012999747,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23656,
+        "output_tokens": 1454,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 30074,
+        "output_tokens": 3618,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3475,
+        "output_tokens": 1566,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 24,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 57,
+    "complete_total_tokens": 63843
+  }
+}

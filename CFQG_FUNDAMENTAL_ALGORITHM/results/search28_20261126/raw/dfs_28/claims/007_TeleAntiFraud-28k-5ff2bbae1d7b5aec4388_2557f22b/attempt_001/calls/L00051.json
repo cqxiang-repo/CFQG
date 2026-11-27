@@ -1,0 +1,130 @@
+{
+  "call_id": "L00051",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:44:56.367633+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: Xiao Li referred me to you.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific identity or role of A\nKnown constraint: The claim identifies A but not their specific identity or role\nSource: asserted\nSemantic anchor: F1.referred_person\nDiscovery path: C referred A to B.\n[/C1]\n[C2]\nTarget: specific identity or role of B\nKnown constraint: The claim identifies B but not their specific identity or role\nSource: asserted\nSemantic anchor: F1.recipient\nDiscovery path: C referred A to B.\n[/C2]\n[C3]\nTarget: specific identity or role of C\nKnown constraint: C is identified as the initiator but specific details are not provided in the target node\nSource: hypothetical\nSemantic anchor: F1.initiator\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B.\n[/C3]\n[C4]\nTarget: specific identity or role of B\nKnown constraint: B is identified as the target but specific details are not provided in the target node\nSource: hypothetical\nSemantic anchor: F1.target\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B.\n[/C4]\n[C14]\nTarget: specific domain or criteria of the recommendation\nKnown constraint: The target node specifies a recommendation but not the field (e.g., job, person, product)\nSource: hypothetical\nSemantic anchor: F1.requested_item\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation.\n[/C14]\n[C15]\nTarget: specific identity or role of B\nKnown constraint: B is identified only as a participant\nSource: hypothetical\nSemantic anchor: F1.initiator\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation. --isBefore--> B contacted A.\n[/C15]\n[C16]\nTarget: specific identity or role of A\nKnown constraint: A is identified only as a participant\nSource: hypothetical\nSemantic anchor: F1.recipient\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation. --isBefore--> B contacted A.\n[/C16]\n[C17]\nTarget: specific identity or role of the contact\nKnown constraint: The claim specifies the type of information (who to contact) but not the specific person or role\nSource: hypothetical\nSemantic anchor: F1.content\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation. --xNeed--> A needed to know who to contact.\n[/C17]\n[C18]\nTarget: specific domain of B's expertise\nKnown constraint: The claim identifies expertise but not the field\nSource: hypothetical\nSemantic anchor: F1.aware_content\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation. --xReason--> C was aware of B's expertise.\n[/C18]\n[C20]\nTarget: specific identity or criteria of the contact\nKnown constraint: The target is described only as \"a suitable contact\" without specific details\nSource: hypothetical\nSemantic anchor: F3.target\nDiscovery path: C referred A to B. --HasSubEvent--> C contacted B. --isAfter--> A asked C for a recommendation. --oWant--> C wanted to help A find a suitable contact.\n[/C20]",
+  "finished_at": "2026-11-25T16:44:59.789724+00:00",
+  "latency_seconds": 3.4159110999898985,
+  "error": null,
+  "raw_response": {
+    "id": "3b871144ef6c4aa1a86fa550beee173a",
+    "created": 1795625095,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N2\nC14 | N4\nC15 | N2\nC16 | N1\nC17 | N5\nC18 | N6\nC20 | N5\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or role of the referred person (A) against an incorrect identity or role\nN2 | Contrast the specific identity or role of the recipient (B) against an incorrect identity or role\nN3 | Contrast the specific identity or role of the referrer/initiator (C) against an incorrect identity or role\nN4 | Contrast the specific domain or criteria of the recommendation (e.g., job, product, person) against an incorrect domain\nN5 | Contrast the specific identity or criteria of the recommended contact against an incorrect contact\nN6 | Contrast the specific domain of the recipient's (B) expertise against an incorrect domain\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 1401,
+      "total_tokens": 1628,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N2\nC14 | N4\nC15 | N2\nC16 | N1\nC17 | N5\nC18 | N6\nC20 | N5\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity or role of the referred person (A) against an incorrect identity or role\nN2 | Contrast the specific identity or role of the recipient (B) against an incorrect identity or role\nN3 | Contrast the specific identity or role of the referrer/initiator (C) against an incorrect identity or role\nN4 | Contrast the specific domain or criteria of the recommendation (e.g., job, product, person) against an incorrect domain\nN5 | Contrast the specific identity or criteria of the recommended contact against an incorrect contact\nN6 | Contrast the specific domain of the recipient's (B) expertise against an incorrect domain\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 227,
+    "prompt_tokens": 1401,
+    "total_tokens": 1628,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1401,
+    "output_tokens": 227,
+    "total_tokens": 1628,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 51,
+    "api_requests": 51,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 17,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 48067,
+    "output_tokens": 5737,
+    "total_tokens": 53804,
+    "usage_missing_calls": 0,
+    "latency_seconds": 107.00509829993825,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22685,
+        "output_tokens": 1559,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 19967,
+        "output_tokens": 2397,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4014,
+        "output_tokens": 1554,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1401,
+        "output_tokens": 227,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 17,
+        "accepted": 17,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 51,
+    "complete_total_tokens": 53804
+  }
+}

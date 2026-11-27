@@ -1,0 +1,48 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific pedagogical method or technique used during the joint study sessions against a method B knows was not employed",
+    "members": [
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific academic metric or domain of progress (e.g., math grades vs. general GPA) against a metric B knows is incorrect",
+    "members": [
+      "C3",
+      "C6"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific content or format of the progress report used to track improvement against a report B knows does not exist or has different details",
+    "members": [
+      "C5"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific algebraic sub-concepts or subject matter targeted in the study against topics B knows were not covered",
+    "members": [
+      "C8",
+      "C11",
+      "C12"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific domain or context of the subsequent practice (e.g., math vs. other subjects) against a context B knows is incorrect",
+    "members": [
+      "C9"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific classroom identifier or location of the study session against a location B knows is incorrect",
+    "members": [
+      "C10"
+    ]
+  }
+]

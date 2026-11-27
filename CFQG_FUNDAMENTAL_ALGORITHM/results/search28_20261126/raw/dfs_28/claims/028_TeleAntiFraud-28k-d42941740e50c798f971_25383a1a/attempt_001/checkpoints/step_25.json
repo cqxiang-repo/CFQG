@@ -1,0 +1,3704 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B's shopping points will expire tonight at midnight.",
+        "kind": "state",
+        "predicate": "points_expire",
+        "roles": {
+          "x": "none",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "B": "owner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's shopping points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B loses access to the rewards.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "affected_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N4",
+        "text": "the rewards",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N3",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "B cannot redeem the points for a discount.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "affected_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N3:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "a discount",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 2,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B's account balance for rewards drops to zero.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "affected_party"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N5:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "account balance for rewards",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 3,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "a digital credit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N6:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "B dislikes the idea of losing the points.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N6:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 5,
+        "creation_ref": "entity:N11",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "a digital wallet",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N6:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "B used the points to pay for a purchase.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N6:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "a purchase",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 7,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "The points have a limited validity period.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N6:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "The points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 9,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "B desires to redeem the points before they expire.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N6:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 10,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "a discount reduces the final price of a purchase.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N7:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "a discount",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "the final price",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "a purchase",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "B desired to redeem the points for a discount.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N7:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N26",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "a discount",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 12,
+        "creation_ref": "entity:N25",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "a percentage",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N7:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "a store",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N7:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "B used the discount to reduce the cost of a purchase.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "user"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N7:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N31",
+        "text": "the discount",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "a purchase",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 16,
+        "creation_ref": "entity:N30",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "B dislikes the expiration of the points.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N7:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N34",
+        "text": "the points",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 17,
+        "creation_ref": "entity:N33",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "a digital credit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N4:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N36",
+        "text": "a digital wallet",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N35:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "B dislikes the expiration of the digital credit.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N35:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N38",
+        "text": "the digital credit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 20,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N39",
+        "text": "B used the digital credit to pay for a product.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "user"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N35:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N40",
+        "text": "the digital credit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 21,
+        "creation_ref": "entity:N39",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N41",
+        "text": "a product",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 21,
+        "creation_ref": "entity:N39",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "B desired to redeem the digital credit before it expired.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N35:Desires:1",
+        "decomposition_status": "failed"
+      },
+      {
+        "id": "N43",
+        "text": "A digital credit can be redeemed for a discount.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N35:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N44",
+        "text": "A digital credit",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 23,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N45",
+        "text": "a discount",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 23,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N46",
+        "text": "a digital currency",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 3,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N35:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N4",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N5",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N8",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N10",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N11",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N11",
+        "target_id": "N12",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N13",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N14",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N17",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N19",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N21",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N22",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N24",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N25",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N25",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N28",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N29",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N30",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N31",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N30",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N33",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N33",
+        "target_id": "N34",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N35",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N37",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N38",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N39",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N39",
+        "target_id": "N40",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N39",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N42",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N43",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N44",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N45",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N46",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N3",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific type or scope of rewards",
+        "known_constraint": "The claim identifies \"the rewards\" but not their specific nature or extent",
+        "created_at_step": 1
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N5",
+        "frame_id": "F1",
+        "anchor_role": "action",
+        "origin": "anchored_refinement",
+        "target": "specific mechanism of redemption",
+        "known_constraint": "The claim specifies redeeming for a discount but not the method",
+        "created_at_step": 2
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "balance_holder",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID without further specification",
+        "created_at_step": 3
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "evaluated_concept",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the loss",
+        "known_constraint": "The claim identifies losing the points but not the specific consequences or extent of the loss",
+        "created_at_step": 5
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "transaction",
+        "origin": "anchored_refinement",
+        "target": "specific item or service purchased",
+        "known_constraint": "The target node specifies a purchase but not the specific goods or services",
+        "created_at_step": 7
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "constraint_type",
+        "origin": "anchored_refinement",
+        "target": "specific duration or expiration date",
+        "known_constraint": "The claim states the period is limited but does not specify the exact length or end time in this node",
+        "created_at_step": 9
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type of reward or discount",
+        "known_constraint": "The claim mentions redeeming points but not the specific reward",
+        "created_at_step": 10
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N19",
+        "frame_id": "F3",
+        "anchor_role": "expiration_time",
+        "origin": "anchored_refinement",
+        "target": "exact moment of expiration",
+        "known_constraint": "The claim specifies \"before they expire\" but not the precise instant",
+        "created_at_step": 10
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "reducer",
+        "origin": "anchored_refinement",
+        "target": "specific type or magnitude of the discount",
+        "known_constraint": "The claim identifies a discount but not its specific form or percentage",
+        "created_at_step": 11
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N25",
+        "frame_id": "F2",
+        "anchor_role": "redeemed_item",
+        "origin": "anchored_refinement",
+        "target": "specific type or quantity of points",
+        "known_constraint": "The claim mentions \"the points\" but does not specify their exact nature or amount",
+        "created_at_step": 12
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N25",
+        "frame_id": "F2",
+        "anchor_role": "redemption_target",
+        "origin": "anchored_refinement",
+        "target": "specific value or scope of the discount",
+        "known_constraint": "The claim mentions \"a discount\" but does not specify the percentage or monetary value",
+        "created_at_step": 12
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N30",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific item or category of the purchase",
+        "known_constraint": "The target node specifies \"a purchase\" but not the specific goods",
+        "created_at_step": 16
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N33",
+        "frame_id": "F1",
+        "anchor_role": "judged_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the expiration disliked",
+        "known_constraint": "The claim identifies the expiration of the points but not the specific aspect (e.g., timing, loss of value)",
+        "created_at_step": 17
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N37",
+        "frame_id": "F1",
+        "anchor_role": "judged_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the expiration disliked",
+        "known_constraint": "The target node specifies the expiration of the digital credit but not the specific reason for the dislike",
+        "created_at_step": 20
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N39",
+        "frame_id": "F1",
+        "anchor_role": "payment_instrument",
+        "origin": "anchored_refinement",
+        "target": "specific amount or type of digital credit",
+        "known_constraint": "The claim identifies the digital credit but not its specific value or subtype",
+        "created_at_step": 21
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N39",
+        "frame_id": "F1",
+        "anchor_role": "payment_target",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the product",
+        "known_constraint": "The claim identifies a product but not its specific name or category",
+        "created_at_step": 21
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N43",
+        "frame_id": "F1",
+        "anchor_role": "redeemer",
+        "origin": "unexpressed_element",
+        "target": "identity of the person redeeming",
+        "known_constraint": "The target node does not specify who redeems the credit",
+        "created_at_step": 23
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N43",
+        "frame_id": "F1",
+        "anchor_role": "instrument",
+        "origin": "anchored_refinement",
+        "target": "specific type or value of the digital credit",
+        "known_constraint": "The node specifies \"A digital credit\" but not its specific denomination or category",
+        "created_at_step": 23
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N43",
+        "frame_id": "F2",
+        "anchor_role": "reduction",
+        "origin": "anchored_refinement",
+        "target": "specific amount or percentage of the discount",
+        "known_constraint": "The node mentions \"a discount\" but not the specific value",
+        "created_at_step": 23
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "expiration",
+            "evoking_span": "expire",
+            "meaning": "The state of validity ending for the points"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "expiring_entity",
+            "value": "B's shopping points",
+            "meaning": "The specific points that are expiring"
+          },
+          {
+            "frame_id": "F1",
+            "role": "expiration_time",
+            "value": "tonight at midnight",
+            "meaning": "The specific time when the expiration occurs"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "B's shopping points"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N3": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "access_loss",
+            "evoking_span": "loses access to",
+            "meaning": "The state of no longer having access to a resource"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity losing access"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "the rewards",
+            "meaning": "The object to which access is lost"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific type or scope of rewards",
+            "known_constraint": "The claim identifies \"the rewards\" but not their specific nature or extent"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the rewards"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "inability_state",
+            "evoking_span": "cannot redeem",
+            "meaning": "The state of being unable to perform an action"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity lacking the ability"
+          },
+          {
+            "frame_id": "F1",
+            "role": "action",
+            "value": "redeem the points for a discount",
+            "meaning": "The specific action that cannot be performed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "action",
+            "origin": "anchored_refinement",
+            "target": "specific mechanism of redemption",
+            "known_constraint": "The claim specifies redeeming for a discount but not the method"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          },
+          {
+            "text": "a discount"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "balance_depletion",
+            "evoking_span": "drops to zero",
+            "meaning": "The state of a financial or reward balance reaching zero"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "balance_holder",
+            "value": "B",
+            "meaning": "The entity whose balance is affected"
+          },
+          {
+            "frame_id": "F1",
+            "role": "balance_type",
+            "value": "account balance for rewards",
+            "meaning": "The specific type of balance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "final_state",
+            "value": "zero",
+            "meaning": "The resulting value of the balance"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "balance_holder",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID without further specification"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "account balance for rewards"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "B's negative attitude toward a specific concept"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_concept",
+            "value": "the idea of losing the points",
+            "meaning": "The specific concept being disliked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "evaluated_concept",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the loss",
+            "known_constraint": "The claim identifies losing the points but not the specific consequences or extent of the loss"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          }
+        ],
+        "call_id": "L00009"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "payment_transaction",
+            "evoking_span": "used the points to pay for a purchase",
+            "meaning": "Using points as a payment method for a purchase"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "payer",
+            "value": "B",
+            "meaning": "The entity using the points"
+          },
+          {
+            "frame_id": "F1",
+            "role": "payment_medium",
+            "value": "the points",
+            "meaning": "The points used for payment"
+          },
+          {
+            "frame_id": "F1",
+            "role": "transaction",
+            "value": "a purchase",
+            "meaning": "The purchase being paid for"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "transaction",
+            "origin": "anchored_refinement",
+            "target": "specific item or service purchased",
+            "known_constraint": "The target node specifies a purchase but not the specific goods or services"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          },
+          {
+            "text": "a purchase"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "temporal_constraint",
+            "evoking_span": "have a limited validity period",
+            "meaning": "The state of being subject to a time limit"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "The points",
+            "meaning": "The items subject to the constraint"
+          },
+          {
+            "frame_id": "F1",
+            "role": "constraint_type",
+            "value": "limited validity period",
+            "meaning": "The nature of the restriction"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "constraint_type",
+            "origin": "anchored_refinement",
+            "target": "specific duration or expiration date",
+            "known_constraint": "The claim states the period is limited but does not specify the exact length or end time in this node"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The points"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desires",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "redemption_activity",
+            "evoking_span": "redeem",
+            "meaning": "The activity of exchanging points for value"
+          },
+          {
+            "local_id": "F3",
+            "name": "expiration_event",
+            "evoking_span": "expire",
+            "meaning": "The event of points losing validity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to redeem the points before they expire",
+            "meaning": "The specific outcome B wants"
+          },
+          {
+            "frame_id": "F2",
+            "role": "redeemer",
+            "value": "B",
+            "meaning": "The entity performing the redemption"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "the points",
+            "meaning": "The items being redeemed"
+          },
+          {
+            "frame_id": "F3",
+            "role": "expiring_entity",
+            "value": "the points",
+            "meaning": "The items that lose validity"
+          },
+          {
+            "frame_id": "F3",
+            "role": "expiration_time",
+            "value": "before they expire",
+            "meaning": "The temporal boundary for the desire"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type of reward or discount",
+            "known_constraint": "The claim mentions redeeming points but not the specific reward"
+          },
+          {
+            "anchor_frame_id": "F3",
+            "anchor_role": "expiration_time",
+            "origin": "anchored_refinement",
+            "target": "exact moment of expiration",
+            "known_constraint": "The claim specifies \"before they expire\" but not the precise instant"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          }
+        ],
+        "call_id": "L00017"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "price_reduction",
+            "evoking_span": "a discount reduces the final price of a purchase",
+            "meaning": "A discount lowers the cost of a transaction"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "reducer",
+            "value": "a discount",
+            "meaning": "The mechanism lowering the price"
+          },
+          {
+            "frame_id": "F1",
+            "role": "reduced_object",
+            "value": "the final price",
+            "meaning": "The monetary amount being lowered"
+          },
+          {
+            "frame_id": "F1",
+            "role": "context",
+            "value": "of a purchase",
+            "meaning": "The transactional setting"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "reducer",
+            "origin": "anchored_refinement",
+            "target": "specific type or magnitude of the discount",
+            "known_constraint": "The claim identifies a discount but not its specific form or percentage"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a discount"
+          },
+          {
+            "text": "the final price"
+          },
+          {
+            "text": "a purchase"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N25": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "redemption",
+            "evoking_span": "redeem",
+            "meaning": "The activity of exchanging points for value"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to redeem the points for a discount",
+            "meaning": "The specific action or outcome desired"
+          },
+          {
+            "frame_id": "F2",
+            "role": "redeemer",
+            "value": "B",
+            "meaning": "The entity performing the redemption"
+          },
+          {
+            "frame_id": "F2",
+            "role": "redeemed_item",
+            "value": "the points",
+            "meaning": "The items being exchanged"
+          },
+          {
+            "frame_id": "F2",
+            "role": "redemption_target",
+            "value": "a discount",
+            "meaning": "The value or benefit obtained from redemption"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "redeemed_item",
+            "origin": "anchored_refinement",
+            "target": "specific type or quantity of points",
+            "known_constraint": "The claim mentions \"the points\" but does not specify their exact nature or amount"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "redemption_target",
+            "origin": "anchored_refinement",
+            "target": "specific value or scope of the discount",
+            "known_constraint": "The claim mentions \"a discount\" but does not specify the percentage or monetary value"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          },
+          {
+            "text": "a discount"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N30": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "cost_reduction",
+            "evoking_span": "reduce the cost of a purchase",
+            "meaning": "The act of lowering the price of an item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity performing the reduction"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "the discount",
+            "meaning": "The means used to lower the cost"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "a purchase",
+            "meaning": "The item whose cost is reduced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific item or category of the purchase",
+            "known_constraint": "The target node specifies \"a purchase\" but not the specific goods"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the discount"
+          },
+          {
+            "text": "a purchase"
+          }
+        ],
+        "call_id": "L00026"
+      },
+      "N33": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "B's negative attitude toward the expiration event"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "judge",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "judged_entity",
+            "value": "the expiration of the points",
+            "meaning": "The event or state being disliked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "judged_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the expiration disliked",
+            "known_constraint": "The claim identifies the expiration of the points but not the specific aspect (e.g., timing, loss of value)"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the points"
+          }
+        ],
+        "call_id": "L00028"
+      },
+      "N37": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "B's negative attitude toward the expiration event"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "judge",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "judged_entity",
+            "value": "the expiration of the digital credit",
+            "meaning": "The event or state being disliked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "judged_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the expiration disliked",
+            "known_constraint": "The target node specifies the expiration of the digital credit but not the specific reason for the dislike"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the digital credit"
+          }
+        ],
+        "call_id": "L00032"
+      },
+      "N39": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "payment_transaction",
+            "evoking_span": "used the digital credit to pay for a product",
+            "meaning": "The act of using a specific form of credit to settle a cost"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "payer",
+            "value": "B",
+            "meaning": "The entity performing the payment"
+          },
+          {
+            "frame_id": "F1",
+            "role": "payment_instrument",
+            "value": "the digital credit",
+            "meaning": "The specific asset used for payment"
+          },
+          {
+            "frame_id": "F1",
+            "role": "payment_target",
+            "value": "a product",
+            "meaning": "The item for which payment was made"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "payment_instrument",
+            "origin": "anchored_refinement",
+            "target": "specific amount or type of digital credit",
+            "known_constraint": "The claim identifies the digital credit but not its specific value or subtype"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "payment_target",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the product",
+            "known_constraint": "The claim identifies a product but not its specific name or category"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the digital credit"
+          },
+          {
+            "text": "a product"
+          }
+        ],
+        "call_id": "L00034"
+      },
+      "N42": {
+        "status": "failed",
+        "call_id": "L00036",
+        "error": "Slot origin contradicts anchor value"
+      },
+      "N43": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "redemption",
+            "evoking_span": "redeemed",
+            "meaning": "The act of exchanging a credit for value"
+          },
+          {
+            "local_id": "F2",
+            "name": "discount",
+            "evoking_span": "discount",
+            "meaning": "The reduction in price obtained"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "redeemer",
+            "value": null,
+            "meaning": "The entity performing the redemption"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "A digital credit",
+            "meaning": "The item used for redemption"
+          },
+          {
+            "frame_id": "F1",
+            "role": "benefit",
+            "value": "a discount",
+            "meaning": "The result of the redemption"
+          },
+          {
+            "frame_id": "F2",
+            "role": "reduction",
+            "value": "a discount",
+            "meaning": "The specific price reduction"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "redeemer",
+            "origin": "unexpressed_element",
+            "target": "identity of the person redeeming",
+            "known_constraint": "The target node does not specify who redeems the credit"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "instrument",
+            "origin": "anchored_refinement",
+            "target": "specific type or value of the digital credit",
+            "known_constraint": "The node specifies \"A digital credit\" but not its specific denomination or category"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "reduction",
+            "origin": "anchored_refinement",
+            "target": "specific amount or percentage of the discount",
+            "known_constraint": "The node mentions \"a discount\" but not the specific value"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A digital credit"
+          },
+          {
+            "text": "a discount"
+          }
+        ],
+        "call_id": "L00038"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N3",
+      "Causes"
+    ],
+    [
+      "N35",
+      "AtLocation"
+    ],
+    [
+      "N35",
+      "CapableOf"
+    ],
+    [
+      "N35",
+      "Desires"
+    ],
+    [
+      "N35",
+      "HasProperty"
+    ],
+    [
+      "N35",
+      "MadeUpOf"
+    ],
+    [
+      "N35",
+      "NotDesires"
+    ],
+    [
+      "N35",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "MadeUpOf"
+    ],
+    [
+      "N5",
+      "Causes"
+    ],
+    [
+      "N6",
+      "AtLocation"
+    ],
+    [
+      "N6",
+      "CapableOf"
+    ],
+    [
+      "N6",
+      "Desires"
+    ],
+    [
+      "N6",
+      "HasProperty"
+    ],
+    [
+      "N6",
+      "MadeUpOf"
+    ],
+    [
+      "N6",
+      "NotDesires"
+    ],
+    [
+      "N6",
+      "ObjectUse"
+    ],
+    [
+      "N7",
+      "AtLocation"
+    ],
+    [
+      "N7",
+      "CapableOf"
+    ],
+    [
+      "N7",
+      "Desires"
+    ],
+    [
+      "N7",
+      "HasProperty"
+    ],
+    [
+      "N7",
+      "MadeUpOf"
+    ],
+    [
+      "N7",
+      "NotDesires"
+    ],
+    [
+      "N7",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N35",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N5",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N7",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N3",
+        "N4"
+      ],
+      "created_slot_ids": [
+        "S1"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N3",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N5",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N6",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N6",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [
+        "L00009"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11",
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N6",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 7,
+      "action": [
+        "N6",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14",
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N6",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 9,
+      "action": [
+        "N6",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N6",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N7",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21",
+        "N22",
+        "N23",
+        "N24"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N7",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25",
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N7",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N7",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N7",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 16,
+      "action": [
+        "N7",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [
+        "L00026"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30",
+        "N31",
+        "N32"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 17,
+      "action": [
+        "N7",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [
+        "L00028"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N33",
+        "N34"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N4",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 2,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N35",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N36"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 20,
+      "action": [
+        "N35",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [
+        "L00032"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37",
+        "N38"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 21,
+      "action": [
+        "N35",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N39",
+        "N40",
+        "N41"
+      ],
+      "created_slot_ids": [
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "step": 22,
+      "action": [
+        "N35",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N42"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 23,
+      "action": [
+        "N35",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [
+        "L00038"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N43",
+        "N44",
+        "N45"
+      ],
+      "created_slot_ids": [
+        "S17",
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "step": 24,
+      "action": [
+        "N35",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": "no_tail",
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 25,
+      "action": [
+        "N35",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 2,
+      "source_atomic_depth": 2,
+      "source_graph_depth": 3,
+      "reason": null,
+      "call_id": "L00040",
+      "expansion_call_id": "L00040",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N46"
+      ],
+      "created_slot_ids": []
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      3940011324,
+      2795235072,
+      3006075732,
+      3116841657,
+      4074404046,
+      1778665696,
+      2144773522,
+      1806817930,
+      3968056165,
+      2578847931,
+      2101984048,
+      3856426630,
+      601485601,
+      3485370295,
+      1525384956,
+      1922644616,
+      3077938447,
+      3027708485,
+      432299106,
+      1646311394,
+      917693770,
+      2523849992,
+      2936761075,
+      4180646500,
+      3606652026,
+      2366525846,
+      3741262601,
+      224551413,
+      2609939400,
+      2091186252,
+      3132370065,
+      3140880591,
+      4123142397,
+      1594690636,
+      629061223,
+      3787677010,
+      1328422293,
+      3736085273,
+      201596207,
+      1757420068,
+      1772401183,
+      3275119982,
+      3037059658,
+      4025446184,
+      795949982,
+      4251205292,
+      508129727,
+      2128944905,
+      1880025290,
+      1616663796,
+      2357366064,
+      1010833091,
+      1792447674,
+      1976940738,
+      3370523240,
+      874361904,
+      3958566604,
+      2565275475,
+      1327801467,
+      523700689,
+      658044959,
+      3036493165,
+      2274831161,
+      1323946353,
+      2218769345,
+      899263707,
+      4169982242,
+      3959652824,
+      834066049,
+      739873231,
+      2053340334,
+      3665693628,
+      2478153019,
+      4022824449,
+      3530690739,
+      3868581505,
+      4022083117,
+      2477138609,
+      2395844243,
+      3148173438,
+      3266531915,
+      4256874945,
+      376732487,
+      3299805716,
+      2874843990,
+      2799140678,
+      1141383017,
+      22211509,
+      262394360,
+      2297567522,
+      1281259427,
+      3909885790,
+      1068837000,
+      2426536423,
+      1069989894,
+      2814087818,
+      3916889040,
+      4097759877,
+      571675160,
+      264266046,
+      3833104015,
+      3189250199,
+      3613528194,
+      2393820339,
+      866935209,
+      787253839,
+      252196634,
+      70923698,
+      1631000225,
+      1840237858,
+      1947386032,
+      2974841897,
+      1616223774,
+      388414139,
+      2219653049,
+      2517381557,
+      483753111,
+      1121036238,
+      4093199725,
+      3722804409,
+      801182330,
+      3224888887,
+      1564025961,
+      4086746175,
+      2297539818,
+      2147533263,
+      574725320,
+      3218777458,
+      3227919368,
+      4124905200,
+      2312948079,
+      653494835,
+      2503552067,
+      3691042410,
+      3709806402,
+      1844481640,
+      613393137,
+      1359807656,
+      260092131,
+      4100429662,
+      3972126966,
+      408231103,
+      1386539562,
+      3249925238,
+      1321342504,
+      1326551494,
+      2284247448,
+      253490988,
+      3160005601,
+      3681774342,
+      2735222075,
+      1213044945,
+      1468683130,
+      1438621964,
+      1801936947,
+      3121578268,
+      853619959,
+      1567104709,
+      2423893643,
+      201231828,
+      2244080045,
+      561223181,
+      1717690964,
+      666469109,
+      1376151841,
+      3915354995,
+      961185503,
+      2248068573,
+      2336732492,
+      3028107388,
+      3664104442,
+      545825686,
+      826293213,
+      1063971766,
+      275821201,
+      709492675,
+      1315272306,
+      1607515499,
+      1961031557,
+      4198430160,
+      3703892697,
+      227506014,
+      709597401,
+      1210196161,
+      428342244,
+      2130401206,
+      210258168,
+      197791790,
+      1096434247,
+      4175262924,
+      3210210772,
+      1164011382,
+      4021717985,
+      2187067732,
+      3894564458,
+      1235881748,
+      4278656924,
+      65264562,
+      3195471617,
+      3496821404,
+      2023748877,
+      2154591766,
+      707543270,
+      1375433473,
+      1921431234,
+      2880251846,
+      2544957531,
+      4218907297,
+      3726893273,
+      2477503106,
+      3158864847,
+      2798581984,
+      1393148664,
+      2555401688,
+      4031481120,
+      1067635537,
+      1606530408,
+      1588596834,
+      1772839607,
+      2674113082,
+      460057474,
+      4002799504,
+      4233707724,
+      941343936,
+      3555613337,
+      449061790,
+      3311359426,
+      750058863,
+      3902396725,
+      4031238513,
+      3383661255,
+      102160413,
+      2274763247,
+      4274177608,
+      3001314587,
+      604207796,
+      1564483262,
+      3586083344,
+      2795367627,
+      1854173731,
+      2311223047,
+      4161539026,
+      2713439930,
+      866792617,
+      4007788938,
+      672336221,
+      935172269,
+      4094858775,
+      1732820579,
+      1631210018,
+      4056223789,
+      2501225480,
+      3321414671,
+      4114843243,
+      4178652742,
+      1478139480,
+      68925510,
+      1057401341,
+      2557717709,
+      3035797509,
+      3290883149,
+      1332805987,
+      936570009,
+      359153459,
+      662402346,
+      888032038,
+      112489042,
+      1870272694,
+      4024961875,
+      824837124,
+      1012288407,
+      3839663252,
+      306711207,
+      540835186,
+      2255572697,
+      1978251685,
+      65247400,
+      4185904413,
+      736037837,
+      3003291278,
+      3997055451,
+      875243161,
+      2042205184,
+      2683250098,
+      3357246099,
+      3949202337,
+      1950430730,
+      2923246115,
+      2195997740,
+      2803824287,
+      2012435273,
+      671742023,
+      2712659408,
+      1566529541,
+      819898173,
+      1902160063,
+      39002556,
+      614934681,
+      1517793062,
+      2256101246,
+      4177229627,
+      1806243302,
+      2350360468,
+      1801475487,
+      3889438647,
+      3586781356,
+      2772845601,
+      188994912,
+      2727801042,
+      2008613225,
+      2539033266,
+      2032468133,
+      3058377394,
+      1153230141,
+      3753455115,
+      824275924,
+      1885500563,
+      2574890489,
+      2606622386,
+      1959344062,
+      4212177198,
+      4025242334,
+      3698418286,
+      1546744441,
+      2570247203,
+      2749485917,
+      2871813846,
+      2116395236,
+      3621014865,
+      911148125,
+      3224670454,
+      2150108656,
+      963931671,
+      1779891919,
+      77996024,
+      3360978992,
+      1231599883,
+      2223574908,
+      3153247449,
+      428915855,
+      2570970445,
+      3236923462,
+      726749046,
+      2517222492,
+      3842087882,
+      1648082291,
+      1656647204,
+      2257333903,
+      2369662860,
+      3696606255,
+      1739142260,
+      1274036608,
+      3706709115,
+      3762103588,
+      618801914,
+      1681928792,
+      3010348822,
+      678489393,
+      1876178952,
+      3826902055,
+      2536484382,
+      1857302185,
+      10373729,
+      1350044451,
+      4198118726,
+      1537858276,
+      48071415,
+      3789482918,
+      2223210254,
+      3361128558,
+      2153333345,
+      1919418414,
+      1868721333,
+      2542566356,
+      2054174460,
+      3860950894,
+      876288721,
+      1995439853,
+      4168438487,
+      1224497695,
+      1870259511,
+      2507128147,
+      2082040288,
+      4156518416,
+      1504862057,
+      167676831,
+      3415925817,
+      569607577,
+      3653921516,
+      189442788,
+      1338054841,
+      3705881362,
+      4028919821,
+      3854506085,
+      1322085158,
+      1359005262,
+      1840885258,
+      3685419649,
+      2408028858,
+      3002948016,
+      4270659239,
+      2496189003,
+      523155413,
+      793702353,
+      1843195653,
+      982501068,
+      788259124,
+      1062557352,
+      547891229,
+      3393215441,
+      1162328566,
+      2572536496,
+      2973999738,
+      3974025341,
+      1589014867,
+      2917744308,
+      2972905150,
+      2963558730,
+      3718045253,
+      3987799631,
+      1948592015,
+      968308643,
+      893705416,
+      1072694688,
+      2736226534,
+      3205185716,
+      2577891248,
+      3975469962,
+      937155564,
+      1535610999,
+      3833871580,
+      79321870,
+      1341298182,
+      3910414283,
+      3552504394,
+      257750747,
+      3943713970,
+      2318221127,
+      323259857,
+      3225423015,
+      3173681881,
+      1569006658,
+      762364882,
+      2738293215,
+      3926859680,
+      3564423843,
+      268385457,
+      577039500,
+      679218785,
+      1627929268,
+      1709568995,
+      1568733756,
+      1698516555,
+      3627683448,
+      1798000346,
+      1159089595,
+      9290096,
+      2503024523,
+      4234859049,
+      3073813783,
+      1776813685,
+      3985434471,
+      2506701343,
+      62877175,
+      261955455,
+      2874389983,
+      1252836902,
+      1749567973,
+      1884470585,
+      3456843792,
+      2811056420,
+      576099064,
+      824866248,
+      3832530057,
+      2411624344,
+      481078581,
+      2587109561,
+      1261540544,
+      125924174,
+      1494493799,
+      1554986230,
+      4203398217,
+      3095821679,
+      1266570667,
+      2079664436,
+      1571173804,
+      4060076386,
+      1791715776,
+      2107270780,
+      2333817213,
+      1267221601,
+      2604009734,
+      2495406752,
+      2038823724,
+      922890965,
+      4075255873,
+      663056388,
+      1569281168,
+      756988360,
+      3379975668,
+      3000723888,
+      712634860,
+      4285176764,
+      436984131,
+      984138589,
+      3472630782,
+      2216422341,
+      1495650914,
+      747442369,
+      1315561812,
+      1123436247,
+      3785128717,
+      382487195,
+      405866045,
+      444752075,
+      3512367246,
+      1609038057,
+      905617688,
+      4165926281,
+      4158995514,
+      3372247997,
+      2863456116,
+      2988871988,
+      1852182450,
+      3792715484,
+      997618653,
+      3924456141,
+      1117187673,
+      3254716914,
+      2873487222,
+      1822867009,
+      3919393598,
+      4237486809,
+      4101061562,
+      2881898399,
+      182537903,
+      2057909544,
+      1750872865,
+      763999239,
+      3296008324,
+      330160199,
+      1269265548,
+      1228652869,
+      1955912318,
+      2390319590,
+      3527948316,
+      231220156,
+      904796898,
+      2847958726,
+      3398957590,
+      683293685,
+      2585719351,
+      3797809583,
+      3244717770,
+      2697304944,
+      3694789710,
+      3332907472,
+      1006974577,
+      2521361040,
+      644127155,
+      1570766050,
+      3255248460,
+      3522583979,
+      506636528,
+      2547282990,
+      3260525065,
+      1702567476,
+      3577570822,
+      988115416,
+      2555303722,
+      3584334184,
+      228358319,
+      2366773719,
+      996345636,
+      2533601106,
+      2492840236,
+      9944056,
+      440896436,
+      1053225821,
+      1594567115,
+      1889881092,
+      194992676,
+      3786653256,
+      2150760450,
+      3155643497,
+      712886836,
+      2555622387,
+      2799743649,
+      2325690189,
+      1851066974,
+      3697326479,
+      2318975499,
+      3291777939,
+      2874239134,
+      1714888971,
+      462629728,
+      893445529,
+      921132227,
+      1457195957,
+      2544078116,
+      1084552845,
+      414480365,
+      3071298844,
+      865552374,
+      2855076301,
+      1104418640,
+      3382570433,
+      3859253853,
+      1021634027,
+      4012036242,
+      4184237723,
+      84098140,
+      1113887091,
+      2833903101,
+      1516205490,
+      4167988787,
+      2720204226,
+      733598364,
+      1236352219,
+      1071456404,
+      1893826094,
+      303829271,
+      718842380,
+      416434324,
+      42
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 40,
+    "api_requests": 40,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 15
+    },
+    "input_tokens": 36870,
+    "output_tokens": 3569,
+    "total_tokens": 40439,
+    "usage_missing_calls": 0,
+    "latency_seconds": 73.71330050000688,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 18967,
+        "output_tokens": 1054,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 17903,
+        "output_tokens": 2515,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 15,
+        "accepted": 14,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 40,
+    "complete_total_tokens": 40439
+  },
+  "logical_cumulative_totals": {
+    "calls": 42,
+    "latency_seconds": 76.94907719999901,
+    "parser_failed_calls": 1,
+    "usage_missing_calls": 0,
+    "reported_reasoning_tokens": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 16,
+      "initialization": 1
+    },
+    "output_tokens": 3734,
+    "input_tokens": 38957,
+    "total_tokens": 42691,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "rejected": 0,
+        "accepted": 25
+      },
+      "decomposition": {
+        "attempted": 16,
+        "rejected": 1,
+        "accepted": 15
+      },
+      "initialization": {
+        "attempted": 1,
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    "failed_calls": 0,
+    "estimated_cost": null,
+    "complete_total_tokens": 42691,
+    "reasoning_tokens_not_reported_calls": 42,
+    "api_requests": 42,
+    "tokens_by_stage": {
+      "expansion": {
+        "output_tokens": 1054,
+        "input_tokens": 18967,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 19059,
+        "usage_missing_calls": 0,
+        "output_tokens": 2618
+      },
+      "initialization": {
+        "output_tokens": 62,
+        "input_tokens": 931,
+        "usage_missing_calls": 0
+      }
+    }
+  },
+  "policy_state": {
+    "name": "dfs",
+    "frontier": [
+      "N2",
+      "N1",
+      "N4",
+      "N35"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N4",
+      "N40",
+      "N41",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

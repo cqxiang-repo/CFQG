@@ -1,0 +1,39 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific model or brand of the headphones against a model B knows is incorrect",
+    "members": [
+      "C1",
+      "C4",
+      "C24"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific functional state of the headphones during a use instance against a state B knows is incorrect",
+    "members": [
+      "C2",
+      "C8",
+      "C17"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature of the audio defect (e.g., which side is non-functional or the technical fault) against a defect B knows is incorrect",
+    "members": [
+      "C5",
+      "C12",
+      "C16",
+      "C26",
+      "C30"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific component or side to be fixed against a part B knows is incorrect",
+    "members": [
+      "C6",
+      "C21"
+    ]
+  }
+]

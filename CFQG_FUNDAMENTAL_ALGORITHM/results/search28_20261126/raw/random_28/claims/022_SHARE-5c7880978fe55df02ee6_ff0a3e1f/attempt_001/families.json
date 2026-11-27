@@ -1,0 +1,80 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific identity or name of the learner (A) against an incorrect identity",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific details or content of the real estate experience shared against generic or incorrect details",
+    "members": [
+      "C2",
+      "C20"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific nature, depth, or sub-field of B's real estate expertise against a different level or domain of expertise",
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific investment strategies discussed against different or incorrect strategies",
+    "members": [
+      "C4",
+      "C14",
+      "C22"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific context, setting, or manner of the discussion against a different context or manner",
+    "members": [
+      "C5",
+      "C23"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific aspects or market segments of the real estate market addressed against different market aspects",
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast B's specific role or job title within real estate against a different role or title",
+    "members": [
+      "C7"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific topics of real estate knowledge shared against different topics",
+    "members": [
+      "C9",
+      "C13",
+      "C17",
+      "C21"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific identity or background of the learner (A) against an incorrect identity or background",
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific type or asset class of real estate investment discussed against a different investment type",
+    "members": [
+      "C11",
+      "C18"
+    ]
+  }
+]

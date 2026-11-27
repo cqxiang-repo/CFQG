@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "see_dolphins",
+      "text": "B saw dolphins in the water while A and B waited for their food.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "observer",
+          "A": "co_waiter"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific vehicle or location where the flat tire was changed against an incorrect vehicle or location",
+    "members": [
+      "C1",
+      "C19"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific details (route or duration) of the trip to the fair against incorrect trip details",
+    "members": [
+      "C2"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific route or method of driving home against an incorrect route or method",
+    "members": [
+      "C4"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific type or size of the jack used against an incorrect jack model or capacity",
+    "members": [
+      "C5"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific section or type of road where the tire was punctured against an incorrect road location",
+    "members": [
+      "C7"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific identity of the fair attended against an incorrect fair",
+    "members": [
+      "C11",
+      "C21"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific make or model of the car involved against an incorrect vehicle identity",
+    "members": [
+      "C12"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific name or address of the gas station visited against an incorrect gas station",
+    "members": [
+      "C13"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific part of the car lifted by the jack against an incorrect wheel or section",
+    "members": [
+      "C15"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific type or location of the punctured tire against an incorrect tire model or position",
+    "members": [
+      "C16"
+    ]
+  },
+  {
+    "id": "F11",
+    "description": "Contrast the specific repair technique or method used to fix the tire against an incorrect method",
+    "members": [
+      "C17"
+    ]
+  }
+]

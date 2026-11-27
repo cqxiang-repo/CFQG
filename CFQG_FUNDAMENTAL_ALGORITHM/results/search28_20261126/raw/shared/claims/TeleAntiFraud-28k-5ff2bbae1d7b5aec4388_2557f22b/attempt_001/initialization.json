@@ -1,0 +1,22 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "refer_person",
+      "text": "C referred A to B.",
+      "kind": "situation",
+      "roles": {
+        "x": "C",
+        "others": [
+          "A",
+          "B"
+        ],
+        "semantic_roles": {
+          "C": "referrer",
+          "A": "referee",
+          "B": "recipient"
+        }
+      }
+    }
+  ]
+}

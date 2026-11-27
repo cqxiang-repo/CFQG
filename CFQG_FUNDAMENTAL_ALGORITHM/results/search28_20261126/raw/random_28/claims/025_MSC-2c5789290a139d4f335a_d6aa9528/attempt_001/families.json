@@ -1,0 +1,28 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the identity of the performer against a different artist B knows is incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific venue or date of the live performance against a location or time B knows is incorrect",
+    "members": [
+      "C2",
+      "C7",
+      "C10",
+      "C13",
+      "C14",
+      "C15"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific type or nature of the performance (e.g., concert vs. private show) against a format B knows is incorrect",
+    "members": [
+      "C3"
+    ]
+  }
+]

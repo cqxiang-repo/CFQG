@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "offer_lessons",
+      "text": "B offered to give A string instrument lessons.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "offerer",
+          "A": "recipient"
+        }
+      }
+    }
+  ]
+}

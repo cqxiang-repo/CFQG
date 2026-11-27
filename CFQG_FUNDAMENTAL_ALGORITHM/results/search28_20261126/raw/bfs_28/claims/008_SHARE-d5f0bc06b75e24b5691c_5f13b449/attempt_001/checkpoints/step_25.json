@@ -1,0 +1,3706 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B sold perfume at the mall before B joined the Fraternity.",
+        "kind": "situation",
+        "predicate": "sell_perfume",
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "seller"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "the mall",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "the Fraternity",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N5",
+        "text": "B joined the Fraternity.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "joiner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N6",
+        "text": "the Fraternity",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N5",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "B felt nostalgic.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "B joined the Fraternity.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "member"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "the Fraternity",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "B felt a sense of accomplishment.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "B was perceived as ambitious.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N12",
+        "text": "B faced a shortage of inventory.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "inventory",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "B wanted to sell more perfume.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N14",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "B needed money for tuition.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "tuition",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N16",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "B displayed the perfume on a table.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "the perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N20",
+        "text": "a table",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N18",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "B needed to stock up on perfume inventory.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "perfume inventory",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "B gained confidence in her sales abilities.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "B desired to sell perfume at the mall.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N2:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N24",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "the mall",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N24",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N27",
+        "text": "A used the perfume to freshen up.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "user"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N28",
+        "text": "the perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N27",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "a retail store",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "a glass bottle",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "The perfume was expensive.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N32",
+        "text": "The perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "B desired to sell perfume at the mall.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N3:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N34",
+        "text": "perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "entity:N33",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "the mall",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 22,
+        "creation_ref": "entity:N33",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N36",
+        "text": "a glass display case",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N3:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "a shopping center",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N3:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N38",
+        "text": "A customer tried on a sample of perfume at the mall.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N39",
+        "text": "A customer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "a sample of perfume",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N41",
+        "text": "the mall",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N38",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N5",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N5",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N7",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N10",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N11",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N14",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N14",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N16",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N16",
+        "target_id": "N17",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N18",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N19",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N18",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N21",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N22",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N23",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N24",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N25",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N26",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N27",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N27",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N29",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N30",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N31",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N33",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N33",
+        "target_id": "N34",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N33",
+        "target_id": "N35",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N36",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N37",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N38",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N40",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N38",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "product",
+        "origin": "anchored_refinement",
+        "target": "specific brand or type of perfume",
+        "known_constraint": "The claim specifies perfume but not the specific variety",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "subsequent_event",
+        "origin": "anchored_refinement",
+        "target": "specific date or time of joining",
+        "known_constraint": "The claim specifies the event but not the exact timing",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N5",
+        "frame_id": "F1",
+        "anchor_role": "group",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the Fraternity",
+        "known_constraint": "The text specifies \"the Fraternity\" but not its name",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N7",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or object of nostalgia",
+        "known_constraint": "The claim states B felt nostalgic but does not specify what triggered the feeling",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "group",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of the Fraternity",
+        "known_constraint": "The claim identifies the Fraternity but not its specific name or nature",
+        "created_at_step": 3
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N11",
+        "frame_id": "F1",
+        "anchor_role": "perceiver",
+        "origin": "unexpressed_element",
+        "target": "identity of the group or individuals holding the perception",
+        "known_constraint": "The target node does not specify who perceived B as ambitious",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific type of inventory",
+        "known_constraint": "The claim identifies inventory but not the specific goods",
+        "created_at_step": 6
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N14",
+        "frame_id": "F2",
+        "anchor_role": "commodity",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The claim specifies perfume but not the specific variety",
+        "created_at_step": 7
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N16",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific amount of money required",
+        "known_constraint": "The claim states money was needed but not the quantity",
+        "created_at_step": 8
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "displayed_object",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The claim identifies the perfume but not its specific variety",
+        "created_at_step": 9
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "needed_item",
+        "origin": "anchored_refinement",
+        "target": "specific quantity or type of perfume inventory",
+        "known_constraint": "The claim specifies perfume inventory but not the amount or specific variety",
+        "created_at_step": 11
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N21",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific quantity or type of perfume inventory",
+        "known_constraint": "The claim specifies perfume inventory but not the amount or specific variety",
+        "created_at_step": 11
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "The node uses the participant ID B without providing a proper name or specific descriptor",
+        "created_at_step": 12
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific terms or conditions of the sale",
+        "known_constraint": "The target node specifies selling perfume at the mall but not the price, quantity, or method",
+        "created_at_step": 13
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N24",
+        "frame_id": "F2",
+        "anchor_role": "commodity",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The target node mentions perfume generally but not a specific variety",
+        "created_at_step": 13
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The claim identifies the perfume but not its specific variety",
+        "created_at_step": 14
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N31",
+        "frame_id": "F1",
+        "anchor_role": "item",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The claim identifies the item as perfume but not its specific variety",
+        "created_at_step": 19
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N33",
+        "frame_id": "F2",
+        "anchor_role": "goods",
+        "origin": "anchored_refinement",
+        "target": "specific type or brand of perfume",
+        "known_constraint": "The claim identifies perfume but not the specific variety",
+        "created_at_step": 22
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N38",
+        "frame_id": "F1",
+        "anchor_role": "trier",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the customer",
+        "known_constraint": "The claim identifies \"A customer\" but not a specific individual",
+        "created_at_step": 25
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N38",
+        "frame_id": "F1",
+        "anchor_role": "product",
+        "origin": "anchored_refinement",
+        "target": "specific brand or type of perfume",
+        "known_constraint": "The claim identifies \"a sample of perfume\" but not the specific product",
+        "created_at_step": 25
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "commercial_transaction",
+            "evoking_span": "sold perfume",
+            "meaning": "The act of selling a product"
+          },
+          {
+            "local_id": "F2",
+            "name": "temporal_sequence",
+            "evoking_span": "before B joined the Fraternity",
+            "meaning": "The temporal ordering of the sale relative to joining"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "seller",
+            "value": "B",
+            "meaning": "The person performing the sale"
+          },
+          {
+            "frame_id": "F1",
+            "role": "product",
+            "value": "perfume",
+            "meaning": "The item being sold"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "at the mall",
+            "meaning": "The place where the sale occurred"
+          },
+          {
+            "frame_id": "F2",
+            "role": "prior_event",
+            "value": "B sold perfume at the mall",
+            "meaning": "The event that happened first"
+          },
+          {
+            "frame_id": "F2",
+            "role": "subsequent_event",
+            "value": "B joined the Fraternity",
+            "meaning": "The event that happened second"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "product",
+            "origin": "anchored_refinement",
+            "target": "specific brand or type of perfume",
+            "known_constraint": "The claim specifies perfume but not the specific variety"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "subsequent_event",
+            "origin": "anchored_refinement",
+            "target": "specific date or time of joining",
+            "known_constraint": "The claim specifies the event but not the exact timing"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "perfume"
+          },
+          {
+            "text": "the mall"
+          },
+          {
+            "text": "the Fraternity"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N5": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "group_membership",
+            "evoking_span": "joined the Fraternity",
+            "meaning": "The act of becoming a member of a specific group"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "joiner",
+            "value": "B",
+            "meaning": "The person who joined"
+          },
+          {
+            "frame_id": "F1",
+            "role": "group",
+            "value": "the Fraternity",
+            "meaning": "The organization joined"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "group",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the Fraternity",
+            "known_constraint": "The text specifies \"the Fraternity\" but not its name"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the Fraternity"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt nostalgic",
+            "meaning": "The state of feeling nostalgia"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "nostalgic",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or object of nostalgia",
+            "known_constraint": "The claim states B felt nostalgic but does not specify what triggered the feeling"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00004"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "membership_acquisition",
+            "evoking_span": "joined the Fraternity",
+            "meaning": "The act of becoming a member of a group"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "joiner",
+            "value": "B",
+            "meaning": "The person who joined"
+          },
+          {
+            "frame_id": "F1",
+            "role": "group",
+            "value": "the Fraternity",
+            "meaning": "The organization joined"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "group",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of the Fraternity",
+            "known_constraint": "The claim identifies the Fraternity but not its specific name or nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the Fraternity"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of accomplishment",
+            "meaning": "Experiencing a positive emotional state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "Person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of accomplishment",
+            "meaning": "Specific emotion felt"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [],
+        "call_id": "L00008"
+      },
+      "N11": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "social_perception",
+            "evoking_span": "was perceived as",
+            "meaning": "The state of being viewed or regarded in a certain way by others"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceived_entity",
+            "value": "B",
+            "meaning": "The person who is the object of perception"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_attribute",
+            "value": "ambitious",
+            "meaning": "The quality or trait attributed to the perceived entity"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": null,
+            "meaning": "The agent or group doing the perceiving"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceiver",
+            "origin": "unexpressed_element",
+            "target": "identity of the group or individuals holding the perception",
+            "known_constraint": "The target node does not specify who perceived B as ambitious"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00010"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "inventory_shortage",
+            "evoking_span": "faced a shortage of inventory",
+            "meaning": "The state of having insufficient stock"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "B",
+            "meaning": "The party experiencing the shortage"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "inventory",
+            "meaning": "The specific stock that is insufficient"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific type of inventory",
+            "known_constraint": "The claim identifies inventory but not the specific goods"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "inventory"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          },
+          {
+            "local_id": "F2",
+            "name": "commercial_sale",
+            "evoking_span": "sell",
+            "meaning": "The activity of selling goods"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_activity",
+            "value": "sell more perfume",
+            "meaning": "The activity B wanted to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "seller",
+            "value": "B",
+            "meaning": "The person performing the sale"
+          },
+          {
+            "frame_id": "F2",
+            "role": "commodity",
+            "value": "perfume",
+            "meaning": "The item being sold"
+          },
+          {
+            "frame_id": "F2",
+            "role": "quantity",
+            "value": "more",
+            "meaning": "The comparative extent of the commodity"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "commodity",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The claim specifies perfume but not the specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "perfume"
+          }
+        ],
+        "call_id": "L00014"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "financial_need",
+            "evoking_span": "needed money",
+            "meaning": "The state of requiring funds for a specific purpose"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "money",
+            "meaning": "The type of resource required"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "tuition",
+            "meaning": "The specific goal for which the resource is needed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific amount of money required",
+            "known_constraint": "The claim states money was needed but not the quantity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "tuition"
+          }
+        ],
+        "call_id": "L00016"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "display",
+            "evoking_span": "displayed",
+            "meaning": "The act of showing an object in a visible position"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "displayer",
+            "value": "B",
+            "meaning": "The agent performing the display"
+          },
+          {
+            "frame_id": "F1",
+            "role": "displayed_object",
+            "value": "the perfume",
+            "meaning": "The item being shown"
+          },
+          {
+            "frame_id": "F1",
+            "role": "display_location",
+            "value": "on a table",
+            "meaning": "The surface where the object is placed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "displayed_object",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The claim identifies the perfume but not its specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the perfume"
+          },
+          {
+            "text": "a table"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "need",
+            "evoking_span": "needed",
+            "meaning": "The state of requiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "stocking_up",
+            "evoking_span": "stock up on",
+            "meaning": "The activity of acquiring supplies"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "needed_item",
+            "value": "perfume inventory",
+            "meaning": "The item required"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity performing the stocking up"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "perfume inventory",
+            "meaning": "The item being stocked up"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "needed_item",
+            "origin": "anchored_refinement",
+            "target": "specific quantity or type of perfume inventory",
+            "known_constraint": "The claim specifies perfume inventory but not the amount or specific variety"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific quantity or type of perfume inventory",
+            "known_constraint": "The claim specifies perfume inventory but not the amount or specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "perfume inventory"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "self_assessment",
+            "evoking_span": "gained confidence in her sales abilities",
+            "meaning": "The state of acquiring or increasing self-assurance regarding a specific skill"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person who holds the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "domain",
+            "value": "sales abilities",
+            "meaning": "The specific skill area regarding which confidence is held"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "The node uses the participant ID B without providing a proper name or specific descriptor"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00023"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "commercial_sale",
+            "evoking_span": "sell perfume at the mall",
+            "meaning": "The activity of selling perfume in a mall location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "sell perfume at the mall",
+            "meaning": "The specific activity B wanted to perform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "seller",
+            "value": "B",
+            "meaning": "The agent performing the sale"
+          },
+          {
+            "frame_id": "F2",
+            "role": "commodity",
+            "value": "perfume",
+            "meaning": "The item being sold"
+          },
+          {
+            "frame_id": "F2",
+            "role": "location",
+            "value": "the mall",
+            "meaning": "The place where the sale occurs"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific terms or conditions of the sale",
+            "known_constraint": "The target node specifies selling perfume at the mall but not the price, quantity, or method"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "commodity",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The target node mentions perfume generally but not a specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "perfume"
+          },
+          {
+            "text": "the mall"
+          }
+        ],
+        "call_id": "L00025"
+      },
+      "N27": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "used the perfume to freshen up",
+            "meaning": "Using an object for a specific purpose"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A",
+            "meaning": "The person performing the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "the perfume",
+            "meaning": "The item being used"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "to freshen up",
+            "meaning": "The intended result of the use"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The claim identifies the perfume but not its specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the perfume"
+          }
+        ],
+        "call_id": "L00027"
+      },
+      "N31": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "high_price_state",
+            "evoking_span": "The perfume was expensive",
+            "meaning": "The state of an item having a high price"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "item",
+            "value": "The perfume",
+            "meaning": "The object possessing the property"
+          },
+          {
+            "frame_id": "F1",
+            "role": "property",
+            "value": "expensive",
+            "meaning": "The specific quality attributed to the item"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "item",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The claim identifies the item as perfume but not its specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The perfume"
+          }
+        ],
+        "call_id": "L00033"
+      },
+      "N33": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "commercial_transaction",
+            "evoking_span": "sell perfume at the mall",
+            "meaning": "The intended act of selling goods in a specific location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to sell perfume at the mall",
+            "meaning": "The specific action or state B wants to achieve"
+          },
+          {
+            "frame_id": "F2",
+            "role": "seller",
+            "value": "B",
+            "meaning": "The agent performing the selling"
+          },
+          {
+            "frame_id": "F2",
+            "role": "goods",
+            "value": "perfume",
+            "meaning": "The item being sold"
+          },
+          {
+            "frame_id": "F2",
+            "role": "location",
+            "value": "the mall",
+            "meaning": "The place where the selling occurs"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "goods",
+            "origin": "anchored_refinement",
+            "target": "specific type or brand of perfume",
+            "known_constraint": "The claim identifies perfume but not the specific variety"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "perfume"
+          },
+          {
+            "text": "the mall"
+          }
+        ],
+        "call_id": "L00037"
+      },
+      "N38": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "product_trial",
+            "evoking_span": "tried on",
+            "meaning": "The act of testing a product on oneself"
+          },
+          {
+            "local_id": "F2",
+            "name": "location_context",
+            "evoking_span": "at the mall",
+            "meaning": "The physical location where the trial occurred"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "trier",
+            "value": "A customer",
+            "meaning": "The person performing the trial"
+          },
+          {
+            "frame_id": "F1",
+            "role": "product",
+            "value": "a sample of perfume",
+            "meaning": "The item being tested"
+          },
+          {
+            "frame_id": "F2",
+            "role": "location",
+            "value": "the mall",
+            "meaning": "The place of the event"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "trier",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the customer",
+            "known_constraint": "The claim identifies \"A customer\" but not a specific individual"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "product",
+            "origin": "anchored_refinement",
+            "target": "specific brand or type of perfume",
+            "known_constraint": "The claim identifies \"a sample of perfume\" but not the specific product"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A customer"
+          },
+          {
+            "text": "a sample of perfume"
+          },
+          {
+            "text": "the mall"
+          }
+        ],
+        "call_id": "L00041"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "CapableOf"
+    ],
+    [
+      "N3",
+      "Desires"
+    ],
+    [
+      "N3",
+      "MadeUpOf"
+    ],
+    [
+      "N3",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N5",
+        "N6"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14",
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16",
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18",
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": "no_tail",
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21",
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24",
+        "N25",
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27",
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [
+        "L00033"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31",
+        "N32"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 21,
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [
+        "L00037"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N33",
+        "N34",
+        "N35"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 23,
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00038",
+      "expansion_call_id": "L00038",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N36"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 24,
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 25,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00040",
+      "expansion_call_id": "L00040",
+      "decomposition_call_ids": [
+        "L00041"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N38",
+        "N39",
+        "N40",
+        "N41"
+      ],
+      "created_slot_ids": [
+        "S19",
+        "S20"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      1344668588,
+      3354492980,
+      726645830,
+      4002094685,
+      2528512467,
+      1123730927,
+      2381761263,
+      1472485488,
+      2768664245,
+      1503432017,
+      4184016778,
+      2875738942,
+      741512124,
+      739607535,
+      10408971,
+      1763865260,
+      1682377854,
+      548556516,
+      636697288,
+      2693940924,
+      2990857514,
+      2762206504,
+      1263833379,
+      3690394480,
+      3199428244,
+      1093829084,
+      1586162089,
+      3420521973,
+      452887744,
+      225103951,
+      614636912,
+      3000391177,
+      3335707235,
+      3808858993,
+      1730994123,
+      3064671850,
+      1704629479,
+      2277428516,
+      3976764520,
+      1022904211,
+      1545260222,
+      740370753,
+      3632534624,
+      3846678970,
+      979530280,
+      545351356,
+      3191420465,
+      4240502166,
+      1050693632,
+      3839602076,
+      4215948793,
+      1035136726,
+      3644890254,
+      2310210114,
+      2305697243,
+      1423916651,
+      3269786319,
+      2217037059,
+      3215571516,
+      3325258763,
+      2848286788,
+      3850674237,
+      866551123,
+      1830886082,
+      2666430048,
+      1322608384,
+      1214169773,
+      4003353201,
+      2494453445,
+      1361038234,
+      1623039643,
+      854765348,
+      3163935150,
+      3414721822,
+      4043580746,
+      1462138123,
+      1757580608,
+      1865921580,
+      1796522512,
+      2452227593,
+      1115172695,
+      2681606518,
+      1342837785,
+      2217650672,
+      1937518448,
+      3777578468,
+      1276433733,
+      1201849241,
+      2903480667,
+      3117002136,
+      1977843896,
+      2225711954,
+      3818128694,
+      2179491670,
+      1533240168,
+      1795503195,
+      3834760657,
+      3396675317,
+      752137421,
+      1550197944,
+      3117433229,
+      3717150661,
+      1156332959,
+      2397636138,
+      4171906985,
+      1873015870,
+      2167714235,
+      469325755,
+      2585429703,
+      3080080811,
+      3893305625,
+      1795204438,
+      3308290554,
+      3994236105,
+      1405098707,
+      3508580641,
+      2261950641,
+      1843787372,
+      1225273335,
+      2388571791,
+      689771069,
+      485899040,
+      2104098421,
+      3210246187,
+      1947885474,
+      2801983476,
+      1132946152,
+      3789299176,
+      3884682422,
+      1628890901,
+      1862517546,
+      1659353770,
+      873110582,
+      1136697922,
+      956857626,
+      3537626111,
+      81371594,
+      2034126509,
+      1807330331,
+      1912810502,
+      855199977,
+      2329082235,
+      217962165,
+      2932486953,
+      2130436910,
+      4163104095,
+      263557022,
+      547004391,
+      3224834417,
+      1569236727,
+      2166529190,
+      1100505633,
+      1738607689,
+      1553639748,
+      1977350655,
+      675979720,
+      206134759,
+      956364332,
+      3435772451,
+      2796813935,
+      1375710056,
+      1717548016,
+      45968327,
+      2219764277,
+      543328763,
+      1102575043,
+      387579205,
+      3253137845,
+      3967789769,
+      3387049252,
+      533984605,
+      3751829095,
+      1633482408,
+      1353640289,
+      1553022810,
+      2516197223,
+      3346828447,
+      324166794,
+      960150380,
+      1661337175,
+      2787178196,
+      3881198603,
+      1303814984,
+      2754639091,
+      2656757634,
+      423208201,
+      3183187801,
+      3784748377,
+      547701621,
+      1339576343,
+      1337742787,
+      3364799252,
+      1481354362,
+      2187624493,
+      4289376317,
+      405544917,
+      3600487308,
+      2494659532,
+      2167358364,
+      2547067893,
+      459064039,
+      4291986932,
+      1637594762,
+      348551505,
+      1352024506,
+      4098083336,
+      339462029,
+      2686568830,
+      2683918133,
+      2107904465,
+      674430868,
+      2746467234,
+      224681157,
+      959864175,
+      2078627945,
+      1402019420,
+      1487782255,
+      2561095219,
+      1371164765,
+      4042343649,
+      4180079799,
+      3543446681,
+      3333964078,
+      1780425025,
+      297367277,
+      1655290274,
+      1265055130,
+      3859721326,
+      3011103526,
+      2596311651,
+      1615151342,
+      1795899944,
+      2495772595,
+      3056609656,
+      3341825118,
+      3085897230,
+      545472881,
+      2745410926,
+      732014929,
+      3715932032,
+      3664382483,
+      3446485531,
+      254276397,
+      3038287637,
+      1302948555,
+      2999705337,
+      1333953024,
+      2804918106,
+      3895636661,
+      1426379139,
+      3911521176,
+      65724896,
+      3982592054,
+      3988458901,
+      3682632071,
+      4254980644,
+      1331460340,
+      360952771,
+      3886643188,
+      1324017802,
+      1512927451,
+      2743083446,
+      168783508,
+      1161990646,
+      1210174572,
+      383756770,
+      4011835267,
+      2938462315,
+      3040421514,
+      1642876811,
+      1502020824,
+      3946768209,
+      771825493,
+      150381860,
+      1199996541,
+      1408680855,
+      4014838052,
+      2471596453,
+      2890191636,
+      1470533368,
+      3503675788,
+      2304746402,
+      3018938235,
+      2219425789,
+      3204943293,
+      3396287998,
+      1291523876,
+      3629160418,
+      3832385297,
+      3278680793,
+      2464188432,
+      2812577336,
+      1213596070,
+      2074293430,
+      1611637250,
+      2030012455,
+      1281088291,
+      3005854491,
+      1569977433,
+      3918443439,
+      3497671973,
+      579048888,
+      4070937600,
+      1422286135,
+      1163259774,
+      2540626196,
+      710855331,
+      5753620,
+      3000928960,
+      1561330948,
+      4102778063,
+      3088671421,
+      4162309292,
+      4263809440,
+      817197252,
+      3239581173,
+      2991354358,
+      3511536488,
+      2149378070,
+      38003756,
+      2505776583,
+      2454339943,
+      115793248,
+      2664643077,
+      4160057404,
+      4211561831,
+      3228418660,
+      100908205,
+      4193917372,
+      3044808876,
+      1124306757,
+      3019627492,
+      678811130,
+      1181344086,
+      3769346646,
+      2233993047,
+      906420085,
+      1084224493,
+      3133853474,
+      408117844,
+      464254543,
+      3352378614,
+      3189368582,
+      1805772152,
+      2610176810,
+      1627973140,
+      4192647896,
+      3172095230,
+      1432052115,
+      2847062255,
+      3225053496,
+      4175646405,
+      3845863001,
+      2312662589,
+      1638655153,
+      2165440179,
+      2259827015,
+      697501708,
+      974192352,
+      594715086,
+      2991515559,
+      1334809693,
+      3918977826,
+      587562905,
+      4006678053,
+      3145944165,
+      4213623025,
+      548210117,
+      1844422793,
+      3672940875,
+      1367631276,
+      4086379068,
+      3646468108,
+      3930279962,
+      2636201165,
+      3726543047,
+      2033491691,
+      2425076385,
+      4092366991,
+      2858955855,
+      676950500,
+      3626531285,
+      1566650835,
+      1047882781,
+      4235377347,
+      3254827597,
+      1709394773,
+      3425055618,
+      171625351,
+      1947922009,
+      2486046877,
+      1365105466,
+      1335308185,
+      1779545153,
+      2757932021,
+      770455204,
+      3465834183,
+      1671070594,
+      340530964,
+      1051198512,
+      3904264902,
+      4099522300,
+      1262224380,
+      164668004,
+      3278678295,
+      3391947237,
+      2814432120,
+      1039526538,
+      2495575491,
+      734295095,
+      3624638613,
+      372320747,
+      1575156902,
+      677600471,
+      2844916620,
+      3633788773,
+      1644660200,
+      1445534646,
+      2336029617,
+      3165477824,
+      705204989,
+      2771489981,
+      3787993351,
+      4278373578,
+      3015003456,
+      3179489690,
+      276483520,
+      3820170919,
+      3802373519,
+      4222393830,
+      3934027946,
+      3024111531,
+      3561614716,
+      3795925414,
+      1234033394,
+      2485893281,
+      2039376937,
+      1491112417,
+      3455997798,
+      2066335892,
+      4152743686,
+      1419638747,
+      3407620311,
+      1244270781,
+      2199325221,
+      1695008823,
+      620678735,
+      762705455,
+      2851607574,
+      3120004587,
+      184025552,
+      2025075843,
+      11869224,
+      2834229625,
+      1820619228,
+      2325600288,
+      2420427776,
+      3736539046,
+      3060787480,
+      1444196557,
+      2781939191,
+      1143993654,
+      1344142986,
+      2317526129,
+      3332777271,
+      3544630742,
+      4088345392,
+      3195122161,
+      3935891550,
+      688621238,
+      2524213160,
+      3052330241,
+      237106211,
+      3406434698,
+      202623383,
+      3117688361,
+      2848231571,
+      1503802194,
+      3079414807,
+      1038753524,
+      1200300252,
+      1004072869,
+      2534610966,
+      268164529,
+      1724721854,
+      163231521,
+      925024835,
+      3596188341,
+      3729127573,
+      3775439519,
+      2731932429,
+      2471932959,
+      3792826858,
+      690819194,
+      1498933066,
+      822729597,
+      2874697516,
+      253920616,
+      3301991687,
+      3059320125,
+      3071455223,
+      3465971159,
+      430469707,
+      1916743621,
+      3670334568,
+      4125877405,
+      2393298379,
+      1594689412,
+      2216366615,
+      1915748038,
+      1259743976,
+      4130391551,
+      905607700,
+      4171153759,
+      2411552616,
+      1315452827,
+      265487792,
+      2780159905,
+      2265536703,
+      958645581,
+      3707399137,
+      1730645450,
+      865781039,
+      528862750,
+      1415466166,
+      243715870,
+      268895509,
+      4049897433,
+      1940136078,
+      492726443,
+      1362075370,
+      3501272739,
+      2876991345,
+      972398231,
+      3940486489,
+      982817524,
+      2443034251,
+      282338210,
+      432914677,
+      1544607385,
+      2489592050,
+      1766210840,
+      2952538413,
+      2526346345,
+      1571023941,
+      3648731568,
+      3505186433,
+      1242283360,
+      2871056845,
+      3890494548,
+      1350401759,
+      4224535098,
+      1967625908,
+      838894135,
+      1678913302,
+      2982914804,
+      2206964988,
+      189190476,
+      4229257601,
+      810059556,
+      161175723,
+      62005644,
+      2325251029,
+      157315972,
+      1831093434,
+      2613600047,
+      405282363,
+      3470714063,
+      3593818470,
+      2216932620,
+      443041293,
+      1039649699,
+      2623807345,
+      2067309920,
+      3423751715,
+      1058191763,
+      202874280,
+      826895774,
+      564198701,
+      1983867715,
+      3733589644,
+      1805659256,
+      3280624079,
+      17498976,
+      81901616,
+      1046380504,
+      4155955636,
+      1549516670,
+      4185986792,
+      3911528193,
+      1694090938,
+      1304073779,
+      3970795858,
+      2544586056,
+      2908024360,
+      2158718902,
+      367911459,
+      433262035,
+      888899231,
+      2269007864,
+      331918091,
+      2724985338,
+      3824013223,
+      79889837,
+      2213528741,
+      1647233243,
+      2415495157,
+      1609578426,
+      1324827540,
+      1583796724,
+      3201917508,
+      466059270,
+      934268560,
+      3681676068,
+      3301717447,
+      3639639704,
+      3389209776,
+      1295813599,
+      82672338,
+      1421442046,
+      54319911,
+      835292936,
+      4106288776,
+      2793893649,
+      42
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 41,
+    "api_requests": 41,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 16
+    },
+    "input_tokens": 37461,
+    "output_tokens": 3371,
+    "total_tokens": 40832,
+    "usage_missing_calls": 0,
+    "latency_seconds": 78.25846929996624,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 18700,
+        "output_tokens": 1012,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 18761,
+        "output_tokens": 2359,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 16,
+        "accepted": 16,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 41,
+    "complete_total_tokens": 40832
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 935,
+        "usage_missing_calls": 0,
+        "output_tokens": 66
+      },
+      "expansion": {
+        "input_tokens": 18700,
+        "usage_missing_calls": 0,
+        "output_tokens": 1012
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 2581,
+        "input_tokens": 19928
+      }
+    },
+    "complete_total_tokens": 43222,
+    "input_tokens": 39563,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 25,
+        "attempted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 17,
+        "rejected": 0,
+        "attempted": 17
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 3659,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 25,
+      "decomposition": 17
+    },
+    "latency_seconds": 83.05835279999883,
+    "failed_calls": 0,
+    "total_tokens": 43222,
+    "api_requests": 43,
+    "reasoning_tokens_not_reported_calls": 43,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 43
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

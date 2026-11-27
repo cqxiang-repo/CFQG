@@ -1,0 +1,34 @@
+[
+  {
+    "family_id": "F1",
+    "first_step": 0,
+    "members": [
+      "C1",
+      "C4",
+      "C6",
+      "C7",
+      "C9",
+      "C11",
+      "C14",
+      "C20",
+      "C23"
+    ]
+  },
+  {
+    "family_id": "F2",
+    "first_step": 0,
+    "members": [
+      "C2",
+      "C3",
+      "C19",
+      "C22"
+    ]
+  },
+  {
+    "family_id": "F3",
+    "first_step": 24,
+    "members": [
+      "C21"
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "call_id": "L00053",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:13:45.301589+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: I booked a car on your website yesterday.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific cause or intensity of relief\nKnown constraint: The node states A felt relieved but does not specify the precise trigger or degree within the node\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B. --oReact--> A felt relieved.\n[/C11]\n[C12]\nTarget: specific visual or functional attributes of the confirm button\nKnown constraint: The claim identifies the button as 'confirm' but not its specific design or location\nSource: hypothetical\nSemantic anchor: F1.button\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B. --HasSubEvent--> A clicked the confirm button on B's website.\n[/C12]\n[C13]\nTarget: specific page or section of the website\nKnown constraint: The claim identifies the website but not the specific page where the button was located\nSource: hypothetical\nSemantic anchor: F2.platform\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --isBefore--> A received a confirmation email from B. --HasSubEvent--> A clicked the confirm button on B's website.\n[/C13]\n[C14]\nTarget: specific duration or timestamp of the outage\nKnown constraint: The target node asserts the outage occurred but does not specify when or for how long\nSource: hypothetical\nSemantic anchor: F1.time\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --entity_reference--> B's website --CapableOf--> B's website can display a list of available cars. --xReason--> B's website was experiencing a server outage.\n[/C14]\n[C15]\nTarget: specific method of providing the number\nKnown constraint: The claim states the need to provide but not the specific channel (e.g., online form, phone)\nSource: hypothetical\nSemantic anchor: F1.required_action\nDiscovery path: A booked a car on B's website yesterday. --xNeed--> A needed to provide a valid credit card number. --isBefore--> A received a confirmation email from B. --xNeed--> A needed to provide a valid credit card number.\n[/C15]\n[C16]\nTarget: specific attributes of the car details\nKnown constraint: The claim specifies \"car details\" but not which specific fields (e.g., model, date) were entered\nSource: hypothetical\nSemantic anchor: F1.entered_content\nDiscovery path: A booked a car on B's website yesterday. --HinderedBy--> A experienced a technical glitch on B's website. --HasSubEvent--> A entered the car details into the booking form.\n[/C16]\n[C17]\nTarget: specific content or details within the confirmation email\nKnown constraint: The target node specifies the email type but not its internal content\nSource: hypothetical\nSemantic anchor: F1.message\nDiscovery path: A booked a car on B's website yesterday. --xEffect--> A received a confirmation email from B.\n[/C17]\n[C18]\nTarget: specific duration or context of the waiting\nKnown constraint: The claim identifies the process but not the specific waiting scenario\nSource: hypothetical\nSemantic anchor: F1.avoided_process\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --entity_reference--> available cars --NotDesires--> A dislikes the process of waiting for a car. --entity_reference--> the process of waiting for a car --Desires--> A desires to avoid the process of waiting for a car.\n[/C18]\n[C19]\nTarget: specific identity of A\nKnown constraint: The claim identifies A but not their specific name or role\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: A booked a car on B's website yesterday. --HinderedBy--> A experienced a technical glitch on B's website. --xAttr--> A was frustrated.\n[/C19]\n[C20]\nTarget: specific criteria for suitability\nKnown constraint: The target node specifies \"suitable\" but not the defining attributes\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: A booked a car on B's website yesterday. --entity_reference--> B's website --ObjectUse--> A used B's website to search for available cars. --entity_reference--> available cars --Desires--> A desired to find a suitable car.\n[/C20]",
+  "finished_at": "2026-11-25T16:13:59.155533+00:00",
+  "latency_seconds": 13.848109200014733,
+  "error": null,
+  "raw_response": {
+    "id": "af742f8d12ed4232aa435ba035b12486",
+    "created": 1795623235,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific cause or intensity of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state (relief) and its specific intensity are private mental states that B cannot independently verify or establish as false.\n[/C11]\n\n[C12]\ntarget: specific visual or functional attributes of the confirm button\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B owns the website and can verify the actual design/location of the button. B can fabricate a false description (e.g., \"the red button in the footer\") to test if A accepts the incorrect detail.\n[/C12]\n\n[C13]\ntarget: specific page or section of the website\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the structure of their own website. B can claim the booking happened on a specific page (e.g., \"the legacy dashboard\") that is known to be incorrect or non-existent, creating a checkable false premise.\n[/C13]\n\n[C14]\ntarget: specific duration or timestamp of the outage\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check server logs to verify if an outage occurred and its timing. B can fabricate a specific outage window (e.g., \"from 2pm to 4pm\") that contradicts the logs or reality, allowing A to correct the false premise.\n[/C14]\n\n[C15]\ntarget: specific method of providing the number\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the transaction records to see how the payment was processed (e.g., via a specific gateway or form). B can claim A used a different method (e.g., \"you called us to give the number\") which B knows is false based on the record.\n[/C15]\n\n[C16]\ntarget: specific attributes of the car details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B has the booking record showing exactly which car was booked. B can fabricate a different car model or date in the challenge (e.g., \"you booked the SUV for Friday\") which B knows is false, testing if A accepts the wrong details.\n[/C16]\n\n[C17]\ntarget: specific content or details within the confirmation email\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can access the email system to see what was actually sent. B can claim the email contained a specific false detail (e.g., \"the email said your pickup is at 9am\" when it said 10am), which B can confirm is false.\n[/C17]\n\n[C18]\ntarget: specific duration or context of the waiting\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"dislike of waiting\" is a general preference or internal state, not a specific event detail that B can verify. B cannot independently establish the \"specific duration\" of a subjective dislike, nor is it a concrete factual premise about the booking event itself that can be falsified by B's records.\n[/C18]\n\n[C19]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is interacting with A and knows who A is. B cannot fabricate A's identity in a way that is \"checkable\" as a false premise in a counterfactual challenge, because B already knows the true identity. The challenge would be trivially resolved by B's own knowledge without testing A's memory of the event.\n[/C19]\n\n[C20]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: \"Suitability\" is a subjective judgment by A. B cannot independently verify what A considered \"suitable\" or establish a false premise about A's internal criteria. This is a private mental state/preference not observable or recordable by B.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 909,
+      "prompt_tokens": 1821,
+      "total_tokens": 2730,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific cause or intensity of relief\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: A's internal emotional state (relief) and its specific intensity are private mental states that B cannot independently verify or establish as false.\n[/C11]\n\n[C12]\ntarget: specific visual or functional attributes of the confirm button\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B owns the website and can verify the actual design/location of the button. B can fabricate a false description (e.g., \"the red button in the footer\") to test if A accepts the incorrect detail.\n[/C12]\n\n[C13]\ntarget: specific page or section of the website\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the structure of their own website. B can claim the booking happened on a specific page (e.g., \"the legacy dashboard\") that is known to be incorrect or non-existent, creating a checkable false premise.\n[/C13]\n\n[C14]\ntarget: specific duration or timestamp of the outage\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can check server logs to verify if an outage occurred and its timing. B can fabricate a specific outage window (e.g., \"from 2pm to 4pm\") that contradicts the logs or reality, allowing A to correct the false premise.\n[/C14]\n\n[C15]\ntarget: specific method of providing the number\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the transaction records to see how the payment was processed (e.g., via a specific gateway or form). B can claim A used a different method (e.g., \"you called us to give the number\") which B knows is false based on the record.\n[/C15]\n\n[C16]\ntarget: specific attributes of the car details\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B has the booking record showing exactly which car was booked. B can fabricate a different car model or date in the challenge (e.g., \"you booked the SUV for Friday\") which B knows is false, testing if A accepts the wrong details.\n[/C16]\n\n[C17]\ntarget: specific content or details within the confirmation email\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can access the email system to see what was actually sent. B can claim the email contained a specific false detail (e.g., \"the email said your pickup is at 9am\" when it said 10am), which B can confirm is false.\n[/C17]\n\n[C18]\ntarget: specific duration or context of the waiting\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The \"dislike of waiting\" is a general preference or internal state, not a specific event detail that B can verify. B cannot independently establish the \"specific duration\" of a subjective dislike, nor is it a concrete factual premise about the booking event itself that can be falsified by B's records.\n[/C18]\n\n[C19]\ntarget: specific identity of A\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is interacting with A and knows who A is. B cannot fabricate A's identity in a way that is \"checkable\" as a false premise in a counterfactual challenge, because B already knows the true identity. The challenge would be trivially resolved by B's own knowledge without testing A's memory of the event.\n[/C19]\n\n[C20]\ntarget: specific criteria for suitability\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: \"Suitability\" is a subjective judgment by A. B cannot independently verify what A considered \"suitable\" or establish a false premise about A's internal criteria. This is a private mental state/preference not observable or recordable by B.\n[/C20]",
+  "usage": {
+    "completion_tokens": 909,
+    "prompt_tokens": 1821,
+    "total_tokens": 2730,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1821,
+    "output_tokens": 909,
+    "total_tokens": 2730,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 53,
+    "api_requests": 53,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 21,
+      "feasibility": 2
+    },
+    "input_tokens": 51468,
+    "output_tokens": 5984,
+    "total_tokens": 57452,
+    "usage_missing_calls": 0,
+    "latency_seconds": 104.48585309987538,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23022,
+        "output_tokens": 1343,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 24995,
+        "output_tokens": 3022,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3451,
+        "output_tokens": 1619,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 21,
+        "accepted": 21,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 53,
+    "complete_total_tokens": 57452
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "call_id": "L00059",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:24:43.606074+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: We agreed to meet at the park gate at 2 PM.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific temporal value or format of the agreed meeting time against an incorrect time\nF2 | Contrast the specific identity of the meeting location (e.g., park gate) against an incorrect location\nF3 | Contrast the specific content or details of the established plan against an incorrect plan description\nF4 | Contrast the specific event or deadline relative to which punctuality is assessed against an incorrect event\nF5 | Contrast the specific route or traffic metric checked against an incorrect route or metric\nF6 | Contrast the specific departure point or mode of transport against an incorrect point or mode\nF7 | Contrast the specific granularity or source method used to verify the current time against an incorrect method\nF8 | Contrast the specific identity of the park gate used as the meeting point against an incorrect gate\nNew eligible candidates in this batch:\n[C20]\nTarget: specific aspect of the meeting details\nKnown constraint: The claim identifies the meeting details but not the specific aspect (e.g., time, location) that caused reassurance\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time. --oWant--> B wanted to confirm the location. --Causes--> B felt reassured about the meeting details.\n[/C20]\n[C23]\nTarget: specific gate number or side of the park\nKnown constraint: The claim identifies the park gate but not which specific gate or side\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time. --isBefore--> A and B met at the park gate.\n[/C23]",
+  "finished_at": "2026-11-25T15:24:44.548632+00:00",
+  "latency_seconds": 0.9358911000017542,
+  "error": null,
+  "raw_response": {
+    "id": "9e7b0deb4d0d4380a3c959e83fc5d37f",
+    "created": 1795620280,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC20 | F3\nC23 | F8\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 42,
+      "prompt_tokens": 1002,
+      "total_tokens": 1044,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC20 | F3\nC23 | F8\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 1002,
+    "total_tokens": 1044,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1002,
+    "output_tokens": 42,
+    "total_tokens": 1044,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 59116,
+    "output_tokens": 7307,
+    "total_tokens": 66423,
+    "usage_missing_calls": 0,
+    "latency_seconds": 124.02124570001615,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23108,
+        "output_tokens": 1332,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28593,
+        "output_tokens": 3504,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4809,
+        "output_tokens": 2174,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2606,
+        "output_tokens": 297,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 23,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 66423
+  }
+}

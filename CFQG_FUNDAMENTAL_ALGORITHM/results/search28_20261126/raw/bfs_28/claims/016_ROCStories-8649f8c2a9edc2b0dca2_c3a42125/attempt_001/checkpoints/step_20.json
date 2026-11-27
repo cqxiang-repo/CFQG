@@ -1,0 +1,3639 @@
+{
+  "step": 20,
+  "expansion_calls": 20,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B helped A pick out a new printer for A's computer.",
+        "kind": "situation",
+        "predicate": "help_pick_printer",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "helper",
+            "A": "beneficiary"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "a new printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "A's computer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "A was satisfied with the printer selection.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "the printer selection",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "B and A discussed the features of different printers.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "participant",
+            "A": "participant"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "printers",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N6",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B felt a sense of accomplishment.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "A wanted to find a printer that was compatible with A's computer.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "a printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N11",
+        "text": "A's computer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N9",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B needed to know A's budget.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "referent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "A's budget",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N12",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N14",
+        "text": "B felt a sense of satisfaction.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N15",
+        "text": "B is knowledgeable about computer hardware.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "subject"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "computer hardware",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N15",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N17",
+        "text": "A felt grateful.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "B wanted to help A.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "experiencer",
+            "A": "beneficiary"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N19",
+        "text": "A realized that the old printer was malfunctioning.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "the old printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "A needed a faster device for printing documents.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "a faster device for printing documents",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "entity:N21",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N23",
+        "text": "A's budget was too low to afford the recommended printer.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "possessor"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N24",
+        "text": "A's budget",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N23",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "the recommended printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N23",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "A felt grateful to B.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "cause"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N1:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "A installed the new printer on A's computer.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N28",
+        "text": "the new printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "entity:N27",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "A's computer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "entity:N27",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "a print head",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 16,
+        "creation_ref": "step:16:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "A used the printer to print a document.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N32",
+        "text": "the printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "a document",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "The printer prints documents.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N2:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N35",
+        "text": "The printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N34",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N36",
+        "text": "documents",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N34",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "A desired a new printer.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N38",
+        "text": "a new printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N39",
+        "text": "A dislikes the new printer.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N40",
+        "text": "the new printer",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "entity:N39",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N6",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N6",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N9",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N10",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N9",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N12",
+        "target_id": "N13",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N14",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N15",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N15",
+        "target_id": "N16",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N17",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N18",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N19",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N21",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N21",
+        "target_id": "N22",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N23",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N23",
+        "target_id": "N24",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N23",
+        "target_id": "N25",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N26",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N27",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N27",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N27",
+        "target_id": "N29",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N30",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 16
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N31",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N34",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N34",
+        "target_id": "N35",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N34",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N37",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N38",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N39",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N39",
+        "target_id": "N40",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "selected_item",
+        "origin": "anchored_refinement",
+        "target": "specific model or brand of the printer",
+        "known_constraint": "The claim identifies a new printer but not its specific identity",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "stimulus",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the selection process or result",
+        "known_constraint": "The claim identifies the selection but not the specific quality (e.g., price, features) that caused satisfaction",
+        "created_at_step": 1
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "topic",
+        "origin": "anchored_refinement",
+        "target": "specific features discussed",
+        "known_constraint": "The claim identifies features of different printers but not which specific features",
+        "created_at_step": 3
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific trigger or context for the accomplishment",
+        "known_constraint": "The claim identifies the emotion but not the specific aspect of the task that caused it",
+        "created_at_step": 4
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N9",
+        "frame_id": "F1",
+        "anchor_role": "desired_activity",
+        "origin": "anchored_refinement",
+        "target": "specific criteria for the printer beyond compatibility",
+        "known_constraint": "The target node specifies compatibility but not other selection criteria",
+        "created_at_step": 5
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N9",
+        "frame_id": "F2",
+        "anchor_role": "item",
+        "origin": "anchored_refinement",
+        "target": "specific model or type of printer",
+        "known_constraint": "The target node refers to a generic printer without specifying model",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "information_content",
+        "origin": "anchored_refinement",
+        "target": "specific numerical value or range of the budget",
+        "known_constraint": "The target node specifies the category (budget) but not the exact amount",
+        "created_at_step": 6
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N14",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific cause or intensity of the satisfaction",
+        "known_constraint": "The target node states the emotion but not its specific trigger or degree",
+        "created_at_step": 7
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "domain",
+        "origin": "anchored_refinement",
+        "target": "specific sub-domain of computer hardware",
+        "known_constraint": "The claim specifies computer hardware but not the specific component or aspect",
+        "created_at_step": 8
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "A is a participant ID, not a named entity",
+        "created_at_step": 9
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N18",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific manner of helping",
+        "known_constraint": "The claim specifies helping A but not the specific method",
+        "created_at_step": 10
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "malfunctioning_entity",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the malfunction",
+        "known_constraint": "The claim states the printer was malfunctioning but does not specify the type of error",
+        "created_at_step": 11
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "needed_item",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of the device",
+        "known_constraint": "The claim specifies a faster device for printing but not the exact model",
+        "created_at_step": 12
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "financial_resource",
+        "origin": "anchored_refinement",
+        "target": "specific amount or limit of the budget",
+        "known_constraint": "The claim identifies A's budget but not its specific value",
+        "created_at_step": 13
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N23",
+        "frame_id": "F1",
+        "anchor_role": "target_item",
+        "origin": "anchored_refinement",
+        "target": "specific model or features of the printer",
+        "known_constraint": "The claim identifies the recommended printer but not its specific identity",
+        "created_at_step": 13
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the gratitude",
+        "known_constraint": "The claim identifies A as the experiencer but not the specific aspect of gratitude",
+        "created_at_step": 14
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "target",
+        "origin": "anchored_refinement",
+        "target": "specific reason for gratitude toward B",
+        "known_constraint": "The claim identifies B as the target but not the specific reason within the state",
+        "created_at_step": 14
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "installed_item",
+        "origin": "anchored_refinement",
+        "target": "specific model or brand of the printer",
+        "known_constraint": "The target node specifies \"the new printer\" but not its specific identity",
+        "created_at_step": 15
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N27",
+        "frame_id": "F1",
+        "anchor_role": "installation_target",
+        "origin": "anchored_refinement",
+        "target": "specific port or connection method",
+        "known_constraint": "The target node specifies \"A's computer\" but not the specific interface used",
+        "created_at_step": 15
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N31",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific content or type of the document",
+        "known_constraint": "The target node specifies 'a document' but not its nature",
+        "created_at_step": 17
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N34",
+        "frame_id": "F1",
+        "anchor_role": "documents",
+        "origin": "anchored_refinement",
+        "target": "specific type or content of the documents",
+        "known_constraint": "The claim specifies documents generally but not their specific nature",
+        "created_at_step": 18
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N37",
+        "frame_id": "F1",
+        "anchor_role": "desired_object",
+        "origin": "anchored_refinement",
+        "target": "specific model or type of printer",
+        "known_constraint": "The target node specifies \"a new printer\" but not the specific model or technical specifications",
+        "created_at_step": 19
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N39",
+        "frame_id": "F1",
+        "anchor_role": "judged_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the printer disliked",
+        "known_constraint": "The claim identifies the printer but not the specific feature causing dislike",
+        "created_at_step": 20
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "assistance",
+            "evoking_span": "helped",
+            "meaning": "B providing aid to A"
+          },
+          {
+            "local_id": "F2",
+            "name": "selection_activity",
+            "evoking_span": "pick out",
+            "meaning": "The act of choosing a specific item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "helper",
+            "value": "B",
+            "meaning": "The person providing assistance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "beneficiary",
+            "value": "A",
+            "meaning": "The person receiving assistance"
+          },
+          {
+            "frame_id": "F1",
+            "role": "assisted_activity",
+            "value": "pick out a new printer",
+            "meaning": "The activity being assisted"
+          },
+          {
+            "frame_id": "F2",
+            "role": "selector",
+            "value": "A",
+            "meaning": "The person performing the selection"
+          },
+          {
+            "frame_id": "F2",
+            "role": "selected_item",
+            "value": "a new printer",
+            "meaning": "The object being selected"
+          },
+          {
+            "frame_id": "F2",
+            "role": "selection_context",
+            "value": "for A's computer",
+            "meaning": "The purpose or context of the selection"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "selected_item",
+            "origin": "anchored_refinement",
+            "target": "specific model or brand of the printer",
+            "known_constraint": "The claim identifies a new printer but not its specific identity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a new printer"
+          },
+          {
+            "text": "A's computer"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "satisfaction_state",
+            "evoking_span": "was satisfied",
+            "meaning": "A state of contentment or approval regarding a specific outcome"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling satisfaction"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the printer selection",
+            "meaning": "The specific event or object causing the satisfaction"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "stimulus",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the selection process or result",
+            "known_constraint": "The claim identifies the selection but not the specific quality (e.g., price, features) that caused satisfaction"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the printer selection"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "discussion",
+            "evoking_span": "discussed",
+            "meaning": "The act of talking about specific topics"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "participants",
+            "value": "B and A",
+            "meaning": "The individuals engaged in the discussion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "topic",
+            "value": "the features of different printers",
+            "meaning": "The subject matter of the discussion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "topic",
+            "origin": "anchored_refinement",
+            "target": "specific features discussed",
+            "known_constraint": "The claim identifies features of different printers but not which specific features"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "printers"
+          }
+        ],
+        "call_id": "L00005"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of accomplishment",
+            "meaning": "Experiencing a positive emotional state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of accomplishment",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific trigger or context for the accomplishment",
+            "known_constraint": "The claim identifies the emotion but not the specific aspect of the task that caused it"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00007"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted to find",
+            "meaning": "The state of wanting to locate an item"
+          },
+          {
+            "local_id": "F2",
+            "name": "compatibility_relation",
+            "evoking_span": "compatible with",
+            "meaning": "The state of being technically suitable for use with another device"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_activity",
+            "value": "find a printer",
+            "meaning": "The action intended to be performed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "item",
+            "value": "a printer",
+            "meaning": "The object being evaluated for compatibility"
+          },
+          {
+            "frame_id": "F2",
+            "role": "reference_device",
+            "value": "A's computer",
+            "meaning": "The device with which the item must be compatible"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_activity",
+            "origin": "anchored_refinement",
+            "target": "specific criteria for the printer beyond compatibility",
+            "known_constraint": "The target node specifies compatibility but not other selection criteria"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "item",
+            "origin": "anchored_refinement",
+            "target": "specific model or type of printer",
+            "known_constraint": "The target node refers to a generic printer without specifying model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a printer"
+          },
+          {
+            "text": "A's computer"
+          }
+        ],
+        "call_id": "L00009"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "information_requirement",
+            "evoking_span": "needed to know",
+            "meaning": "The state of requiring specific information"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity requiring the information"
+          },
+          {
+            "frame_id": "F1",
+            "role": "information_content",
+            "value": "A's budget",
+            "meaning": "The specific information required"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "information_content",
+            "origin": "anchored_refinement",
+            "target": "specific numerical value or range of the budget",
+            "known_constraint": "The target node specifies the category (budget) but not the exact amount"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A's budget"
+          }
+        ],
+        "call_id": "L00011",
+        "format_repair": {
+          "repair_kind": "terminal_entities_close",
+          "attempted": true,
+          "accepted_by_parser": true
+        }
+      },
+      "N14": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of satisfaction",
+            "meaning": "Experiencing a positive emotional condition"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of satisfaction",
+            "meaning": "The specific feeling experienced"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific cause or intensity of the satisfaction",
+            "known_constraint": "The target node states the emotion but not its specific trigger or degree"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00013"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "expertise_state",
+            "evoking_span": "knowledgeable about",
+            "meaning": "State of possessing knowledge or skill in a domain"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "knower",
+            "value": "B",
+            "meaning": "Person possessing the knowledge"
+          },
+          {
+            "frame_id": "F1",
+            "role": "domain",
+            "value": "computer hardware",
+            "meaning": "Field of knowledge"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "domain",
+            "origin": "anchored_refinement",
+            "target": "specific sub-domain of computer hardware",
+            "known_constraint": "The claim specifies computer hardware but not the specific component or aspect"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "computer hardware"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt grateful",
+            "meaning": "The state of feeling gratitude"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "grateful",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "A is a participant ID, not a named entity"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00017"
+      },
+      "N18": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting to perform an action"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "help A",
+            "meaning": "The action B wanted to perform"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific manner of helping",
+            "known_constraint": "The claim specifies helping A but not the specific method"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00019"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "realization",
+            "evoking_span": "realized",
+            "meaning": "The cognitive event of becoming aware of a fact"
+          },
+          {
+            "local_id": "F2",
+            "name": "malfunction",
+            "evoking_span": "malfunctioning",
+            "meaning": "The state of operating incorrectly"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "cognizer",
+            "value": "A",
+            "meaning": "The person who realized the fact"
+          },
+          {
+            "frame_id": "F1",
+            "role": "realized_content",
+            "value": "the old printer was malfunctioning",
+            "meaning": "The proposition recognized"
+          },
+          {
+            "frame_id": "F2",
+            "role": "malfunctioning_entity",
+            "value": "the old printer",
+            "meaning": "The device experiencing the fault"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "malfunctioning_entity",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the malfunction",
+            "known_constraint": "The claim states the printer was malfunctioning but does not specify the type of error"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the old printer"
+          }
+        ],
+        "call_id": "L00021"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "need_state",
+            "evoking_span": "needed",
+            "meaning": "The state of requiring a specific item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The entity experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "needed_item",
+            "value": "a faster device for printing documents",
+            "meaning": "The item required"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "needed_item",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of the device",
+            "known_constraint": "The claim specifies a faster device for printing but not the exact model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a faster device for printing documents"
+          }
+        ],
+        "call_id": "L00023"
+      },
+      "N23": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "financial_constraint",
+            "evoking_span": "budget was too low to afford",
+            "meaning": "A state where financial resources are insufficient for a specific purchase"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "constrained_party",
+            "value": "A",
+            "meaning": "The person whose budget is insufficient"
+          },
+          {
+            "frame_id": "F1",
+            "role": "financial_resource",
+            "value": "A's budget",
+            "meaning": "The specific financial means being evaluated"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target_item",
+            "value": "the recommended printer",
+            "meaning": "The item that cannot be purchased"
+          },
+          {
+            "frame_id": "F1",
+            "role": "constraint_type",
+            "value": "too low",
+            "meaning": "The nature of the insufficiency"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "financial_resource",
+            "origin": "anchored_refinement",
+            "target": "specific amount or limit of the budget",
+            "known_constraint": "The claim identifies A's budget but not its specific value"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "target_item",
+            "origin": "anchored_refinement",
+            "target": "specific model or features of the printer",
+            "known_constraint": "The claim identifies the recommended printer but not its specific identity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A's budget"
+          },
+          {
+            "text": "the recommended printer"
+          }
+        ],
+        "call_id": "L00025"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "gratitude_state",
+            "evoking_span": "felt grateful",
+            "meaning": "The state of feeling gratitude toward a specific person"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "target",
+            "value": "B",
+            "meaning": "The person toward whom the emotion is directed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the gratitude",
+            "known_constraint": "The claim identifies A as the experiencer but not the specific aspect of gratitude"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "target",
+            "origin": "anchored_refinement",
+            "target": "specific reason for gratitude toward B",
+            "known_constraint": "The claim identifies B as the target but not the specific reason within the state"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00027"
+      },
+      "N27": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "installation",
+            "evoking_span": "installed",
+            "meaning": "The act of setting up or fitting a device into a system"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "installer",
+            "value": "A",
+            "meaning": "The person performing the installation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "installed_item",
+            "value": "the new printer",
+            "meaning": "The device being installed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "installation_target",
+            "value": "A's computer",
+            "meaning": "The system into which the device is installed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "installed_item",
+            "origin": "anchored_refinement",
+            "target": "specific model or brand of the printer",
+            "known_constraint": "The target node specifies \"the new printer\" but not its specific identity"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "installation_target",
+            "origin": "anchored_refinement",
+            "target": "specific port or connection method",
+            "known_constraint": "The target node specifies \"A's computer\" but not the specific interface used"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the new printer"
+          },
+          {
+            "text": "A's computer"
+          }
+        ],
+        "call_id": "L00029"
+      },
+      "N31": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "object_use",
+            "evoking_span": "used the printer",
+            "meaning": "The act of employing a tool for a specific function"
+          },
+          {
+            "local_id": "F2",
+            "name": "document_printing",
+            "evoking_span": "print a document",
+            "meaning": "The specific activity of producing a physical copy"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "A",
+            "meaning": "The agent performing the use"
+          },
+          {
+            "frame_id": "F1",
+            "role": "tool",
+            "value": "the printer",
+            "meaning": "The instrument employed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "print a document",
+            "meaning": "The goal of the usage"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The one performing the printing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "instrument",
+            "value": "the printer",
+            "meaning": "The device used for printing"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "a document",
+            "meaning": "The material being printed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific content or type of the document",
+            "known_constraint": "The target node specifies 'a document' but not its nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the printer"
+          },
+          {
+            "text": "a document"
+          }
+        ],
+        "call_id": "L00032"
+      },
+      "N34": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "document_printing",
+            "evoking_span": "prints documents",
+            "meaning": "The act of producing physical copies of documents"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "printer",
+            "value": "The printer",
+            "meaning": "The device performing the printing"
+          },
+          {
+            "frame_id": "F1",
+            "role": "documents",
+            "value": "documents",
+            "meaning": "The content being printed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "documents",
+            "origin": "anchored_refinement",
+            "target": "specific type or content of the documents",
+            "known_constraint": "The claim specifies documents generally but not their specific nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The printer"
+          },
+          {
+            "text": "documents"
+          }
+        ],
+        "call_id": "L00034"
+      },
+      "N37": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The entity experiencing the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_object",
+            "value": "a new printer",
+            "meaning": "The object that is desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_object",
+            "origin": "anchored_refinement",
+            "target": "specific model or type of printer",
+            "known_constraint": "The target node specifies \"a new printer\" but not the specific model or technical specifications"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a new printer"
+          }
+        ],
+        "call_id": "L00036"
+      },
+      "N39": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "A holds a negative opinion or feeling toward the printer"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "judge",
+            "value": "A",
+            "meaning": "The person holding the negative opinion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "judged_entity",
+            "value": "the new printer",
+            "meaning": "The object of the negative opinion"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "judged_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the printer disliked",
+            "known_constraint": "The claim identifies the printer but not the specific feature causing dislike"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the new printer"
+          }
+        ],
+        "call_id": "L00038"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "oEffect"
+    ],
+    [
+      "N1",
+      "oReact"
+    ],
+    [
+      "N1",
+      "oWant"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S2"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": "no_tail",
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00004",
+      "expansion_call_id": "L00004",
+      "decomposition_call_ids": [
+        "L00005"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00006",
+      "expansion_call_id": "L00006",
+      "decomposition_call_ids": [
+        "L00007"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00008",
+      "expansion_call_id": "L00008",
+      "decomposition_call_ids": [
+        "L00009"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9",
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00010",
+      "expansion_call_id": "L00010",
+      "decomposition_call_ids": [
+        "L00011"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12",
+        "N13"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00012",
+      "expansion_call_id": "L00012",
+      "decomposition_call_ids": [
+        "L00013"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15",
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [
+        "L00017"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [
+        "L00021"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [
+        "L00023"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21",
+        "N22"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00024",
+      "expansion_call_id": "L00024",
+      "decomposition_call_ids": [
+        "L00025"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N23",
+        "N24",
+        "N25"
+      ],
+      "created_slot_ids": [
+        "S14",
+        "S15"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26"
+      ],
+      "created_slot_ids": [
+        "S16",
+        "S17"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [
+        "L00029"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N27",
+        "N28",
+        "N29"
+      ],
+      "created_slot_ids": [
+        "S18",
+        "S19"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [
+        "L00032"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31",
+        "N32",
+        "N33"
+      ],
+      "created_slot_ids": [
+        "S20"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [
+        "L00034"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34",
+        "N35",
+        "N36"
+      ],
+      "created_slot_ids": [
+        "S21"
+      ]
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00035",
+      "expansion_call_id": "L00035",
+      "decomposition_call_ids": [
+        "L00036"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37",
+        "N38"
+      ],
+      "created_slot_ids": [
+        "S22"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00037",
+      "expansion_call_id": "L00037",
+      "decomposition_call_ids": [
+        "L00038"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N39",
+        "N40"
+      ],
+      "created_slot_ids": [
+        "S23"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      3900756586,
+      1393212847,
+      3771473663,
+      2527978986,
+      3725189552,
+      3467362704,
+      645690820,
+      4131781430,
+      1173253310,
+      1013127280,
+      1690607842,
+      1947299224,
+      12236564,
+      4008121322,
+      3229130979,
+      3984755594,
+      3073585787,
+      2965074170,
+      691057495,
+      3641430097,
+      3787352172,
+      2368526749,
+      3321226661,
+      4177949927,
+      4077894971,
+      1615838449,
+      3252071666,
+      2174576245,
+      2233139978,
+      3907500527,
+      3119719970,
+      905814736,
+      567980162,
+      706485391,
+      3154457663,
+      3913259391,
+      4264260788,
+      1513066779,
+      106108879,
+      3279875223,
+      1461787332,
+      1579806533,
+      50225332,
+      955351183,
+      42715397,
+      998665748,
+      620675541,
+      3175566833,
+      3896235219,
+      4083146120,
+      2228426660,
+      3582423820,
+      618627994,
+      603151468,
+      3198371894,
+      1979774670,
+      4150387855,
+      1271255032,
+      858658755,
+      928940282,
+      1293651941,
+      698819811,
+      430357405,
+      2796587549,
+      3998444937,
+      2989214516,
+      2013680253,
+      3458074461,
+      3373383380,
+      3228600159,
+      819767605,
+      4037472321,
+      3959487795,
+      628102758,
+      689655994,
+      3395352019,
+      4152943577,
+      3014605770,
+      2383032317,
+      1374273162,
+      2328741680,
+      23741755,
+      2453075142,
+      673884255,
+      2445254523,
+      1093609358,
+      103739886,
+      4092375050,
+      4233961332,
+      2493272323,
+      1022246455,
+      3984828206,
+      1029837136,
+      2823094237,
+      201179490,
+      1069182825,
+      2100639105,
+      2517818781,
+      337831112,
+      2640821032,
+      336646060,
+      1070960830,
+      4053566223,
+      3092188855,
+      858301120,
+      4191540134,
+      3034839139,
+      493436026,
+      2036453669,
+      2883834206,
+      3009385385,
+      2031487529,
+      4160452374,
+      2319589504,
+      3227005344,
+      1064327994,
+      34820950,
+      1148906089,
+      1440116519,
+      3822676622,
+      873463982,
+      1531314548,
+      2518832852,
+      975426163,
+      2254603928,
+      1298277184,
+      1349004277,
+      4031884458,
+      527644391,
+      3735670619,
+      2073936579,
+      1308223193,
+      2555541022,
+      1882986368,
+      3083700812,
+      3964223333,
+      2667485607,
+      80109061,
+      1486118833,
+      441456370,
+      3077040181,
+      1217217184,
+      4132135856,
+      1639927787,
+      3411385668,
+      409996871,
+      846907688,
+      1529692030,
+      2767438711,
+      4250543698,
+      1771734090,
+      4284270038,
+      223741401,
+      3469771811,
+      1103245433,
+      1251575470,
+      2879141284,
+      2823684607,
+      2315920548,
+      1680691548,
+      1497889832,
+      119764976,
+      3084209824,
+      3101672246,
+      805548287,
+      13898825,
+      3278467936,
+      1377900331,
+      2831612156,
+      2343832870,
+      1107442522,
+      2229858687,
+      1226288164,
+      706116739,
+      3566390234,
+      844500614,
+      76362118,
+      2991421127,
+      78495411,
+      3800076645,
+      3104479088,
+      1505141908,
+      1840054087,
+      4247059806,
+      3170480782,
+      564780844,
+      238321244,
+      3177219993,
+      1342968040,
+      3800350117,
+      1293301852,
+      1965376284,
+      1447610153,
+      638042770,
+      131131489,
+      1209509158,
+      1337243416,
+      4082638454,
+      3780709807,
+      630300024,
+      3181213820,
+      2065232568,
+      917963201,
+      2129867270,
+      1050864820,
+      1180423248,
+      4215428898,
+      3064182075,
+      3625989598,
+      1109825168,
+      3153825668,
+      2137902925,
+      510528655,
+      3491078534,
+      2929832953,
+      2337547581,
+      14086426,
+      2071942190,
+      2716885156,
+      48740205,
+      501260290,
+      2993389870,
+      390627547,
+      107366978,
+      510290850,
+      2068619066,
+      1231747610,
+      4094026324,
+      2373012788,
+      2152396861,
+      2846207135,
+      3639632530,
+      1583744240,
+      4049469041,
+      2524312740,
+      2442031615,
+      4221895251,
+      3772516186,
+      3851498339,
+      3058104853,
+      3963325788,
+      309947767,
+      538833627,
+      2779272313,
+      3919118119,
+      278034112,
+      113363209,
+      1689738948,
+      3548968627,
+      1363957519,
+      3642513283,
+      3758423545,
+      1575642437,
+      2459853492,
+      1872571589,
+      3249508016,
+      2065431035,
+      2677357108,
+      3644281103,
+      4096112883,
+      1341192854,
+      3564864913,
+      3474596253,
+      3344240590,
+      3828461643,
+      1666583961,
+      2812528241,
+      755151096,
+      3776339592,
+      927244818,
+      462942536,
+      2916766816,
+      2445198777,
+      1674411516,
+      3607932258,
+      4138189205,
+      1630183178,
+      4138324455,
+      3342701068,
+      3293273364,
+      2689576554,
+      3286479523,
+      2315203691,
+      1934221678,
+      576338471,
+      827518875,
+      2505826833,
+      981362737,
+      1168241933,
+      1657684604,
+      214872067,
+      4027109150,
+      693187492,
+      671157861,
+      2875710885,
+      822089573,
+      1594411790,
+      3141382599,
+      736705175,
+      1755657618,
+      430079313,
+      2962076859,
+      3631604063,
+      4035021183,
+      4279334985,
+      542524444,
+      1412199537,
+      2283030583,
+      3372267701,
+      1074298816,
+      3231298929,
+      1164848519,
+      3938148699,
+      2426163194,
+      3238404775,
+      3252992974,
+      2654816413,
+      1837916794,
+      240029081,
+      134699219,
+      2612107608,
+      98598455,
+      3121630283,
+      858675948,
+      3111207354,
+      3971847212,
+      466041187,
+      528426952,
+      4273857874,
+      921241720,
+      3538465326,
+      3480927822,
+      874880032,
+      1149606343,
+      789966000,
+      521820867,
+      2418929256,
+      3152675046,
+      1208322737,
+      1830727155,
+      3669084290,
+      1026048313,
+      2099089124,
+      1412909558,
+      1870851672,
+      1333809734,
+      3339096869,
+      2599775224,
+      207833174,
+      2975082118,
+      2793646086,
+      4112064782,
+      1695023889,
+      1498559836,
+      2520455439,
+      237606557,
+      2577334807,
+      3635249605,
+      760679446,
+      2751137556,
+      2168791943,
+      1765617652,
+      3627484533,
+      1087933910,
+      1160392731,
+      785912747,
+      1114899133,
+      2997629431,
+      689233501,
+      1595737378,
+      3653231700,
+      4171227566,
+      2548271944,
+      1181508612,
+      4024256921,
+      1175113082,
+      454843391,
+      1188767842,
+      267915145,
+      3806186825,
+      2975435107,
+      4126203232,
+      4028373039,
+      577351040,
+      2310943418,
+      3436305058,
+      1150805378,
+      2409066004,
+      1690851716,
+      634967524,
+      4140175501,
+      1207069524,
+      3674702950,
+      3629940005,
+      247767135,
+      2566309851,
+      1169219525,
+      1880295037,
+      1122075591,
+      1179589499,
+      3893701329,
+      187302251,
+      688152165,
+      3088465852,
+      2801630037,
+      2417488962,
+      3516449776,
+      3696672376,
+      89834277,
+      3246620732,
+      1374113466,
+      2903251492,
+      2453416114,
+      2399599855,
+      2362428388,
+      2641973450,
+      2181551109,
+      4178697270,
+      2868017815,
+      3584511996,
+      557181023,
+      410511879,
+      2389975054,
+      1661307422,
+      2164122474,
+      3235079188,
+      3297494100,
+      3896828448,
+      2113022983,
+      2855897039,
+      3213355082,
+      2497928904,
+      3937408782,
+      4013847177,
+      3662922291,
+      2405977024,
+      1104771391,
+      2643310695,
+      159201951,
+      224522062,
+      2639870519,
+      2445116680,
+      4123153723,
+      1226273326,
+      1149363414,
+      2481954731,
+      484433860,
+      3441683680,
+      2694765099,
+      306986412,
+      1143161302,
+      3828450822,
+      162179161,
+      436947152,
+      2090301862,
+      3244667969,
+      1577255977,
+      2236720052,
+      1658002140,
+      3794425747,
+      1515743337,
+      516606564,
+      2949948830,
+      1383641691,
+      181038099,
+      205011664,
+      4105048909,
+      2290968837,
+      2286302124,
+      3194878845,
+      2445460311,
+      2171780984,
+      4135809437,
+      1757627734,
+      2972955871,
+      840622537,
+      3401283564,
+      2776631135,
+      1896292936,
+      3020737233,
+      3406272188,
+      2716706503,
+      4238506464,
+      2410524868,
+      1692453119,
+      3744416131,
+      644603980,
+      2929172014,
+      2943794088,
+      1397083921,
+      932689546,
+      4267925763,
+      2375896380,
+      337280324,
+      194897577,
+      1699919692,
+      3787094783,
+      2914565608,
+      3510731920,
+      3694517758,
+      3904994869,
+      1103531686,
+      3602312514,
+      1936974432,
+      705619553,
+      100883948,
+      402989986,
+      4151618793,
+      3395458758,
+      514425026,
+      1201986191,
+      4281809682,
+      1103506153,
+      1200277913,
+      3729705674,
+      2431087111,
+      1696787750,
+      3925006590,
+      2537250010,
+      1649616320,
+      2739687059,
+      2852494459,
+      1584521279,
+      1339017380,
+      2459637783,
+      2796769615,
+      2975934510,
+      1770308447,
+      3867253729,
+      3591696875,
+      1917312531,
+      4038995290,
+      3808650678,
+      4267079827,
+      3891627609,
+      4062875581,
+      3024862109,
+      847274863,
+      2354438136,
+      27088398,
+      1029993934,
+      902730070,
+      3962765974,
+      580106999,
+      2546319688,
+      3906280619,
+      2524094596,
+      369145228,
+      753530710,
+      574954410,
+      1498029972,
+      2152411561,
+      3699867246,
+      2069539054,
+      164169056,
+      3851314666,
+      93395435,
+      2873009848,
+      3478078099,
+      1334802982,
+      487508307,
+      2589578045,
+      943018781,
+      1389159530,
+      3780336054,
+      2614172777,
+      1610520043,
+      1942830212,
+      30561647,
+      4231273359,
+      1032761412,
+      1112768512,
+      1002024208,
+      817219814,
+      3181827420,
+      1236728042,
+      2241855927,
+      3999308865,
+      3021234280,
+      4047675713,
+      3652613983,
+      3821400374,
+      3924194239,
+      4254390961,
+      3100454164,
+      4138545959,
+      3140608,
+      4165265159,
+      3428888654,
+      1123065703,
+      4043020282,
+      1680546540,
+      2463526620,
+      2782477022,
+      4199334524,
+      373558981,
+      4012138332,
+      3579507393,
+      1763539316,
+      1130109968,
+      1997525936,
+      1288629768,
+      234380124,
+      3802231858,
+      519126268,
+      3315322832,
+      884819701,
+      744860333,
+      1055993502,
+      38141085,
+      2114437195,
+      3118048045,
+      2483783517,
+      3392765626,
+      1477528407,
+      1273926411,
+      3018459639,
+      627752991,
+      210904115,
+      2690773158,
+      623118104,
+      195490407,
+      206247337,
+      837859056,
+      34
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 38,
+    "api_requests": 38,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 20,
+      "decomposition": 18
+    },
+    "input_tokens": 36269,
+    "output_tokens": 3456,
+    "total_tokens": 39725,
+    "usage_missing_calls": 0,
+    "latency_seconds": 63.172526400041534,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 15159,
+        "output_tokens": 871,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 21110,
+        "output_tokens": 2585,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 18,
+        "accepted": 18,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 38,
+    "complete_total_tokens": 39725
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 934,
+        "usage_missing_calls": 0,
+        "output_tokens": 71
+      },
+      "expansion": {
+        "input_tokens": 15159,
+        "usage_missing_calls": 0,
+        "output_tokens": 871
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 2782,
+        "input_tokens": 22276
+      }
+    },
+    "complete_total_tokens": 42093,
+    "input_tokens": 38369,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 20,
+        "attempted": 20,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 19,
+        "rejected": 0,
+        "attempted": 19
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 3724,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 20,
+      "decomposition": 19
+    },
+    "latency_seconds": 67.70657510004821,
+    "failed_calls": 0,
+    "total_tokens": 42093,
+    "api_requests": 40,
+    "reasoning_tokens_not_reported_calls": 40,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 40
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

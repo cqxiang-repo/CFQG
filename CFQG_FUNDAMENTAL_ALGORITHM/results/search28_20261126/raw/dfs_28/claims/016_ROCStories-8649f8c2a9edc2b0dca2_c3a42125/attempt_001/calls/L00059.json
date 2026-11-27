@@ -1,0 +1,130 @@
+{
+  "call_id": "L00059",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:49:10.883222+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You helped me pick out a new printer for my computer.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific model or brand of the printer\nKnown constraint: The claim identifies a new printer but not its specific identity\nSource: asserted\nSemantic anchor: F2.selected_item\nDiscovery path: B helped A pick out a new printer for A's computer.\n[/C1]\n[C2]\nTarget: specific aspect of the selection process or result\nKnown constraint: The claim identifies the selection but not the specific quality (e.g., price, features) that caused satisfaction\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection.\n[/C2]\n[C3]\nTarget: specific terms or conditions of the purchase\nKnown constraint: The claim states the decision to purchase but not the price, payment method, or timing\nSource: hypothetical\nSemantic anchor: F1.decision_content\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer.\n[/C3]\n[C4]\nTarget: specific terms or conditions of the purchase\nKnown constraint: The claim states the intent to buy but not the payment method or timing\nSource: hypothetical\nSemantic anchor: F1.intended_action\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --xIntent--> A intended to buy the printer.\n[/C4]\n[C5]\nTarget: specific criteria or attributes of the choice that generated confidence\nKnown constraint: The target node specifies \"the choice\" but not the specific features (e.g., price, speed, compatibility) that made A confident\nSource: hypothetical\nSemantic anchor: F1.object_of_confidence\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --xAttr--> A was confident in the choice.\n[/C5]\n[C6]\nTarget: specific method or tool used for checking\nKnown constraint: The target node specifies the need to check but not the means of verification\nSource: hypothetical\nSemantic anchor: F1.verification_action\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --xNeed--> A needed to check the printer's compatibility with the computer.\n[/C6]\n[C9]\nTarget: specific model or type of printer\nKnown constraint: The target node specifies \"the printer\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.installed_item\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --isBefore--> A installed the printer on the computer.\n[/C9]\n[C10]\nTarget: specific computer model or identifier\nKnown constraint: The target node specifies \"the computer\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F1.installation_target\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --isBefore--> A installed the printer on the computer.\n[/C10]\n[C12]\nTarget: specific models or brands of printers\nKnown constraint: The target node specifies \"different printer models\" but not which ones\nSource: hypothetical\nSemantic anchor: F1.compared_items\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --HasSubEvent--> A compared the specifications of different printer models.\n[/C12]\n[C13]\nTarget: specific technical parameters\nKnown constraint: The target node specifies \"specifications\" but not which metrics (e.g., speed, resolution)\nSource: hypothetical\nSemantic anchor: F1.compared_attributes\nDiscovery path: B helped A pick out a new printer for A's computer. --Causes--> A was satisfied with the printer selection. --Causes--> A decided to purchase the printer. --HasSubEvent--> A compared the specifications of different printer models.\n[/C13]",
+  "finished_at": "2026-11-26T01:49:15.324474+00:00",
+  "latency_seconds": 4.435266299988143,
+  "error": null,
+  "raw_response": {
+    "id": "12863247a1884a8e925fad5002c0e245",
+    "created": 1795657754,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N3\nC5 | N2\nC6 | N4\nC9 | N1\nC10 | N5\nC12 | N1\nC13 | N6\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific model or brand identity of the printer selected against an incorrect model or brand\nN2 | Contrast the specific attributes or criteria (e.g., price, features, speed) that determined the selection or satisfaction against incorrect attributes\nN3 | Contrast the specific terms of the purchase (e.g., price, payment method, timing) against incorrect terms\nN4 | Contrast the specific method or tool used to verify compatibility against an incorrect method\nN5 | Contrast the specific model or identifier of the computer used against an incorrect computer model\nN6 | Contrast the specific technical parameters or metrics (e.g., resolution, speed) compared against incorrect parameters\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 1611,
+      "total_tokens": 1835,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N3\nC5 | N2\nC6 | N4\nC9 | N1\nC10 | N5\nC12 | N1\nC13 | N6\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific model or brand identity of the printer selected against an incorrect model or brand\nN2 | Contrast the specific attributes or criteria (e.g., price, features, speed) that determined the selection or satisfaction against incorrect attributes\nN3 | Contrast the specific terms of the purchase (e.g., price, payment method, timing) against incorrect terms\nN4 | Contrast the specific method or tool used to verify compatibility against an incorrect method\nN5 | Contrast the specific model or identifier of the computer used against an incorrect computer model\nN6 | Contrast the specific technical parameters or metrics (e.g., resolution, speed) compared against incorrect parameters\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 224,
+    "prompt_tokens": 1611,
+    "total_tokens": 1835,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1611,
+    "output_tokens": 224,
+    "total_tokens": 1835,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 59,
+    "api_requests": 59,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 59923,
+    "output_tokens": 7594,
+    "total_tokens": 67517,
+    "usage_missing_calls": 0,
+    "latency_seconds": 148.0156802998972,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23118,
+        "output_tokens": 1366,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29909,
+        "output_tokens": 3742,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 5285,
+        "output_tokens": 2262,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1611,
+        "output_tokens": 224,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 25,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 59,
+    "complete_total_tokens": 67517
+  }
+}

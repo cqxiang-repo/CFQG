@@ -1,0 +1,4431 @@
+{
+  "step": 30,
+  "expansion_calls": 30,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "A booked a car on B's website yesterday.",
+        "kind": "situation",
+        "predicate": "book_car",
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "booker",
+            "B": "website_owner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "a car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "C was notified of the booking.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "C",
+          "others": [],
+          "semantic_roles": {
+            "C": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:oEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "the booking",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "A needed transportation for a business trip.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N7",
+        "text": "A needed to verify the availability of the car.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:xNeed:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N8",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N7",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N9",
+        "text": "A felt satisfied.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:xReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N10",
+        "text": "A received a confirmation email from B.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "recipient",
+            "B": "sender"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "a confirmation email",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "A was impatient.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:xAttr:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N13",
+        "text": "A experienced a technical glitch on B's website.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "experiencer",
+            "B": "platform_owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "step:7:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 7,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "B felt a sense of satisfaction.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N1:oReact:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N16",
+        "text": "A searched for a car on B's website.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "searcher",
+            "B": "website_owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "step:9:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "a car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N16",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N18",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 9,
+        "creation_ref": "entity:N16",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "A wanted to rent a car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N1:xWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "a car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "A felt relieved.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N1:xEffect:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N22",
+        "text": "A selected a car model.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "selector"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "a car model",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "B wanted to verify the booking details.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "step:13:N1:oWant:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N25",
+        "text": "the booking details",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 13,
+        "creation_ref": "entity:N24",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "A picked up the car from the rental office.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N26",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "the rental office",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "entity:N26",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N29",
+        "text": "A intended to travel to a specific destination.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N1:xIntent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N30",
+        "text": "a steering wheel",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "a parking lot",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N32",
+        "text": "A drove the car to the airport.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "step:19:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N33",
+        "text": "the car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "the airport",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 19,
+        "creation_ref": "entity:N32",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N35",
+        "text": "A desired to book a car.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [],
+          "semantic_roles": {
+            "A": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N2:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "a car",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "B's website allows users to book cars.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N3:CapableOf:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N38",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N39",
+        "text": "cars",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 24,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "A used B's website to search for available cars.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "user",
+            "B": "owner"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N41",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "available cars",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 25,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N43",
+        "text": "a server",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 26,
+        "creation_ref": "step:26:N3:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N44",
+        "text": "B desired to provide a reliable booking platform.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 27,
+        "creation_ref": "step:27:N3:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N45",
+        "text": "a reliable booking platform",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 27,
+        "creation_ref": "entity:N44",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N46",
+        "text": "B's website is accessible via mobile devices.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "step:28:N3:HasProperty:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N47",
+        "text": "B's website",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "entity:N46",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N48",
+        "text": "mobile devices",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 28,
+        "creation_ref": "entity:N46",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N49",
+        "text": "a parking lot",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 29,
+        "creation_ref": "step:29:N3:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N50",
+        "text": "C felt relieved.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "C",
+          "others": [],
+          "semantic_roles": {
+            "C": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 30,
+        "creation_ref": "step:30:N4:xReact:1",
+        "decomposition_status": "completed"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "oEffect",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N6",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N7",
+        "relation": "xNeed",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N7",
+        "target_id": "N8",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N9",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N10",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N12",
+        "relation": "xAttr",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N13",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 7
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N15",
+        "relation": "oReact",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N16",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N16",
+        "target_id": "N17",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N16",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 9
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N19",
+        "relation": "xWant",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N21",
+        "relation": "xEffect",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N22",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N24",
+        "relation": "oWant",
+        "edge_type": "atomic",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N24",
+        "target_id": "N25",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 13
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N26",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N28",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N29",
+        "relation": "xIntent",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N30",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N31",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N32",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N33",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N32",
+        "target_id": "N34",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 19
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N35",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N37",
+        "relation": "CapableOf",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N38",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N40",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N42",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N43",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 26
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N44",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N44",
+        "target_id": "N45",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 27
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N46",
+        "relation": "HasProperty",
+        "edge_type": "atomic",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N46",
+        "target_id": "N47",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N46",
+        "target_id": "N48",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 28
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N49",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 29
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N50",
+        "relation": "xReact",
+        "edge_type": "atomic",
+        "created_at_step": 30
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "reserved_item",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of car",
+        "known_constraint": "The claim specifies a car but not its make, model, or class",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "platform",
+        "origin": "anchored_refinement",
+        "target": "specific URL or domain of the website",
+        "known_constraint": "The claim identifies B's website but not the specific address",
+        "created_at_step": 0
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N4",
+        "frame_id": "F1",
+        "anchor_role": "content",
+        "origin": "anchored_refinement",
+        "target": "specific details of the booking notification",
+        "known_constraint": "The claim identifies the booking but not the specific details of the notification",
+        "created_at_step": 1
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N6",
+        "frame_id": "F1",
+        "anchor_role": "needed_item",
+        "origin": "anchored_refinement",
+        "target": "specific mode of transportation",
+        "known_constraint": "The target node specifies transportation generally but not the specific vehicle type",
+        "created_at_step": 2
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N7",
+        "frame_id": "F2",
+        "anchor_role": "verified_object",
+        "origin": "anchored_refinement",
+        "target": "specific identity or model of the car",
+        "known_constraint": "The target node refers to \"the car\" but does not specify which car",
+        "created_at_step": 3
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N9",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific cause or aspect of satisfaction",
+        "known_constraint": "The target node states A felt satisfied but does not specify the cause or aspect",
+        "created_at_step": 4
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "message",
+        "origin": "anchored_refinement",
+        "target": "specific content or details within the confirmation email",
+        "known_constraint": "The claim identifies the email type but not its internal content",
+        "created_at_step": 5
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N12",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific cause or context for the impatience",
+        "known_constraint": "The target node identifies A as impatient but does not specify the trigger within the node",
+        "created_at_step": 6
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "glitch",
+        "origin": "anchored_refinement",
+        "target": "specific nature of the technical glitch",
+        "known_constraint": "The claim identifies a technical glitch but not its specific type or manifestation",
+        "created_at_step": 7
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N15",
+        "frame_id": "F1",
+        "anchor_role": "emotion",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the satisfaction",
+        "known_constraint": "The claim identifies the emotion type but not its magnitude or temporal extent",
+        "created_at_step": 8
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N16",
+        "frame_id": "F1",
+        "anchor_role": "search_target",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of car",
+        "known_constraint": "The target is identified as a car but not further specified",
+        "created_at_step": 9
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N19",
+        "frame_id": "F2",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of car",
+        "known_constraint": "The claim specifies a car but not its specific type or model",
+        "created_at_step": 10
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N21",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "The claim identifies A but not the specific individual",
+        "created_at_step": 11
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "selected_item",
+        "origin": "anchored_refinement",
+        "target": "specific make or model of the car",
+        "known_constraint": "The claim identifies \"a car model\" but not the specific type",
+        "created_at_step": 12
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N24",
+        "frame_id": "F1",
+        "anchor_role": "verification_target",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the booking details",
+        "known_constraint": "The claim identifies the booking details but not which specific field (e.g., date, price) is to be verified",
+        "created_at_step": 13
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific make or model of the car",
+        "known_constraint": "The target node specifies \"the car\" but not its specific identity",
+        "created_at_step": 14
+      },
+      {
+        "id": "S17",
+        "source_node_id": "N29",
+        "frame_id": "F1",
+        "anchor_role": "intended_content",
+        "origin": "anchored_refinement",
+        "target": "specific destination identity",
+        "known_constraint": "The claim specifies a destination exists but not which one",
+        "created_at_step": 15
+      },
+      {
+        "id": "S18",
+        "source_node_id": "N32",
+        "frame_id": "F1",
+        "anchor_role": "vehicle",
+        "origin": "anchored_refinement",
+        "target": "specific identity or model of the car",
+        "known_constraint": "The claim identifies the car but not its specific make or model",
+        "created_at_step": 19
+      },
+      {
+        "id": "S19",
+        "source_node_id": "N35",
+        "frame_id": "F2",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or model of car",
+        "known_constraint": "The target node specifies \"a car\" but not the specific vehicle details",
+        "created_at_step": 20
+      },
+      {
+        "id": "S20",
+        "source_node_id": "N37",
+        "frame_id": "F1",
+        "anchor_role": "user",
+        "origin": "anchored_refinement",
+        "target": "specific identity or subset of users",
+        "known_constraint": "The claim specifies users generally but not which specific user",
+        "created_at_step": 24
+      },
+      {
+        "id": "S21",
+        "source_node_id": "N37",
+        "frame_id": "F1",
+        "anchor_role": "capability",
+        "origin": "anchored_refinement",
+        "target": "specific type of car or booking conditions",
+        "known_constraint": "The claim mentions booking cars but not the specific vehicle class or terms",
+        "created_at_step": 24
+      },
+      {
+        "id": "S22",
+        "source_node_id": "N40",
+        "frame_id": "F1",
+        "anchor_role": "search_target",
+        "origin": "anchored_refinement",
+        "target": "specific criteria or filters applied to the car search",
+        "known_constraint": "The target is identified as available cars but specific attributes are unspecified",
+        "created_at_step": 25
+      },
+      {
+        "id": "S23",
+        "source_node_id": "N44",
+        "frame_id": "F2",
+        "anchor_role": "provided_object",
+        "origin": "anchored_refinement",
+        "target": "specific features defining reliability",
+        "known_constraint": "The claim specifies reliability but not the specific technical or service features",
+        "created_at_step": 27
+      },
+      {
+        "id": "S24",
+        "source_node_id": "N46",
+        "frame_id": "F1",
+        "anchor_role": "resource",
+        "origin": "anchored_refinement",
+        "target": "specific URL or domain of the website",
+        "known_constraint": "The claim identifies B's website but not its specific address",
+        "created_at_step": 28
+      },
+      {
+        "id": "S25",
+        "source_node_id": "N46",
+        "frame_id": "F1",
+        "anchor_role": "access_medium",
+        "origin": "anchored_refinement",
+        "target": "specific mobile operating systems or device models",
+        "known_constraint": "The claim specifies mobile devices generally but not the specific OS or hardware",
+        "created_at_step": 28
+      },
+      {
+        "id": "S26",
+        "source_node_id": "N50",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of C",
+        "known_constraint": "The claim identifies C as the experiencer but not their specific name or role",
+        "created_at_step": 30
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "reservation",
+            "evoking_span": "booked a car",
+            "meaning": "The act of securing a vehicle"
+          },
+          {
+            "local_id": "F2",
+            "name": "digital_platform",
+            "evoking_span": "on B's website",
+            "meaning": "The online medium used for the transaction"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "booker",
+            "value": "A",
+            "meaning": "The person making the reservation"
+          },
+          {
+            "frame_id": "F1",
+            "role": "reserved_item",
+            "value": "a car",
+            "meaning": "The vehicle being reserved"
+          },
+          {
+            "frame_id": "F1",
+            "role": "time",
+            "value": "yesterday",
+            "meaning": "The temporal reference of the booking"
+          },
+          {
+            "frame_id": "F2",
+            "role": "platform",
+            "value": "B's website",
+            "meaning": "The specific website used"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "reserved_item",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of car",
+            "known_constraint": "The claim specifies a car but not its make, model, or class"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "platform",
+            "origin": "anchored_refinement",
+            "target": "specific URL or domain of the website",
+            "known_constraint": "The claim identifies B's website but not the specific address"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car"
+          },
+          {
+            "text": "B's website"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "notification",
+            "evoking_span": "was notified",
+            "meaning": "The act of being informed about a specific event"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "C",
+            "meaning": "The entity receiving the information"
+          },
+          {
+            "frame_id": "F1",
+            "role": "content",
+            "value": "the booking",
+            "meaning": "The specific information conveyed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "content",
+            "origin": "anchored_refinement",
+            "target": "specific details of the booking notification",
+            "known_constraint": "The claim identifies the booking but not the specific details of the notification"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the booking"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N6": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "transportation_need",
+            "evoking_span": "needed transportation",
+            "meaning": "The state of requiring transport"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the need"
+          },
+          {
+            "frame_id": "F1",
+            "role": "needed_item",
+            "value": "transportation",
+            "meaning": "The general category of transport required"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "for a business trip",
+            "meaning": "The reason for the need"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "needed_item",
+            "origin": "anchored_refinement",
+            "target": "specific mode of transportation",
+            "known_constraint": "The target node specifies transportation generally but not the specific vehicle type"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00004"
+      },
+      "N7": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "necessity_state",
+            "evoking_span": "needed to verify",
+            "meaning": "The state of requiring verification"
+          },
+          {
+            "local_id": "F2",
+            "name": "verification_activity",
+            "evoking_span": "verify the availability",
+            "meaning": "The specific act of checking availability"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who needs to perform the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "required_action",
+            "value": "verify the availability of the car",
+            "meaning": "The action that is necessary"
+          },
+          {
+            "frame_id": "F2",
+            "role": "verifier",
+            "value": "A",
+            "meaning": "The person performing the verification"
+          },
+          {
+            "frame_id": "F2",
+            "role": "verified_property",
+            "value": "availability",
+            "meaning": "The property being checked"
+          },
+          {
+            "frame_id": "F2",
+            "role": "verified_object",
+            "value": "the car",
+            "meaning": "The object whose property is checked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "verified_object",
+            "origin": "anchored_refinement",
+            "target": "specific identity or model of the car",
+            "known_constraint": "The target node refers to \"the car\" but does not specify which car"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N9": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt satisfied",
+            "meaning": "The state of feeling satisfaction"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "satisfied",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific cause or aspect of satisfaction",
+            "known_constraint": "The target node states A felt satisfied but does not specify the cause or aspect"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00008"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "message_receipt",
+            "evoking_span": "received a confirmation email",
+            "meaning": "The act of receiving a specific type of electronic message"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "A",
+            "meaning": "The person who received the email"
+          },
+          {
+            "frame_id": "F1",
+            "role": "message",
+            "value": "a confirmation email",
+            "meaning": "The specific content received"
+          },
+          {
+            "frame_id": "F1",
+            "role": "source",
+            "value": "B",
+            "meaning": "The entity from whom the email originated"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "message",
+            "origin": "anchored_refinement",
+            "target": "specific content or details within the confirmation email",
+            "known_constraint": "The claim identifies the email type but not its internal content"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a confirmation email"
+          }
+        ],
+        "call_id": "L00010"
+      },
+      "N12": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "was impatient",
+            "meaning": "The state of impatience experienced by the subject"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "impatient",
+            "meaning": "The specific emotional quality"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific cause or context for the impatience",
+            "known_constraint": "The target node identifies A as impatient but does not specify the trigger within the node"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00012"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "technical_glitch",
+            "evoking_span": "A experienced a technical glitch on B's website",
+            "meaning": "An unexpected malfunction or error occurred on a digital platform"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person who encountered the issue"
+          },
+          {
+            "frame_id": "F1",
+            "role": "glitch",
+            "value": "technical glitch",
+            "meaning": "The specific malfunction or error"
+          },
+          {
+            "frame_id": "F1",
+            "role": "platform",
+            "value": "B's website",
+            "meaning": "The digital location where the glitch occurred"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "glitch",
+            "origin": "anchored_refinement",
+            "target": "specific nature of the technical glitch",
+            "known_constraint": "The claim identifies a technical glitch but not its specific type or manifestation"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's website"
+          }
+        ],
+        "call_id": "L00014"
+      },
+      "N15": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt a sense of satisfaction",
+            "meaning": "Experiencing a positive emotional state"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "a sense of satisfaction",
+            "meaning": "The specific emotional content"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "emotion",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the satisfaction",
+            "known_constraint": "The claim identifies the emotion type but not its magnitude or temporal extent"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00016"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "web_search",
+            "evoking_span": "searched for",
+            "meaning": "The act of looking for an item on a digital platform"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "searcher",
+            "value": "A",
+            "meaning": "The person performing the search"
+          },
+          {
+            "frame_id": "F1",
+            "role": "search_target",
+            "value": "a car",
+            "meaning": "The item being looked for"
+          },
+          {
+            "frame_id": "F1",
+            "role": "search_medium",
+            "value": "B's website",
+            "meaning": "The platform where the search occurred"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "search_target",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of car",
+            "known_constraint": "The target is identified as a car but not further specified"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car"
+          },
+          {
+            "text": "B's website"
+          }
+        ],
+        "call_id": "L00018"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "wanted",
+            "meaning": "The state of wanting or desiring something"
+          },
+          {
+            "local_id": "F2",
+            "name": "car_rental",
+            "evoking_span": "rent a car",
+            "meaning": "The specific activity of renting a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "rent a car",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "renter",
+            "value": "A",
+            "meaning": "The person who would rent"
+          },
+          {
+            "frame_id": "F2",
+            "role": "vehicle",
+            "value": "a car",
+            "meaning": "The object to be rented"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of car",
+            "known_constraint": "The claim specifies a car but not its specific type or model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car"
+          }
+        ],
+        "call_id": "L00020"
+      },
+      "N21": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt relieved",
+            "meaning": "The state of feeling relief"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "A",
+            "meaning": "The person experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "relieved",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "The claim identifies A but not the specific individual"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00022"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "selection",
+            "evoking_span": "selected",
+            "meaning": "The act of choosing a specific item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "selector",
+            "value": "A",
+            "meaning": "The agent performing the selection"
+          },
+          {
+            "frame_id": "F1",
+            "role": "selected_item",
+            "value": "a car model",
+            "meaning": "The object chosen"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "selected_item",
+            "origin": "anchored_refinement",
+            "target": "specific make or model of the car",
+            "known_constraint": "The claim identifies \"a car model\" but not the specific type"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car model"
+          }
+        ],
+        "call_id": "L00024"
+      },
+      "N24": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "verification_intent",
+            "evoking_span": "wanted to verify",
+            "meaning": "The desire or intention to check the accuracy of information"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "verifier",
+            "value": "B",
+            "meaning": "The person holding the intent"
+          },
+          {
+            "frame_id": "F1",
+            "role": "verification_target",
+            "value": "the booking details",
+            "meaning": "The specific information to be checked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "verification_target",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the booking details",
+            "known_constraint": "The claim identifies the booking details but not which specific field (e.g., date, price) is to be verified"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the booking details"
+          }
+        ],
+        "call_id": "L00026"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "vehicle_retrieval",
+            "evoking_span": "picked up the car",
+            "meaning": "The act of collecting a vehicle from a location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "retriever",
+            "value": "A",
+            "meaning": "The person performing the pickup"
+          },
+          {
+            "frame_id": "F1",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being retrieved"
+          },
+          {
+            "frame_id": "F1",
+            "role": "source_location",
+            "value": "the rental office",
+            "meaning": "The place from which the vehicle is taken"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific make or model of the car",
+            "known_constraint": "The target node specifies \"the car\" but not its specific identity"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          },
+          {
+            "text": "the rental office"
+          }
+        ],
+        "call_id": "L00028"
+      },
+      "N29": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "intention",
+            "evoking_span": "intended",
+            "meaning": "The state of having a purpose or goal"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The person holding the intention"
+          },
+          {
+            "frame_id": "F1",
+            "role": "intended_content",
+            "value": "to travel to a specific destination",
+            "meaning": "The specific goal or action intended"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "intended_content",
+            "origin": "anchored_refinement",
+            "target": "specific destination identity",
+            "known_constraint": "The claim specifies a destination exists but not which one"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00030"
+      },
+      "N32": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "vehicle_operation",
+            "evoking_span": "drove the car",
+            "meaning": "The act of operating a vehicle to a destination"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "driver",
+            "value": "A",
+            "meaning": "The person operating the vehicle"
+          },
+          {
+            "frame_id": "F1",
+            "role": "vehicle",
+            "value": "the car",
+            "meaning": "The object being operated"
+          },
+          {
+            "frame_id": "F1",
+            "role": "destination",
+            "value": "the airport",
+            "meaning": "The location reached"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "vehicle",
+            "origin": "anchored_refinement",
+            "target": "specific identity or model of the car",
+            "known_constraint": "The claim identifies the car but not its specific make or model"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the car"
+          },
+          {
+            "text": "the airport"
+          }
+        ],
+        "call_id": "L00035"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "reservation_activity",
+            "evoking_span": "book a car",
+            "meaning": "The specific activity of reserving a vehicle"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "A",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "book a car",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "agent",
+            "value": "A",
+            "meaning": "The entity performing the booking"
+          },
+          {
+            "frame_id": "F2",
+            "role": "object",
+            "value": "a car",
+            "meaning": "The vehicle being booked"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or model of car",
+            "known_constraint": "The target node specifies \"a car\" but not the specific vehicle details"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a car"
+          }
+        ],
+        "call_id": "L00037"
+      },
+      "N37": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "platform_capability",
+            "evoking_span": "allows users to book cars",
+            "meaning": "The website's function to facilitate car reservations"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "platform",
+            "value": "B's website",
+            "meaning": "The digital service providing the capability"
+          },
+          {
+            "frame_id": "F1",
+            "role": "user",
+            "value": "users",
+            "meaning": "The general agents using the service"
+          },
+          {
+            "frame_id": "F1",
+            "role": "capability",
+            "value": "book cars",
+            "meaning": "The specific action enabled by the platform"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "user",
+            "origin": "anchored_refinement",
+            "target": "specific identity or subset of users",
+            "known_constraint": "The claim specifies users generally but not which specific user"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "capability",
+            "origin": "anchored_refinement",
+            "target": "specific type of car or booking conditions",
+            "known_constraint": "The claim mentions booking cars but not the specific vehicle class or terms"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's website"
+          },
+          {
+            "text": "cars"
+          }
+        ],
+        "call_id": "L00042"
+      },
+      "N40": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "digital_search",
+            "evoking_span": "used B's website to search for available cars",
+            "meaning": "The act of utilizing a digital platform to query for specific items"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "searcher",
+            "value": "A",
+            "meaning": "The agent performing the search"
+          },
+          {
+            "frame_id": "F1",
+            "role": "search_platform",
+            "value": "B's website",
+            "meaning": "The digital medium used for the search"
+          },
+          {
+            "frame_id": "F1",
+            "role": "search_target",
+            "value": "available cars",
+            "meaning": "The items being sought"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "search_target",
+            "origin": "anchored_refinement",
+            "target": "specific criteria or filters applied to the car search",
+            "known_constraint": "The target is identified as available cars but specific attributes are unspecified"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's website"
+          },
+          {
+            "text": "available cars"
+          }
+        ],
+        "call_id": "L00044"
+      },
+      "N44": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting or wishing for something"
+          },
+          {
+            "local_id": "F2",
+            "name": "platform_provision",
+            "evoking_span": "provide a reliable booking platform",
+            "meaning": "The activity of offering a service platform"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "to provide a reliable booking platform",
+            "meaning": "The content of the desire"
+          },
+          {
+            "frame_id": "F2",
+            "role": "provider",
+            "value": "B",
+            "meaning": "The entity providing the platform"
+          },
+          {
+            "frame_id": "F2",
+            "role": "provided_object",
+            "value": "a reliable booking platform",
+            "meaning": "The object being provided"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "provided_object",
+            "origin": "anchored_refinement",
+            "target": "specific features defining reliability",
+            "known_constraint": "The claim specifies reliability but not the specific technical or service features"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "a reliable booking platform"
+          }
+        ],
+        "call_id": "L00047"
+      },
+      "N46": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "digital_accessibility",
+            "evoking_span": "accessible via mobile devices",
+            "meaning": "The state of being reachable or usable on mobile platforms"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "resource",
+            "value": "B's website",
+            "meaning": "The digital platform subject to the accessibility state"
+          },
+          {
+            "frame_id": "F1",
+            "role": "access_medium",
+            "value": "mobile devices",
+            "meaning": "The class of devices through which access is possible"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "resource",
+            "origin": "anchored_refinement",
+            "target": "specific URL or domain of the website",
+            "known_constraint": "The claim identifies B's website but not its specific address"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "access_medium",
+            "origin": "anchored_refinement",
+            "target": "specific mobile operating systems or device models",
+            "known_constraint": "The claim specifies mobile devices generally but not the specific OS or hardware"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's website"
+          },
+          {
+            "text": "mobile devices"
+          }
+        ],
+        "call_id": "L00049"
+      },
+      "N50": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "felt relieved",
+            "meaning": "The state of feeling relief"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "C",
+            "meaning": "The person feeling the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "relieved",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of C",
+            "known_constraint": "The claim identifies C as the experiencer but not their specific name or role"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00052"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "oEffect"
+    ],
+    [
+      "N1",
+      "oReact"
+    ],
+    [
+      "N1",
+      "oWant"
+    ],
+    [
+      "N1",
+      "xAttr"
+    ],
+    [
+      "N1",
+      "xEffect"
+    ],
+    [
+      "N1",
+      "xIntent"
+    ],
+    [
+      "N1",
+      "xNeed"
+    ],
+    [
+      "N1",
+      "xReact"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N1",
+      "xWant"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "CapableOf"
+    ],
+    [
+      "N3",
+      "Desires"
+    ],
+    [
+      "N3",
+      "HasProperty"
+    ],
+    [
+      "N3",
+      "MadeUpOf"
+    ],
+    [
+      "N3",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "xReact"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xReact"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "oEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5"
+      ],
+      "created_slot_ids": [
+        "S3"
+      ]
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N6"
+      ],
+      "created_slot_ids": [
+        "S4"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "xNeed"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N7",
+        "N8"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "xAttr"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [
+        "L00014"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 8,
+      "action": [
+        "N1",
+        "oReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00015",
+      "expansion_call_id": "L00015",
+      "decomposition_call_ids": [
+        "L00016"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [
+        "L00018"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16",
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 10,
+      "action": [
+        "N1",
+        "xWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00019",
+      "expansion_call_id": "L00019",
+      "decomposition_call_ids": [
+        "L00020"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 11,
+      "action": [
+        "N1",
+        "xEffect"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [
+        "L00022"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [
+        "L00024"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 13,
+      "action": [
+        "N1",
+        "oWant"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [
+        "L00026"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24",
+        "N25"
+      ],
+      "created_slot_ids": [
+        "S15"
+      ]
+    },
+    {
+      "step": 14,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00027",
+      "expansion_call_id": "L00027",
+      "decomposition_call_ids": [
+        "L00028"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26",
+        "N27",
+        "N28"
+      ],
+      "created_slot_ids": [
+        "S16"
+      ]
+    },
+    {
+      "step": 15,
+      "action": [
+        "N1",
+        "xIntent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00029",
+      "expansion_call_id": "L00029",
+      "decomposition_call_ids": [
+        "L00030"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N29"
+      ],
+      "created_slot_ids": [
+        "S17"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N30"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 18,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00033",
+      "expansion_call_id": "L00033",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [
+        "L00035"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N32",
+        "N33",
+        "N34"
+      ],
+      "created_slot_ids": [
+        "S18"
+      ]
+    },
+    {
+      "step": 20,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [
+        "L00037"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36"
+      ],
+      "created_slot_ids": [
+        "S19"
+      ]
+    },
+    {
+      "step": 21,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00038",
+      "expansion_call_id": "L00038",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00039",
+      "expansion_call_id": "L00039",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 23,
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00040",
+      "expansion_call_id": "L00040",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 24,
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00041",
+      "expansion_call_id": "L00041",
+      "decomposition_call_ids": [
+        "L00042"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37",
+        "N38",
+        "N39"
+      ],
+      "created_slot_ids": [
+        "S20",
+        "S21"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00043",
+      "expansion_call_id": "L00043",
+      "decomposition_call_ids": [
+        "L00044"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N40",
+        "N41",
+        "N42"
+      ],
+      "created_slot_ids": [
+        "S22"
+      ]
+    },
+    {
+      "step": 26,
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00045",
+      "expansion_call_id": "L00045",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N43"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 27,
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00046",
+      "expansion_call_id": "L00046",
+      "decomposition_call_ids": [
+        "L00047"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N44",
+        "N45"
+      ],
+      "created_slot_ids": [
+        "S23"
+      ]
+    },
+    {
+      "step": 28,
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00048",
+      "expansion_call_id": "L00048",
+      "decomposition_call_ids": [
+        "L00049"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N46",
+        "N47",
+        "N48"
+      ],
+      "created_slot_ids": [
+        "S24",
+        "S25"
+      ]
+    },
+    {
+      "step": 29,
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00050",
+      "expansion_call_id": "L00050",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N49"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 30,
+      "action": [
+        "N4",
+        "xReact"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00051",
+      "expansion_call_id": "L00051",
+      "decomposition_call_ids": [
+        "L00052"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N50"
+      ],
+      "created_slot_ids": [
+        "S26"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      4271765488,
+      3996188311,
+      1941064867,
+      2419479938,
+      4222781678,
+      3116304967,
+      1375290931,
+      3051278266,
+      3892785231,
+      3200579999,
+      4101703474,
+      3975147378,
+      2602722490,
+      4060365293,
+      1150107902,
+      226893340,
+      425338402,
+      2477391854,
+      3370780036,
+      3270547596,
+      1480710026,
+      2263120338,
+      1849644019,
+      2692032914,
+      1046048588,
+      2241294622,
+      2518392230,
+      945212192,
+      1736813596,
+      3792972512,
+      206694495,
+      3110762334,
+      3658050927,
+      1237904800,
+      495508366,
+      2534131877,
+      1389835405,
+      2538303773,
+      926802161,
+      115847139,
+      1334688064,
+      3597556648,
+      1895720999,
+      1428419440,
+      1927029346,
+      2628493116,
+      1922497715,
+      3274429733,
+      3262317733,
+      3725449413,
+      1005100631,
+      2097028923,
+      1745514771,
+      167991430,
+      3961688551,
+      1034008004,
+      2616838884,
+      2404280712,
+      783359218,
+      53553255,
+      1178090403,
+      1167519073,
+      4021266557,
+      699530264,
+      3548002728,
+      1459858850,
+      435442934,
+      3961147811,
+      1292711117,
+      1072654832,
+      242117010,
+      1509015127,
+      3295055292,
+      3044067950,
+      1700074518,
+      490192762,
+      1516268065,
+      308532096,
+      2773090194,
+      2501161870,
+      3429472381,
+      775687298,
+      3305000826,
+      1386054823,
+      1312141013,
+      4161838143,
+      1489202589,
+      2684005972,
+      2050020727,
+      3097384036,
+      2513184389,
+      2189609398,
+      1528336476,
+      3216719343,
+      3510778005,
+      3449854044,
+      222151676,
+      104327687,
+      2648809412,
+      930078959,
+      2582021763,
+      2936675934,
+      1022765989,
+      3304947445,
+      3299642399,
+      978215546,
+      2129499316,
+      2498190970,
+      978626522,
+      2336336768,
+      2261055823,
+      25004119,
+      1378947931,
+      3440414435,
+      3138852621,
+      374051984,
+      736291804,
+      7335486,
+      525068417,
+      181253015,
+      3625233245,
+      1503050120,
+      1551076948,
+      1799417294,
+      1356500455,
+      2953328619,
+      2677454670,
+      1160505743,
+      3432440373,
+      4131400888,
+      2015024448,
+      613990175,
+      3843503538,
+      569103479,
+      3165247511,
+      1808866713,
+      3638759863,
+      2241415810,
+      1636029017,
+      2842808622,
+      162208300,
+      895428481,
+      3303214045,
+      3711415088,
+      3840101768,
+      326932554,
+      214733954,
+      240353166,
+      2921848978,
+      2401577751,
+      3738410546,
+      3582897032,
+      3452513853,
+      1436737351,
+      1839661177,
+      221400526,
+      1869850729,
+      2314737124,
+      3647114053,
+      3665637282,
+      821152832,
+      3437715196,
+      3669645791,
+      244891452,
+      1264198803,
+      3475776564,
+      2767052033,
+      3965426846,
+      3442234164,
+      2086229347,
+      2643256309,
+      1640014049,
+      2618080704,
+      193739595,
+      565884875,
+      836851192,
+      199263197,
+      4158417335,
+      20281363,
+      821533065,
+      1685299282,
+      1636451665,
+      4048386121,
+      1830930442,
+      2859411412,
+      4243709396,
+      3917190619,
+      2078661157,
+      2055700037,
+      2951709120,
+      114860927,
+      328309331,
+      1082335641,
+      4158830755,
+      3224501341,
+      703628665,
+      1084961192,
+      1295024154,
+      3357375276,
+      474342353,
+      3687354653,
+      2361193247,
+      2061898279,
+      308821076,
+      3596795532,
+      1745345575,
+      1676420315,
+      744172692,
+      1366757365,
+      2945838818,
+      2920103555,
+      2707951114,
+      1055285815,
+      2814336331,
+      2278616350,
+      1981635529,
+      337794583,
+      1882850114,
+      731171143,
+      3420895508,
+      2713958953,
+      350959613,
+      3546532954,
+      1849852248,
+      3912277127,
+      4216980623,
+      1607604692,
+      623039975,
+      430942426,
+      3971507107,
+      456876934,
+      3123896237,
+      3588784349,
+      1122239290,
+      2961320820,
+      366644312,
+      905104420,
+      1627202215,
+      2206401171,
+      3860652290,
+      2269819536,
+      1656133535,
+      3843376906,
+      3021717057,
+      4140305905,
+      1281460730,
+      3607609698,
+      1420835878,
+      3842089225,
+      573269352,
+      3482955598,
+      2420490488,
+      1096611850,
+      2432601410,
+      3999576441,
+      3326776041,
+      773433488,
+      3419983078,
+      878573665,
+      1908244091,
+      57161600,
+      3694290597,
+      4097255524,
+      4105297619,
+      3378837786,
+      922760325,
+      3534295700,
+      2035349947,
+      2341663091,
+      3050542556,
+      1855056702,
+      2748597418,
+      2397582947,
+      190786577,
+      1414762167,
+      4272271015,
+      1389952315,
+      3979430534,
+      2942826320,
+      3619041445,
+      551143566,
+      3613625101,
+      3026049421,
+      1679625746,
+      965258512,
+      205253756,
+      4052152601,
+      1409619713,
+      434880328,
+      4093968376,
+      2363848293,
+      3886912224,
+      189650261,
+      3708103108,
+      2820157773,
+      1069085873,
+      2688301248,
+      312239733,
+      2508270785,
+      1455102528,
+      3474355991,
+      3679799871,
+      3425848785,
+      566806393,
+      2510368055,
+      3993058090,
+      135939846,
+      2314255514,
+      3607440051,
+      2571871304,
+      2642680738,
+      414650274,
+      3774668588,
+      986820642,
+      2002860715,
+      141460438,
+      546910551,
+      1465992828,
+      2520218498,
+      3164994288,
+      718125968,
+      2895959922,
+      3242751853,
+      167465475,
+      4133177231,
+      1171632317,
+      1981575725,
+      2785134995,
+      140249836,
+      115226392,
+      3631922755,
+      1560362462,
+      984077984,
+      3833193611,
+      2092969431,
+      4189101672,
+      2056814840,
+      3121966742,
+      1599157827,
+      1906409131,
+      3585162112,
+      2643226883,
+      1433523212,
+      1863233703,
+      3655604882,
+      2702064009,
+      2898588511,
+      3264875319,
+      257155255,
+      2123673257,
+      3894394174,
+      3669703510,
+      4272527377,
+      1794903147,
+      3339436079,
+      3283304946,
+      3167760754,
+      712924901,
+      870236979,
+      2429086229,
+      3130526378,
+      2522621229,
+      3604151615,
+      3397376500,
+      438623446,
+      2719764741,
+      337242538,
+      2898627422,
+      472727858,
+      3995537182,
+      3048744856,
+      1544817421,
+      31127979,
+      6333668,
+      2832228992,
+      4240135976,
+      1588578207,
+      3092281251,
+      158543923,
+      2945884471,
+      870103075,
+      2150558139,
+      1080122352,
+      2472077316,
+      2547259895,
+      3020204708,
+      3722263338,
+      2326670577,
+      4282244847,
+      774423537,
+      1419401527,
+      4218507953,
+      4218581562,
+      390183568,
+      3357372398,
+      582998732,
+      3002320841,
+      1910048739,
+      297331951,
+      2302890776,
+      1540583709,
+      2116426867,
+      2370758000,
+      3399273237,
+      409578503,
+      3665496832,
+      1018401721,
+      3505216307,
+      188025621,
+      118634343,
+      4143139040,
+      2591482735,
+      3427798611,
+      279088946,
+      2567799415,
+      219111328,
+      3505327893,
+      2860580047,
+      258881361,
+      1296453401,
+      4266290104,
+      1266363267,
+      201459625,
+      1529305181,
+      2762452312,
+      1898697166,
+      2507147682,
+      303338418,
+      4039621293,
+      77986703,
+      408992125,
+      3693976509,
+      1233755641,
+      3300813160,
+      3520466312,
+      2777637904,
+      843822189,
+      60273029,
+      244105240,
+      2202834148,
+      634802314,
+      2270320518,
+      1224154891,
+      2412251426,
+      4001884418,
+      3776192371,
+      1522219944,
+      2724102744,
+      848091382,
+      4288524076,
+      3779964597,
+      1211964461,
+      4100811217,
+      1832650992,
+      1906301004,
+      1532298395,
+      3575832666,
+      3402413669,
+      913509289,
+      2666358571,
+      3113907476,
+      1597032504,
+      1576365689,
+      1313270125,
+      4046256929,
+      1593437868,
+      1638349902,
+      2171505769,
+      430930831,
+      1279734194,
+      2095472383,
+      323525083,
+      2824182969,
+      705110202,
+      1269229694,
+      2444848570,
+      88073110,
+      1211698805,
+      870830052,
+      2700831307,
+      578876515,
+      1824138236,
+      1883695849,
+      2141123370,
+      717968848,
+      2370099549,
+      3830085720,
+      3094459320,
+      979486628,
+      2917975611,
+      1616590586,
+      78411399,
+      4181282171,
+      1578098069,
+      4197059648,
+      2045008137,
+      3087423052,
+      2474864625,
+      1696177951,
+      3332542459,
+      2381482360,
+      334580867,
+      1612100325,
+      4234984707,
+      342259580,
+      607434110,
+      2200653916,
+      2589923239,
+      4225254013,
+      2911033430,
+      3176554256,
+      3933438339,
+      1878016285,
+      3870742764,
+      2277401355,
+      967338980,
+      3985416998,
+      2814375455,
+      1613745796,
+      2019160136,
+      3044888105,
+      1658719624,
+      811712534,
+      3249728121,
+      1665674785,
+      398135501,
+      4123572180,
+      1378872229,
+      1524301396,
+      698439599,
+      3000027000,
+      229687020,
+      3325586505,
+      1390942383,
+      2838978441,
+      1964628782,
+      2874901387,
+      541244913,
+      2632673771,
+      3378187576,
+      2142904101,
+      3632300006,
+      2677610697,
+      4161416707,
+      431207643,
+      2310349472,
+      1275170797,
+      3554900030,
+      2585714721,
+      1094883677,
+      3403690131,
+      2676884325,
+      2986157838,
+      1451295407,
+      4151647875,
+      3374119633,
+      1065760230,
+      742717342,
+      2329518376,
+      676367678,
+      2489676099,
+      1441056117,
+      391513506,
+      2220287168,
+      617255034,
+      2891177586,
+      3818515633,
+      3139527206,
+      1364478399,
+      2989808659,
+      1391862380,
+      930906144,
+      3506630949,
+      3454695431,
+      542275527,
+      3150508277,
+      2788615540,
+      2905915498,
+      1316837326,
+      3428197226,
+      2814489879,
+      4283324681,
+      2072097860,
+      590813925,
+      4185889473,
+      386639543,
+      2263646613,
+      1199949205,
+      2986228989,
+      893148336,
+      2298890544,
+      921868299,
+      1047144574,
+      3413908238,
+      2792329026,
+      1696875937,
+      968261940,
+      1270482183,
+      2951246789,
+      1141394319,
+      2921732915,
+      3298503369,
+      227996286,
+      2417974497,
+      2423688134,
+      3422540565,
+      4090276506,
+      3891141754,
+      2192117460,
+      3458463220,
+      116530584,
+      3598020769,
+      800013111,
+      3089010153,
+      2626143195,
+      3880578054,
+      2625414127,
+      1722572557,
+      156082549,
+      3508559137,
+      3045805283,
+      2960458753,
+      398456029,
+      2377989169,
+      48
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 52,
+    "api_requests": 52,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 22
+    },
+    "input_tokens": 48054,
+    "output_tokens": 4388,
+    "total_tokens": 52442,
+    "usage_missing_calls": 0,
+    "latency_seconds": 109.77776479997556,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22384,
+        "output_tokens": 1258,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 25670,
+        "output_tokens": 3130,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 22,
+        "accepted": 22,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 52,
+    "complete_total_tokens": 52442
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 931,
+        "usage_missing_calls": 0,
+        "output_tokens": 68
+      },
+      "expansion": {
+        "input_tokens": 22384,
+        "usage_missing_calls": 0,
+        "output_tokens": 1258
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 3330,
+        "input_tokens": 26826
+      }
+    },
+    "complete_total_tokens": 54797,
+    "input_tokens": 50141,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 30,
+        "attempted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 23,
+        "rejected": 0,
+        "attempted": 23
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 4656,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 30,
+      "decomposition": 23
+    },
+    "latency_seconds": 114.06565469998168,
+    "failed_calls": 0,
+    "total_tokens": 54797,
+    "api_requests": 54,
+    "reasoning_tokens_not_reported_calls": 54,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 0,
+    "calls": 54
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N40",
+      "N41",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N46",
+      "N47",
+      "N48",
+      "N49"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N4",
+      "N40",
+      "N41",
+      "N42",
+      "N43",
+      "N44",
+      "N45",
+      "N46",
+      "N47",
+      "N48",
+      "N49",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

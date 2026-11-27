@@ -1,0 +1,43 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific temporal or spatial details (time, place, or nature) of the agreed-upon date against incorrect specifics",
+    "members": [
+      "C1",
+      "C12",
+      "C18",
+      "C20"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific context, location, or nature of the high school reunion event against incorrect details",
+    "members": [
+      "C2",
+      "C10",
+      "C11"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific romantic context or relationship dynamic implied by the date against an incorrect characterization",
+    "members": [
+      "C6"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific identity, location, or suitability criteria of the restaurant chosen for the date against incorrect details",
+    "members": [
+      "C13",
+      "C14"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific occasion or duration of the time spent together at the reunion against incorrect specifics",
+    "members": [
+      "C17"
+    ]
+  }
+]

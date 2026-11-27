@@ -1,0 +1,130 @@
+{
+  "call_id": "L00052",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:08:58.203119+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: Your package has arrived at your door.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C2]\nTarget: specific type or contents of the package\nKnown constraint: The claim identifies \"the package\" but not its specific nature\nSource: hypothetical\nSemantic anchor: F1.object\nDiscovery path: B's package arrived at B's door. --isBefore--> B opened the package.\n[/C2]\n[C4]\nTarget: specific identity of the package\nKnown constraint: The claim identifies it as B's package but not its contents or specific ID\nSource: hypothetical\nSemantic anchor: F2.delivered_item\nDiscovery path: B's package arrived at B's door. --HinderedBy--> A heavy rainstorm hindered the delivery of B's package.\n[/C4]\n[C5]\nTarget: specific contents or type of the package\nKnown constraint: The target node identifies the item as 'the package' but does not specify its nature\nSource: hypothetical\nSemantic anchor: F1.delivered_item\nDiscovery path: B's package arrived at B's door. --HasSubEvent--> A courier delivered the package to B.\n[/C5]\n[C7]\nTarget: specific type or content of the package\nKnown constraint: The claim identifies the item as 'the package' but not its specific nature\nSource: hypothetical\nSemantic anchor: F1.ordered_item\nDiscovery path: B's package arrived at B's door. --isAfter--> B placed an order for the package.\n[/C7]\n[C9]\nTarget: specific contents or type of the package\nKnown constraint: The target node identifies the object as a package but does not specify its contents\nSource: hypothetical\nSemantic anchor: F1.package\nDiscovery path: B's package arrived at B's door. --entity_reference--> B's package --ObjectUse--> B opened the package.\n[/C9]\n[C10]\nTarget: specific delivery location or time\nKnown constraint: The claim specifies delivery but not the exact destination or timing\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B's package arrived at B's door. --entity_reference--> B's door --Desires--> B desired the package to be delivered.\n[/C10]\n[C12]\nTarget: specific type or contents of the package\nKnown constraint: The target node identifies the object as 'the package' but does not specify its nature or contents\nSource: hypothetical\nSemantic anchor: F1.object_opened\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package.\n[/C12]\n[C13]\nTarget: specific identity or type of the package\nKnown constraint: The claim identifies \"the package\" but not its specific contents or unique identifier\nSource: hypothetical\nSemantic anchor: F1.perceived_entity\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --Causes--> B noticed the package on the doorstep.\n[/C13]",
+  "finished_at": "2026-11-26T01:09:00.208571+00:00",
+  "latency_seconds": 2.0003435000253376,
+  "error": null,
+  "raw_response": {
+    "id": "270123272b844d668a3ec0feea5e51cd",
+    "created": 1795655339,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC2 | N1\nC4 | N1\nC5 | N1\nC7 | N1\nC9 | N1\nC10 | N2\nC12 | N1\nC13 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity, type, or contents of the delivered package against a specific item B knows is incorrect\nN2 | Contrast the specific delivery location or timing of the package against a location or time B knows is incorrect\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 125,
+      "prompt_tokens": 1273,
+      "total_tokens": 1398,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC2 | N1\nC4 | N1\nC5 | N1\nC7 | N1\nC9 | N1\nC10 | N2\nC12 | N1\nC13 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific identity, type, or contents of the delivered package against a specific item B knows is incorrect\nN2 | Contrast the specific delivery location or timing of the package against a location or time B knows is incorrect\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 125,
+    "prompt_tokens": 1273,
+    "total_tokens": 1398,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1273,
+    "output_tokens": 125,
+    "total_tokens": 1398,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 52,
+    "api_requests": 52,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 19,
+      "feasibility": 2,
+      "family": 1
+    },
+    "input_tokens": 48787,
+    "output_tokens": 6046,
+    "total_tokens": 54833,
+    "usage_missing_calls": 0,
+    "latency_seconds": 110.6775533000764,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22330,
+        "output_tokens": 1798,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 22299,
+        "output_tokens": 2710,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 2885,
+        "output_tokens": 1413,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1273,
+        "output_tokens": 125,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 2,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 19,
+        "accepted": 18,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 52,
+    "complete_total_tokens": 54833
+  }
+}

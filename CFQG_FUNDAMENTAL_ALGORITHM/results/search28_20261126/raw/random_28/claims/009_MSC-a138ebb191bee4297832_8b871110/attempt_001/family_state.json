@@ -1,0 +1,64 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identity or physical location of the potato farm against a farm B knows is incorrect",
+      "members": [
+        "C1",
+        "C3",
+        "C8",
+        "C10",
+        "C11",
+        "C12",
+        "C16",
+        "C18",
+        "C21",
+        "C23"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific timeline or execution conditions of the purchase plan against a timeframe B knows is incorrect",
+      "members": [
+        "C7"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific nature or identity of the intended income source against a source B knows is incorrect",
+      "members": [
+        "C13",
+        "C17",
+        "C19",
+        "C20",
+        "C24"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific geographic scope or attributes of the agricultural real estate listings against a scope B knows is incorrect",
+      "members": [
+        "C14"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C3",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C23",
+    "C24"
+  ]
+}

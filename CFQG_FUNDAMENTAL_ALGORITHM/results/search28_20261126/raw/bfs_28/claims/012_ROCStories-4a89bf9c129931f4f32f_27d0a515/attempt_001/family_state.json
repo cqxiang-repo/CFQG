@@ -1,0 +1,72 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific physical method or manner of sneaking/leaving against a different mode of movement",
+      "members": [
+        "C1",
+        "C17"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific type, brand, or size of the water bottle against a different container",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific physical identity or location of the exit against a different exit",
+      "members": [
+        "C3",
+        "C18"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific nature or manner of being caught against a different capture scenario",
+      "members": [
+        "C8",
+        "C16"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific destination or exit point of the departure against a different location",
+      "members": [
+        "C10",
+        "C14"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific form, state, or vessel of the coffee against a different container or state",
+      "members": [
+        "C11",
+        "C19"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific context or manner of discretion against a different level of visibility",
+      "members": [
+        "C13"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C8",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C18",
+    "C19"
+  ]
+}

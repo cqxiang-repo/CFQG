@@ -1,0 +1,52 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the identity of the performer against a different artist or impersonator",
+      "members": [
+        "C1",
+        "C9"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific venue, date, or tour instance of the live performance against an incorrect location or event",
+      "members": [
+        "C2",
+        "C15",
+        "C16",
+        "C21"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific type or format of the performance (e.g., concert vs. show) against a different performance mode",
+      "members": [
+        "C8"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific event, tier, or date associated with the ticket against an incorrect concert or ticket type",
+      "members": [
+        "C11",
+        "C17",
+        "C22",
+        "C23"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C8",
+    "C9",
+    "C11",
+    "C15",
+    "C16",
+    "C17",
+    "C21",
+    "C22",
+    "C23"
+  ]
+}

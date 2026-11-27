@@ -1,0 +1,17 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "headphones_functioning_one_sided",
+      "text": "B's headphones are only working on one side.",
+      "kind": "state",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "owner"
+        }
+      }
+    }
+  ]
+}

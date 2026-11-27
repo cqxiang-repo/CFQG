@@ -1,0 +1,68 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific time interval between the fire escape and the breakup against a duration B knows is incorrect",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific cause, origin, or extent of the fire against details B knows are false",
+    "members": [
+      "C2",
+      "C5",
+      "C14",
+      "C18",
+      "C20",
+      "C22"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific method or manner of escaping the fire (e.g., stairs vs. window) against a route B knows was not taken",
+    "members": [
+      "C4",
+      "C15"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific method or manner of ending the relationship (e.g., verbal breakup vs. separation) against a mode B knows did not occur",
+    "members": [
+      "C7",
+      "C24",
+      "C25"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific identity or address of the burning building against a location B knows is incorrect",
+    "members": [
+      "C10",
+      "C16"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific reason or cause for the breakup against a motive B knows is false",
+    "members": [
+      "C11",
+      "C21"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the identity of the agent who ended the relationship against a person B knows did not perform the action",
+    "members": [
+      "C12"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific manner of entrapment (e.g., locked in vs. blocked by flames) against a condition B knows is incorrect",
+    "members": [
+      "C13"
+    ]
+  }
+]

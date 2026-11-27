@@ -1,0 +1,233 @@
+{
+  "claim_id": "SHARE-5c7880978fe55df02ee6",
+  "claim": "You agreed to meet with me so I could learn from your real estate experience.",
+  "objective": "veracity",
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B agreed to meet with A so that A could learn from B's real estate experience.",
+        "kind": "situation",
+        "predicate": "agree_to_meet",
+        "roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ],
+          "semantic_roles": {
+            "B": "agreement_party",
+            "A": "meeting_counterpart_and_learner"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's real estate experience",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N1",
+        "frame_id": "F1",
+        "anchor_role": "beneficiary",
+        "origin": "anchored_refinement",
+        "target": "specific identity of A",
+        "known_constraint": "The claim identifies A as a participant but not their specific name or role",
+        "created_at_step": 0
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N1",
+        "frame_id": "F2",
+        "anchor_role": "source",
+        "origin": "anchored_refinement",
+        "target": "specific details of the experience",
+        "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences",
+        "created_at_step": 0
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "agreement_to_meet",
+            "evoking_span": "agreed to meet",
+            "meaning": "The act of consenting to a meeting"
+          },
+          {
+            "local_id": "F2",
+            "name": "learning",
+            "evoking_span": "learn from",
+            "meaning": "The act of acquiring knowledge or skills"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The person who agreed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "beneficiary",
+            "value": "A",
+            "meaning": "The person with whom the meeting is to occur"
+          },
+          {
+            "frame_id": "F1",
+            "role": "purpose",
+            "value": "so that A could learn from B's real estate experience",
+            "meaning": "The stated reason for the agreement"
+          },
+          {
+            "frame_id": "F2",
+            "role": "learner",
+            "value": "A",
+            "meaning": "The person acquiring knowledge"
+          },
+          {
+            "frame_id": "F2",
+            "role": "source",
+            "value": "B's real estate experience",
+            "meaning": "The origin of the knowledge"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "beneficiary",
+            "origin": "anchored_refinement",
+            "target": "specific identity of A",
+            "known_constraint": "The claim identifies A as a participant but not their specific name or role"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "source",
+            "origin": "anchored_refinement",
+            "target": "specific details of the experience",
+            "known_constraint": "The claim identifies the domain (real estate) but not the specific experiences"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "B's real estate experience"
+          }
+        ],
+        "call_id": "L00002"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "initial_usage": {
+    "calls": 2,
+    "api_requests": 2,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "initialization": 1,
+      "decomposition": 1
+    },
+    "input_tokens": 2119,
+    "output_tokens": 308,
+    "total_tokens": 2427,
+    "usage_missing_calls": 0,
+    "latency_seconds": 5.146177799993893,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 938,
+        "output_tokens": 83,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 1181,
+        "output_tokens": 225,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "initialization": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 2,
+    "complete_total_tokens": 2427
+  },
+  "source_run": "C:\\Users\\chen\\AppData\\Local\\CFQG\\runs\\search28_20261126_local\\shared\\claims\\SHARE-5c7880978fe55df02ee6_ff0a3e1f\\attempt_001",
+  "shared_contract": {
+    "protocol_version": "auto_objective_v4",
+    "contract_revision": "frame_guided_v4_search_trace_v1",
+    "core_code_digest": "024490c48e30f651b78803bdd6ced19da96ad1a55ca1a7c192d785679868a05d",
+    "mock": false,
+    "models": {
+      "initialization": "Qwen3.8-27B-1",
+      "decomposition": "Qwen3.8-27B-1"
+    },
+    "sampling": {
+      "initialization": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      },
+      "decomposition": {
+        "temperature": 0.2,
+        "output_limit": 2500
+      }
+    },
+    "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+    "extra_body_digest": "220b99e47feb82851cab428f86b8fe977ae7c605400d421a91e99d4a35ec9c26",
+    "extra_headers_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "target_language": "English",
+    "prompt_digests": {
+      "initialization": "bd339d49bfdbafe09da419627371f5adafb0359fcb7f6e72a1df75af34b15321",
+      "decomposition": "3186fb9998ea1ea470279eee5f37a83fb6056ff8eebedd1a8817dd2dc9b7c5b8",
+      "expansion": "5f7dcd05a074e42a893b949dbf9cc4aadfe9c622fa648536b38922bb8dbaaa1d",
+      "feasibility": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+      "family": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+      "generation": "76e69b2493dc2d9887b0db969096da884dccf8ea902139bba5343c06cc8a9389"
+    },
+    "registry_digest": "50e886630a8213c58a07f167d12c4edc0052be87855b015c0e9637549f0256a2",
+    "root_decomposition_enabled": true
+  },
+  "state_hash": "aa6e7c7becb22d2031e66ac4176133d10e514afccbad46328fad7dcaa4956c9f"
+}

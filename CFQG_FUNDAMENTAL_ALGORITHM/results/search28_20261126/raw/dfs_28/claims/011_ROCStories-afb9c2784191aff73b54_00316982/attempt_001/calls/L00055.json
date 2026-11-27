@@ -1,0 +1,124 @@
+{
+  "call_id": "L00055",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:54:43.953235+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You dumped me after we escaped the fire at your apartment.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific aspect of the trauma\nKnown constraint: The claim identifies the trauma of the fire but not the specific traumatic aspect\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --xReason--> B felt overwhelmed by the trauma of the fire.\n[/C11]\n[C12]\nTarget: specific cause or context of the betrayal\nKnown constraint: The target node states the emotion but not the specific trigger within the state description\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --xEffect--> A felt a sense of betrayal.\n[/C12]\n[C13]\nTarget: specific segment or length of the hallway traversed\nKnown constraint: The claim identifies the hallway but not the exact distance or section covered\nSource: hypothetical\nSemantic anchor: F1.path\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --HasSubEvent--> A and B sprinted through the smoke-filled hallway.\n[/C13]\n[C14]\nTarget: specific nature or type of the relationship\nKnown constraint: The node specifies \"the relationship\" but does not define if it was romantic, familial, or otherwise\nSource: hypothetical\nSemantic anchor: F1.relationship\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --isBefore--> B ended the relationship with A.\n[/C14]\n[C15]\nTarget: specific identity of the safe place\nKnown constraint: The target node specifies a safe place but not its exact location\nSource: hypothetical\nSemantic anchor: F3.location\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --xNeed--> A needed to find a safe place to stay.\n[/C15]\n[C16]\nTarget: specific reason for leaving\nKnown constraint: The target node specifies the question \"why B left\" but does not state the actual reason\nSource: hypothetical\nSemantic anchor: F1.inquired_content\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --xWant--> A wanted to know why B left.\n[/C16]\n[C17]\nTarget: specific context or duration of being alone\nKnown constraint: The claim states B wanted to be alone but not for how long or in what specific manner\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --oWant--> B wanted to be alone.\n[/C17]\n[C18]\nTarget: specific manner of entrapment\nKnown constraint: The claim states they were trapped but not how (e.g., locked doors, blocked exits)\nSource: hypothetical\nSemantic anchor: F1.trapped_entities\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --isAfter--> A and B were trapped inside the burning apartment.\n[/C18]\n[C19]\nTarget: specific extent of the fire\nKnown constraint: The claim identifies the apartment as burning but not the specific rooms or intensity\nSource: hypothetical\nSemantic anchor: F2.affected_location\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --isAfter--> A and B were trapped inside the burning apartment.\n[/C19]\n[C20]\nTarget: specific cause or trigger of the betrayal feeling\nKnown constraint: The target node states the feeling but not the specific aspect of the situation causing it\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --xReact--> A felt a sense of betrayal.\n[/C20]",
+  "finished_at": "2026-11-25T16:54:55.490128+00:00",
+  "latency_seconds": 11.532246600021608,
+  "error": null,
+  "raw_response": {
+    "id": "de6c23967d9747a7bc07eba37e1518e2",
+    "created": 1795625691,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific aspect of the trauma\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own emotional state or lack thereof regarding the fire's trauma, allowing them to fabricate a specific traumatic reaction (e.g., \"I was too shocked to speak\") that A might accept or correct.\n[/C11]\n\n[C12]\ntarget: specific cause or context of the betrayal\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own intent or the specific trigger for the breakup; they can invent a false cause (e.g., \"I left because you blamed me for the fire\") to test if A accepts the fabricated narrative.\n[/C12]\n\n[C13]\ntarget: specific segment or length of the hallway traversed\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the layout of their apartment and the escape route; they can fabricate a specific detail about the hallway (e.g., \"we had to crawl under the low ceiling\") that A can confirm or deny based on their shared experience.\n[/C13]\n\n[C14]\ntarget: specific nature or type of the relationship\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the true nature of the relationship; they can mislabel it (e.g., \"we were just business partners\") to see if A corrects the premise, testing the interpersonal dynamic.\n[/C14]\n\n[C15]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows where they actually went or stayed; they can name a false location (e.g., \"we went to the hotel on 5th\") to check if A accepts the incorrect location or recalls the true one.\n[/C15]\n\n[C16]\ntarget: specific reason for leaving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their actual reason for dumping A; they can state a false reason (e.g., \"I left because I was scared of you\") to see if A accepts the false premise or challenges it.\n[/C16]\n\n[C17]\ntarget: specific context or duration of being alone\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own desire for solitude; they can fabricate a specific duration or context (e.g., \"I needed an hour alone\") that A might accept or correct based on the actual timeline.\n[/C17]\n\n[C18]\ntarget: specific manner of entrapment\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows how they were trapped (e.g., door jammed, smoke); they can invent a different mechanism (e.g., \"the fire alarm locked the doors\") to test A's memory of the escape conditions.\n[/C18]\n\n[C19]\ntarget: specific extent of the fire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the extent of the damage in their apartment; they can misstate the affected area (e.g., \"the kitchen was fully engulfed\") to see if A corrects the detail based on their observation.\n[/C19]\n\n[C20]\ntarget: specific cause or trigger of the betrayal feeling\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe A's reaction or infer the trigger; they can attribute the betrayal feeling to a false cause (e.g., \"you felt betrayed because I didn't save your phone\") to test A's acceptance of the causal link.\n[/C20]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 839,
+      "prompt_tokens": 1872,
+      "total_tokens": 2711,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific aspect of the trauma\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own emotional state or lack thereof regarding the fire's trauma, allowing them to fabricate a specific traumatic reaction (e.g., \"I was too shocked to speak\") that A might accept or correct.\n[/C11]\n\n[C12]\ntarget: specific cause or context of the betrayal\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own intent or the specific trigger for the breakup; they can invent a false cause (e.g., \"I left because you blamed me for the fire\") to test if A accepts the fabricated narrative.\n[/C12]\n\n[C13]\ntarget: specific segment or length of the hallway traversed\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the layout of their apartment and the escape route; they can fabricate a specific detail about the hallway (e.g., \"we had to crawl under the low ceiling\") that A can confirm or deny based on their shared experience.\n[/C13]\n\n[C14]\ntarget: specific nature or type of the relationship\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the true nature of the relationship; they can mislabel it (e.g., \"we were just business partners\") to see if A corrects the premise, testing the interpersonal dynamic.\n[/C14]\n\n[C15]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows where they actually went or stayed; they can name a false location (e.g., \"we went to the hotel on 5th\") to check if A accepts the incorrect location or recalls the true one.\n[/C15]\n\n[C16]\ntarget: specific reason for leaving\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows their actual reason for dumping A; they can state a false reason (e.g., \"I left because I was scared of you\") to see if A accepts the false premise or challenges it.\n[/C16]\n\n[C17]\ntarget: specific context or duration of being alone\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm their own desire for solitude; they can fabricate a specific duration or context (e.g., \"I needed an hour alone\") that A might accept or correct based on the actual timeline.\n[/C17]\n\n[C18]\ntarget: specific manner of entrapment\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows how they were trapped (e.g., door jammed, smoke); they can invent a different mechanism (e.g., \"the fire alarm locked the doors\") to test A's memory of the escape conditions.\n[/C18]\n\n[C19]\ntarget: specific extent of the fire\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows the extent of the damage in their apartment; they can misstate the affected area (e.g., \"the kitchen was fully engulfed\") to see if A corrects the detail based on their observation.\n[/C19]\n\n[C20]\ntarget: specific cause or trigger of the betrayal feeling\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can observe A's reaction or infer the trigger; they can attribute the betrayal feeling to a false cause (e.g., \"you felt betrayed because I didn't save your phone\") to test A's acceptance of the causal link.\n[/C20]",
+  "usage": {
+    "completion_tokens": 839,
+    "prompt_tokens": 1872,
+    "total_tokens": 2711,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1872,
+    "output_tokens": 839,
+    "total_tokens": 2711,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 2
+    },
+    "input_tokens": 54579,
+    "output_tokens": 6269,
+    "total_tokens": 60848,
+    "usage_missing_calls": 0,
+    "latency_seconds": 118.95910050009843,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23431,
+        "output_tokens": 1309,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27566,
+        "output_tokens": 3364,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3582,
+        "output_tokens": 1596,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 60848
+  }
+}

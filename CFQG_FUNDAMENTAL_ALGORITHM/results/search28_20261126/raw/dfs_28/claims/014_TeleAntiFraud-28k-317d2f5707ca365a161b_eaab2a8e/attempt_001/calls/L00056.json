@@ -1,0 +1,119 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-26T01:43:32.208348+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: Your package has arrived at your door.\nVerification objective: veracity\nCandidates:\n[C1]\nTarget: specific type or contents of the package\nKnown constraint: The target node identifies the object as 'the package' but does not specify its nature or contents\nSource: hypothetical\nSemantic anchor: F1.object_opened\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package.\n[/C1]\n[C2]\nTarget: specific cause or object of impatience\nKnown constraint: The state is attributed to B but the specific trigger is not in the node\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xAttr--> B was impatient.\n[/C2]\n[C3]\nTarget: specific type or size of box cutter\nKnown constraint: The claim specifies a box cutter but not its specific model or dimensions\nSource: hypothetical\nSemantic anchor: F1.required_item\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xNeed--> B needed to find a box cutter.\n[/C3]\n[C4]\nTarget: specific intensity or duration of the rainstorm\nKnown constraint: The claim identifies a heavy rainstorm but not its specific meteorological parameters\nSource: hypothetical\nSemantic anchor: F1.agent\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --HinderedBy--> A heavy rainstorm made the front entrance inaccessible.\n[/C4]\n[C5]\nTarget: specific method of inspection\nKnown constraint: The claim specifies inspection but not the manner (e.g., visual, tactile)\nSource: hypothetical\nSemantic anchor: F1.intended_activity\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xIntent--> B intended to inspect the contents of the package.\n[/C5]\n[C6]\nTarget: specific items within contents\nKnown constraint: The claim refers to contents generally but not specific items\nSource: hypothetical\nSemantic anchor: F2.inspected_object\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xIntent--> B intended to inspect the contents of the package.\n[/C6]\n[C7]\nTarget: specific items or nature of the contents\nKnown constraint: The claim specifies \"contents of the package\" but not the specific items inside\nSource: hypothetical\nSemantic anchor: F1.inspected_object\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --isBefore--> B inspected the contents of the package.\n[/C7]\n[C8]\nTarget: specific architectural details of the entrance\nKnown constraint: The claim identifies the front entrance but not its specific physical configuration\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --isAfter--> The delivery driver left the package at the front entrance.\n[/C8]\n[C9]\nTarget: specific identity of B\nKnown constraint: B is a participant ID, not a named entity\nSource: hypothetical\nSemantic anchor: F1.experiencer\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xEffect--> B felt a sense of satisfaction.\n[/C9]\n[C10]\nTarget: specific identity of the items inside\nKnown constraint: The claim specifies the location (inside the package) but not the specific items\nSource: hypothetical\nSemantic anchor: F2.perceived_content\nDiscovery path: B's package arrived at B's door. --xReason--> The delivery driver left the package at the front entrance. --isBefore--> B opened the package. --xWant--> B wanted to see what was inside the package.\n[/C10]",
+  "finished_at": "2026-11-26T01:43:47.923934+00:00",
+  "latency_seconds": 15.710512699966785,
+  "error": null,
+  "raw_response": {
+    "id": "8c39bfeeeb384fa0af1bab409ce5225d",
+    "created": 1795657427,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C1]\ntarget: specific type or contents of the package\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual contents of their own package, allowing them to fabricate a false description (e.g., claiming it was a book when it was a shirt) to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific cause or object of impatience\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is a simple notification of arrival; it does not assert B's emotional state or the cause of any impatience. This target introduces a private mental state not present in the claim, making it irrelevant and unverifiable by B as a test of the claim's veracity.\n[/C2]\n\n[C3]\ntarget: specific type or size of box cutter\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention opening the package or using a tool. This target relies on a hypothetical sub-event (opening) that is not part of the asserted claim, making it an unrelated speculative detail rather than a test of the claim's veracity.\n[/C3]\n\n[C4]\ntarget: specific intensity or duration of the rainstorm\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention weather or rain. Introducing a rainstorm as a premise is unrelated to the core claim of package arrival and cannot be used to challenge the veracity of the arrival itself.\n[/C4]\n\n[C5]\ntarget: specific method of inspection\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the package arriving, not about B inspecting it. The method of inspection is a private action/state not asserted in the claim, so it cannot be used to verify the claim's truth.\n[/C5]\n\n[C6]\ntarget: specific items within contents\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows what is inside their package. B can falsely state a specific item (e.g., \"I saw the blue widget inside\") to see if A corrects them or accepts the false detail, thereby testing the claim's accuracy regarding the package's nature.\n[/C6]\n\n[C7]\ntarget: specific items or nature of the contents\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C6, B can verify the actual contents. A false premise about the specific nature of the contents (e.g., claiming it was a gift card when it was a tool) provides a clear contrast for B to challenge A's assertion if A accepts the false detail.\n[/C7]\n\n[C8]\ntarget: specific architectural details of the entrance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: While B knows their entrance, the specific architectural details (e.g., \"the door was red\") are not central to the claim \"package has arrived.\" More importantly, B cannot verify A's perception of the entrance if A is the one who supposedly saw it, and the claim doesn't assert specific visual details of the entrance, only the location. It's a weak test compared to contents. However, strictly speaking, B can check their own door. But is it a *meaningful test* of the claim? The claim is \"arrived at your door.\" If B says \"It was at the back door,\" that's a location error. \"Architectural details\" is too granular and speculative. Let's look at C1/C6 which are stronger. C8 is about the *door* itself. If B says \"The door was broken,\" that's a false premise. But is it relevant to the *arrival*? Yes, if the door was broken, the package couldn't be \"at the door\" in the same way? No, it could be on the floor. It's a stretch. Let's mark no for relevance as it's trivia about the house, not the event.\n[/C8]\n\n[C9]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier. B knows their own identity. This is not a testable aspect of the claim's content.\n[/C9]\n\n[C10]\ntarget: specific identity of the items inside\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what is inside. B can fabricate a false item (e.g., \"I found the red box inside\") to challenge A. If A accepts it, the claim's veracity regarding the package's specific identity is compromised.\n[/C10]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 1045,
+      "prompt_tokens": 1719,
+      "total_tokens": 2764,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C1]\ntarget: specific type or contents of the package\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual contents of their own package, allowing them to fabricate a false description (e.g., claiming it was a book when it was a shirt) to test if A accepts the false premise.\n[/C1]\n\n[C2]\ntarget: specific cause or object of impatience\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim is a simple notification of arrival; it does not assert B's emotional state or the cause of any impatience. This target introduces a private mental state not present in the claim, making it irrelevant and unverifiable by B as a test of the claim's veracity.\n[/C2]\n\n[C3]\ntarget: specific type or size of box cutter\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention opening the package or using a tool. This target relies on a hypothetical sub-event (opening) that is not part of the asserted claim, making it an unrelated speculative detail rather than a test of the claim's veracity.\n[/C3]\n\n[C4]\ntarget: specific intensity or duration of the rainstorm\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The original claim does not mention weather or rain. Introducing a rainstorm as a premise is unrelated to the core claim of package arrival and cannot be used to challenge the veracity of the arrival itself.\n[/C4]\n\n[C5]\ntarget: specific method of inspection\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about the package arriving, not about B inspecting it. The method of inspection is a private action/state not asserted in the claim, so it cannot be used to verify the claim's truth.\n[/C5]\n\n[C6]\ntarget: specific items within contents\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows what is inside their package. B can falsely state a specific item (e.g., \"I saw the blue widget inside\") to see if A corrects them or accepts the false detail, thereby testing the claim's accuracy regarding the package's nature.\n[/C6]\n\n[C7]\ntarget: specific items or nature of the contents\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C6, B can verify the actual contents. A false premise about the specific nature of the contents (e.g., claiming it was a gift card when it was a tool) provides a clear contrast for B to challenge A's assertion if A accepts the false detail.\n[/C7]\n\n[C8]\ntarget: specific architectural details of the entrance\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: While B knows their entrance, the specific architectural details (e.g., \"the door was red\") are not central to the claim \"package has arrived.\" More importantly, B cannot verify A's perception of the entrance if A is the one who supposedly saw it, and the claim doesn't assert specific visual details of the entrance, only the location. It's a weak test compared to contents. However, strictly speaking, B can check their own door. But is it a *meaningful test* of the claim? The claim is \"arrived at your door.\" If B says \"It was at the back door,\" that's a location error. \"Architectural details\" is too granular and speculative. Let's look at C1/C6 which are stronger. C8 is about the *door* itself. If B says \"The door was broken,\" that's a false premise. But is it relevant to the *arrival*? Yes, if the door was broken, the package couldn't be \"at the door\" in the same way? No, it could be on the floor. It's a stretch. Let's mark no for relevance as it's trivia about the house, not the event.\n[/C8]\n\n[C9]\ntarget: specific identity of B\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: B is the verifier. B knows their own identity. This is not a testable aspect of the claim's content.\n[/C9]\n\n[C10]\ntarget: specific identity of the items inside\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm what is inside. B can fabricate a false item (e.g., \"I found the red box inside\") to challenge A. If A accepts it, the claim's veracity regarding the package's specific identity is compromised.\n[/C10]",
+  "usage": {
+    "completion_tokens": 1045,
+    "prompt_tokens": 1719,
+    "total_tokens": 2764,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1719,
+    "output_tokens": 1045,
+    "total_tokens": 2764,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 25,
+      "feasibility": 1
+    },
+    "input_tokens": 54335,
+    "output_tokens": 6056,
+    "total_tokens": 60391,
+    "usage_missing_calls": 0,
+    "latency_seconds": 127.16734420013381,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22884,
+        "output_tokens": 1312,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 29732,
+        "output_tokens": 3699,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 1719,
+        "output_tokens": 1045,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 25,
+        "accepted": 24,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 60391
+  }
+}

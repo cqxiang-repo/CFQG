@@ -1,0 +1,37 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B offered to give A string instrument lessons.",
+      "kind": "situation",
+      "predicate": "offer_lessons",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "offerer",
+          "A": "recipient"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "failed"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {
+    "N1": {
+      "status": "failed",
+      "call_id": "L00002",
+      "error": "Unanchored evoking span"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

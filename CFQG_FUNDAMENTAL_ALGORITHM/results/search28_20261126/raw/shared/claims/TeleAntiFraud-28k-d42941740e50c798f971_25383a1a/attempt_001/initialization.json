@@ -1,0 +1,19 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "points_expire",
+      "text": "B's shopping points will expire tonight at midnight.",
+      "kind": "state",
+      "roles": {
+        "x": "none",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "B": "owner"
+        }
+      }
+    }
+  ]
+}

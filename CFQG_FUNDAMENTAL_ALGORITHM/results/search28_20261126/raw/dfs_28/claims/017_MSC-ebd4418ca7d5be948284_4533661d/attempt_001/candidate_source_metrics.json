@@ -1,0 +1,31 @@
+{
+  "by_source_type": {
+    "unexpressed_element": {
+      "raw": 1,
+      "unique": 1,
+      "evaluated": 1,
+      "failed": 0,
+      "potentially_checkable": 0,
+      "checkable_rate": 0.0,
+      "families_contributed": 0,
+      "generation_attempts": 0,
+      "reused_success": 0,
+      "format_success": null
+    },
+    "anchored_refinement": {
+      "raw": 19,
+      "unique": 19,
+      "evaluated": 19,
+      "failed": 0,
+      "potentially_checkable": 10,
+      "checkable_rate": 0.5263157894736842,
+      "families_contributed": 2,
+      "generation_attempts": 0,
+      "reused_success": 0,
+      "format_success": null
+    }
+  },
+  "cost_note": "Search and decomposition costs are shared; overlapping family contributions are not additive or causal source gains.",
+  "generation_enabled": false,
+  "generation_status": "not_run"
+}

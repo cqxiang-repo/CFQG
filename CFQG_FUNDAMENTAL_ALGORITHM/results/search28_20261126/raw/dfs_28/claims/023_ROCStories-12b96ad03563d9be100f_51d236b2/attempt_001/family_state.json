@@ -1,0 +1,68 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific time, place, or nature of the date against a setting or time B knows is incorrect",
+      "members": [
+        "C1",
+        "C9",
+        "C14"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific context, activities, or scope of the high school reunion against a context B knows is incorrect",
+      "members": [
+        "C2",
+        "C7",
+        "C23"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific duration, manner, or setting of the time spent together against a duration or setting B knows is incorrect",
+      "members": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific identity, location, or type of the restaurant against a venue B knows is incorrect",
+      "members": [
+        "C12",
+        "C15",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C22",
+        "C24",
+        "C25",
+        "C26",
+        "C27"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C7",
+    "C9",
+    "C12",
+    "C14",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27"
+  ]
+}

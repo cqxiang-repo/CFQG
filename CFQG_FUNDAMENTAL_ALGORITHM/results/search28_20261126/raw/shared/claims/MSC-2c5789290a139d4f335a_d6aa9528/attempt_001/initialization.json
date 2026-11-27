@@ -1,0 +1,17 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "see_artist_live",
+      "text": "B saw Justin Bieber live twice.",
+      "kind": "situation",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "viewer"
+        }
+      }
+    }
+  ]
+}

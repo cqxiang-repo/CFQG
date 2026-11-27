@@ -1,0 +1,566 @@
+{
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "mock": false,
+  "claims_processed": 28,
+  "statuses": {
+    "partial": 16,
+    "failed": 3,
+    "search_complete": 9
+  },
+  "by_predicted_objective": {
+    "veracity": {
+      "format_repair_attempted_count": 1,
+      "format_repair_accepted_count": 1,
+      "format_repair_rejected_count": 0,
+      "initial_nodes": 24,
+      "atomic_attempts": 720,
+      "accepted_nodes": 587,
+      "slots_raw": 566,
+      "slots_unique": 566,
+      "feasibility_evaluated": 566,
+      "feasibility_failed_count": 0,
+      "potentially_checkable_count": 354,
+      "family_count": 138,
+      "generation_attempts": 0,
+      "generation_format_success": null,
+      "generation_reused_count": 0,
+      "challenges_format_successful": null,
+      "generation_abstained": null,
+      "generation_failed": null,
+      "global_exact_duplicates": null
+    },
+    "identity": {
+      "format_repair_attempted_count": 0,
+      "format_repair_accepted_count": 0,
+      "format_repair_rejected_count": 0,
+      "initial_nodes": 1,
+      "atomic_attempts": 30,
+      "accepted_nodes": 21,
+      "slots_raw": 21,
+      "slots_unique": 21,
+      "feasibility_evaluated": 21,
+      "feasibility_failed_count": 0,
+      "potentially_checkable_count": 15,
+      "family_count": 7,
+      "generation_attempts": 0,
+      "generation_format_success": null,
+      "generation_reused_count": 0,
+      "challenges_format_successful": null,
+      "generation_abstained": null,
+      "generation_failed": null,
+      "global_exact_duplicates": null
+    }
+  },
+  "latest_attempt_totals": {
+    "complete_total_tokens": 1607508,
+    "input_tokens": 1430741,
+    "usage_missing_calls": 0,
+    "latency_seconds": 3082.6829164991505,
+    "reasoning_tokens_not_reported_calls": 1464,
+    "calls_by_stage": {
+      "feasibility": 70,
+      "expansion": 813,
+      "family": 48,
+      "decomposition": 534
+    },
+    "parser_results_by_stage": {
+      "feasibility": {
+        "attempted": 70,
+        "accepted": 70,
+        "rejected": 0
+      },
+      "expansion": {
+        "attempted": 813,
+        "accepted": 799,
+        "rejected": 14
+      },
+      "family": {
+        "attempted": 48,
+        "accepted": 47,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 531,
+        "accepted": 518,
+        "rejected": 13
+      }
+    },
+    "calls": 1465,
+    "tokens_by_stage": {
+      "feasibility": {
+        "output_tokens": 47368,
+        "input_tokens": 108044,
+        "usage_missing_calls": 0
+      },
+      "expansion": {
+        "output_tokens": 41812,
+        "input_tokens": 621529,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "output_tokens": 7048,
+        "input_tokens": 67584,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "output_tokens": 80539,
+        "input_tokens": 633584,
+        "usage_missing_calls": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "failed_calls": 0,
+    "output_tokens": 176767,
+    "estimated_cost": null,
+    "parser_failed_calls": 28,
+    "api_requests": 1465,
+    "total_tokens": 1607508
+  },
+  "semantic_verified_count": 0,
+  "empirical_discriminability": null,
+  "incomplete_metric_claims": [
+    {
+      "claim_id": "ROCStories-596ee812b65e40b52a88",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-f3269a38eee6abbcd743",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-616d07acaecbd0d0b0de",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "generation_reused_count",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "SHARE-d5f0bc06b75e24b5691c",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-a138ebb191bee4297832",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "TeleAntiFraud-28k-5d6a265991c183678d2c",
+      "unavailable_metrics": [
+        "initial_nodes",
+        "atomic_attempts",
+        "accepted_nodes",
+        "slots_raw",
+        "slots_unique",
+        "potentially_checkable_count",
+        "generation_attempts",
+        "generation_format_success",
+        "generation_reused_count",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-afb9c2784191aff73b54",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-ebd4418ca7d5be948284",
+      "unavailable_metrics": [
+        "initial_nodes",
+        "atomic_attempts",
+        "accepted_nodes",
+        "slots_raw",
+        "slots_unique",
+        "potentially_checkable_count",
+        "generation_attempts",
+        "generation_format_success",
+        "generation_reused_count",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-e1a0a4bb9d91a3998589",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-d0d6cd342d356b6c4464",
+      "unavailable_metrics": [
+        "initial_nodes",
+        "atomic_attempts",
+        "accepted_nodes",
+        "slots_raw",
+        "slots_unique",
+        "potentially_checkable_count",
+        "generation_attempts",
+        "generation_format_success",
+        "generation_reused_count",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-ffebac16fb5a3c78ec65",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "SHARE-5c7880978fe55df02ee6",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-12b96ad03563d9be100f",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "MSC-83ecc133019790989ceb",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    },
+    {
+      "claim_id": "ROCStories-1eaf1f228a7af7a3e210",
+      "unavailable_metrics": [
+        "generation_format_success",
+        "challenges_format_successful",
+        "generation_abstained",
+        "generation_failed",
+        "global_exact_duplicates"
+      ]
+    }
+  ],
+  "metric_coverage": {
+    "format_repair_attempted_count": 28,
+    "format_repair_accepted_count": 28,
+    "format_repair_rejected_count": 28,
+    "initial_nodes": 25,
+    "atomic_attempts": 25,
+    "accepted_nodes": 25,
+    "slots_raw": 25,
+    "slots_unique": 25,
+    "feasibility_evaluated": 28,
+    "feasibility_failed_count": 28,
+    "potentially_checkable_count": 25,
+    "family_count": 28,
+    "generation_attempts": 25,
+    "generation_format_success": 0,
+    "generation_reused_count": 24,
+    "challenges_format_successful": 0,
+    "generation_abstained": 0,
+    "generation_failed": 0,
+    "global_exact_duplicates": 0
+  },
+  "generation_not_run_claims": 28,
+  "metric_aggregation": "Sums of known measurements only; null metrics in failed stages are unavailable, not zero discoveries.",
+  "analysis_revision": "technical_status_local_gain_v1",
+  "retryable_claim_ids": [
+    "ROCStories-596ee812b65e40b52a88",
+    "TeleAntiFraud-28k-9678a459b015d40cb9eb",
+    "MSC-085307f1b05fc4da1644",
+    "MSC-f3269a38eee6abbcd743",
+    "TeleAntiFraud-28k-f0e953c0b5cfeba48291",
+    "ROCStories-616d07acaecbd0d0b0de",
+    "TeleAntiFraud-28k-5ff2bbae1d7b5aec4388",
+    "SHARE-d5f0bc06b75e24b5691c",
+    "MSC-a138ebb191bee4297832",
+    "TeleAntiFraud-28k-5d6a265991c183678d2c",
+    "ROCStories-afb9c2784191aff73b54",
+    "MSC-ebd4418ca7d5be948284",
+    "ROCStories-e1a0a4bb9d91a3998589",
+    "ROCStories-d0d6cd342d356b6c4464",
+    "MSC-ffebac16fb5a3c78ec65",
+    "SHARE-5c7880978fe55df02ee6",
+    "ROCStories-12b96ad03563d9be100f",
+    "MSC-83ecc133019790989ceb",
+    "ROCStories-1eaf1f228a7af7a3e210"
+  ],
+  "historical_attempt_statuses": {},
+  "first_attempt_statuses": {
+    "partial": 16,
+    "failed": 3,
+    "search_complete": 9
+  },
+  "historical_attempts": [],
+  "format_repair_attempted_count": 1,
+  "format_repair_accepted_count": 1,
+  "format_repair_rejected_count": 0,
+  "initial_nodes": 25,
+  "atomic_attempts": 750,
+  "accepted_nodes": 608,
+  "slots_raw": 587,
+  "slots_unique": 587,
+  "feasibility_evaluated": 587,
+  "feasibility_failed_count": 0,
+  "potentially_checkable_count": 369,
+  "family_count": 145,
+  "generation_attempts": 0,
+  "generation_format_success": null,
+  "generation_reused_count": 0,
+  "challenges_format_successful": null,
+  "generation_abstained": null,
+  "generation_failed": null,
+  "global_exact_duplicates": null,
+  "request_failed_calls": 0,
+  "parser_failed_calls": 28,
+  "reasoning_tokens_not_reported_calls": 1464,
+  "interpretation": "Checkability and format success do not establish semantic quality or discrimination. B must fill the template; examples are unverified illustrations.",
+  "latest_attempt_logical_totals": {
+    "complete_total_tokens": 1674168,
+    "input_tokens": 1489515,
+    "usage_missing_calls": 0,
+    "latency_seconds": 3219.133243999182,
+    "reasoning_tokens_not_reported_calls": 1520,
+    "calls_by_stage": {
+      "feasibility": 70,
+      "expansion": 813,
+      "initialization": 28,
+      "family": 48,
+      "decomposition": 562
+    },
+    "parser_results_by_stage": {
+      "feasibility": {
+        "attempted": 70,
+        "accepted": 70,
+        "rejected": 0
+      },
+      "expansion": {
+        "attempted": 813,
+        "accepted": 799,
+        "rejected": 14
+      },
+      "initialization": {
+        "attempted": 28,
+        "accepted": 28,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 48,
+        "accepted": 47,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 559,
+        "accepted": 546,
+        "rejected": 13
+      }
+    },
+    "tokens_by_stage": {
+      "feasibility": {
+        "output_tokens": 47368,
+        "input_tokens": 108044,
+        "usage_missing_calls": 0
+      },
+      "expansion": {
+        "output_tokens": 41812,
+        "input_tokens": 621529,
+        "usage_missing_calls": 0
+      },
+      "initialization": {
+        "output_tokens": 1988,
+        "input_tokens": 26145,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "output_tokens": 7048,
+        "input_tokens": 67584,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "output_tokens": 86437,
+        "input_tokens": 666213,
+        "usage_missing_calls": 0
+      }
+    },
+    "calls": 1521,
+    "reported_reasoning_tokens": 0,
+    "failed_calls": 0,
+    "output_tokens": 184653,
+    "estimated_cost": null,
+    "parser_failed_calls": 28,
+    "api_requests": 1521,
+    "total_tokens": 1674168
+  },
+  "cost_semantics": "latest_attempt_totals are new actual calls; logical totals include reused shared initialization per trajectory, and must not be summed as actual spend.",
+  "all_attempts_totals": {
+    "complete_total_tokens": 1607508,
+    "input_tokens": 1430741,
+    "usage_missing_calls": 0,
+    "latency_seconds": 3082.6829164991505,
+    "reasoning_tokens_not_reported_calls": 1464,
+    "calls_by_stage": {
+      "feasibility": 70,
+      "expansion": 813,
+      "family": 48,
+      "decomposition": 534
+    },
+    "parser_results_by_stage": {
+      "feasibility": {
+        "attempted": 70,
+        "accepted": 70,
+        "rejected": 0
+      },
+      "expansion": {
+        "attempted": 813,
+        "accepted": 799,
+        "rejected": 14
+      },
+      "family": {
+        "attempted": 48,
+        "accepted": 47,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 531,
+        "accepted": 518,
+        "rejected": 13
+      }
+    },
+    "calls": 1465,
+    "tokens_by_stage": {
+      "feasibility": {
+        "output_tokens": 47368,
+        "input_tokens": 108044,
+        "usage_missing_calls": 0
+      },
+      "expansion": {
+        "output_tokens": 41812,
+        "input_tokens": 621529,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "output_tokens": 7048,
+        "input_tokens": 67584,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "output_tokens": 80539,
+        "input_tokens": 633584,
+        "usage_missing_calls": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "failed_calls": 0,
+    "output_tokens": 176767,
+    "estimated_cost": null,
+    "parser_failed_calls": 28,
+    "api_requests": 1465,
+    "total_tokens": 1607508
+  },
+  "storage_relocation": {
+    "copied_from": "C:\\Users\\chen\\Desktop\\第二篇-陷阱题自动生成\\CFQG_FUNDAMENTAL_ALGORITHM\\experiments\\search30_20261125\\random_28",
+    "relocated_at": "2026-11-26T00:23:50.869376+00:00",
+    "original_batch_status": "completed_with_errors",
+    "original_entries": 28,
+    "old_shared_manifest_hash": "2fd2f20b0bcbb2dcf8b5100b4b434e4114e52dbd9403f5dd926a4b7499fc7911",
+    "new_shared_manifest_hash": "4c252d37cf9df9249b22fdeb297ee1b7bc76e8ce926018e8dc387443fd872d8b",
+    "initial_state_hashes_unchanged": true,
+    "recovered_unregistered_attempts": []
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B agreed to teach A how to cook steak.",
+      "kind": "state",
+      "predicate": "agree_to_teach",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreement_maker_and_teacher",
+          "A": "learner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "steak",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "skill_content",
+      "origin": "anchored_refinement",
+      "target": "specific method or type of steak cooking",
+      "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "agreement_commitment",
+          "evoking_span": "agreed to",
+          "meaning": "The act of consenting or committing to a future action"
+        },
+        {
+          "local_id": "F2",
+          "name": "instructional_transfer",
+          "evoking_span": "teach A how to cook steak",
+          "meaning": "The specific activity of imparting knowledge or skill"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "committer",
+          "value": "B",
+          "meaning": "The party making the agreement"
+        },
+        {
+          "frame_id": "F1",
+          "role": "committed_action",
+          "value": "teach A how to cook steak",
+          "meaning": "The action B agreed to perform"
+        },
+        {
+          "frame_id": "F2",
+          "role": "instructor",
+          "value": "B",
+          "meaning": "The person providing the instruction"
+        },
+        {
+          "frame_id": "F2",
+          "role": "learner",
+          "value": "A",
+          "meaning": "The person receiving the instruction"
+        },
+        {
+          "frame_id": "F2",
+          "role": "skill_content",
+          "value": "how to cook steak",
+          "meaning": "The specific knowledge or skill being taught"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "skill_content",
+          "origin": "anchored_refinement",
+          "target": "specific method or type of steak cooking",
+          "known_constraint": "The claim specifies cooking steak but not the technique (e.g., grilling, pan-searing)"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "steak"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

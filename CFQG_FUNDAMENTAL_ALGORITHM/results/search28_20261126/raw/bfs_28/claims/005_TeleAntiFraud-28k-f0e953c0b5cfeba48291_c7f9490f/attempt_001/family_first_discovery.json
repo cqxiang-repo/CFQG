@@ -1,0 +1,51 @@
+[
+  {
+    "family_id": "F1",
+    "first_step": 0,
+    "members": [
+      "C1",
+      "C2",
+      "C5",
+      "C23"
+    ]
+  },
+  {
+    "family_id": "F2",
+    "first_step": 0,
+    "members": [
+      "C3"
+    ]
+  },
+  {
+    "family_id": "F3",
+    "first_step": 6,
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "family_id": "F4",
+    "first_step": 6,
+    "members": [
+      "C11",
+      "C18",
+      "C20",
+      "C26"
+    ]
+  },
+  {
+    "family_id": "F5",
+    "first_step": 13,
+    "members": [
+      "C15",
+      "C16"
+    ]
+  },
+  {
+    "family_id": "F6",
+    "first_step": 19,
+    "members": [
+      "C19"
+    ]
+  }
+]

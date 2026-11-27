@@ -1,0 +1,165 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B studied with A and helped improve A's math grades.",
+      "kind": "situation",
+      "predicate": "help_improve_math_grades",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "helper_and_study_partner",
+          "A": "beneficiary"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "A's math grades",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "participant_1",
+      "origin": "anchored_refinement",
+      "target": "specific method of joint study",
+      "known_constraint": "The claim states they studied together but not how",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "assisted_activity",
+      "origin": "anchored_refinement",
+      "target": "specific techniques used to help",
+      "known_constraint": "The claim states help was given but not the specific methods",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "joint_study",
+          "evoking_span": "studied with",
+          "meaning": "Engaging in a shared study activity"
+        },
+        {
+          "local_id": "F2",
+          "name": "academic_assistance",
+          "evoking_span": "helped improve",
+          "meaning": "Providing aid to enhance academic performance"
+        },
+        {
+          "local_id": "F3",
+          "name": "grade_improvement",
+          "evoking_span": "improve A's math grades",
+          "meaning": "The specific outcome of increased academic scores"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "participant_1",
+          "value": "B",
+          "meaning": "The person initiating the joint activity"
+        },
+        {
+          "frame_id": "F1",
+          "role": "participant_2",
+          "value": "A",
+          "meaning": "The person participating in the joint activity"
+        },
+        {
+          "frame_id": "F2",
+          "role": "helper",
+          "value": "B",
+          "meaning": "The person providing assistance"
+        },
+        {
+          "frame_id": "F2",
+          "role": "beneficiary",
+          "value": "A",
+          "meaning": "The person receiving assistance"
+        },
+        {
+          "frame_id": "F2",
+          "role": "assisted_activity",
+          "value": "improve A's math grades",
+          "meaning": "The activity being assisted"
+        },
+        {
+          "frame_id": "F3",
+          "role": "object",
+          "value": "A's math grades",
+          "meaning": "The academic metric being improved"
+        },
+        {
+          "frame_id": "F3",
+          "role": "agent",
+          "value": "B",
+          "meaning": "The implied agent of the improvement via help"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "participant_1",
+          "origin": "anchored_refinement",
+          "target": "specific method of joint study",
+          "known_constraint": "The claim states they studied together but not how"
+        },
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "assisted_activity",
+          "origin": "anchored_refinement",
+          "target": "specific techniques used to help",
+          "known_constraint": "The claim states help was given but not the specific methods"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "A's math grades"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

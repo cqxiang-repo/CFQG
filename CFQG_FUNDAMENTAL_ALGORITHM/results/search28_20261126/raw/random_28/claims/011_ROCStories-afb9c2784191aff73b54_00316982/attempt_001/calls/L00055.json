@@ -1,0 +1,135 @@
+{
+  "call_id": "L00055",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:45:16.734584+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You dumped me after we escaped the fire at your apartment.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific time interval between the fire escape and the breakup against a duration B knows is incorrect\nF2 | Contrast the specific cause, origin, or extent of the fire against details B knows are false\nF3 | Contrast the specific method or manner of escaping the fire (e.g., stairs vs. window) against a route B knows was not taken\nF4 | Contrast the specific method or manner of ending the relationship (e.g., verbal breakup vs. separation) against a mode B knows did not occur\nF5 | Contrast the specific identity or address of the burning building against a location B knows is incorrect\nF6 | Contrast the specific reason or cause for the breakup against a motive B knows is false\nF7 | Contrast the identity of the agent who ended the relationship against a person B knows did not perform the action\nF8 | Contrast the specific manner of entrapment (e.g., locked in vs. blocked by flames) against a condition B knows is incorrect\nNew eligible candidates in this batch:\n[C15]\nTarget: specific manner of escape\nKnown constraint: The claim states they escaped but not how\nSource: hypothetical\nSemantic anchor: F1.escapers\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment.\n[/C15]\n[C16]\nTarget: specific part of the apartment\nKnown constraint: The claim identifies the apartment but not the specific room or area\nSource: hypothetical\nSemantic anchor: F2.location\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment.\n[/C16]\n[C18]\nTarget: specific type or extent of furniture consumed\nKnown constraint: The claim identifies the furniture but not which specific items or how much was consumed\nSource: hypothetical\nSemantic anchor: F1.theme\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --entity_reference--> the fire --CapableOf--> The fire consumed the furniture in the apartment.\n[/C18]\n[C20]\nTarget: specific type or extent of furniture consumed\nKnown constraint: The claim identifies the furniture but not which specific items or how much was consumed\nSource: hypothetical\nSemantic anchor: F1.theme\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --entity_reference--> the fire --CapableOf--> The fire consumed the furniture in the apartment. --entity_reference--> the furniture --CapableOf--> The fire consumed the furniture in the apartment.\n[/C20]\n[C21]\nTarget: specific cause or context of the betrayal feeling\nKnown constraint: The target node states the emotion but not the specific aspect of the betrayal\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --oReact--> A felt betrayed.\n[/C21]\n[C22]\nTarget: specific type or extent of furniture consumed\nKnown constraint: The claim specifies furniture but not which pieces or how much\nSource: hypothetical\nSemantic anchor: F1.affected_object\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --entity_reference--> the fire --CapableOf--> The fire consumed the furniture in the living room.\n[/C22]\n[C24]\nTarget: specific context or manner of the dumping\nKnown constraint: The target node specifies the agent and patient but not the circumstances\nSource: hypothetical\nSemantic anchor: F1.desired_event\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --entity_reference--> the fire --NotDesires--> A did not desire to be dumped by B.\n[/C24]\n[C25]\nTarget: specific manner of dumping\nKnown constraint: The claim specifies the event type but not the method\nSource: hypothetical\nSemantic anchor: F1.desired_event\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --entity_reference--> B's apartment --NotDesires--> B did not desire to be dumped by A.\n[/C25]",
+  "finished_at": "2026-11-25T15:45:18.433348+00:00",
+  "latency_seconds": 1.6939111999818124,
+  "error": null,
+  "raw_response": {
+    "id": "51933ce0c3a249cc94160e1268062e35",
+    "created": 1795621514,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC15 | F3\nC16 | F5\nC18 | F2\nC20 | F2\nC21 | F6\nC22 | F2\nC24 | F4\nC25 | F4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 1592,
+      "total_tokens": 1676,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC15 | F3\nC16 | F5\nC18 | F2\nC20 | F2\nC21 | F6\nC22 | F2\nC24 | F4\nC25 | F4\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 84,
+    "prompt_tokens": 1592,
+    "total_tokens": 1676,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1592,
+    "output_tokens": 84,
+    "total_tokens": 1676,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 54422,
+    "output_tokens": 6917,
+    "total_tokens": 61339,
+    "usage_missing_calls": 0,
+    "latency_seconds": 119.169215300004,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22997,
+        "output_tokens": 1294,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23786,
+        "output_tokens": 3127,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4533,
+        "output_tokens": 2117,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 3106,
+        "output_tokens": 379,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 19,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 61339
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "objective": "veracity",
+  "nodes": [
+    {
+      "predicate": "agree_to_meet",
+      "text": "A and B agreed to meet at the park gate at 2 PM.",
+      "kind": "situation",
+      "roles": {
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "semantic_roles": {
+          "A": "agreement_party",
+          "B": "agreement_party"
+        }
+      }
+    }
+  ]
+}

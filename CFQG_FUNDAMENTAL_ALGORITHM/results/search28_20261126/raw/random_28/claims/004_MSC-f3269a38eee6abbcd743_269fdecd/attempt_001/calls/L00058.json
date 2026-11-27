@@ -1,0 +1,130 @@
+{
+  "call_id": "L00058",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:29:37.523954+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You suggested I could join the candy business.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C1]\nTarget: specific type of candy or business model\nKnown constraint: The claim specifies the candy business but not the exact nature of the operation\nSource: asserted\nSemantic anchor: F2.business_domain\nDiscovery path: B suggested that A could join the candy business.\n[/C1]\n[C2]\nTarget: specific details of the career opportunity\nKnown constraint: The target node specifies \"a career opportunity\" but not the specific role or terms\nSource: hypothetical\nSemantic anchor: F2.offered_item\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity.\n[/C2]\n[C3]\nTarget: specific industry or field\nKnown constraint: The target node specifies \"career\" but not the specific field (e.g., candy business)\nSource: hypothetical\nSemantic anchor: F3.opportunity_type\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity.\n[/C3]\n[C4]\nTarget: specific aspect of confectionery skill\nKnown constraint: The claim specifies confectionery generally but not the specific skill type\nSource: hypothetical\nSemantic anchor: F2.talent_domain\nDiscovery path: B suggested that A could join the candy business. --xReason--> B believed A had a talent for confectionery.\n[/C4]\n[C6]\nTarget: specific aspect of the idea disliked\nKnown constraint: The target node specifies the idea of joining, but not which specific facet (e.g., workload, profit) caused the dislike\nSource: hypothetical\nSemantic anchor: F1.evaluated_entity\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity. --entity_reference--> a career opportunity --NotDesires--> A disliked the idea of joining the candy business.\n[/C6]\n[C7]\nTarget: specific role or capacity of joining\nKnown constraint: The target node states A would join, but does not specify the role (e.g., owner, employee)\nSource: hypothetical\nSemantic anchor: F2.participant\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity. --entity_reference--> a career opportunity --NotDesires--> A disliked the idea of joining the candy business.\n[/C7]\n[C8]\nTarget: specific type of candy business\nKnown constraint: The claim specifies candy business but not the exact sub-sector or role\nSource: hypothetical\nSemantic anchor: F2.business_domain\nDiscovery path: B suggested that A could join the candy business. --xReason--> B believed A had a talent for confectionery. --Causes--> B suggested A join the candy business.\n[/C8]\n[C9]\nTarget: specific role or position within the industry\nKnown constraint: The target node specifies the industry but not the exact job title or function\nSource: hypothetical\nSemantic anchor: F1.career_domain\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity. --entity_reference--> a career opportunity --ObjectUse--> A could pursue a career in the candy industry.\n[/C9]\n[C11]\nTarget: specific operational role or mechanism of utilization\nKnown constraint: The claim states use as a source of income but not the specific job or business function\nSource: hypothetical\nSemantic anchor: F1.utilized_entity\nDiscovery path: B suggested that A could join the candy business. --xIntent--> B intended to offer A a career opportunity. --entity_reference--> a career opportunity --NotDesires--> A disliked the idea of joining the candy business. --entity_reference--> candy business --ObjectUse--> A used the candy business as a source of income.\n[/C11]\n[C14]\nTarget: specific aspect of the candy business\nKnown constraint: The claim mentions the business generally but not a specific sub-topic\nSource: hypothetical\nSemantic anchor: F2.topic\nDiscovery path: B suggested that A could join the candy business. --xReason--> B believed A had a talent for confectionery. --Causes--> B suggested A join the candy business. --HasSubEvent--> B spoke to A about the candy business.\n[/C14]",
+  "finished_at": "2026-11-25T15:29:43.141338+00:00",
+  "latency_seconds": 5.611434200021904,
+  "error": null,
+  "raw_response": {
+    "id": "be2a5890766442a19684b947d324cce8",
+    "created": 1795620579,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N4\nC6 | N5\nC7 | N6\nC8 | N1\nC9 | N6\nC11 | N6\nC14 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type of candy business or sub-sector (e.g., manufacturing vs. retail) against an incorrect business model\nN2 | Contrast the specific details or terms of the career opportunity offered against incorrect terms\nN3 | Contrast the specific industry or field of the career opportunity against an incorrect field\nN4 | Contrast the specific confectionery skill or talent domain attributed to A against an incorrect skill\nN5 | Contrast the specific aspect or facet of the idea that caused dislike (e.g., workload, profit) against an incorrect facet\nN6 | Contrast the specific role, capacity, or operational function of A within the candy business against an incorrect role\nN7 | Contrast the specific aspect or sub-topic of the candy business discussed against an incorrect topic\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 245,
+      "prompt_tokens": 1552,
+      "total_tokens": 1797,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC1 | N1\nC2 | N2\nC3 | N3\nC4 | N4\nC6 | N5\nC7 | N6\nC8 | N1\nC9 | N6\nC11 | N6\nC14 | N7\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific type of candy business or sub-sector (e.g., manufacturing vs. retail) against an incorrect business model\nN2 | Contrast the specific details or terms of the career opportunity offered against incorrect terms\nN3 | Contrast the specific industry or field of the career opportunity against an incorrect field\nN4 | Contrast the specific confectionery skill or talent domain attributed to A against an incorrect skill\nN5 | Contrast the specific aspect or facet of the idea that caused dislike (e.g., workload, profit) against an incorrect facet\nN6 | Contrast the specific role, capacity, or operational function of A within the candy business against an incorrect role\nN7 | Contrast the specific aspect or sub-topic of the candy business discussed against an incorrect topic\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 245,
+    "prompt_tokens": 1552,
+    "total_tokens": 1797,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1552,
+    "output_tokens": 245,
+    "total_tokens": 1797,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 58,
+    "api_requests": 58,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 58063,
+    "output_tokens": 8483,
+    "total_tokens": 66546,
+    "usage_missing_calls": 0,
+    "latency_seconds": 143.87269860008382,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22996,
+        "output_tokens": 1882,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28543,
+        "output_tokens": 3989,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4972,
+        "output_tokens": 2367,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1552,
+        "output_tokens": 245,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 24,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 58,
+    "complete_total_tokens": 66546
+  }
+}

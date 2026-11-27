@@ -1,0 +1,147 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B agreed to go out on a date with A after A and B hung out at the high school reunion.",
+      "kind": "situation",
+      "predicate": "agree_to_date",
+      "roles": {
+        "x": "B",
+        "others": [
+          "A"
+        ],
+        "semantic_roles": {
+          "B": "agreer",
+          "A": "partner"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "completed"
+    },
+    {
+      "id": "N2",
+      "text": "the high school reunion",
+      "kind": "entity",
+      "predicate": null,
+      "roles": {
+        "x": "none",
+        "others": [],
+        "semantic_roles": {}
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "entity:N1",
+      "decomposition_status": "not_applicable"
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "N1",
+      "target_id": "N2",
+      "relation": "entity_reference",
+      "edge_type": "entity_reference",
+      "created_at_step": 0
+    }
+  ],
+  "slots": [
+    {
+      "id": "S1",
+      "source_node_id": "N1",
+      "frame_id": "F1",
+      "anchor_role": "agreed_activity",
+      "origin": "anchored_refinement",
+      "target": "specific time or place of the date",
+      "known_constraint": "The claim specifies the activity but not the temporal or spatial details",
+      "created_at_step": 0
+    },
+    {
+      "id": "S2",
+      "source_node_id": "N1",
+      "frame_id": "F2",
+      "anchor_role": "location",
+      "origin": "anchored_refinement",
+      "target": "specific aspect of the reunion",
+      "known_constraint": "The claim identifies the event but not the specific context of the hanging out",
+      "created_at_step": 0
+    }
+  ],
+  "decompositions": {
+    "N1": {
+      "frames": [
+        {
+          "local_id": "F1",
+          "name": "agreement_to_date",
+          "evoking_span": "agreed to go out on a date",
+          "meaning": "The act of consenting to a romantic outing"
+        },
+        {
+          "local_id": "F2",
+          "name": "social_gathering",
+          "evoking_span": "hung out at the high school reunion",
+          "meaning": "The social interaction occurring at a specific event"
+        }
+      ],
+      "frame_elements": [
+        {
+          "frame_id": "F1",
+          "role": "agent",
+          "value": "B",
+          "meaning": "The person who agreed"
+        },
+        {
+          "frame_id": "F1",
+          "role": "beneficiary",
+          "value": "A",
+          "meaning": "The person with whom the date is to occur"
+        },
+        {
+          "frame_id": "F1",
+          "role": "agreed_activity",
+          "value": "go out on a date",
+          "meaning": "The specific activity consented to"
+        },
+        {
+          "frame_id": "F2",
+          "role": "participants",
+          "value": "A and B",
+          "meaning": "The individuals who socialized"
+        },
+        {
+          "frame_id": "F2",
+          "role": "location",
+          "value": "the high school reunion",
+          "meaning": "The event where the socializing took place"
+        }
+      ],
+      "open_slots": [
+        {
+          "anchor_frame_id": "F1",
+          "anchor_role": "agreed_activity",
+          "origin": "anchored_refinement",
+          "target": "specific time or place of the date",
+          "known_constraint": "The claim specifies the activity but not the temporal or spatial details"
+        },
+        {
+          "anchor_frame_id": "F2",
+          "anchor_role": "location",
+          "origin": "anchored_refinement",
+          "target": "specific aspect of the reunion",
+          "known_constraint": "The claim identifies the event but not the specific context of the hanging out"
+        }
+      ],
+      "entity_mentions": [
+        {
+          "text": "the high school reunion"
+        }
+      ],
+      "call_id": "L00002"
+    }
+  },
+  "initial_roots": [
+    "N1"
+  ]
+}

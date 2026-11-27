@@ -1,0 +1,3624 @@
+{
+  "step": 25,
+  "expansion_calls": 25,
+  "graph": {
+    "nodes": [
+      {
+        "id": "N1",
+        "text": "B's package arrived at B's door.",
+        "kind": "situation",
+        "predicate": "package_arrive",
+        "roles": {
+          "x": "none",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "B": "owner_and_recipient"
+          }
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "initialization:L00001",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N2",
+        "text": "B's package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N3",
+        "text": "B's door",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "asserted",
+        "atomic_depth": 0,
+        "created_at_step": 0,
+        "creation_ref": "entity:N1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N4",
+        "text": "The delivery driver left the package at the front entrance.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "step:1:N1:xReason:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N5",
+        "text": "The delivery driver",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N6",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N7",
+        "text": "the front entrance",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 1,
+        "creation_ref": "entity:N4",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N8",
+        "text": "B opened the package.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "step:2:N1:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N9",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 2,
+        "creation_ref": "entity:N8",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N10",
+        "text": "A heavy rainstorm hindered the delivery of B's package.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "B": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "step:3:N1:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N11",
+        "text": "A heavy rainstorm",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N12",
+        "text": "B's package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 3,
+        "creation_ref": "entity:N10",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N13",
+        "text": "A courier delivered the package to B.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "semantic_roles": {
+            "A": "agent",
+            "B": "recipient"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "step:4:N1:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N14",
+        "text": "A courier",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N15",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 4,
+        "creation_ref": "entity:N13",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N16",
+        "text": "B was pleased.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 5,
+        "creation_ref": "step:5:N1:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N17",
+        "text": "B placed an order for the package.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "step:6:N1:isAfter:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N18",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 6,
+        "creation_ref": "entity:N17",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N19",
+        "text": "B dislikes the package.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "step:8:N2:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N20",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 8,
+        "creation_ref": "entity:N19",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N21",
+        "text": "a cardboard box",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 10,
+        "creation_ref": "step:10:N2:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N22",
+        "text": "B opened the package.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "step:11:N2:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N23",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 11,
+        "creation_ref": "entity:N22",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N24",
+        "text": "a doorstep",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 12,
+        "creation_ref": "step:12:N2:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N25",
+        "text": "a wooden frame",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 14,
+        "creation_ref": "step:14:N3:MadeUpOf:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N26",
+        "text": "B desired the package to be delivered.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "step:15:N3:Desires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N27",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 15,
+        "creation_ref": "entity:N26",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N28",
+        "text": "B used the door to enter the house.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "step:17:N3:ObjectUse:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N29",
+        "text": "the door",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "entity:N28",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N30",
+        "text": "the house",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 17,
+        "creation_ref": "entity:N28",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N31",
+        "text": "B dislikes the noise of the delivery truck.",
+        "kind": "state",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "experiencer"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "step:18:N3:NotDesires:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N32",
+        "text": "the noise of the delivery truck",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 18,
+        "creation_ref": "entity:N31",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N33",
+        "text": "a porch",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 1,
+        "created_at_step": 20,
+        "creation_ref": "step:20:N3:AtLocation:1",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N34",
+        "text": "The delivery driver was instructed to leave the package at the front entrance.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 21,
+        "creation_ref": "step:21:N4:xReason:1",
+        "decomposition_status": "failed"
+      },
+      {
+        "id": "N35",
+        "text": "B opened the package.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "agent"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "step:22:N4:isBefore:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N36",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 22,
+        "creation_ref": "entity:N35",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N37",
+        "text": "B noticed the package on the doorstep.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "B",
+          "others": [],
+          "semantic_roles": {
+            "B": "perceiver"
+          }
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 23,
+        "creation_ref": "step:23:N4:Causes:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N38",
+        "text": "the package",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 23,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N39",
+        "text": "the doorstep",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 23,
+        "creation_ref": "entity:N37",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N40",
+        "text": "The delivery driver walked to the front entrance.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "step:24:N4:HasSubEvent:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N41",
+        "text": "The delivery driver",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N42",
+        "text": "the front entrance",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 24,
+        "creation_ref": "entity:N40",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N43",
+        "text": "A heavy rainstorm made the front entrance inaccessible.",
+        "kind": "situation",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "step:25:N4:HinderedBy:1",
+        "decomposition_status": "completed"
+      },
+      {
+        "id": "N44",
+        "text": "A heavy rainstorm",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      },
+      {
+        "id": "N45",
+        "text": "the front entrance",
+        "kind": "entity",
+        "predicate": null,
+        "roles": {
+          "x": "none",
+          "others": [],
+          "semantic_roles": {}
+        },
+        "epistemic_status": "hypothetical",
+        "atomic_depth": 2,
+        "created_at_step": 25,
+        "creation_ref": "entity:N43",
+        "decomposition_status": "not_applicable"
+      }
+    ],
+    "edges": [
+      {
+        "source_id": "N1",
+        "target_id": "N2",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N3",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 0
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N4",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N5",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N6",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N7",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 1
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N8",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N8",
+        "target_id": "N9",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 2
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N10",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N11",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N10",
+        "target_id": "N12",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 3
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N13",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N14",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N13",
+        "target_id": "N15",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 4
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N16",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 5
+      },
+      {
+        "source_id": "N1",
+        "target_id": "N17",
+        "relation": "isAfter",
+        "edge_type": "atomic",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N17",
+        "target_id": "N18",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 6
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N19",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N19",
+        "target_id": "N20",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 8
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N21",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 10
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N22",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N22",
+        "target_id": "N23",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 11
+      },
+      {
+        "source_id": "N2",
+        "target_id": "N24",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 12
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N25",
+        "relation": "MadeUpOf",
+        "edge_type": "atomic",
+        "created_at_step": 14
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N26",
+        "relation": "Desires",
+        "edge_type": "atomic",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N26",
+        "target_id": "N27",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 15
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N28",
+        "relation": "ObjectUse",
+        "edge_type": "atomic",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N28",
+        "target_id": "N29",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N28",
+        "target_id": "N30",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 17
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N31",
+        "relation": "NotDesires",
+        "edge_type": "atomic",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N31",
+        "target_id": "N32",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 18
+      },
+      {
+        "source_id": "N3",
+        "target_id": "N33",
+        "relation": "AtLocation",
+        "edge_type": "atomic",
+        "created_at_step": 20
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N34",
+        "relation": "xReason",
+        "edge_type": "atomic",
+        "created_at_step": 21
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N35",
+        "relation": "isBefore",
+        "edge_type": "atomic",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N35",
+        "target_id": "N36",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 22
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N37",
+        "relation": "Causes",
+        "edge_type": "atomic",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N38",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N37",
+        "target_id": "N39",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 23
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N40",
+        "relation": "HasSubEvent",
+        "edge_type": "atomic",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N41",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N40",
+        "target_id": "N42",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 24
+      },
+      {
+        "source_id": "N4",
+        "target_id": "N43",
+        "relation": "HinderedBy",
+        "edge_type": "atomic",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N44",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      },
+      {
+        "source_id": "N43",
+        "target_id": "N45",
+        "relation": "entity_reference",
+        "edge_type": "entity_reference",
+        "created_at_step": 25
+      }
+    ],
+    "slots": [
+      {
+        "id": "S1",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "opener",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID, not a specific named entity",
+        "created_at_step": 2
+      },
+      {
+        "id": "S2",
+        "source_node_id": "N8",
+        "frame_id": "F1",
+        "anchor_role": "object",
+        "origin": "anchored_refinement",
+        "target": "specific type or contents of the package",
+        "known_constraint": "The claim identifies \"the package\" but not its specific nature",
+        "created_at_step": 2
+      },
+      {
+        "id": "S3",
+        "source_node_id": "N10",
+        "frame_id": "F1",
+        "anchor_role": "hindered_activity",
+        "origin": "anchored_refinement",
+        "target": "specific manner of hindrance",
+        "known_constraint": "The claim states the delivery was hindered but not how (e.g., delayed, canceled, damaged)",
+        "created_at_step": 3
+      },
+      {
+        "id": "S4",
+        "source_node_id": "N10",
+        "frame_id": "F2",
+        "anchor_role": "delivered_item",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the package",
+        "known_constraint": "The claim identifies it as B's package but not its contents or specific ID",
+        "created_at_step": 3
+      },
+      {
+        "id": "S5",
+        "source_node_id": "N13",
+        "frame_id": "F1",
+        "anchor_role": "delivered_item",
+        "origin": "anchored_refinement",
+        "target": "specific contents or type of the package",
+        "known_constraint": "The target node identifies the item as 'the package' but does not specify its nature",
+        "created_at_step": 4
+      },
+      {
+        "id": "S6",
+        "source_node_id": "N16",
+        "frame_id": "F1",
+        "anchor_role": "experiencer",
+        "origin": "anchored_refinement",
+        "target": "specific identity of B",
+        "known_constraint": "B is a participant ID, not a concrete entity name",
+        "created_at_step": 5
+      },
+      {
+        "id": "S7",
+        "source_node_id": "N17",
+        "frame_id": "F1",
+        "anchor_role": "ordered_item",
+        "origin": "anchored_refinement",
+        "target": "specific type or content of the package",
+        "known_constraint": "The claim identifies the item as 'the package' but not its specific nature",
+        "created_at_step": 6
+      },
+      {
+        "id": "S8",
+        "source_node_id": "N19",
+        "frame_id": "F1",
+        "anchor_role": "evaluated_entity",
+        "origin": "anchored_refinement",
+        "target": "specific aspect of the package disliked",
+        "known_constraint": "The claim identifies the package but not the specific feature causing dislike",
+        "created_at_step": 8
+      },
+      {
+        "id": "S9",
+        "source_node_id": "N22",
+        "frame_id": "F1",
+        "anchor_role": "package",
+        "origin": "anchored_refinement",
+        "target": "specific contents or type of the package",
+        "known_constraint": "The target node identifies the object as a package but does not specify its contents",
+        "created_at_step": 11
+      },
+      {
+        "id": "S10",
+        "source_node_id": "N26",
+        "frame_id": "F1",
+        "anchor_role": "desired_content",
+        "origin": "anchored_refinement",
+        "target": "specific delivery location or time",
+        "known_constraint": "The claim specifies delivery but not the exact destination or timing",
+        "created_at_step": 15
+      },
+      {
+        "id": "S11",
+        "source_node_id": "N28",
+        "frame_id": "F1",
+        "anchor_role": "instrument",
+        "origin": "anchored_refinement",
+        "target": "specific mechanism of door usage",
+        "known_constraint": "The claim states the door was used but does not specify if it was opened, unlocked, or pushed",
+        "created_at_step": 17
+      },
+      {
+        "id": "S12",
+        "source_node_id": "N35",
+        "frame_id": "F1",
+        "anchor_role": "object_opened",
+        "origin": "anchored_refinement",
+        "target": "specific type or contents of the package",
+        "known_constraint": "The target node identifies the object as 'the package' but does not specify its nature or contents",
+        "created_at_step": 22
+      },
+      {
+        "id": "S13",
+        "source_node_id": "N37",
+        "frame_id": "F1",
+        "anchor_role": "perceived_entity",
+        "origin": "anchored_refinement",
+        "target": "specific identity or type of the package",
+        "known_constraint": "The claim identifies \"the package\" but not its specific contents or unique identifier",
+        "created_at_step": 23
+      },
+      {
+        "id": "S14",
+        "source_node_id": "N40",
+        "frame_id": "F1",
+        "anchor_role": "mover",
+        "origin": "anchored_refinement",
+        "target": "specific identity of the delivery driver",
+        "known_constraint": "The driver is identified by role but not by name",
+        "created_at_step": 24
+      },
+      {
+        "id": "S15",
+        "source_node_id": "N43",
+        "frame_id": "F1",
+        "anchor_role": "weather_event",
+        "origin": "anchored_refinement",
+        "target": "specific intensity or duration of the rainstorm",
+        "known_constraint": "The claim specifies \"heavy\" but not exact metrics",
+        "created_at_step": 25
+      },
+      {
+        "id": "S16",
+        "source_node_id": "N43",
+        "frame_id": "F1",
+        "anchor_role": "affected_location",
+        "origin": "anchored_refinement",
+        "target": "specific structural features of the entrance",
+        "known_constraint": "The claim identifies \"front entrance\" but not its specific physical configuration",
+        "created_at_step": 25
+      }
+    ],
+    "decompositions": {
+      "N1": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "arrival",
+            "evoking_span": "arrived",
+            "meaning": "The event of an entity reaching a destination"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "entity",
+            "value": "B's package",
+            "meaning": "The object that arrived"
+          },
+          {
+            "frame_id": "F1",
+            "role": "destination",
+            "value": "B's door",
+            "meaning": "The location where the entity arrived"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "B's package"
+          },
+          {
+            "text": "B's door"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N4": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_placement",
+            "evoking_span": "left the package at the front entrance",
+            "meaning": "The act of placing an object at a specific location"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "The delivery driver",
+            "meaning": "The person performing the placement"
+          },
+          {
+            "frame_id": "F1",
+            "role": "theme",
+            "value": "the package",
+            "meaning": "The object being placed"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "the front entrance",
+            "meaning": "The specific location where the object was placed"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "The delivery driver"
+          },
+          {
+            "text": "the package"
+          },
+          {
+            "text": "the front entrance"
+          }
+        ],
+        "call_id": "L00002"
+      },
+      "N8": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "opening_action",
+            "evoking_span": "opened",
+            "meaning": "The act of opening a container or sealed item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "opener",
+            "value": "B",
+            "meaning": "The agent performing the opening"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object",
+            "value": "the package",
+            "meaning": "The item being opened"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "opener",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID, not a specific named entity"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object",
+            "origin": "anchored_refinement",
+            "target": "specific type or contents of the package",
+            "known_constraint": "The claim identifies \"the package\" but not its specific nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00004"
+      },
+      "N10": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "hindrance",
+            "evoking_span": "hindered",
+            "meaning": "An event or condition obstructing an activity"
+          },
+          {
+            "local_id": "F2",
+            "name": "delivery",
+            "evoking_span": "delivery",
+            "meaning": "The act of transporting and handing over an item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "hindering_agent",
+            "value": "A heavy rainstorm",
+            "meaning": "The natural phenomenon causing the obstruction"
+          },
+          {
+            "frame_id": "F1",
+            "role": "hindered_activity",
+            "value": "the delivery of B's package",
+            "meaning": "The activity that was obstructed"
+          },
+          {
+            "frame_id": "F2",
+            "role": "delivered_item",
+            "value": "B's package",
+            "meaning": "The object being transported"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "hindered_activity",
+            "origin": "anchored_refinement",
+            "target": "specific manner of hindrance",
+            "known_constraint": "The claim states the delivery was hindered but not how (e.g., delayed, canceled, damaged)"
+          },
+          {
+            "anchor_frame_id": "F2",
+            "anchor_role": "delivered_item",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the package",
+            "known_constraint": "The claim identifies it as B's package but not its contents or specific ID"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A heavy rainstorm"
+          },
+          {
+            "text": "B's package"
+          }
+        ],
+        "call_id": "L00006"
+      },
+      "N13": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "delivery",
+            "evoking_span": "delivered",
+            "meaning": "The act of transporting and handing over an item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "deliverer",
+            "value": "A courier",
+            "meaning": "The agent performing the delivery"
+          },
+          {
+            "frame_id": "F1",
+            "role": "delivered_item",
+            "value": "the package",
+            "meaning": "The object being delivered"
+          },
+          {
+            "frame_id": "F1",
+            "role": "recipient",
+            "value": "B",
+            "meaning": "The person receiving the item"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "delivered_item",
+            "origin": "anchored_refinement",
+            "target": "specific contents or type of the package",
+            "known_constraint": "The target node identifies the item as 'the package' but does not specify its nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A courier"
+          },
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00008"
+      },
+      "N16": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "emotional_state",
+            "evoking_span": "was pleased",
+            "meaning": "The state of feeling pleasure or satisfaction"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The entity experiencing the emotion"
+          },
+          {
+            "frame_id": "F1",
+            "role": "emotion",
+            "value": "pleased",
+            "meaning": "The specific emotion felt"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "experiencer",
+            "origin": "anchored_refinement",
+            "target": "specific identity of B",
+            "known_constraint": "B is a participant ID, not a concrete entity name"
+          }
+        ],
+        "entity_mentions": [],
+        "call_id": "L00010"
+      },
+      "N17": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "order_placement",
+            "evoking_span": "placed an order",
+            "meaning": "The act of placing an order for an item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "orderer",
+            "value": "B",
+            "meaning": "The person who placed the order"
+          },
+          {
+            "frame_id": "F1",
+            "role": "ordered_item",
+            "value": "the package",
+            "meaning": "The item for which the order was placed"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "ordered_item",
+            "origin": "anchored_refinement",
+            "target": "specific type or content of the package",
+            "known_constraint": "The claim identifies the item as 'the package' but not its specific nature"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00012"
+      },
+      "N19": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "negative_evaluation",
+            "evoking_span": "dislikes",
+            "meaning": "The state of holding a negative opinion or feeling toward an entity"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "evaluator",
+            "value": "B",
+            "meaning": "The person holding the negative feeling"
+          },
+          {
+            "frame_id": "F1",
+            "role": "evaluated_entity",
+            "value": "the package",
+            "meaning": "The object of the negative feeling"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "evaluated_entity",
+            "origin": "anchored_refinement",
+            "target": "specific aspect of the package disliked",
+            "known_constraint": "The claim identifies the package but not the specific feature causing dislike"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00015"
+      },
+      "N22": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "package_opening",
+            "evoking_span": "opened the package",
+            "meaning": "The act of opening a package"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "opener",
+            "value": "B",
+            "meaning": "The agent performing the opening"
+          },
+          {
+            "frame_id": "F1",
+            "role": "package",
+            "value": "the package",
+            "meaning": "The object being opened"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "package",
+            "origin": "anchored_refinement",
+            "target": "specific contents or type of the package",
+            "known_constraint": "The target node identifies the object as a package but does not specify its contents"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00019"
+      },
+      "N26": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "desire_state",
+            "evoking_span": "desired",
+            "meaning": "The state of wanting a specific outcome"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "desirer",
+            "value": "B",
+            "meaning": "The entity holding the desire"
+          },
+          {
+            "frame_id": "F1",
+            "role": "desired_content",
+            "value": "the package to be delivered",
+            "meaning": "The specific outcome or state desired"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "desired_content",
+            "origin": "anchored_refinement",
+            "target": "specific delivery location or time",
+            "known_constraint": "The claim specifies delivery but not the exact destination or timing"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00024"
+      },
+      "N28": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "physical_entry",
+            "evoking_span": "used the door to enter the house",
+            "meaning": "The act of using a physical barrier to gain access to a space"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "agent",
+            "value": "B",
+            "meaning": "The entity performing the action"
+          },
+          {
+            "frame_id": "F1",
+            "role": "instrument",
+            "value": "the door",
+            "meaning": "The object used to facilitate entry"
+          },
+          {
+            "frame_id": "F1",
+            "role": "destination",
+            "value": "the house",
+            "meaning": "The location entered"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "instrument",
+            "origin": "anchored_refinement",
+            "target": "specific mechanism of door usage",
+            "known_constraint": "The claim states the door was used but does not specify if it was opened, unlocked, or pushed"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the door"
+          },
+          {
+            "text": "the house"
+          }
+        ],
+        "call_id": "L00027"
+      },
+      "N31": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "aversion",
+            "evoking_span": "dislikes",
+            "meaning": "The state of disliking or having a negative attitude toward something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "experiencer",
+            "value": "B",
+            "meaning": "The person holding the negative attitude"
+          },
+          {
+            "frame_id": "F1",
+            "role": "stimulus",
+            "value": "the noise of the delivery truck",
+            "meaning": "The thing that is disliked"
+          }
+        ],
+        "open_slots": [],
+        "entity_mentions": [
+          {
+            "text": "the noise of the delivery truck"
+          }
+        ],
+        "call_id": "L00029"
+      },
+      "N34": {
+        "status": "failed",
+        "call_id": "L00033",
+        "error": "Unknown slot anchor"
+      },
+      "N35": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "opening_action",
+            "evoking_span": "opened",
+            "meaning": "The act of opening a container or sealed item"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "opener",
+            "value": "B",
+            "meaning": "The agent performing the opening"
+          },
+          {
+            "frame_id": "F1",
+            "role": "object_opened",
+            "value": "the package",
+            "meaning": "The item being opened"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "object_opened",
+            "origin": "anchored_refinement",
+            "target": "specific type or contents of the package",
+            "known_constraint": "The target node identifies the object as 'the package' but does not specify its nature or contents"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          }
+        ],
+        "call_id": "L00035"
+      },
+      "N37": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "perception",
+            "evoking_span": "noticed",
+            "meaning": "The act of becoming aware of something"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "perceiver",
+            "value": "B",
+            "meaning": "The person who perceives"
+          },
+          {
+            "frame_id": "F1",
+            "role": "perceived_entity",
+            "value": "the package",
+            "meaning": "The object perceived"
+          },
+          {
+            "frame_id": "F1",
+            "role": "location",
+            "value": "on the doorstep",
+            "meaning": "The location where the perceived entity is found"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "perceived_entity",
+            "origin": "anchored_refinement",
+            "target": "specific identity or type of the package",
+            "known_constraint": "The claim identifies \"the package\" but not its specific contents or unique identifier"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "the package"
+          },
+          {
+            "text": "the doorstep"
+          }
+        ],
+        "call_id": "L00037"
+      },
+      "N40": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "locomotion",
+            "evoking_span": "walked",
+            "meaning": "The act of moving on foot"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "mover",
+            "value": "The delivery driver",
+            "meaning": "The person performing the walking"
+          },
+          {
+            "frame_id": "F1",
+            "role": "destination",
+            "value": "the front entrance",
+            "meaning": "The location reached by the walking"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "mover",
+            "origin": "anchored_refinement",
+            "target": "specific identity of the delivery driver",
+            "known_constraint": "The driver is identified by role but not by name"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "The delivery driver"
+          },
+          {
+            "text": "the front entrance"
+          }
+        ],
+        "call_id": "L00039"
+      },
+      "N43": {
+        "frames": [
+          {
+            "local_id": "F1",
+            "name": "weather_impact",
+            "evoking_span": "A heavy rainstorm made the front entrance inaccessible",
+            "meaning": "A weather event causing a location to become inaccessible"
+          }
+        ],
+        "frame_elements": [
+          {
+            "frame_id": "F1",
+            "role": "weather_event",
+            "value": "A heavy rainstorm",
+            "meaning": "The specific weather phenomenon"
+          },
+          {
+            "frame_id": "F1",
+            "role": "affected_location",
+            "value": "the front entrance",
+            "meaning": "The location rendered inaccessible"
+          },
+          {
+            "frame_id": "F1",
+            "role": "resulting_state",
+            "value": "inaccessible",
+            "meaning": "The state of the location after the event"
+          }
+        ],
+        "open_slots": [
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "weather_event",
+            "origin": "anchored_refinement",
+            "target": "specific intensity or duration of the rainstorm",
+            "known_constraint": "The claim specifies \"heavy\" but not exact metrics"
+          },
+          {
+            "anchor_frame_id": "F1",
+            "anchor_role": "affected_location",
+            "origin": "anchored_refinement",
+            "target": "specific structural features of the entrance",
+            "known_constraint": "The claim identifies \"front entrance\" but not its specific physical configuration"
+          }
+        ],
+        "entity_mentions": [
+          {
+            "text": "A heavy rainstorm"
+          },
+          {
+            "text": "the front entrance"
+          }
+        ],
+        "call_id": "L00041"
+      }
+    },
+    "initial_roots": [
+      "N1"
+    ]
+  },
+  "attempted_actions": [
+    [
+      "N1",
+      "Causes"
+    ],
+    [
+      "N1",
+      "HasSubEvent"
+    ],
+    [
+      "N1",
+      "HinderedBy"
+    ],
+    [
+      "N1",
+      "isAfter"
+    ],
+    [
+      "N1",
+      "isBefore"
+    ],
+    [
+      "N1",
+      "xReason"
+    ],
+    [
+      "N2",
+      "AtLocation"
+    ],
+    [
+      "N2",
+      "CapableOf"
+    ],
+    [
+      "N2",
+      "Desires"
+    ],
+    [
+      "N2",
+      "HasProperty"
+    ],
+    [
+      "N2",
+      "MadeUpOf"
+    ],
+    [
+      "N2",
+      "NotDesires"
+    ],
+    [
+      "N2",
+      "ObjectUse"
+    ],
+    [
+      "N3",
+      "AtLocation"
+    ],
+    [
+      "N3",
+      "CapableOf"
+    ],
+    [
+      "N3",
+      "Desires"
+    ],
+    [
+      "N3",
+      "HasProperty"
+    ],
+    [
+      "N3",
+      "MadeUpOf"
+    ],
+    [
+      "N3",
+      "NotDesires"
+    ],
+    [
+      "N3",
+      "ObjectUse"
+    ],
+    [
+      "N4",
+      "Causes"
+    ],
+    [
+      "N4",
+      "HasSubEvent"
+    ],
+    [
+      "N4",
+      "HinderedBy"
+    ],
+    [
+      "N4",
+      "isBefore"
+    ],
+    [
+      "N4",
+      "xReason"
+    ]
+  ],
+  "action_attempt_counts": [
+    {
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "count": 1
+    },
+    {
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "count": 1
+    }
+  ],
+  "action_history": [
+    {
+      "step": 1,
+      "action": [
+        "N1",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00001",
+      "expansion_call_id": "L00001",
+      "decomposition_call_ids": [
+        "L00002"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N4",
+        "N5",
+        "N6",
+        "N7"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 2,
+      "action": [
+        "N1",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00003",
+      "expansion_call_id": "L00003",
+      "decomposition_call_ids": [
+        "L00004"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N8",
+        "N9"
+      ],
+      "created_slot_ids": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "step": 3,
+      "action": [
+        "N1",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00005",
+      "expansion_call_id": "L00005",
+      "decomposition_call_ids": [
+        "L00006"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "created_slot_ids": [
+        "S3",
+        "S4"
+      ]
+    },
+    {
+      "step": 4,
+      "action": [
+        "N1",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00007",
+      "expansion_call_id": "L00007",
+      "decomposition_call_ids": [
+        "L00008"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N13",
+        "N14",
+        "N15"
+      ],
+      "created_slot_ids": [
+        "S5"
+      ]
+    },
+    {
+      "step": 5,
+      "action": [
+        "N1",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00009",
+      "expansion_call_id": "L00009",
+      "decomposition_call_ids": [
+        "L00010"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N16"
+      ],
+      "created_slot_ids": [
+        "S6"
+      ]
+    },
+    {
+      "step": 6,
+      "action": [
+        "N1",
+        "isAfter"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 0,
+      "reason": null,
+      "call_id": "L00011",
+      "expansion_call_id": "L00011",
+      "decomposition_call_ids": [
+        "L00012"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N17",
+        "N18"
+      ],
+      "created_slot_ids": [
+        "S7"
+      ]
+    },
+    {
+      "step": 7,
+      "action": [
+        "N2",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00013",
+      "expansion_call_id": "L00013",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 8,
+      "action": [
+        "N2",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00014",
+      "expansion_call_id": "L00014",
+      "decomposition_call_ids": [
+        "L00015"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N19",
+        "N20"
+      ],
+      "created_slot_ids": [
+        "S8"
+      ]
+    },
+    {
+      "step": 9,
+      "action": [
+        "N2",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00016",
+      "expansion_call_id": "L00016",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 10,
+      "action": [
+        "N2",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00017",
+      "expansion_call_id": "L00017",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N21"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 11,
+      "action": [
+        "N2",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00018",
+      "expansion_call_id": "L00018",
+      "decomposition_call_ids": [
+        "L00019"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N22",
+        "N23"
+      ],
+      "created_slot_ids": [
+        "S9"
+      ]
+    },
+    {
+      "step": 12,
+      "action": [
+        "N2",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00020",
+      "expansion_call_id": "L00020",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N24"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 13,
+      "action": [
+        "N2",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00021",
+      "expansion_call_id": "L00021",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 14,
+      "action": [
+        "N3",
+        "MadeUpOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00022",
+      "expansion_call_id": "L00022",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N25"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 15,
+      "action": [
+        "N3",
+        "Desires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00023",
+      "expansion_call_id": "L00023",
+      "decomposition_call_ids": [
+        "L00024"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N26",
+        "N27"
+      ],
+      "created_slot_ids": [
+        "S10"
+      ]
+    },
+    {
+      "step": 16,
+      "action": [
+        "N3",
+        "CapableOf"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00025",
+      "expansion_call_id": "L00025",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 17,
+      "action": [
+        "N3",
+        "ObjectUse"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00026",
+      "expansion_call_id": "L00026",
+      "decomposition_call_ids": [
+        "L00027"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N28",
+        "N29",
+        "N30"
+      ],
+      "created_slot_ids": [
+        "S11"
+      ]
+    },
+    {
+      "step": 18,
+      "action": [
+        "N3",
+        "NotDesires"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00028",
+      "expansion_call_id": "L00028",
+      "decomposition_call_ids": [
+        "L00029"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N31",
+        "N32"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 19,
+      "action": [
+        "N3",
+        "HasProperty"
+      ],
+      "attempt_index": 1,
+      "outcome": "no_tail",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": "no_tail",
+      "call_id": "L00030",
+      "expansion_call_id": "L00030",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [],
+      "created_slot_ids": []
+    },
+    {
+      "step": 20,
+      "action": [
+        "N3",
+        "AtLocation"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 0,
+      "source_atomic_depth": 0,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00031",
+      "expansion_call_id": "L00031",
+      "decomposition_call_ids": [],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N33"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 21,
+      "action": [
+        "N4",
+        "xReason"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00032",
+      "expansion_call_id": "L00032",
+      "decomposition_call_ids": [
+        "L00033"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N34"
+      ],
+      "created_slot_ids": []
+    },
+    {
+      "step": 22,
+      "action": [
+        "N4",
+        "isBefore"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00034",
+      "expansion_call_id": "L00034",
+      "decomposition_call_ids": [
+        "L00035"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N35",
+        "N36"
+      ],
+      "created_slot_ids": [
+        "S12"
+      ]
+    },
+    {
+      "step": 23,
+      "action": [
+        "N4",
+        "Causes"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00036",
+      "expansion_call_id": "L00036",
+      "decomposition_call_ids": [
+        "L00037"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N37",
+        "N38",
+        "N39"
+      ],
+      "created_slot_ids": [
+        "S13"
+      ]
+    },
+    {
+      "step": 24,
+      "action": [
+        "N4",
+        "HasSubEvent"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00038",
+      "expansion_call_id": "L00038",
+      "decomposition_call_ids": [
+        "L00039"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N40",
+        "N41",
+        "N42"
+      ],
+      "created_slot_ids": [
+        "S14"
+      ]
+    },
+    {
+      "step": 25,
+      "action": [
+        "N4",
+        "HinderedBy"
+      ],
+      "attempt_index": 1,
+      "outcome": "accepted",
+      "source_depth": 1,
+      "source_atomic_depth": 1,
+      "source_graph_depth": 1,
+      "reason": null,
+      "call_id": "L00040",
+      "expansion_call_id": "L00040",
+      "decomposition_call_ids": [
+        "L00041"
+      ],
+      "outcome_incomplete": false,
+      "created_node_ids": [
+        "N43",
+        "N44",
+        "N45"
+      ],
+      "created_slot_ids": [
+        "S15",
+        "S16"
+      ]
+    }
+  ],
+  "rng_state": [
+    3,
+    [
+      3092476817,
+      1200373930,
+      3235381381,
+      2646660549,
+      263879802,
+      3295661224,
+      1944820658,
+      70271640,
+      3396760639,
+      24910847,
+      1572731629,
+      18740781,
+      644976220,
+      131947452,
+      1789294476,
+      194208205,
+      3979557571,
+      3717366438,
+      473655237,
+      2869062029,
+      4069589564,
+      1241795239,
+      2430947808,
+      204212800,
+      551485049,
+      3088686947,
+      3630794543,
+      733813783,
+      2489093864,
+      2209265392,
+      2624290951,
+      209776002,
+      2042178966,
+      3813889266,
+      3765445130,
+      3622075845,
+      4038117307,
+      2321139097,
+      4069837317,
+      1078524118,
+      3938616160,
+      3488165553,
+      2238422233,
+      4074666364,
+      3851500938,
+      915707106,
+      2544406531,
+      116625727,
+      2339446900,
+      194397365,
+      3304090864,
+      437165192,
+      1532665161,
+      3999225954,
+      205169933,
+      2148438346,
+      1710450803,
+      630323175,
+      1694606807,
+      3735832982,
+      968227318,
+      3357308009,
+      410821865,
+      898569493,
+      3161455509,
+      3320209355,
+      3378442920,
+      1095363299,
+      1427803982,
+      1779756638,
+      3026278435,
+      2264266846,
+      99233021,
+      740631677,
+      3331243226,
+      754219423,
+      3900656532,
+      482020223,
+      582431859,
+      896881326,
+      3310677214,
+      2265415439,
+      3571362026,
+      1214794617,
+      1665221626,
+      981597516,
+      3116413331,
+      3839981263,
+      462620710,
+      852079135,
+      3951102114,
+      1479034838,
+      2653255642,
+      2487509765,
+      2208283491,
+      1219767595,
+      4127111325,
+      3814442775,
+      2004744445,
+      2265932465,
+      2164719617,
+      3113231854,
+      3907442364,
+      4264654272,
+      723118174,
+      4068333509,
+      4230025854,
+      2495725539,
+      3256029490,
+      1808064360,
+      654011883,
+      3820770776,
+      188072538,
+      4182657701,
+      4051902455,
+      142052788,
+      3051457592,
+      4015375779,
+      3939507127,
+      3695249830,
+      3159674839,
+      2531203958,
+      1904473080,
+      2878740924,
+      1470861406,
+      2073198577,
+      2122195680,
+      3213120905,
+      2139771669,
+      3646453249,
+      3534705195,
+      921392475,
+      57557502,
+      1490604780,
+      3199766443,
+      2230422706,
+      324296194,
+      3592053287,
+      271573068,
+      51549446,
+      2568029863,
+      1512241381,
+      794851014,
+      1077773025,
+      1441467744,
+      1703040784,
+      4215379460,
+      1715363940,
+      115253681,
+      1089976022,
+      2861703392,
+      168377469,
+      2048829248,
+      4008331509,
+      2026617426,
+      470219421,
+      893369978,
+      3187106739,
+      2158932957,
+      1321098280,
+      669727392,
+      2273691274,
+      2237709129,
+      2238802320,
+      138726307,
+      606736450,
+      1805401079,
+      506226501,
+      2656481553,
+      4188348660,
+      3749871466,
+      4140384896,
+      3715394190,
+      1868744163,
+      3639483586,
+      2870925780,
+      1862122940,
+      492045650,
+      1377141760,
+      200997228,
+      2637253384,
+      4030298137,
+      837469372,
+      708516628,
+      2254508815,
+      456003746,
+      3535898336,
+      3288265728,
+      3515823897,
+      2727245743,
+      827734928,
+      67901808,
+      500888608,
+      2036781554,
+      281103960,
+      2383431511,
+      2232771896,
+      3367439538,
+      1429761850,
+      2101378761,
+      3236742964,
+      3907945554,
+      1638693301,
+      2749662762,
+      660759789,
+      1932748792,
+      3732356086,
+      607913399,
+      2295727828,
+      44697684,
+      1834489735,
+      1795717741,
+      2524813662,
+      4025869365,
+      3705627603,
+      3838373362,
+      4255409567,
+      2880873994,
+      715428127,
+      3765696344,
+      3579250368,
+      4209581832,
+      2860214963,
+      1091866873,
+      3754805263,
+      875191904,
+      2603166273,
+      2016207697,
+      3240905207,
+      3779642633,
+      3466103728,
+      3723787232,
+      581282916,
+      1749102704,
+      1551738758,
+      2223182254,
+      737467,
+      2373078730,
+      672813697,
+      680611160,
+      1677358349,
+      4161571272,
+      2630350692,
+      3494356412,
+      2096472356,
+      1181773348,
+      1648721056,
+      3490688184,
+      1967309778,
+      1919463550,
+      1743734897,
+      4151822944,
+      2047717744,
+      2078637506,
+      2019197550,
+      2009529906,
+      980255136,
+      1543197966,
+      4069315477,
+      1280051778,
+      2200546261,
+      1997329946,
+      810796194,
+      940100403,
+      2952487513,
+      1940658973,
+      3479593714,
+      3628421372,
+      3086698745,
+      2130077021,
+      2409045934,
+      4279709931,
+      155210690,
+      222022202,
+      130451848,
+      3150258291,
+      2758538185,
+      3667648856,
+      4285790095,
+      3942128944,
+      2372038582,
+      1064228776,
+      522636384,
+      1451030038,
+      59501895,
+      3236914773,
+      339113499,
+      1742980095,
+      3974701828,
+      1610900495,
+      993563092,
+      942715865,
+      363294161,
+      2491594304,
+      346942503,
+      163025609,
+      1412813844,
+      3723733455,
+      3643331352,
+      1629046331,
+      2703651511,
+      718391756,
+      2437014407,
+      1071520169,
+      1995093401,
+      509817982,
+      3762212835,
+      2919413260,
+      1107221523,
+      3867126968,
+      3978395422,
+      3324456275,
+      2635009024,
+      3419258229,
+      3730207886,
+      3866179798,
+      1775066683,
+      4013054715,
+      1333045002,
+      2494734156,
+      3417706441,
+      3488385402,
+      3389231001,
+      3160147731,
+      3261567723,
+      2879453694,
+      3690304504,
+      1413098584,
+      614376143,
+      2488005003,
+      4251519181,
+      3779354055,
+      2849530097,
+      3197352237,
+      3993359047,
+      1455321526,
+      2549082620,
+      2983498827,
+      46906964,
+      3989693495,
+      433557044,
+      88333572,
+      3016413191,
+      1168361657,
+      4212649878,
+      520700680,
+      3209970783,
+      1160022994,
+      908161845,
+      1055836806,
+      4244399487,
+      398871365,
+      605204386,
+      1763404772,
+      3833442623,
+      2850550019,
+      2814551196,
+      2893200899,
+      3703386008,
+      1496218404,
+      983538729,
+      3853619318,
+      4202709208,
+      2235361742,
+      246809979,
+      156458511,
+      1785385163,
+      3131881430,
+      2148112668,
+      638494262,
+      1428560688,
+      328117280,
+      3023279915,
+      2424171191,
+      3821327145,
+      101223572,
+      299858971,
+      4192380187,
+      577385880,
+      1984514896,
+      3830192337,
+      2698741770,
+      643397618,
+      3642492169,
+      3608414481,
+      3170337017,
+      478065407,
+      1918481235,
+      274613796,
+      3966822416,
+      1649233661,
+      1827237280,
+      1667553197,
+      3308160284,
+      1392201487,
+      2216261922,
+      68966537,
+      1057211458,
+      1182759289,
+      3098793338,
+      3897586692,
+      2811705328,
+      4031913461,
+      3272473414,
+      3871990908,
+      2755800117,
+      3787210117,
+      2321606515,
+      1429740546,
+      732380707,
+      1784156701,
+      2798168035,
+      291187090,
+      4238459373,
+      3987852766,
+      972302483,
+      1802942558,
+      381959122,
+      1616564229,
+      3366635935,
+      2400096376,
+      1204216411,
+      455081847,
+      3510766840,
+      2214583829,
+      2053630528,
+      1193826118,
+      2518312380,
+      1732042300,
+      3816529094,
+      1168737460,
+      3131268832,
+      582046963,
+      269157144,
+      2099234994,
+      1971905875,
+      63906423,
+      660093649,
+      1512145017,
+      134552645,
+      4067908539,
+      1159733958,
+      1443539790,
+      3603884314,
+      3343170814,
+      2794653228,
+      1784054853,
+      3425963522,
+      830436531,
+      973285610,
+      3382385513,
+      3488250402,
+      523048199,
+      1494941586,
+      534991856,
+      3697894192,
+      2911016033,
+      1625165028,
+      2463486321,
+      1120796664,
+      2077158937,
+      3407410592,
+      2122885959,
+      3807241021,
+      187778318,
+      2317073832,
+      3913507430,
+      830156156,
+      6662259,
+      2365788711,
+      2689738832,
+      3161491139,
+      782605531,
+      1127500725,
+      1296407990,
+      1755659978,
+      2202741448,
+      455843154,
+      1726047329,
+      1107303650,
+      1511425257,
+      1648467406,
+      3888561329,
+      2195068278,
+      3479663635,
+      2799738541,
+      2866713119,
+      4091054590,
+      3046058153,
+      3275970797,
+      252604285,
+      3756283119,
+      3899278395,
+      2404629114,
+      3058277441,
+      298454470,
+      2878236476,
+      1963839243,
+      2600017236,
+      2505282243,
+      4249866355,
+      1010545232,
+      529412810,
+      3647613191,
+      3808454185,
+      4016095829,
+      808458792,
+      1617501768,
+      1624106883,
+      1428994070,
+      3622065058,
+      1218312677,
+      857033813,
+      1444549156,
+      985438612,
+      2570162285,
+      3687934569,
+      815592608,
+      591994886,
+      2948723987,
+      381556075,
+      1703428559,
+      475162586,
+      3900140148,
+      2444254976,
+      3183093135,
+      4028985067,
+      960573404,
+      2568577030,
+      373499110,
+      1167771216,
+      4270017637,
+      437842486,
+      2285513508,
+      759656126,
+      3051244941,
+      2168817316,
+      1757589819,
+      2788383952,
+      3484229869,
+      3375167918,
+      2462973996,
+      3065114534,
+      4081602105,
+      3995132491,
+      4279703215,
+      462218087,
+      3828441474,
+      3085914244,
+      1094314557,
+      2331272510,
+      3503175548,
+      2806414376,
+      2694707305,
+      2556903084,
+      1143087621,
+      1008515690,
+      1820603791,
+      2307979035,
+      739615315,
+      618115892,
+      3396795668,
+      1725039242,
+      4123186680,
+      197759217,
+      3585761335,
+      1151174723,
+      358465018,
+      2133353651,
+      244431473,
+      1122462462,
+      789024639,
+      4214085335,
+      696923846,
+      1646391730,
+      3394556761,
+      3011800487,
+      2449677409,
+      1962396068,
+      823688629,
+      1116222114,
+      631624503,
+      1792072001,
+      2552852644,
+      649526041,
+      1326015798,
+      750655895,
+      2169410921,
+      162953496,
+      3399795484,
+      4101362680,
+      1108594946,
+      1128790073,
+      2743976311,
+      837001739,
+      2836705904,
+      2260634300,
+      1652484108,
+      2395894316,
+      1989097602,
+      2784963914,
+      4066989594,
+      3027211500,
+      3734325598,
+      43678696,
+      1733099652,
+      1800339093,
+      2750624605,
+      306223642,
+      3764506446,
+      2149234011,
+      891662497,
+      1455976408,
+      1275267283,
+      2132305469,
+      1914790469,
+      3186350241,
+      4059504117,
+      875902187,
+      1628903695,
+      230126215,
+      712685520,
+      185414876,
+      3242021278,
+      42
+    ],
+    null
+  ],
+  "cumulative_totals": {
+    "calls": 41,
+    "api_requests": 41,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 25,
+      "decomposition": 16
+    },
+    "input_tokens": 37303,
+    "output_tokens": 3471,
+    "total_tokens": 40774,
+    "usage_missing_calls": 0,
+    "latency_seconds": 69.86254620007821,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 18573,
+        "output_tokens": 1150,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 18730,
+        "output_tokens": 2321,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 25,
+        "accepted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 16,
+        "accepted": 15,
+        "rejected": 1
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 41,
+    "complete_total_tokens": 40774
+  },
+  "logical_cumulative_totals": {
+    "tokens_by_stage": {
+      "initialization": {
+        "input_tokens": 930,
+        "usage_missing_calls": 0,
+        "output_tokens": 65
+      },
+      "expansion": {
+        "input_tokens": 18573,
+        "usage_missing_calls": 0,
+        "output_tokens": 1150
+      },
+      "decomposition": {
+        "usage_missing_calls": 0,
+        "output_tokens": 2419,
+        "input_tokens": 19884
+      }
+    },
+    "complete_total_tokens": 43021,
+    "input_tokens": 39387,
+    "parser_results_by_stage": {
+      "initialization": {
+        "accepted": 1,
+        "attempted": 1,
+        "rejected": 0
+      },
+      "expansion": {
+        "accepted": 25,
+        "attempted": 25,
+        "rejected": 0
+      },
+      "decomposition": {
+        "accepted": 16,
+        "rejected": 1,
+        "attempted": 17
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "output_tokens": 3634,
+    "calls_by_stage": {
+      "initialization": 1,
+      "expansion": 25,
+      "decomposition": 17
+    },
+    "latency_seconds": 72.85191470009158,
+    "failed_calls": 0,
+    "total_tokens": 43021,
+    "api_requests": 43,
+    "reasoning_tokens_not_reported_calls": 43,
+    "estimated_cost": null,
+    "usage_missing_calls": 0,
+    "parser_failed_calls": 1,
+    "calls": 43
+  },
+  "policy_state": {
+    "name": "bfs",
+    "frontier": [
+      "N4",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N40",
+      "N41",
+      "N42"
+    ],
+    "seen": [
+      "N1",
+      "N10",
+      "N11",
+      "N12",
+      "N13",
+      "N14",
+      "N15",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N21",
+      "N22",
+      "N23",
+      "N24",
+      "N25",
+      "N26",
+      "N27",
+      "N28",
+      "N29",
+      "N3",
+      "N30",
+      "N31",
+      "N32",
+      "N33",
+      "N34",
+      "N35",
+      "N36",
+      "N37",
+      "N38",
+      "N39",
+      "N4",
+      "N40",
+      "N41",
+      "N42",
+      "N5",
+      "N6",
+      "N7",
+      "N8",
+      "N9"
+    ]
+  }
+}

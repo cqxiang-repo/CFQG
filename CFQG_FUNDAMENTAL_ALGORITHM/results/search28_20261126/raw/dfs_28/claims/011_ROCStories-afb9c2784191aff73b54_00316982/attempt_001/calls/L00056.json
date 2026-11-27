@@ -1,0 +1,124 @@
+{
+  "call_id": "L00056",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:54:55.505483+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You dumped me after we escaped the fire at your apartment.\nVerification objective: veracity\nCandidates:\n[C21]\nTarget: specific type or identity of the building\nKnown constraint: The claim identifies \"The building\" but not its specific type or name\nSource: hypothetical\nSemantic anchor: F1.entity\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --HasSubEvent--> A and B ran out of the burning building. --entity_reference--> the burning building --HasProperty--> The building was engulfed in flames.\n[/C21]\n[C22]\nTarget: specific identity of the safe place\nKnown constraint: The target is described as 'a safe place' but not identified\nSource: hypothetical\nSemantic anchor: F2.target\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --xNeed--> A needed to find a safe place to stay.\n[/C22]\n[C23]\nTarget: specific identity of the safe place\nKnown constraint: The location is described as 'a safe place' but not identified\nSource: hypothetical\nSemantic anchor: F3.location\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --xNeed--> A needed to find a safe place to stay.\n[/C23]\n[C24]\nTarget: specific hotel location or name\nKnown constraint: The claim identifies a hotel room but not which hotel\nSource: hypothetical\nSemantic anchor: F1.accommodation\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --xNeed--> A needed to find a safe place to stay. --isBefore--> A found a hotel room to stay in.\n[/C24]\n[C25]\nTarget: specific type or location of shelter\nKnown constraint: The claim specifies shelter but not the specific kind (e.g., hotel, friend's house)\nSource: hypothetical\nSemantic anchor: F2.object\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --xNeed--> A needed to find a safe place to stay. --xEffect--> A felt a sense of urgency to secure shelter.\n[/C25]\n[C26]\nTarget: specific type or location of the safe place\nKnown constraint: The claim specifies \"a safe place to stay\" but not the exact nature (e.g., hotel, friend's house) or location\nSource: hypothetical\nSemantic anchor: F1.sought_object\nDiscovery path: B dumped A after they escaped the fire at B's apartment. --isAfter--> A and B escaped the fire at B's apartment. --xNeed--> A needed to find a safe place to stay. --xWant--> A wanted to find a safe place to stay.\n[/C26]",
+  "finished_at": "2026-11-25T16:55:02.478857+00:00",
+  "latency_seconds": 6.968287199997576,
+  "error": null,
+  "raw_response": {
+    "id": "c1f30d1177774f1d950119dfc12f7e05",
+    "created": 1795625698,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C21]\ntarget: specific type or identity of the building\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific type (e.g., high-rise vs. low-rise) or name of their own apartment building, allowing them to fabricate a false detail (e.g., claiming it was a specific named tower) to test A's memory of the escape.\n[/C21]\n\n[C22]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify where A actually stayed (e.g., a specific friend's house or hotel) and substitute a false location (e.g., a different hotel) to challenge A's account of the aftermath.\n[/C22]\n\n[C23]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C22, B can independently confirm the actual location A used for shelter and propose a false alternative to see if A accepts the incorrect premise.\n[/C23]\n\n[C24]\ntarget: specific hotel location or name\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: If A stayed at a hotel, B can check records or memory to confirm the specific hotel name and substitute a false hotel name to test A's recall of the specific accommodation.\n[/C24]\n\n[C25]\ntarget: specific type or location of shelter\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual type of shelter (e.g., hotel vs. friend's couch) and fabricate a different type (e.g., claiming A stayed at a motel) to create a misleading premise.\n[/C25]\n\n[C26]\ntarget: specific type or location of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual nature and location of the safe place and introduce a false detail (e.g., wrong city or wrong type of lodging) to challenge the veracity of the claim's context.\n[/C26]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 485,
+      "prompt_tokens": 1400,
+      "total_tokens": 1885,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C21]\ntarget: specific type or identity of the building\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the specific type (e.g., high-rise vs. low-rise) or name of their own apartment building, allowing them to fabricate a false detail (e.g., claiming it was a specific named tower) to test A's memory of the escape.\n[/C21]\n\n[C22]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify where A actually stayed (e.g., a specific friend's house or hotel) and substitute a false location (e.g., a different hotel) to challenge A's account of the aftermath.\n[/C22]\n\n[C23]\ntarget: specific identity of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: Similar to C22, B can independently confirm the actual location A used for shelter and propose a false alternative to see if A accepts the incorrect premise.\n[/C23]\n\n[C24]\ntarget: specific hotel location or name\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: If A stayed at a hotel, B can check records or memory to confirm the specific hotel name and substitute a false hotel name to test A's recall of the specific accommodation.\n[/C24]\n\n[C25]\ntarget: specific type or location of shelter\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual type of shelter (e.g., hotel vs. friend's couch) and fabricate a different type (e.g., claiming A stayed at a motel) to create a misleading premise.\n[/C25]\n\n[C26]\ntarget: specific type or location of the safe place\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual nature and location of the safe place and introduce a false detail (e.g., wrong city or wrong type of lodging) to challenge the veracity of the claim's context.\n[/C26]",
+  "usage": {
+    "completion_tokens": 485,
+    "prompt_tokens": 1400,
+    "total_tokens": 1885,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1400,
+    "output_tokens": 485,
+    "total_tokens": 1885,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 56,
+    "api_requests": 56,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 23,
+      "feasibility": 3
+    },
+    "input_tokens": 55979,
+    "output_tokens": 6754,
+    "total_tokens": 62733,
+    "usage_missing_calls": 0,
+    "latency_seconds": 125.927387700096,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23431,
+        "output_tokens": 1309,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 27566,
+        "output_tokens": 3364,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4982,
+        "output_tokens": 2081,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 23,
+        "accepted": 23,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 2,
+        "accepted": 2,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 56,
+    "complete_total_tokens": 62733
+  }
+}

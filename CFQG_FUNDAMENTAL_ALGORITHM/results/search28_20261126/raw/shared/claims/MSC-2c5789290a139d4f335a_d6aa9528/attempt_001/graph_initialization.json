@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {
+      "id": "N1",
+      "text": "B saw Justin Bieber live twice.",
+      "kind": "situation",
+      "predicate": "see_artist_live",
+      "roles": {
+        "x": "B",
+        "others": [],
+        "semantic_roles": {
+          "B": "viewer"
+        }
+      },
+      "epistemic_status": "asserted",
+      "atomic_depth": 0,
+      "created_at_step": 0,
+      "creation_ref": "initialization:L00001",
+      "decomposition_status": "pending"
+    }
+  ],
+  "edges": [],
+  "slots": [],
+  "decompositions": {},
+  "initial_roots": [
+    "N1"
+  ]
+}

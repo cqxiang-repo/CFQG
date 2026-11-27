@@ -1,0 +1,68 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific identity, type, or order details of the purchased items against a set of items B knows are incorrect or unrelated to the claim",
+      "members": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C12",
+        "C14",
+        "C15",
+        "C18",
+        "C20",
+        "C22",
+        "C24",
+        "C26"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific destination or location of the non-arrived items against a location B knows is incorrect",
+      "members": [
+        "C2"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific stage of processing (e.g., payment, shipping) where the delay occurred against a stage B knows is incorrect",
+      "members": [
+        "C5",
+        "C19",
+        "C25"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific timeframe or condition for the expected arrival against a timeframe or condition B knows is incorrect",
+      "members": [
+        "C9",
+        "C10",
+        "C21"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C9",
+    "C10",
+    "C12",
+    "C14",
+    "C15",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C24",
+    "C25",
+    "C26"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific conditions or timing of the invitation against a time or condition B knows is incorrect",
+      "members": [
+        "C1"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific physical location or venue of the cookout against a location B knows is incorrect",
+      "members": [
+        "C2",
+        "C4",
+        "C10",
+        "C16",
+        "C18",
+        "C20",
+        "C24",
+        "C27"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific logistical details (time, location, menu) of the cookout against details B knows are incorrect",
+      "members": [
+        "C3",
+        "C25"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific time or duration of the cookout against a time or duration B knows is incorrect",
+      "members": [
+        "C5",
+        "C17"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific identity or name of A's son against a name or identity B knows is incorrect",
+      "members": [
+        "C9",
+        "C11",
+        "C14",
+        "C21"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific nature or scope of the family gathering against a scope or type B knows is incorrect",
+      "members": [
+        "C13"
+      ]
+    },
+    {
+      "id": "F7",
+      "description": "Contrast the specific variety, preparation, or toppings of the hot dog against a type B knows is incorrect",
+      "members": [
+        "C22"
+      ]
+    },
+    {
+      "id": "F8",
+      "description": "Contrast the specific variety or quantity of the burgers against a type or count B knows is incorrect",
+      "members": [
+        "C26"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C9",
+    "C10",
+    "C11",
+    "C13",
+    "C14",
+    "C16",
+    "C17",
+    "C18",
+    "C20",
+    "C21",
+    "C22",
+    "C24",
+    "C25",
+    "C26",
+    "C27"
+  ]
+}

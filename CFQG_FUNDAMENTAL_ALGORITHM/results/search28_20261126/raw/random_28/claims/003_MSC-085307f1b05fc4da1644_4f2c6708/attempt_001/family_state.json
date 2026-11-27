@@ -1,0 +1,68 @@
+{
+  "families": [
+    {
+      "id": "F1",
+      "description": "Contrast the specific physical location of the animal visit against a location B knows is incorrect",
+      "members": [
+        "C1"
+      ]
+    },
+    {
+      "id": "F2",
+      "description": "Contrast the specific species or identity of the animals against a type B knows is incorrect",
+      "members": [
+        "C2",
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "id": "F3",
+      "description": "Contrast the specific manner or context of seeing the animals against a condition B knows is incorrect",
+      "members": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "F4",
+      "description": "Contrast the specific type, location, or number of animal enclosures against a detail B knows is incorrect",
+      "members": [
+        "C10",
+        "C11",
+        "C16"
+      ]
+    },
+    {
+      "id": "F5",
+      "description": "Contrast the specific identity of the dog against a dog B knows is incorrect",
+      "members": [
+        "C12",
+        "C17"
+      ]
+    },
+    {
+      "id": "F6",
+      "description": "Contrast the specific type or intensity of the animal noise against a characteristic B knows is incorrect",
+      "members": [
+        "C13",
+        "C18"
+      ]
+    }
+  ],
+  "processed_candidate_ids": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C6",
+    "C7",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C16",
+    "C17",
+    "C18"
+  ]
+}

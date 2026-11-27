@@ -1,0 +1,89 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific time interval between the fire escape and the breakup against an incorrect duration",
+    "members": [
+      "C1"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific cause, origin, or extent of the fire against an incorrect characterization",
+    "members": [
+      "C2",
+      "C3",
+      "C19"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific structural identity or address of the burning building against an incorrect location",
+    "members": [
+      "C5",
+      "C21"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific nature, type, or severity of the injury sustained during the escape against an incorrect description",
+    "members": [
+      "C10"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific aspect or nature of the trauma experienced from the fire against an incorrect characterization",
+    "members": [
+      "C11"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific cause or context of the perceived betrayal against an incorrect trigger",
+    "members": [
+      "C12",
+      "C16",
+      "C20"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific segment, length, or distance of the hallway traversed during the escape against an incorrect measurement",
+    "members": [
+      "C13"
+    ]
+  },
+  {
+    "id": "F8",
+    "description": "Contrast the specific nature or type of the relationship (e.g., romantic vs. familial) against an incorrect classification",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F9",
+    "description": "Contrast the specific identity or location of the safe place sought after the escape against an incorrect location",
+    "members": [
+      "C15",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26"
+    ]
+  },
+  {
+    "id": "F10",
+    "description": "Contrast the specific duration or context of B's desire to be alone against an incorrect characterization",
+    "members": [
+      "C17"
+    ]
+  },
+  {
+    "id": "F11",
+    "description": "Contrast the specific manner or mechanism of entrapment (e.g., locked doors, blocked exits) against an incorrect description",
+    "members": [
+      "C18"
+    ]
+  }
+]

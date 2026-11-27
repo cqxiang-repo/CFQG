@@ -1,0 +1,124 @@
+{
+  "call_id": "L00045",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:39:01.436951+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You sold perfume at the mall before you joined the Fraternity.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific property of the perfume used for impression\nKnown constraint: The claim identifies the perfume but not the specific quality (e.g., scent, appearance) relied upon\nSource: hypothetical\nSemantic anchor: F1.means\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --entity_reference--> perfume --HasProperty--> The perfume was expensive. --entity_reference--> The perfume --ObjectUse--> A used the perfume to freshen up before a meeting. --xIntent--> A intended to impress B with the perfume.\n[/C11]\n[C12]\nTarget: specific type or jurisdiction of the sales permit\nKnown constraint: The claim specifies a sales permit but not its specific legal category or issuing authority\nSource: hypothetical\nSemantic anchor: F1.required_action\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --xNeed--> B needed to obtain a sales permit.\n[/C12]\n[C13]\nTarget: specific nature or frequency of the social events\nKnown constraint: The claim identifies social events but not their specific type or regularity\nSource: hypothetical\nSemantic anchor: F1.organized_activity\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --entity_reference--> the Fraternity --CapableOf--> the Fraternity organizes social events.\n[/C13]\n[C14]\nTarget: specific type or brand of perfume\nKnown constraint: The target node specifies \"the perfume\" but not its specific identity\nSource: hypothetical\nSemantic anchor: F2.theme\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --entity_reference--> perfume --HasProperty--> The perfume was expensive. --entity_reference--> The perfume --ObjectUse--> A used the perfume to freshen up before a meeting. --xNeed--> A needed to apply the perfume before the meeting.\n[/C14]\n[C15]\nTarget: specific olfactory characteristics\nKnown constraint: The claim identifies the smell of the perfume but not its specific quality\nSource: hypothetical\nSemantic anchor: F1.stimulus\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --entity_reference--> perfume --HasProperty--> The perfume was expensive. --entity_reference--> The perfume --ObjectUse--> A used the perfume to freshen up before a meeting. --entity_reference--> the perfume --NotDesires--> B disliked the smell of the perfume.\n[/C15]\n[C16]\nTarget: specific types or number of retail stores\nKnown constraint: The claim specifies retail stores generally but not specific categories or counts\nSource: hypothetical\nSemantic anchor: F1.hosted_entities\nDiscovery path: B sold perfume at the mall before B joined the Fraternity. --entity_reference--> the mall --AtLocation--> a shopping center --CapableOf--> A shopping center hosts retail stores.\n[/C16]",
+  "finished_at": "2026-11-25T15:39:10.518695+00:00",
+  "latency_seconds": 9.075906600017333,
+  "error": null,
+  "raw_response": {
+    "id": "773935d4184b4b919234321ce192194a",
+    "created": 1795621146,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific property of the perfume used for impression\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's employment history (selling perfume), not about A's use of perfume to impress B. The discovery path introduces a hypothetical scenario (A using perfume) that is unrelated to the core claim of B's job. B cannot verify A's private intent or specific usage of a product B merely sold.\n[/C11]\n\n[C12]\ntarget: specific type or jurisdiction of the sales permit\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently verify the specific legal requirements or permit type required for selling perfume in that mall/jurisdiction. B can construct a false premise about the permit type (e.g., claiming it was a 'cosmetics license' vs 'general retail permit') that A might accept or correct, testing the veracity of the specific employment details.\n[/C12]\n\n[C13]\ntarget: specific nature or frequency of the social events\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B selling perfume *before* joining the Fraternity. The nature of the Fraternity's social events is irrelevant to the veracity of the prior employment claim. B cannot use the Fraternity's event schedule to verify or challenge the fact of the perfume sales job.\n[/C13]\n\n[C14]\ntarget: specific type or brand of perfume\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the specific brand or type of perfume they sold. B can propose a false brand (e.g., \"You sold Chanel, right?\") which A can confirm or deny. This directly tests the specific details of the claimed employment experience.\n[/C14]\n\n[C15]\ntarget: specific olfactory characteristics\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's job selling perfume. The specific smell of the perfume or B's personal dislike of it is not a verifiable fact that tests the employment claim. B's subjective dislike is not a checkable external fact relevant to the veracity of the job history.\n[/C15]\n\n[C16]\ntarget: specific types or number of retail stores\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is that B sold perfume *at* the mall. The specific number or types of other retail stores in the mall are irrelevant to the veracity of B's employment. B cannot use the mall's store count to verify or challenge the fact that they worked there.\n[/C16]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 596,
+      "prompt_tokens": 1374,
+      "total_tokens": 1970,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific property of the perfume used for impression\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's employment history (selling perfume), not about A's use of perfume to impress B. The discovery path introduces a hypothetical scenario (A using perfume) that is unrelated to the core claim of B's job. B cannot verify A's private intent or specific usage of a product B merely sold.\n[/C11]\n\n[C12]\ntarget: specific type or jurisdiction of the sales permit\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently verify the specific legal requirements or permit type required for selling perfume in that mall/jurisdiction. B can construct a false premise about the permit type (e.g., claiming it was a 'cosmetics license' vs 'general retail permit') that A might accept or correct, testing the veracity of the specific employment details.\n[/C12]\n\n[C13]\ntarget: specific nature or frequency of the social events\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B selling perfume *before* joining the Fraternity. The nature of the Fraternity's social events is irrelevant to the veracity of the prior employment claim. B cannot use the Fraternity's event schedule to verify or challenge the fact of the perfume sales job.\n[/C13]\n\n[C14]\ntarget: specific type or brand of perfume\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the specific brand or type of perfume they sold. B can propose a false brand (e.g., \"You sold Chanel, right?\") which A can confirm or deny. This directly tests the specific details of the claimed employment experience.\n[/C14]\n\n[C15]\ntarget: specific olfactory characteristics\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is about B's job selling perfume. The specific smell of the perfume or B's personal dislike of it is not a verifiable fact that tests the employment claim. B's subjective dislike is not a checkable external fact relevant to the veracity of the job history.\n[/C15]\n\n[C16]\ntarget: specific types or number of retail stores\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The claim is that B sold perfume *at* the mall. The specific number or types of other retail stores in the mall are irrelevant to the veracity of B's employment. B cannot use the mall's store count to verify or challenge the fact that they worked there.\n[/C16]",
+  "usage": {
+    "completion_tokens": 596,
+    "prompt_tokens": 1374,
+    "total_tokens": 1970,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1374,
+    "output_tokens": 596,
+    "total_tokens": 1970,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 45,
+    "api_requests": 45,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 13,
+      "feasibility": 2
+    },
+    "input_tokens": 41401,
+    "output_tokens": 5128,
+    "total_tokens": 46529,
+    "usage_missing_calls": 0,
+    "latency_seconds": 92.10230099983164,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22856,
+        "output_tokens": 1875,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 15528,
+        "output_tokens": 1988,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3017,
+        "output_tokens": 1265,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 29,
+        "rejected": 1
+      },
+      "decomposition": {
+        "attempted": 13,
+        "accepted": 13,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 45,
+    "complete_total_tokens": 46529
+  }
+}

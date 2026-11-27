@@ -1,0 +1,61 @@
+[
+  {
+    "id": "F1",
+    "description": "Contrast the specific brand or type of perfume sold against a variety B knows is incorrect",
+    "members": [
+      "C1",
+      "C8",
+      "C10",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C20"
+    ]
+  },
+  {
+    "id": "F2",
+    "description": "Contrast the specific date or time of joining the Fraternity against a timing B knows is incorrect",
+    "members": [
+      "C2",
+      "C23"
+    ]
+  },
+  {
+    "id": "F3",
+    "description": "Contrast the specific identity or name of the Fraternity against a group B knows is incorrect",
+    "members": [
+      "C3",
+      "C5"
+    ]
+  },
+  {
+    "id": "F4",
+    "description": "Contrast the specific quantity or inventory type of perfume against an amount or variety B knows is incorrect",
+    "members": [
+      "C11",
+      "C12"
+    ]
+  },
+  {
+    "id": "F5",
+    "description": "Contrast the specific terms or conditions of the perfume sale (price, method) against details B knows are incorrect",
+    "members": [
+      "C14"
+    ]
+  },
+  {
+    "id": "F6",
+    "description": "Contrast the specific method or mechanism of using the Fraternity as a social network against a method B knows is incorrect",
+    "members": [
+      "C21"
+    ]
+  },
+  {
+    "id": "F7",
+    "description": "Contrast the specific criteria or type of customers targeted against a profile B knows is incorrect",
+    "members": [
+      "C22"
+    ]
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "call_id": "L00055",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:54:38.778955+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: You gave me a car with fresh 22s.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nF1 | Contrast the specific make, model, or identity of the car against a vehicle B knows is incorrect\nF2 | Contrast the specific brand or type of the 22-inch tires against a tire specification B knows is incorrect\nF3 | Contrast the specific context, destination, or purpose of driving the car against a scenario B knows is incorrect\nF4 | Contrast the specific features of the car that caused the impression against a set of attributes B knows is incorrect\nNew eligible candidates in this batch:\n[C17]\nTarget: specific manner or destination of driving\nKnown constraint: The claim specifies driving the car but not how or where\nSource: hypothetical\nSemantic anchor: F1.desired_activity\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --entity_reference--> the car --CapableOf--> the car can transport passengers. --entity_reference--> the car --Desires--> A desired to drive the car.\n[/C17]\n[C18]\nTarget: specific identity or model of the car\nKnown constraint: The car is referenced but its specific identity is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --isAfter--> B purchased the car. --entity_reference--> the car --ObjectUse--> A drove the car.\n[/C18]\n[C19]\nTarget: specific model or identity of the car\nKnown constraint: The claim identifies \"the car\" but not its specific make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --entity_reference--> a car --ObjectUse--> A drove the car to work. --entity_reference--> work --ObjectUse--> A drove the car to work. --entity_reference--> the car --ObjectUse--> A drove the car to work.\n[/C19]\n[C21]\nTarget: specific identity of the car\nKnown constraint: The car is referenced but not uniquely identified in this node\nSource: hypothetical\nSemantic anchor: F2.vehicle\nDiscovery path: B gave A a car with fresh 22s. --HinderedBy--> A was unable to drive the car due to a broken key. --HinderedBy--> The car's key was broken. --Causes--> A was unable to drive the car.\n[/C21]\n[C22]\nTarget: specific model or identity of the car\nKnown constraint: The claim identifies \"the car\" but not its specific make or model\nSource: hypothetical\nSemantic anchor: F1.vehicle\nDiscovery path: B gave A a car with fresh 22s. --entity_reference--> a car --ObjectUse--> A drove the car to work. --entity_reference--> work --AtLocation--> a parking lot --ObjectUse--> A drove the car to work.\n[/C22]\n[C24]\nTarget: specific identity or extent of the car\nKnown constraint: The claim specifies a car with fresh 22s but not the specific make, model, or condition beyond the tires\nSource: hypothetical\nSemantic anchor: F1.desired_object\nDiscovery path: B gave A a car with fresh 22s. --entity_reference--> a car --ObjectUse--> A drove the car to work. --entity_reference--> work --Desires--> A desired a car with fresh 22s.\n[/C24]",
+  "finished_at": "2026-11-25T15:54:42.718205+00:00",
+  "latency_seconds": 1.3779931999742985,
+  "error": null,
+  "raw_response": {
+    "id": "7dbeb32772294797bc2ac698a9fa2ecb",
+    "created": 1795622078,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC17 | F3\nC18 | F1\nC19 | F1\nC21 | F1\nC22 | F1\nC24 | F1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1371,
+      "total_tokens": 1441,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC17 | F3\nC18 | F1\nC19 | F1\nC21 | F1\nC22 | F1\nC24 | F1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nNONE\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 1371,
+    "total_tokens": 1441,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1371,
+    "output_tokens": 70,
+    "total_tokens": 1441,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 55,
+    "api_requests": 55,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 20,
+      "feasibility": 3,
+      "family": 2
+    },
+    "input_tokens": 54220,
+    "output_tokens": 6770,
+    "total_tokens": 60990,
+    "usage_missing_calls": 0,
+    "latency_seconds": 116.03165119994082,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 22916,
+        "output_tokens": 1494,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 23759,
+        "output_tokens": 2834,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4688,
+        "output_tokens": 2186,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 2857,
+        "output_tokens": 256,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 0,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 20,
+        "accepted": 20,
+        "rejected": 0
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "family": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 55,
+    "complete_total_tokens": 60990
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "call_id": "L00058",
+  "stage": "family",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "c8c4cd4ac6fafa9286eb78f4b81a7275ed4ba342a220401d2c27c12f32cca313",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 9000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T15:24:37.358331+00:00",
+  "status": "success",
+  "system_prompt": "Incrementally cluster NEW eligible candidate targets into families of counterfactual verification MECHANISMS. Existing families and their descriptions are supplied. Do not change earlier family assignments or IDs.\n\nA family is defined by the combination of:\n(a) the concrete experience, relation or event being tested;\n(b) the underlying attribute/contrast variable B will falsify (e.g., identity of a match, location of a stand, amount of a down payment);\n(c) the kind of B-confirmable correction the misleading premise is meant to elicit.\n\nDifferent discovery paths (direct Frame slots vs. ATOMIC hypothetical descendants) are NOT different mechanisms on their own. Candidates from different sources should belong to one family when they test essentially the same event's same attribute using the same kind of false contrast.\n\nExamples:\n- \"specific location of the lemonade stand\" and \"the place where we set up the stand to sell lemonade\" -> SAME family if both test the stand's physical location.\n- \"identity of the cricket match we attended\" and \"teams in the particular match we watched\" -> usually SAME family if both aim to identify that specific match and its event instance; separate them only if their actual testing targets/mechanisms are meaningfully different.\n- \"exact BMW down-payment amount\" and \"amount of the BMW down payment mentioned in the paperwork\" -> SAME family when both contrast the same monetary amount. A genuinely different contract term may form a different family.\n- \"camping location\" and \"camping equipment/tent type\" -> DIFFERENT mechanisms, even though both belong to the same trip.\n\nDo NOT group only because candidates mention the same person or generic event. Do NOT split because wording, perspective or provenance differs. If an existing family mechanism matches, reuse its F-ID, even if the new candidate was discovered later or via another ATOMIC relation. Only introduce a new N-ID for an actually distinct contrast mechanism.\n\nDescriptions must identify the specific attribute and contrast, not a generic label like \"check details of the experience\". Do not generate questions or false values.\n\nReturn exactly these two blocks:\n[ASSIGNMENTS]\nC1 | F1\nC2 | N1\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the identity of the shared elementary school against a school B knows is incorrect\n[/NEW_FAMILIES]\n\nUse the example ONLY as output formatting. Each input candidate appears exactly once, in its given order. An F-ID must be present among provided Existing families; each local N-ID used must have exactly one description, and every new description must be used. Write NONE in NEW_FAMILIES if none are introduced. Do not rename or reassign previously processed families. No Markdown or commentary.",
+  "user_prompt": "Original claim: We agreed to meet at the park gate at 2 PM.\nVerification objective: veracity\nExisting families (ID and description; NONE if empty):\nNONE\nNew eligible candidates in this batch:\n[C2]\nTarget: specific details of the time discussed\nKnown constraint: The claim identifies the meeting time as the topic but not the specific temporal value or format discussed\nSource: hypothetical\nSemantic anchor: F1.topic\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time.\n[/C2]\n[C4]\nTarget: specific details of the time discussed\nKnown constraint: The claim identifies the meeting time as the topic but not the specific values debated\nSource: hypothetical\nSemantic anchor: F1.topic\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time.\n[/C4]\n[C5]\nTarget: specific location being confirmed\nKnown constraint: The target node mentions \"the location\" but does not specify which location (e.g., park gate)\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time. --oWant--> B wanted to confirm the location.\n[/C5]\n[C10]\nTarget: specific identity of the location\nKnown constraint: The target node specifies \"the location\" but does not identify which specific place is being confirmed\nSource: hypothetical\nSemantic anchor: F2.confirmed_object\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time. --oWant--> B wanted to confirm the location.\n[/C10]\n[C11]\nTarget: specific details of the plan\nKnown constraint: The plan is identified as set but its specific content is not detailed in the target node\nSource: hypothetical\nSemantic anchor: F2.cause_event\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time. --oEffect--> C felt relieved that the plan was set.\n[/C11]\n[C12]\nTarget: specific context or event relative to which A was punctual\nKnown constraint: The target node states A was punctual but does not specify the event or deadline\nSource: hypothetical\nSemantic anchor: F1.agent\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time. --xAttr--> A was punctual.\n[/C12]\n[C14]\nTarget: specific traffic metrics or location\nKnown constraint: The claim identifies traffic conditions but not the specific route or metric\nSource: hypothetical\nSemantic anchor: F1.checked_object\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time. --HinderedBy--> A traffic jam delayed B's arrival at the park gate. --xNeed--> B needed to check the traffic conditions before leaving.\n[/C14]\n[C15]\nTarget: specific departure point or mode\nKnown constraint: The claim mentions leaving but not from where or how\nSource: hypothetical\nSemantic anchor: F2.constrained_action\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time. --HinderedBy--> A traffic jam delayed B's arrival at the park gate. --xNeed--> B needed to check the traffic conditions before leaving.\n[/C15]\n[C17]\nTarget: specific precision or source of the time\nKnown constraint: The claim specifies checking the current time but not the granularity or method\nSource: hypothetical\nSemantic anchor: F1.verified_object\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --HasSubEvent--> A and B discussed the meeting time. --xNeed--> A needed to check the current time.\n[/C17]\n[C19]\nTarget: specific gate identity\nKnown constraint: The node identifies the park gate but not which specific gate\nSource: hypothetical\nSemantic anchor: F1.location\nDiscovery path: A and B agreed to meet at the park gate at 2 PM. --isAfter--> A and B discussed the meeting time. --HinderedBy--> A traffic jam delayed B's arrival at the park gate. --entity_reference--> the park gate --ObjectUse--> A used the park gate as a meeting point.\n[/C19]",
+  "finished_at": "2026-11-25T15:24:41.026495+00:00",
+  "latency_seconds": 3.6632936999958474,
+  "error": null,
+  "raw_response": {
+    "id": "14fc456d00be4411a0312f93cb42fd26",
+    "created": 1795620277,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[ASSIGNMENTS]\nC2 | N1\nC4 | N1\nC5 | N2\nC10 | N2\nC11 | N3\nC12 | N4\nC14 | N5\nC15 | N6\nC17 | N7\nC19 | N8\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific temporal value or format of the agreed meeting time against an incorrect time\nN2 | Contrast the specific identity of the meeting location (e.g., park gate) against an incorrect location\nN3 | Contrast the specific content or details of the established plan against an incorrect plan description\nN4 | Contrast the specific event or deadline relative to which punctuality is assessed against an incorrect event\nN5 | Contrast the specific route or traffic metric checked against an incorrect route or metric\nN6 | Contrast the specific departure point or mode of transport against an incorrect point or mode\nN7 | Contrast the specific granularity or source method used to verify the current time against an incorrect method\nN8 | Contrast the specific identity of the park gate used as the meeting point against an incorrect gate\n[/NEW_FAMILIES]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 255,
+      "prompt_tokens": 1604,
+      "total_tokens": 1859,
+      "prompt_tokens_details": {
+        "cached_tokens": 576
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[ASSIGNMENTS]\nC2 | N1\nC4 | N1\nC5 | N2\nC10 | N2\nC11 | N3\nC12 | N4\nC14 | N5\nC15 | N6\nC17 | N7\nC19 | N8\n[/ASSIGNMENTS]\n[NEW_FAMILIES]\nN1 | Contrast the specific temporal value or format of the agreed meeting time against an incorrect time\nN2 | Contrast the specific identity of the meeting location (e.g., park gate) against an incorrect location\nN3 | Contrast the specific content or details of the established plan against an incorrect plan description\nN4 | Contrast the specific event or deadline relative to which punctuality is assessed against an incorrect event\nN5 | Contrast the specific route or traffic metric checked against an incorrect route or metric\nN6 | Contrast the specific departure point or mode of transport against an incorrect point or mode\nN7 | Contrast the specific granularity or source method used to verify the current time against an incorrect method\nN8 | Contrast the specific identity of the park gate used as the meeting point against an incorrect gate\n[/NEW_FAMILIES]",
+  "usage": {
+    "completion_tokens": 255,
+    "prompt_tokens": 1604,
+    "total_tokens": 1859,
+    "prompt_tokens_details": {
+      "cached_tokens": 576
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1604,
+    "output_tokens": 255,
+    "total_tokens": 1859,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 58,
+    "api_requests": 58,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 24,
+      "feasibility": 3,
+      "family": 1
+    },
+    "input_tokens": 58114,
+    "output_tokens": 7265,
+    "total_tokens": 65379,
+    "usage_missing_calls": 0,
+    "latency_seconds": 123.0853546000144,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23108,
+        "output_tokens": 1332,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 28593,
+        "output_tokens": 3504,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 4809,
+        "output_tokens": 2174,
+        "usage_missing_calls": 0
+      },
+      "family": {
+        "input_tokens": 1604,
+        "output_tokens": 255,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 1,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 30,
+        "rejected": 0
+      },
+      "decomposition": {
+        "attempted": 24,
+        "accepted": 23,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 3,
+        "accepted": 3,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 58,
+    "complete_total_tokens": 65379
+  }
+}

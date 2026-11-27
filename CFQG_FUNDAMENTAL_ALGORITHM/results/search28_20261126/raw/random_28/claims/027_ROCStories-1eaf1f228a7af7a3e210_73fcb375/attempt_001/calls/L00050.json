@@ -1,0 +1,124 @@
+{
+  "call_id": "L00050",
+  "stage": "feasibility",
+  "model": "Qwen3.8-27B-1",
+  "protocol_version": "auto_objective_v4",
+  "contract_revision": "frame_guided_v4_search_trace_v1",
+  "prompt_digest": "d511576631ad8288fe6f8c4f6abb5cc46dac64d682377838a9798d730641a4bf",
+  "sampling": {
+    "temperature": 0.0,
+    "max_output_tokens": 6000,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens"
+  },
+  "started_at": "2026-11-25T16:20:48.166096+00:00",
+  "status": "success",
+  "system_prompt": "Evaluate each candidate as a POTENTIAL DIRECTION for a counterfactual challenge to the supplied atomic claim. A = claimant being challenged; B = verifier who will speak the challenge. The system does not know B's private ground truth; B may independently choose and confirm a false premise before using a template.\n\nFor EACH candidate independently output three lowercase yes/no criteria:\n\n1. relevant:\n   Does the target provide a meaningful test of the particular claimed experience, event or interpersonal relation? The target may come from the stated event itself OR a plausibly connected hypothetical episode. Do not automatically reject an ATOMIC-derived target because it is not explicitly asserted in the input. Reject unrelated trivia or speculative private facts with no useful connection to the claim.\n\n2. checkable:\n   In this task setting, could verifier B reasonably know or independently establish whether the proposed premise is false? B may check their own experiences, belongings, participation, observable surroundings or records; the LLM is not required to know the answer. Do not assume B can verify A's private mental states, unobserved behavior, or appearance that B explicitly failed to notice.\n\n3. counterfactual_usable:\n   Could B use this target to construct a coherent MISLEADING statement or question with at least one B-confirmable FALSE premise, inviting A to accept, explain, or correct it? The false premise may be a substituted detail, an invented subevent, an invented circumstance, or an invented causal context. Do NOT require the invented event to have happened in reality. Hypothetical source status is not itself a reason to answer no. A valid counterfactual must still have an identifiable relationship to the candidate target and the original claim.\n\nDo not use these incorrect rejection arguments:\n- \"The model does not know the actual match/school/location, so it cannot propose a false one.\"\n- \"The ATOMIC event has not been confirmed as real, so it cannot be used as a false premise.\"\n\nExamples of reasoning:\n- Claim: \"We went camping together.\" Target: possible flooding at their campsite. If B can independently confirm that no flooding happened, a deliberately fabricated flooding story can be a useful challenge. The fact that flooding was hypothetical is NOT an automatic rejection.\n- Claim: \"You took me to a local cricket match.\" Target: specific match identity. B can fill a match name B knows is wrong, even though the model does not know the actual match. This can be usable.\n- Claim: \"You did not notice my mismatched shoes.\" Target: exact visual pattern of A's shoes. If B did not see or cannot independently establish that detail, do not claim it is checkable merely because B attended the meeting.\n\nEach target field is a concise candidate-specific test aspect, NOT the true value or a completed question. Do not supply names or pretend to know the actual private facts. A yes label means POTENTIALLY usable subject to B's independent confirmation, not proven effectiveness or discrimination. No applicability_conditions or additional output fields.\n\nOutput exactly one block per input candidate ID in EXACT input order:\n[C1]\ntarget: concise claim-specific testable aspect\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: concise explanation of the usable or unusable B-confirmable contrast\n[/C1]\n\nReplace the example ID/values for every provided C-ID. No Markdown, commentary, other blocks or fields.",
+  "user_prompt": "Original claim: You pulled me out of my friends' group and argued with me.\nVerification objective: veracity\nCandidates:\n[C11]\nTarget: specific topic or content of the argument\nKnown constraint: The claim states B argued with A but does not specify the subject matter\nSource: hypothetical\nSemantic anchor: F1.arguer_1\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --HasSubEvent--> B argued with A.\n[/C11]\n[C12]\nTarget: specific nature of A's previous behavior\nKnown constraint: The target node identifies A's previous behavior as the cause but does not specify which behaviors\nSource: hypothetical\nSemantic anchor: F1.cause\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --xReason--> B felt frustrated by A's previous behavior.\n[/C12]\n[C13]\nTarget: specific duration or conditions of staying\nKnown constraint: The claim specifies staying in the group but not for how long or under what conditions\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --HasSubEvent--> B argued with A. --oWant--> A wanted to stay in the group.\n[/C13]\n[C14]\nTarget: specific cause or context of the betrayal\nKnown constraint: The claim identifies the emotion but not the specific aspect of the situation triggering the betrayal\nSource: hypothetical\nSemantic anchor: F1.emotion\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --Causes--> A felt angry at B. --Causes--> A felt a sense of betrayal.\n[/C14]\n[C15]\nTarget: specific duration or extent of remaining\nKnown constraint: The claim specifies the state of remaining but not for how long\nSource: hypothetical\nSemantic anchor: F1.desired_state\nDiscovery path: B pulled A out of A's friends' group and argued with A. --isAfter--> A was a member of the friends' group. --entity_reference--> friends' group --Desires--> A desired to remain in the friends' group.\n[/C15]\n[C16]\nTarget: specific identity of the group\nKnown constraint: The target node refers to \"the group\" without specifying which group\nSource: hypothetical\nSemantic anchor: F2.reference_group\nDiscovery path: B pulled A out of A's friends' group and argued with A. --entity_reference--> A's friends' group --NotDesires--> A disliked being isolated from the group. --entity_reference--> the group --NotDesires--> A disliked being isolated from the group.\n[/C16]\n[C17]\nTarget: specific identity of the group\nKnown constraint: The target node specifies \"the group\" but does not identify which group\nSource: hypothetical\nSemantic anchor: F2.location\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --HasSubEvent--> B argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group.\n[/C17]\n[C18]\nTarget: specific duration or conditions of remaining\nKnown constraint: The claim states the desire to remain but not for how long or under what specific conditions\nSource: hypothetical\nSemantic anchor: F1.desired_content\nDiscovery path: B pulled A out of A's friends' group and argued with A. --HinderedBy--> A resisted B's attempt to remove them from the group. --entity_reference--> the group --Desires--> A desired to remain in the group.\n[/C18]",
+  "finished_at": "2026-11-25T16:20:55.679150+00:00",
+  "latency_seconds": 7.5074620000086725,
+  "error": null,
+  "raw_response": {
+    "id": "0e7ada1712374927b3f4376608a82ec9",
+    "created": 1795623651,
+    "model": "Qwen3.8-27B-1",
+    "object": "chat.completion",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[C11]\ntarget: specific topic or content of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual subject of the argument (or lack thereof) and fabricate a false topic to test if A accepts the incorrect premise.\n[/C11]\n\n[C12]\ntarget: specific nature of A's previous behavior\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own perception of A's past behavior and invent a specific false cause for the conflict to see if A corrects the premise.\n[/C12]\n\n[C13]\ntarget: specific duration or conditions of staying\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The duration of A's desire to stay is a private mental state or vague condition that B cannot independently verify or establish as false in a checkable way.\n[/C13]\n\n[C14]\ntarget: specific cause or context of the betrayal\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual trigger for the emotional reaction and substitute a false context to challenge the claim's causal narrative.\n[/C14]\n\n[C15]\ntarget: specific duration or extent of remaining\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C13, the specific duration of A's desire to remain is not an objectively checkable fact that B can independently confirm or deny.\n[/C15]\n\n[C16]\ntarget: specific identity of the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows which group A was in and can name a different, false group to test if A accepts the incorrect identification.\n[/C16]\n\n[C17]\ntarget: specific identity of the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual group identity and propose a false one to create a counterfactual challenge regarding the location/context of the event.\n[/C17]\n\n[C18]\ntarget: specific duration or conditions of remaining\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific conditions or duration of A's desire to remain are private mental states that B cannot independently verify or establish as false.\n[/C18]",
+          "role": "assistant",
+          "provider_specific_fields": {
+            "refusal": null
+          }
+        },
+        "provider_specific_fields": {
+          "matched_stop": 248046
+        }
+      }
+    ],
+    "usage": {
+      "completion_tokens": 540,
+      "prompt_tokens": 1606,
+      "total_tokens": 2146,
+      "prompt_tokens_details": {
+        "cached_tokens": 704
+      }
+    },
+    "metadata": {
+      "weight_version": "default"
+    }
+  },
+  "response_text": "[C11]\ntarget: specific topic or content of the argument\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can independently confirm the actual subject of the argument (or lack thereof) and fabricate a false topic to test if A accepts the incorrect premise.\n[/C11]\n\n[C12]\ntarget: specific nature of A's previous behavior\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify their own perception of A's past behavior and invent a specific false cause for the conflict to see if A corrects the premise.\n[/C12]\n\n[C13]\ntarget: specific duration or conditions of staying\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The duration of A's desire to stay is a private mental state or vague condition that B cannot independently verify or establish as false in a checkable way.\n[/C13]\n\n[C14]\ntarget: specific cause or context of the betrayal\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can confirm the actual trigger for the emotional reaction and substitute a false context to challenge the claim's causal narrative.\n[/C14]\n\n[C15]\ntarget: specific duration or extent of remaining\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: Similar to C13, the specific duration of A's desire to remain is not an objectively checkable fact that B can independently confirm or deny.\n[/C15]\n\n[C16]\ntarget: specific identity of the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B knows which group A was in and can name a different, false group to test if A accepts the incorrect identification.\n[/C16]\n\n[C17]\ntarget: specific identity of the group\nrelevant: yes\ncheckable: yes\ncounterfactual_usable: yes\nreason: B can verify the actual group identity and propose a false one to create a counterfactual challenge regarding the location/context of the event.\n[/C17]\n\n[C18]\ntarget: specific duration or conditions of remaining\nrelevant: no\ncheckable: no\ncounterfactual_usable: no\nreason: The specific conditions or duration of A's desire to remain are private mental states that B cannot independently verify or establish as false.\n[/C18]",
+  "usage": {
+    "completion_tokens": 540,
+    "prompt_tokens": 1606,
+    "total_tokens": 2146,
+    "prompt_tokens_details": {
+      "cached_tokens": 704
+    }
+  },
+  "normalized_usage": {
+    "input_tokens": 1606,
+    "output_tokens": 540,
+    "total_tokens": 2146,
+    "complete": true
+  },
+  "reasoning_tokens": null,
+  "cumulative_totals": {
+    "calls": 50,
+    "api_requests": 50,
+    "failed_calls": 0,
+    "calls_by_stage": {
+      "expansion": 30,
+      "decomposition": 18,
+      "feasibility": 2
+    },
+    "input_tokens": 47786,
+    "output_tokens": 6034,
+    "total_tokens": 53820,
+    "usage_missing_calls": 0,
+    "latency_seconds": 109.23129170000902,
+    "estimated_cost": null,
+    "tokens_by_stage": {
+      "expansion": {
+        "input_tokens": 23136,
+        "output_tokens": 2375,
+        "usage_missing_calls": 0
+      },
+      "decomposition": {
+        "input_tokens": 21458,
+        "output_tokens": 2487,
+        "usage_missing_calls": 0
+      },
+      "feasibility": {
+        "input_tokens": 3192,
+        "output_tokens": 1172,
+        "usage_missing_calls": 0
+      }
+    },
+    "parser_failed_calls": 3,
+    "parser_results_by_stage": {
+      "expansion": {
+        "attempted": 30,
+        "accepted": 28,
+        "rejected": 2
+      },
+      "decomposition": {
+        "attempted": 18,
+        "accepted": 17,
+        "rejected": 1
+      },
+      "feasibility": {
+        "attempted": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "reported_reasoning_tokens": 0,
+    "reasoning_tokens_not_reported_calls": 50,
+    "complete_total_tokens": 53820
+  }
+}
