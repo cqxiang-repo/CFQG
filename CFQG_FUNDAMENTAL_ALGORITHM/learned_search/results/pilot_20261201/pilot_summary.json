@@ -163,5 +163,14 @@
       "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
       "learned_source_sha256": "02ecf3445001a61d83bc0436e6345d8d3115e793298be005a76dedaf46d70ad2"
     }
+  },
+  "ifm_review": {
+    "repaired_protocol": "ifm.v3",
+    "unattempted_projected_actions": 31,
+    "failure_responses": "evidence/ifm_failures.json",
+    "fgd_and_api_usage": "evidence/usage_and_fgd.json",
+    "offline_tests_passed": 32,
+    "checkpoint_mock_recheck": "evidence/checkpoint_mock_v3_review.json",
+    "real_v3_replay_executed": false
   }
 }

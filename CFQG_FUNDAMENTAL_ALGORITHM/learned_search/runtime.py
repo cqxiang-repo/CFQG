@@ -19,9 +19,9 @@ from cfqg.schema import ChallengeFamily, plain
 from cfqg.utils import digest
 
 from . import VERSION
-from .config import require_asset
+from .config import FGD_IFM_STAGES, require_asset
 from .contracts import TechnicalError, action_features, labels_for, unknown_labels
-from .families import FamilyState, JointProvider, update_families
+from .families import FamilyState, IFMFormatError, JointProvider, update_families
 from .fgd import Decomposer, FSTParser, FrameNetLookup, adapt_candidates, llm_fallback
 from .mock import MockLLM
 from .policy import select_action
@@ -33,6 +33,11 @@ def new_trace(directory, record, settings, mock, behavior_policy):
     seed = int(digest([settings.data["seed"], record["claim_id"]])[:16], 16)
     trace = TraceRecorder(directory, record, settings.baseline, seed, settings.registry,
                           settings.prompts, mock)
+    if settings.fgd_ifm_provider and not mock:
+        # The baseline recorder has one price table. Keep mixed-provider costs unknown.
+        trace.cfg = {**trace.cfg, "pricing": {**trace.cfg["pricing"],
+                     "input_per_million": 0, "output_per_million": 0}}
+        trace.manifest["estimated_cost_basis"] = "unconfigured_multi_provider"
     trace.manifest.update(learned=settings.manifest(mock), learned_contract=VERSION,
                           search_policy=behavior_policy, dataset_version=settings.data["dataset_version"])
     trace.dump("run_manifest.json", trace.manifest)
@@ -40,13 +45,25 @@ def new_trace(directory, record, settings, mock, behavior_policy):
 
 
 class BoundedClient:
-    def __init__(self, llm, max_characters):
+    def __init__(self, llm, max_characters, routes=None):
         self.llm, self.max_characters = llm, max_characters
+        self.routes = routes or {}
 
     def call(self, stage, system, user):
         if len(system) + len(user) > self.max_characters:
             raise TechnicalError(f"{stage}: configured input character limit exceeded")
-        return self.llm.call(stage, system, user)
+        return self.routes.get(stage, self.llm).call(stage, system, user)
+
+
+def make_llm(settings, trace, mock, llm=None):
+    routes = {}
+    if llm is None:
+        llm = MockLLM(trace) if mock else LLMClient(settings.baseline, trace)
+        if settings.fgd_ifm_provider and not mock:
+            alternate = LLMClient(settings.fgd_ifm_provider, trace)
+            trace.secrets.append(alternate.api["api_key"])
+            routes = dict.fromkeys(FGD_IFM_STAGES, alternate)
+    return BoundedClient(llm, settings.data["limits"]["max_input_characters"], routes)
 
 
 class LocalTrace:
@@ -92,11 +109,10 @@ class SemanticSession:
         if not mock:
             settings.guard_real(confirmed)
         self.trace, self.decomposer = trace, decomposer
-        self.llm = BoundedClient(llm if llm is not None else (
-            MockLLM(trace) if mock else LLMClient(settings.baseline, trace)),
-                                 settings.data["limits"]["max_input_characters"])
+        self.llm = make_llm(settings, trace, mock, llm)
         self.joint = JointProvider(self.llm,
                                    settings.data["limits"]["ifm_input_characters"])
+        self.retry_ifm = settings.data["ifm_format_retry"]
         self.root_cache = root_cache
         self.state = FamilyState()
         self.candidates = []
@@ -131,6 +147,7 @@ class SemanticSession:
         cache_key = digest([claim, objective, plain(batch)]) if step == 0 and self.root_cache is not None else None
         decisions = None
         self.joint.last_call_id = None
+        correction = None
 
         def provider(*args):
             nonlocal decisions
@@ -138,20 +155,32 @@ class SemanticSession:
                 decisions = self.root_cache[cache_key]
                 self.trace.event("ifm_cache_hit", step=step, source=decisions["source"])
                 return decisions["result"]
-            result = self.joint(*args)
+            result = self.joint(*args, format_correction=correction)
             decisions = {"source": str(self.trace.directory), "result": result}
             return result
 
-        try:
-            families = update_families(claim, objective, batch, self.state, provider, step)
-        except FAILURES as exc:
-            if self.joint.last_call_id:
-                self.trace.record_parse("family", self.joint.last_call_id, False, error=str(exc))
-            raise
+        diagnostics = []
+        for attempt in (1, 2):
+            try:
+                families = update_families(claim, objective, batch, self.state, provider, step,
+                                           diagnostics=diagnostics)
+                break
+            except FAILURES as exc:
+                call_id = self.joint.last_call_id
+                if call_id:
+                    self.trace.record_parse("family", call_id, False, error=str(exc))
+                if not (attempt == 1 and call_id and self.retry_ifm and isinstance(exc, IFMFormatError)
+                        and self.trace.call_budget_available()):
+                    raise
+                correction = str(exc)
+                self.trace.event("ifm_format_retry", step=step, rejected_call_id=call_id,
+                                 next_attempt=2, reason=correction)
         if self.joint.last_call_id:
             self.trace.record_parse("family", self.joint.last_call_id, True)
         if cache_key:
             self.root_cache[cache_key] = decisions
+        if diagnostics:
+            self.trace.event("ifm_new_groups_split", step=step, splits=diagnostics)
         self.trace.event("ifm_completed", step=step,
                          evaluations=[self.state.evaluated[c.candidate.id] for c in batch],
                          observed_family_ids=families, family_after=self.state.snapshot())
@@ -166,13 +195,15 @@ def save_semantics(trace, graph, session, steps):
     trace.jsonl("feasibility.jsonl", list(session.state.evaluated.values()))
 
 
-def attach_local_meter(trace):
+def attach_local_meter(trace, observer=None):
     local = LocalTrace()
     emit = trace.event
 
     def event(event_type, **data):
         local.count(event_type, data)
         emit(event_type, **data)
+        if observer:
+            observer(event_type, **data)
 
     trace.event = event
     return local
@@ -220,12 +251,13 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
     status, stop, error = "complete", "expansion_budget", None
     search_status, search_stop = "not_run", None
     requested = search["challenge_k"] if search["challenge_enabled"] else 0
+    reserved_calls = 3 + int(settings.data["ifm_format_retry"]) + requested
     generation_error, selected_count = None, 0
     cap = settings.data["limits"]["max_calls"]
     stage = "initialization"
     try:
-        # Reserve initialization, one FGD fallback and one IFM call for step 0.
-        if cap < 3 + requested:
+        # Reserve initialization, one FGD fallback and the budgeted IFM attempts for step 0.
+        if cap < reserved_calls:
             raise BudgetExhausted(stage, cap)
         initial = initialize_claim(record, graph, session.llm, settings.prompts, trace)
         stage = "initial_family_state"
@@ -239,8 +271,8 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
             if not pool:
                 stop = "empty_frontier"
                 break
-            # One Expansion and at most one fallback and IFM for its admitted node.
-            if trace.totals["calls"] + 3 + requested > cap:
+            # Reserve expansion, fallback and the budgeted IFM attempts for its admitted node.
+            if trace.totals["calls"] + reserved_calls > cap:
                 status, stop = "budget_limited", "call_budget"
                 break
             if len(session.processed_nodes) >= search["max_fgd_nodes"]:

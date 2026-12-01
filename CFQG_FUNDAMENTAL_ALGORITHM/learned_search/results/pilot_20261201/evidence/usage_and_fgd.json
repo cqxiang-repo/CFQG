@@ -1,0 +1,255 @@
+{
+  "api_per_trace": [
+    {
+      "claim_id": "ROC",
+      "run": "full_replay",
+      "cost_basis": "unconfigured_multi_provider",
+      "calls": 12,
+      "api_requests": 12,
+      "failed_calls": 0,
+      "input_tokens": 18985,
+      "output_tokens": 43632,
+      "total_tokens": 62617,
+      "usage_missing_calls": 0,
+      "latency_seconds": 406.158211699978,
+      "estimated_cost": null,
+      "reported_reasoning_tokens": 38700,
+      "reasoning_tokens_not_reported_calls": 0,
+      "calls_by_stage": {
+        "decomposition": 5,
+        "family": 7
+      },
+      "tokens_by_stage": {
+        "decomposition": {
+          "input_tokens": 794,
+          "output_tokens": 11734,
+          "usage_missing_calls": 0
+        },
+        "family": {
+          "input_tokens": 18191,
+          "output_tokens": 31898,
+          "usage_missing_calls": 0
+        }
+      },
+      "parser_results_by_stage": {
+        "decomposition": {
+          "attempted": 5,
+          "accepted": 5,
+          "rejected": 0
+        },
+        "family": {
+          "attempted": 7,
+          "accepted": 6,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "claim_id": "TAF",
+      "run": "full_replay",
+      "cost_basis": "unconfigured_multi_provider",
+      "calls": 26,
+      "api_requests": 26,
+      "failed_calls": 0,
+      "input_tokens": 46984,
+      "output_tokens": 99971,
+      "total_tokens": 146955,
+      "usage_missing_calls": 0,
+      "latency_seconds": 890.2934308999829,
+      "estimated_cost": null,
+      "reported_reasoning_tokens": 88256,
+      "reasoning_tokens_not_reported_calls": 0,
+      "calls_by_stage": {
+        "decomposition": 12,
+        "family": 14
+      },
+      "tokens_by_stage": {
+        "decomposition": {
+          "input_tokens": 1918,
+          "output_tokens": 31310,
+          "usage_missing_calls": 0
+        },
+        "family": {
+          "input_tokens": 45066,
+          "output_tokens": 68661,
+          "usage_missing_calls": 0
+        }
+      },
+      "parser_results_by_stage": {
+        "decomposition": {
+          "attempted": 12,
+          "accepted": 12,
+          "rejected": 0
+        },
+        "family": {
+          "attempted": 14,
+          "accepted": 13,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "claim_id": "MSC",
+      "run": "full_replay",
+      "cost_basis": "unconfigured_multi_provider",
+      "calls": 4,
+      "api_requests": 4,
+      "failed_calls": 0,
+      "input_tokens": 4599,
+      "output_tokens": 17082,
+      "total_tokens": 21681,
+      "usage_missing_calls": 0,
+      "latency_seconds": 158.7188848000078,
+      "estimated_cost": null,
+      "reported_reasoning_tokens": 15326,
+      "reasoning_tokens_not_reported_calls": 0,
+      "calls_by_stage": {
+        "decomposition": 2,
+        "family": 2
+      },
+      "tokens_by_stage": {
+        "decomposition": {
+          "input_tokens": 323,
+          "output_tokens": 5319,
+          "usage_missing_calls": 0
+        },
+        "family": {
+          "input_tokens": 4276,
+          "output_tokens": 11763,
+          "usage_missing_calls": 0
+        }
+      },
+      "parser_results_by_stage": {
+        "decomposition": {
+          "attempted": 2,
+          "accepted": 2,
+          "rejected": 0
+        },
+        "family": {
+          "attempted": 2,
+          "accepted": 1,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "claim_id": "MSC",
+      "run": "additional_msc_one_step",
+      "cost_basis": "unconfigured_multi_provider",
+      "calls": 4,
+      "api_requests": 4,
+      "failed_calls": 0,
+      "input_tokens": 3636,
+      "output_tokens": 14263,
+      "total_tokens": 17899,
+      "usage_missing_calls": 0,
+      "latency_seconds": 125.57860629999777,
+      "estimated_cost": null,
+      "reported_reasoning_tokens": 12877,
+      "reasoning_tokens_not_reported_calls": 0,
+      "calls_by_stage": {
+        "decomposition": 2,
+        "family": 2
+      },
+      "tokens_by_stage": {
+        "decomposition": {
+          "input_tokens": 323,
+          "output_tokens": 6315,
+          "usage_missing_calls": 0
+        },
+        "family": {
+          "input_tokens": 3313,
+          "output_tokens": 7948,
+          "usage_missing_calls": 0
+        }
+      },
+      "parser_results_by_stage": {
+        "decomposition": {
+          "attempted": 2,
+          "accepted": 2,
+          "rejected": 0
+        },
+        "family": {
+          "attempted": 2,
+          "accepted": 2,
+          "rejected": 0
+        }
+      }
+    }
+  ],
+  "api_full_replay_total": {
+    "api_requests": 42,
+    "input_tokens": 70568,
+    "output_tokens": 160685,
+    "total_tokens": 231253,
+    "reported_reasoning_tokens": 142282,
+    "usage_missing_calls": 0,
+    "estimated_cost": null,
+    "pricing_source": null
+  },
+  "fgd_per_trace": [
+    {
+      "claim_id": "ROC",
+      "run": "full_replay",
+      "retained_decompositions_by_source": {
+        "llm_fallback": 6,
+        "framenet": 1
+      },
+      "empty_frames": 0,
+      "fst_invocations": 6,
+      "fst_seconds": 30.851837000009255,
+      "fallback_trigger_decisions": {
+        "ambiguous main frame": 5
+      },
+      "fallback_api_calls": 5,
+      "cache_hits": 1
+    },
+    {
+      "claim_id": "TAF",
+      "run": "full_replay",
+      "retained_decompositions_by_source": {
+        "llm_fallback": 13,
+        "framenet": 1
+      },
+      "empty_frames": 0,
+      "fst_invocations": 13,
+      "fst_seconds": 39.4074007000163,
+      "fallback_trigger_decisions": {
+        "ambiguous main frame": 11,
+        "no usable frame": 1
+      },
+      "fallback_api_calls": 12,
+      "cache_hits": 1
+    },
+    {
+      "claim_id": "MSC",
+      "run": "full_replay",
+      "retained_decompositions_by_source": {
+        "llm_fallback": 2
+      },
+      "empty_frames": 0,
+      "fst_invocations": 2,
+      "fst_seconds": 7.459123900000122,
+      "fallback_trigger_decisions": {
+        "ambiguous main frame": 2
+      },
+      "fallback_api_calls": 2,
+      "cache_hits": 0
+    },
+    {
+      "claim_id": "MSC",
+      "run": "additional_msc_one_step",
+      "retained_decompositions_by_source": {
+        "llm_fallback": 2
+      },
+      "empty_frames": 0,
+      "fst_invocations": 2,
+      "fst_seconds": 6.402304799994454,
+      "fallback_trigger_decisions": {
+        "ambiguous main frame": 2
+      },
+      "fallback_api_calls": 2,
+      "cache_hits": 0
+    }
+  ]
+}

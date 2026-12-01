@@ -1,5 +1,8 @@
 from copy import deepcopy
+from io import BytesIO
+import json
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -11,10 +14,10 @@ from cfqg.utils import read_json, write_json, write_jsonl
 
 from ..afit import AFIT, ActionScorer, MockEncoder, action_texts, family_text, pointwise_loss
 from ..analysis import analyze_runs
-from ..config import Settings, download_assets
+from ..config import DEFAULT, Settings, download_assets
 from ..contracts import DATA_CONTRACTS, SAMPLE_CONTRACT_VERSION, TechnicalError
-from ..data import build_dataset, claim_groups, split_groups, validate_sample
-from ..runtime import BoundedClient, make_decomposer, run_claim
+from ..data import build_dataset, claim_groups, source_hash, split_groups, validate_sample
+from ..runtime import BoundedClient, make_decomposer, make_llm, new_trace, run_claim
 from ..train import (ActionDataset, collate_actions, evaluate_model, make_scorer, read_checkpoint,
                      load_data_manifest, restore_model, training_loop)
 from ..__main__ import collect_output_rows, new_output
@@ -186,8 +189,88 @@ class TestDatasetAndTraining(OfflineCase):
         self.assertEqual(evaluation["metrics"]["novelty"]["count"], manifest["counts"]["test"]["actions"])
         self.assertIsNotNone(evaluation["metrics"]["novelty"]["auroc"])
 
+    def test_saved_pilot_runs_offline_with_recorded_environment(self):
+        settings, dataset, data = self.prepare()
+        saved_environment = "a" * 64
+        self.assertNotEqual(saved_environment, settings.environment(True))
+        data["environment_version"] = saved_environment
+        for split in data["split_sha256"]:
+            path = dataset / f"{split}.jsonl"
+            rows = read_jsonl(path)
+            write_jsonl(path, [{**row, "environment_version": saved_environment} for row in rows])
+            data["split_sha256"][split] = source_hash(path)
+        write_json(dataset / "dataset_manifest.json", data)
+        with self.assertRaisesRegex(ValueError, "environment differs"):
+            load_data_manifest(settings, dataset, True)
+
+        output = self.output / "saved-train"
+        training_loop(settings, dataset, output, True, saved_pilot=True)
+        checkpoint = output / "best.pt"
+        self.assertEqual(read_checkpoint(checkpoint, "cpu")["control"]["environment_version"], saved_environment)
+        with self.assertRaisesRegex(ValueError, "semantic environment"):
+            restore_model(checkpoint, settings, MockEncoder(24), True)
+        evaluation = evaluate_model(settings, dataset, checkpoint, "test", self.output / "saved-eval",
+                                    True, saved_pilot=True)
+        self.assertEqual(evaluation["environment_version"], saved_environment)
+
+        path = dataset / "test.jsonl"
+        rows = read_jsonl(path)
+        rows[0]["environment_version"] = settings.environment(True)
+        write_jsonl(path, rows)
+        data["split_sha256"]["test"] = source_hash(path)
+        write_json(dataset / "dataset_manifest.json", data)
+        with self.assertRaisesRegex(ValueError, "mixed environments"):
+            load_data_manifest(settings, dataset, True, saved_pilot=True)
+
 
 class TestRuntime(OfflineCase):
+    def test_fgd_ifm_use_separate_endpoint_and_credentials(self):
+        default = Settings()
+        config = read_json(DEFAULT)
+        baseline = read_json(default.resolve(config["baseline_config"]))
+        primary, alternate = "primary-fixture-key", "alternate-fixture-key"
+        baseline["api"].update(base_url="https://primary.example/v1", api_key=primary,
+                               api_key_env="", base_url_env="", extra_headers={"X-Primary": "primary-only"})
+        baseline["model"] = dict.fromkeys(baseline["model"], "primary-fixture-model")
+        write_json(self.output / "baseline.json", baseline)
+        config.update(baseline_config="baseline.json", fgd_ifm_provider="provider.json", allow_real_api=True)
+        config_path = self.output / "pilot.json"
+        provider_path = self.output / "provider.json"
+        write_json(config_path, config)
+        provider = {"base_url": "https://alternate.example/v1", "api_key": "",
+                    "api_key_env": "CFQG_FIXTURE_MISSING_ALTERNATE", "model": "alternate-fixture-model"}
+        write_json(provider_path, provider)
+        with self.assertRaisesRegex(ValueError, "Set api_key in provider.json"):
+            Settings(config_path).guard_real(confirmed=True)
+        provider["api_key"] = alternate
+        write_json(provider_path, provider)
+        settings = Settings(config_path)
+        settings.guard_real(confirmed=True)
+        requests = []
+
+        def open_request(request, timeout):
+            requests.append(request)
+            return BytesIO(json.dumps({"choices": [{"message": {"content": f"{primary} {alternate}"}}]}).encode())
+
+        directory = self.output / "route-trace"
+        record = {"claim_id": "MOCK-provider-route", "claim": "We went camping together."}
+        with patch("cfqg.llm_client.build_opener", return_value=SimpleNamespace(open=open_request)):
+            trace = new_trace(directory, record, settings, False, "afit")
+            client = make_llm(settings, trace, False)
+            for stage in ("initialization", "decomposition", "family", "expansion", "generation"):
+                client.call(stage, "Synthetic prompt", "Synthetic input")
+        self.assertEqual(trace.totals["calls"], 5)
+        for request, routed in zip(requests, (False, True, True, False, False), strict=True):
+            host, key, model = ("alternate", alternate, "alternate-fixture-model") if routed else (
+                "primary", primary, "primary-fixture-model")
+            self.assertEqual(request.full_url, f"https://{host}.example/v1/chat/completions")
+            self.assertEqual(request.get_header("Authorization"), f"Bearer {key}")
+            self.assertEqual(json.loads(request.data)["model"], model)
+            self.assertEqual(request.has_header("X-primary"), not routed)
+        for path in directory.rglob("*.json"):
+            self.assertNotIn(primary, path.read_text(encoding="utf-8"))
+            self.assertNotIn(alternate, path.read_text(encoding="utf-8"))
+
     def test_guards_and_input_path_protection(self):
         settings = Settings()
         with self.assertRaisesRegex(ValueError, "Real API"):
@@ -235,8 +318,8 @@ class TestRuntime(OfflineCase):
         settings = Settings(HERE / "configs" / "pilot-e2e.v2.json")
         search = settings.data["search"]
         search.update(policy="random", challenge_k=1)
-        settings.data["limits"]["max_calls"] = 4
-        settings.baseline["limits"]["max_logical_calls_per_claim"] = 4
+        settings.data["limits"]["max_calls"] = 5
+        settings.baseline["limits"]["max_logical_calls_per_claim"] = 5
         claim = {"claim_id": "MOCK-generation", "claim": "We went camping together last summer."}
 
         def run(directory):
@@ -248,7 +331,7 @@ class TestRuntime(OfflineCase):
         self.assertEqual(reserved["expansion_attempts"], 0)
         self.assertEqual(reserved["generation_status"], "success")
         self.assertEqual(reserved["challenge_count"], 1)
-        self.assertLessEqual(reserved["totals"]["calls"], 4)
+        self.assertLessEqual(reserved["totals"]["calls"], 5)
 
         settings.data["limits"]["max_calls"] = 30
         settings.baseline["limits"]["max_logical_calls_per_claim"] = 30
@@ -269,6 +352,7 @@ class TestRuntime(OfflineCase):
 
     def test_call_cap_and_unknown_expansion_status(self):
         settings = Settings()
+        settings.data["ifm_format_retry"] = False
         settings.data["limits"]["max_calls"] = 3
         settings.baseline["limits"]["max_logical_calls_per_claim"] = 3
         claim = {"claim_id": "MOCK-budget", "claim": "We went camping together last summer."}

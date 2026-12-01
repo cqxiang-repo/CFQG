@@ -33,6 +33,14 @@
 
 **剩余风险。** 真实模型对严格 JSON 和 FE 适用性要求的遵循率、Family 误合并与漏合并仍待审查后的受控 Pilot 验证。
 
+### Pilot 实跑后的 IFM v3 修正
+
+完整重放的三个中断点均出现三项门槛为 `yes`、却返回空匹配或空目标字段。复核了完整请求、原响应和失败时状态。ROCStories 一条候选的四个字段均为 null，TeleAntiFraud 的八条和 MSC 的四条均只有 `match` 为 null。v2 已规定正向判定必须提供四项，并给出了无等价 Family 时的新建写法。故障是输出违反字段协议。 [逐条证据及诊断](results/pilot_20261201/PILOT_REPORT.md#三次-ifm-中断)
+
+v3 将三种结果放入互斥的 `decision` 结构。正向对象必须明确提供 `match`、`subject`、`attribute`、`condition`，代表三项 Gate 都通过。无额外限制时允许模型填写 `NONE`。拒绝对象必须列出三个 Gate，且至少一个为 no。对无法判断的候选可返回 `UNRESOLVED`。程序校验候选 ID、字段集、内容和 Family 兼容性，验证全批后一次提交。 [v3 系统提示词](prompts/ifm.v3.system.txt) [v3 用户提示词](prompts/ifm.v3.user.txt)
+
+`IFMFormatError` 区分 JSON 和结构异常与语义未决。剩余预算允许时，带格式错误反馈重试一遍，发送相同候选与 Family State。调用、用量和解析结果分别记录。第二次失败、无预算、传输失败、显式未决或 Family 语义不兼容均停止当前轨迹。技术未知保留有效性掩码，后续动作不生成训练标签。
+
 ## 3. FGD fallback 类型和异常
 
 [fgd.py](fgd.py) 的 `fallback_result` 保留 Core、Peripheral，将已知 Extra-thematic 与 Core-Unexpressed 过滤并写诊断。所有 FE 行先按结构、角色唯一性和抽取值锚定规则校验，未知类型与非法结构作为技术异常。FrameNet 查询侧也明确区分已知过滤类型与未知类型。合法空 Frame 仍可返回正常结果。合成验证覆盖过滤、合法空值、未知类型、非法字段、解析失败，以及 Replay 停在当前技术未知步并遮蔽 Novelty 标签。
@@ -50,13 +58,19 @@
 ## 5. Pilot 配置、预算和运行状态
 
 - [搜索验证配置](configs/pilot.v2.json) 关闭生成，[完整端到端验证配置](configs/pilot-e2e.v2.json) 开启生成，K=3。两个模板均保留 5 次 Expansion 与原有初始策略超参数。30 次仍可手动配置。
-- [runtime.py](runtime.py) 对初始化预留 Initialization、FGD fallback 与 IFM 各一次。每次扩展前预留 Expansion、可能的 FGD fallback 和 IFM 各一次。生成模式同时保留 K 次生成调用。若搜索达到安全上限，已有的可生成 Family 仍可使用预留调用，并记录搜索预算限制。
+- [runtime.py](runtime.py) 对初始化或每次 Expansion 预留主调用、一次 FGD fallback、一次 IFM，以及启用时的一次 IFM 格式重试。生成模式同时保留 K 次生成调用。5 步 K=3 的最坏预算为 27 次，低于默认上限 30。若搜索达到安全上限，已有的可生成 Family 仍可使用预留调用，并记录搜索预算限制。
 - 运行清单、批次报告和分析分别记录搜索完成情况和生成结果。显式区分关停、未启动、成功、Family 不足、生成器主动拒绝以及技术失败。并列记录实际成功数、Family 缺额、主动拒绝数和失败数。合成测试覆盖这些状态及受限搜索先停、生成仍可执行的边界。
 
 **剩余风险。** 调用上限按尝试次数保守预留。真实运行的 token、超时与实际费用仍受所选服务和定价影响。
 
-## 离线验收与交付
+## 上一轮离线验收
 
 - Python 3.11、PyTorch CPU。新版 24 项 unittest 通过，编译和 Git diff 静态检查通过。原基线代码和归档本轮未改动。上一轮报告的基线 T18 CRLF 哈希校验问题仍属于既有问题。
 - 搜索和端到端 Mock CLI 各使用相同的 3 条合成 Claim，各执行 15 次模拟 Expansion。搜索模式全部搜索完成且生成关闭；端到端模式全部搜索完成，成功生成 5 个挑战，累计缺 4 个 Family 名额。两次运行都记录 0 次真实 API 请求。
 - 本轮只执行了历史日志结构审计、静态检查及 Mock/合成测试。真实历史重放、正式数据构建、真实训练、真实在线搜索和大型模型下载停留在待审查后的手动阶段。 [手动运行指南](RUNBOOK.md)
+
+## Pilot 实跑审查后的离线验收
+
+- 当前检查使用已保存的 v2 实跑请求和产物。31 个步骤仍未尝试，三轨迹投影后共有 51 个潜在动作。17 条有效监督来自完整轨迹批次，实际训练另复用早期 MSC 单步，共 18 条。公开副本保留实际结构、遮蔽自由文本和隐私字段。 [运行报告及证据](results/pilot_20261201/PILOT_REPORT.md)
+- 32 项离线测试通过。回归测试覆盖正向对象的四个字段、合法 `NONE`、单次重试、预算耗尽、重复格式失败、明确未决和越界分组。合成 Replay 验证连续格式失败停止在当前动作、Family 未提交、标签为未知。离线复核用原 checkpoint 跑完 5 步 Mock 并产出 2 个模拟挑战。真实 API 调用为 0。
+- Replay 与 Training 的工作树源码哈希及其差异原因已记录。当前正常 checkpoint 加载校验 v3 的语义指纹，离线复核校验原 v2 冻结数据和 checkpoint 的语义指纹。样本覆盖、模型协议遵循情况和实际费用仍待人工运行确认。 [手动运行指南](RUNBOOK.md)

@@ -1,0 +1,39 @@
+{
+  "architecture": {
+    "embedding_dim": 384,
+    "hidden": 128,
+    "heads": 4,
+    "ffn": 256,
+    "head_width": 128,
+    "dropout": 0.1
+  },
+  "encoder": {
+    "repo": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "prefix": "query: ",
+    "max_length": 512
+  },
+  "mode": "real",
+  "environment_version": "958338549d8f2204b043a78659962614c1e65c94f9137d463eac45cc0ce5dabc",
+  "dataset_version": "search28_20261126-v2-projected-pilot",
+  "data_contracts": {
+    "projection": "online-graph-projection-v1",
+    "prefix_replay": "projected-prefix-replay-v2",
+    "training_sample": "action-family-outcome-v2"
+  },
+  "dataset_manifest_sha256": "cdc0abed5f73fc92e4585c7a508736d9bdff63cc2849b372eb8244bc4d88ea67",
+  "config": {
+    "batch_size": 32,
+    "epochs": 30,
+    "patience": 5,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "overlap_weight": 0.5
+  },
+  "seed": 42,
+  "code": {
+    "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
+    "learned_source_sha256": "02ecf3445001a61d83bc0436e6345d8d3115e793298be005a76dedaf46d70ad2"
+  },
+  "saved_pilot": true
+}

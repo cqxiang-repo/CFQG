@@ -1,6 +1,9 @@
 from copy import deepcopy
+from contextlib import redirect_stdout
 from dataclasses import replace
+from io import StringIO
 import json
+import logging
 from unittest.mock import patch
 
 from cfqg.admission import hard_admission
@@ -14,8 +17,9 @@ from ..contracts import PROJECTION_VERSION, TechnicalError
 from ..data import validate_sample
 from ..mock import MockLLM, parser
 from ..projection import project_trace
-from ..replay import replay_trace
-from ..runtime import make_decomposer
+from ..replay import replay_batch, replay_trace
+from ..replay_progress import hide_unused_top_p_notice
+from ..runtime import SemanticSession, make_decomposer
 from .test_semantics import OfflineCase
 
 
@@ -73,6 +77,14 @@ def make_trajectory(settings, path, with_old_branches):
 
 
 class TestProjectedReplay(OfflineCase):
+    def test_replay_mutes_only_the_known_top_p_notice(self):
+        logger = logging.getLogger("transformers.generation.configuration_utils")
+        notice = "The following generation flags are not valid and may be ignored: ['top_p']."
+        with self.assertLogs(logger, level="WARNING") as logs, hide_unused_top_p_notice():
+            logger.warning(notice)
+            logger.warning("other configuration warning")
+        self.assertEqual([record.getMessage() for record in logs.records], ["other configuration warning"])
+
     def settings(self):
         settings = Settings()
         # Exercise a legally admitted entity with a test-only relation variant. The
@@ -149,6 +161,62 @@ class TestProjectedReplay(OfflineCase):
         self.assertIsNone(rows[0]["labels"]["new_family"])
         self.assertFalse(validate_sample(rows[0]))
         self.assertNotIn("expansion", manifest["totals"]["calls_by_stage"])
+
+    def test_ifm_format_retry_failure_masks_action_and_stops_replay(self):
+        settings = self.settings()
+        traj = make_trajectory(settings, self.output, True)
+        directory = self.output / "ifm_unknown"
+        original = MockLLM.call
+        attempts = []
+
+        def incomplete_match(client, stage, system, user):
+            result = original(client, stage, system, user)
+            if stage == "family":
+                request = json.loads(user)
+                if request["candidates"][0]["source_action_id"] is not None:
+                    attempts.append(request)
+                    decisions = json.loads(result.text)["decisions"]
+                    decisions[-1]["decision"]["match"] = None
+                    return replace(result, text=json.dumps({"decisions": decisions}))
+            return result
+
+        with patch.object(MockLLM, "call", incomplete_match):
+            rows, manifest = replay_trace(traj, directory, settings, make_decomposer(settings, True), True)
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["families"], attempts[1]["families"])
+        self.assertIn("field match", attempts[1]["format_correction"])
+        self.assertEqual(manifest["status"], "failed")
+        self.assertEqual([row["historical_step"] for row in rows], [3])
+        row = rows[0]
+        self.assertEqual(row["status"], "technical_unknown")
+        self.assertIsNone(row["labels"]["new_family"])
+        self.assertIsNone(row["observed_family_ids"])
+        self.assertFalse(validate_sample(row))
+        self.assertEqual(row["families_after"], read_json(directory / "initial_state.json")["families"])
+        self.assertEqual(manifest["totals"]["parser_results_by_stage"]["family"],
+                         {"attempted": 3, "accepted": 1, "rejected": 2})
+
+    def test_replay_progress_and_interrupt_keep_valid_label_counts(self):
+        settings = self.settings()
+        trajectory = make_trajectory(settings, self.output, True)
+        projection = project_trace(trajectory, settings.registry, settings.data["search"])
+        output = self.output / "replay"
+        output.mkdir()
+        original = SemanticSession.observe
+
+        def interrupt(session, claim, objective, graph, new_ids, step, action_id):
+            if step == 4:
+                raise KeyboardInterrupt
+            return original(session, claim, objective, graph, new_ids, step, action_id)
+
+        with patch.object(SemanticSession, "observe", interrupt), redirect_stdout(StringIO()) as console:
+            summary = replay_batch([(trajectory, projection)], output, settings, make_decomposer(settings, True),
+                                   True, show_progress=True)
+        self.assertEqual((summary["status"], summary["valid_rows"], summary["unknown_rows"]), ("interrupted", 1, 1))
+        self.assertIn("步骤 1/3（历史第 3 步）", console.getvalue())
+        self.assertIn("开始本地 FST 分析", console.getvalue())
+        self.assertIn("可训练标签 1 条，未知 1 条", console.getvalue())
+        self.assertEqual(read_json(output / "replay_summary.json"), summary)
 
     def test_retained_action_causality_and_attempt_are_rechecked(self):
         settings = self.settings()

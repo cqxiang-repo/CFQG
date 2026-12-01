@@ -17,6 +17,7 @@ from .data import build_dataset, split_groups
 from .outputs import csv_rows, report
 from .projection import project_trace
 from .replay import replay_batch
+from .replay_progress import hide_unused_top_p_notice
 from .runtime import make_decomposer, run_claim
 
 HISTORY = DEFAULT.parents[2] / "results" / "search28_20261126" / "raw"
@@ -51,6 +52,8 @@ def args_parser():
             sub.add_argument("--frozen-split", type=Path)
         if name in {"train", "evaluate"}:
             sub.add_argument("--dataset", type=Path, required=True)
+            sub.add_argument("--saved-pilot", action="store_true",
+                             help="Use a frozen pilot dataset with its recorded environment for offline testing")
         if name == "train":
             sub.add_argument("--resume", action="store_true")
         if name == "evaluate":
@@ -59,6 +62,8 @@ def args_parser():
         if name == "analyze":
             sub.add_argument("--runs", type=Path, nargs="+", required=True)
             sub.add_argument("--judgments", type=Path)
+    checkpoint = commands.add_parser("check-checkpoint", help="Check a real AFIT checkpoint using local assets")
+    checkpoint.add_argument("--dataset", required=True, type=Path)
     assets = commands.add_parser("download-assets")
     assets.add_argument("--asset", choices=("fst", "framenet", "encoder"), action="append", required=True)
     assets.add_argument("--confirm-download", action="store_true")
@@ -176,6 +181,15 @@ def execute(args):
     if command == "download-assets":
         download_assets(settings, args.asset, args.confirm_download)
         return 0
+    if command == "check-checkpoint":
+        from .afit import make_encoder
+        from .train import restore_dataset_model
+        checkpoint = settings.resolve(settings.data["assets"]["checkpoint"])
+        _, control, _ = restore_dataset_model(checkpoint, settings, make_encoder(settings, False),
+                                              False, args.dataset)
+        print(f"[AFIT] checkpoint 已通过当前真实语义环境、E5 和数据集校验：{checkpoint}\n"
+              f"语义指纹：{control['environment_version']}", flush=True)
+        return 0
     mock = not getattr(args, "real", False)
     if command in {"run", "replay"} and not mock:
         settings.guard_real(args.real)
@@ -183,6 +197,8 @@ def execute(args):
         raise ValueError("Select historical trajectories explicitly using --trajectory or --limit")
     if command in {"audit", "replay"}:
         output = new_output(args.output, [args.raw])
+        if command == "replay":
+            print(f"[Replay] {'Mock' if mock else '真实'}模式，正在读取归档并核验历史动作。输出：{output}", flush=True)
         traces = list(archive_traces(args.raw, settings.registry))
         if command == "audit":
             audit_report(traces, output, settings.registry, settings.data["search"])
@@ -205,9 +221,12 @@ def execute(args):
         empty = [t.id for t, projection in projected if not projection.steps]
         if empty:
             raise ValueError(f"No potential actions in the selected projected prefixes: {empty}")
-        result = replay_batch(projected, output, settings, make_decomposer(settings, mock),
-                              mock, confirmed=args.real)
-        return int(any(t["status"] != "complete" for t in result["trajectories"]))
+        print(f"[Replay] {len(projected)} 条轨迹通过投影，共 {sum(len(p.steps) for _, p in projected)} 个可尝试动作。"
+              f"正在准备{'合成分析器' if mock else '本地 FST 和 FrameNet'}。", flush=True)
+        with hide_unused_top_p_notice():
+            result = replay_batch(projected, output, settings, make_decomposer(settings, mock),
+                                  mock, confirmed=args.real, show_progress=True)
+        return 130 if result["status"] == "interrupted" else int(result["status"] != "complete")
     if command == "run":
         return run_batch(args, settings, mock)
     if command == "build":
@@ -223,9 +242,10 @@ def execute(args):
         from .train import evaluate_model, training_loop
         output = new_output(args.output, [args.dataset], getattr(args, "resume", False))
         if command == "train":
-            training_loop(settings, args.dataset, output, mock, args.resume)
+            training_loop(settings, args.dataset, output, mock, args.resume, saved_pilot=args.saved_pilot)
         else:
-            evaluate_model(settings, args.dataset, args.checkpoint, args.split, output, mock)
+            evaluate_model(settings, args.dataset, args.checkpoint, args.split, output, mock,
+                           saved_pilot=args.saved_pilot)
         return 0
     output = new_output(args.output, args.runs)
     analyze_runs(args.runs, output, args.judgments)

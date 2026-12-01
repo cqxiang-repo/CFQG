@@ -16,6 +16,7 @@ from .fgd import FALLBACK_REVISION
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = HERE / "configs" / "pilot.v2.json"
+FGD_IFM_STAGES = ("decomposition", "family")
 
 
 def files_hash(paths):
@@ -40,6 +41,8 @@ class Settings:
         self.path = path
         if d["version"] != VERSION:
             raise ValueError("Unexpected learned-search configuration version")
+        if type(d.setdefault("ifm_format_retry", True)) is not bool:
+            raise ValueError("ifm_format_retry must be a boolean")
         s, limits = d["search"], d["limits"]
         for k, value in {**limits, **s}.items():
             if k in {"near_top_delta", "challenge_enabled", "policy"}:
@@ -69,6 +72,11 @@ class Settings:
                            max_atomic_depth=s["max_atomic_depth"],
                            max_attempts_per_action=s["max_attempts_per_action"])
         b["decomposition"]["max_calls_per_claim"] = s["max_fgd_nodes"]
+        self.fgd_ifm_provider = None
+        if d.get("fgd_ifm_provider"):
+            self.fgd_ifm_provider = self.load_fgd_ifm_provider(self.resolve(d["fgd_ifm_provider"]))
+            for stage in FGD_IFM_STAGES:
+                b["model"][stage] = self.fgd_ifm_provider["model"][stage]
         if b["search"]["targets_per_expansion"] != 1 or b["search"]["semantic_node_merge"]:
             raise ValueError("Pilot expects the archived one-tail, no-merge Registry contract")
         self.registry = Registry(BASELINE / "config" / "atomic_registry.json")
@@ -86,17 +94,47 @@ class Settings:
     def asset(self, name):
         return self.resolve(self.data["assets"][name]["path"])
 
+    def load_fgd_ifm_provider(self, path):
+        provider = read_json(path)
+        if (not isinstance(provider, dict) or set(provider) != {"base_url", "api_key", "api_key_env", "model"}
+                or not all(isinstance(value, str) for value in provider.values())
+                or not provider["model"].strip()):
+            raise ValueError(f"Invalid FGD/IFM provider configuration: {path}")
+        cfg = deepcopy(self.baseline)
+        cfg["api"].update(base_url=provider["base_url"], api_key=provider["api_key"],
+                          api_key_env=provider["api_key_env"], base_url_env="",
+                          allow_insecure_http=False, extra_body={}, extra_headers={}, token_limit_field="max_tokens")
+        for stage in FGD_IFM_STAGES:
+            cfg["model"][stage] = provider["model"]
+        api_settings(cfg, require_key=False)
+        return cfg
+
     def manifest(self, mock):
         d = deepcopy(self.data)
         d.pop("allow_real_api", None)
         d.pop("api_models", None)
+        providers = {}
+        if self.fgd_ifm_provider and not mock:
+            api = api_settings(self.fgd_ifm_provider, require_key=False)
+            providers = {stage: {"base_url": api["base_url"], "model": self.baseline["model"][stage]}
+                         for stage in FGD_IFM_STAGES}
         return {"mode": "mock" if mock else "real", "config": d, "code": self.code,
-                "environment_version": self.environment(mock), "data_contracts": DATA_CONTRACTS.copy()}
+                "environment_version": self.environment(mock), "data_contracts": DATA_CONTRACTS.copy(),
+                "stage_api_providers": providers}
 
     def semantic_contract(self, mock):
         d = self.data
         b = self.baseline
         api = api_settings(b, require_key=False)
+        api_contract = {"endpoint": None if mock else api["base_url"],
+                        "extra_body_digest": digest(api["extra_body"]),
+                        "extra_headers_digest": digest(api["extra_headers"]),
+                        "token_limit_field": api["token_limit_field"], "send_temperature": api["send_temperature"]}
+        if self.fgd_ifm_provider and not mock:
+            alternate = api_settings(self.fgd_ifm_provider, require_key=False)
+            api_contract["fgd_ifm_provider"] = {"endpoint": alternate["base_url"], "stages": FGD_IFM_STAGES,
+                                                "token_limit_field": alternate["token_limit_field"],
+                                                "send_temperature": alternate["send_temperature"]}
         learned = ("contracts", "fgd", "families", "runtime", "projection", "replay") + (("mock",) if mock else ())
         return {"version": VERSION, "candidate_contract": "core-peripheral-plus-nonroot-proposition-v1",
                 "mock": mock, "registry": self.registry.hash,
@@ -110,13 +148,10 @@ class Settings:
                 "prompt_input_caps": {key: d["limits"][key] for key in
                                       ("max_input_characters", "ifm_input_characters")},
                 "prompts": self.prompts.versions, "model": b["model"], "sampling": b["llm_sampling"],
-                "api": {"endpoint": None if mock else api["base_url"],
-                        "extra_body_digest": digest(api["extra_body"]),
-                        "extra_headers_digest": digest(api["extra_headers"]),
-                        "token_limit_field": api["token_limit_field"], "send_temperature": api["send_temperature"]},
+                "api": api_contract,
                 "fst": {k: v for k, v in d["assets"]["fst"].items() if k != "path"},
                 "framenet": d["assets"]["framenet_release"], "ifm_prompt_version": IFM_PROMPT_VERSION,
-                "ifm": IFM_REVISION}
+                "ifm": IFM_REVISION, "ifm_format_retry": d["ifm_format_retry"]}
 
     def environment(self, mock):
         return digest(self.semantic_contract(mock))
@@ -131,6 +166,10 @@ class Settings:
         if (forbidden & api["extra_body"].keys() or api["allow_insecure_http"] or
                 not api["base_url"].startswith("https://")):
             raise ValueError("Invalid API override or insecure endpoint")
+        if self.fgd_ifm_provider:
+            alternate = api_settings(self.fgd_ifm_provider, require_key=False)
+            if not alternate["api_key"].strip() or alternate["api_key"].startswith("SET_"):
+                raise ValueError(f"Set api_key in {self.data['fgd_ifm_provider']} or set {alternate['api_key_env']}")
         models = self.baseline["model"]
         for stage in ("initialization", "decomposition", "expansion", "family", "generation"):
             if not models[stage].strip() or models[stage].startswith("SET_"):
@@ -143,16 +182,14 @@ class Settings:
 def download_assets(settings, selection, confirmed):
     if not confirmed:
         raise ValueError("Model/data downloads require --confirm-download")
-    from huggingface_hub import snapshot_download
-
     for name in selection:
         if name == "framenet":
-            import nltk
-            target = str(settings.resolve(settings.data["assets"]["nltk_data"]))
-            for resource in ("framenet_v17", "wordnet", "omw-1.4"):
-                if not nltk.download(resource, download_dir=target, raise_on_error=True):
-                    raise RuntimeError(f"Corpus download failed: {resource}")
+            from .corpus_assets import install_corpora
+
+            install_corpora(settings.resolve(settings.data["assets"]["nltk_data"]))
             continue
+        from huggingface_hub import snapshot_download
+
         cfg = settings.data["assets"][name]
         if not re.fullmatch(r"[0-9a-f]{40}", cfg["revision"]):
             raise ValueError(f"Pin a full Hugging Face revision for {name}")

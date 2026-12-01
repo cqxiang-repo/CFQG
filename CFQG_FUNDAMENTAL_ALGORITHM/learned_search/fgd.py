@@ -148,6 +148,7 @@ class Decomposer:
         if key in self.cache:
             trace.event("fgd_cache_hit", node_id=node.id)
             return self.cache[key]
+        trace.event("fgd_started", node_id=node.id)
         start = perf_counter()
         diagnostics = []
         try:

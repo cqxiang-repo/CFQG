@@ -2,6 +2,7 @@
   "version": "cfqg-learned-v2.0",
   "baseline_config": "../../BFS/config.search.example.json",
   "allow_real_api": false,
+  "ifm_format_retry": true,
   "api_models": {},
   "dataset_version": "search28_20261126-v2-projected-pilot",
   "seed": 42,

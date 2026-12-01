@@ -1,5 +1,6 @@
 from collections import Counter
 from copy import deepcopy
+from dataclasses import replace
 import json
 from pathlib import Path
 from random import Random
@@ -20,12 +21,12 @@ from .. import BASELINE
 from ..audit import inspect_trace
 from ..config import Settings
 from ..contracts import TechnicalError, canonical_path, labels_for
-from ..families import IFM_SYSTEM, FamilyState, JointProvider, update_families
+from ..families import IFM_SYSTEM, FamilyState, IFMFormatError, JointProvider, update_families
 from ..fgd import Decomposer, FrameNetLookup, Instance, adapt_candidates, fallback_result, llm_fallback
-from ..mock import lookup
+from ..mock import MockLLM, lookup
 from ..policy import select_action
 from ..replay import replay_trace
-from ..runtime import make_decomposer
+from ..runtime import SemanticSession, make_decomposer, new_trace
 
 
 class OfflineCase(unittest.TestCase):
@@ -140,6 +141,40 @@ class TestFGD(OfflineCase):
 
 
 class TestFamilies(OfflineCase):
+    @staticmethod
+    def positive(match):
+        return {"match": match, "subject": "The sale in the candidate",
+                "attribute": "Time of the sale", "condition": "NONE"}
+
+    def test_new_group_is_partitioned_by_probe_mode_and_episode(self):
+        graph, node = make_graph()
+        fgd = make_decomposer(Settings(), True)
+        candidates = adapt_candidates(graph, node, fgd.decompose(node, self.fail, FakeTrace()), 0, None)
+        child = graph.add_node(text="A collected the bicycle.", kind="situation", created_at_step=1)
+        graph.add_edge(node.id, child.id, "HasSubEvent", "atomic", 1)
+        existence = adapt_candidates(graph, child, fgd.decompose(child, self.fail, FakeTrace()), 1, "A1")[-1]
+        different_episode = replace(candidates[1], episode_id="another_episode")
+        batch = [candidates[0], different_episode, existence]
+
+        def decisions(items, group):
+            return [{"candidate_id": item.candidate.id, "decision": self.positive(group),
+                     "reason": "fixture", "checkable_aspect": "fixture"}
+                    for item in items]
+
+        state, diagnostics = FamilyState(), []
+        result = update_families(node.text, "veracity", batch, state, lambda *a: decisions(batch, "NEW:g"), 1,
+                                 diagnostics=diagnostics)
+        self.assertEqual(result, ["F1", "F2", "F3"])
+        self.assertEqual([(f.episode_id, f.probe_mode) for f in state.families.values()],
+                         [(node.id, "ATTRIBUTE_VALUE"), ("another_episode", "ATTRIBUTE_VALUE"),
+                          (node.id, "EVENT_EXISTENCE")])
+        self.assertEqual([item["family_id"] for item in diagnostics], ["F2", "F3"])
+        before = state.snapshot()
+        another = adapt_candidates(graph, child, fgd.decompose(child, self.fail, FakeTrace()), 2, "A2")[-1:]
+        with self.assertRaisesRegex(TechnicalError, "Incompatible family scope or mode"):
+            update_families(node.text, "veracity", another, state, lambda *a: decisions(another, "F1"), 2)
+        self.assertEqual(state.snapshot(), before)
+
     def test_atomic_update_overlap_and_no_future_mutation(self):
         graph, node = make_graph()
         fgd = make_decomposer(Settings(), True)
@@ -148,15 +183,17 @@ class TestFamilies(OfflineCase):
         state = FamilyState()
 
         def provider(claim, objective, candidates, before, match="NEW:g"):
-            return [{"candidate_id": c.candidate.id, "relevant": "yes", "checkable": "yes",
-                     "counterfactual_usable": "yes", "reason": "fixture", "checkable_aspect": c.definition,
-                     "condition": "sale test", "subject": "bicycle", "attribute": "identity",
-                     "match": match} for c in candidates]
+            return [{"candidate_id": c.candidate.id, "decision": self.positive(match),
+                     "reason": "fixture", "checkable_aspect": c.definition} for c in candidates]
 
         self.assertEqual(update_families(node.text, "veracity", [], state, self.fail, 0), [])
         observed = update_families(node.text, "veracity", batch, state, provider, 0)
         self.assertEqual(observed, ["F1"])
         self.assertEqual(len(state.members["F1"]), 2)
+        target = state.members["F1"][0]
+        self.assertEqual((target.subject, target.attribute, target.condition),
+                         ("The sale in the candidate", "Time of the sale", "NONE"))
+        self.assertEqual(state.families["F1"].condition, "NONE")
         before = state.compact()
         snapshot = state.snapshot()
         new_batch = adapt_candidates(graph, node, result, 1, "A1")
@@ -175,9 +212,9 @@ class TestFamilies(OfflineCase):
         graph, node = make_graph()
         fgd = make_decomposer(Settings(), True)
         candidates = adapt_candidates(graph, node, fgd.decompose(node, self.fail, FakeTrace()), 0, None)
-        invalid = [{"candidate_id": c.candidate.id, "relevant": "yes", "checkable": "no",
-                    "counterfactual_usable": "yes", "reason": "fixture", "checkable_aspect": c.definition,
-                    "match": None, "subject": None, "attribute": None, "condition": None} for c in candidates]
+        invalid = [{"candidate_id": c.candidate.id, "reason": "fixture", "checkable_aspect": c.definition,
+                    "decision": {"relevant": "yes", "checkable": "no", "counterfactual_usable": "yes"}}
+                   for c in candidates]
         llm = SimpleNamespace(call=unittest.mock.Mock(return_value=SimpleNamespace(
             call_id="MOCK-IFM", text=json.dumps({"decisions": invalid}))))
         joint = JointProvider(llm, 20000)
@@ -188,14 +225,35 @@ class TestFamilies(OfflineCase):
         self.assertEqual(system, IFM_SYSTEM)
         self.assertNotIn("Output exactly one block", system)
         self.assertIn("B must independently confirm", system)
-        self.assertEqual(set(json.loads(user)), {"claim", "objective", "candidates", "families"})
-        for fields in ({"unexpected": "extra"}, {"condition": "unexpected non-null"}):
+        payload = json.loads(user)
+        self.assertEqual(set(payload), {"claim", "objective", "candidates", "families", "format_correction"})
+        self.assertIsNone(payload["format_correction"])
+        self.assertEqual([c["eligible_family_ids"] for c in payload["candidates"]], [[], []])
+        for fields in ({"unexpected": "extra"}, {"decision": None}, {"decision": "UNRESOLVED"},
+                       {"decision": {"relevant": "yes", "checkable": "yes", "counterfactual_usable": "yes"}}):
             decisions = invalid[:1] + [{**invalid[1], **fields}]
             fresh = FamilyState()
             with self.assertRaises(TechnicalError):
                 update_families(node.text, "veracity", candidates, fresh, lambda *args: decisions, 0)
             self.assertEqual(fresh.evaluated, {})
             self.assertEqual(fresh.snapshot(), [])
+
+    def test_missing_assignment_does_not_commit_an_earlier_valid_row(self):
+        graph, node = make_graph()
+        fgd = make_decomposer(Settings(), True)
+        batch = adapt_candidates(graph, node, fgd.decompose(node, self.fail, FakeTrace()), 0, None)
+        state = FamilyState()
+        decisions = [{"candidate_id": c.candidate.id, "decision": self.positive("NEW:C1"),
+                      "reason": "fixture", "checkable_aspect": c.definition} for c in batch]
+        for field, bad_value in (("match", None), ("subject", None), ("attribute", " "), ("condition", "")):
+            with self.subTest(field=field):
+                failure = {**decisions[1], "decision": {**decisions[1]["decision"], field: bad_value}}
+                with self.assertRaisesRegex(IFMFormatError, f"field {field}"):
+                    update_families(node.text, "veracity", batch, state, lambda *args: [decisions[0], failure], 0)
+                self.assertEqual(state.evaluated, {})
+                self.assertEqual(state.snapshot(), [])
+        self.assertEqual(state.evaluated, {})
+        self.assertEqual(state.snapshot(), [])
 
     def test_incomplete_batch_does_not_commit(self):
         graph, node = make_graph()
@@ -206,6 +264,58 @@ class TestFamilies(OfflineCase):
             update_families(node.text, "veracity", candidates, state, lambda *args: [], 0)
         self.assertEqual(state.snapshot(), [])
         self.assertEqual(state.evaluated, {})
+
+    def test_format_retry_is_bounded_logged_and_transactional(self):
+        for scenario, cap, responses in (
+            ("recovered", 2, ["not JSON", None]),
+            ("exhausted", 1, ["not JSON"]),
+            ("rejected_twice", 3, ["not JSON", '{"decisions": []}']),
+            ("unknown", 2, ["UNRESOLVED"]),
+            ("unknown_family", 2, ["F99"]),
+        ):
+            with self.subTest(scenario=scenario):
+                settings = Settings()
+                settings.baseline["limits"]["max_logical_calls_per_claim"] = cap
+                graph, node = make_graph()
+                trace = new_trace(self.output / scenario, {"claim_id": scenario, "claim": node.text},
+                                  settings, True, "bfs")
+                client = MockLLM(trace)
+                session = SemanticSession(settings, trace, make_decomposer(settings, True), True, llm=client)
+                users = []
+                original = client.call
+
+                def call(stage, system, user):
+                    normal = original(stage, system, user)
+                    users.append(json.loads(user))
+                    result = responses[len(users)-1]
+                    if result is None:
+                        return normal
+                    if result in {"UNRESOLVED", "F99"}:
+                        broken = json.loads(normal.text)
+                        broken["decisions"][-1]["decision"] = (
+                            result if result == "UNRESOLVED" else self.positive(result))
+                        result = json.dumps(broken)
+                    self.assertEqual(session.state.snapshot(), [])
+                    self.assertEqual(session.state.evaluated, {})
+                    return replace(normal, text=result)
+
+                with patch.object(client, "call", side_effect=call):
+                    if scenario == "recovered":
+                        self.assertEqual(session.observe(node.text, "veracity", graph, [node.id], 0, None), ["F1"])
+                        self.assertEqual(len(session.state.evaluated), 2)
+                    else:
+                        with self.assertRaises(TechnicalError):
+                            session.observe(node.text, "veracity", graph, [node.id], 0, None)
+                        self.assertEqual(session.state.snapshot(), [])
+                        self.assertEqual(session.state.evaluated, {})
+                self.assertEqual(trace.totals["calls_by_stage"], {"family": len(responses)})
+                attempts = trace.totals["parser_results_by_stage"]["family"]
+                self.assertEqual(attempts["accepted"], int(scenario == "recovered"))
+                self.assertEqual(attempts["rejected"], len(responses) - attempts["accepted"])
+                self.assertIsNone(users[0]["format_correction"])
+                if len(responses) == 2:
+                    self.assertEqual({**users[1], "format_correction": None}, users[0])
+                    self.assertIn("valid JSON", users[1]["format_correction"])
 
 
 class TestHistory(OfflineCase):

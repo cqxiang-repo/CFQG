@@ -1,0 +1,84 @@
+{
+  "mode": "offline_smoke",
+  "semantic_services": "mock",
+  "checkpoint_sha256": "3a78d2c6c9bb3a5e7d3d60aba1337be93dee85652254071ea6a7e584979e61ec",
+  "steps_completed": 5,
+  "scored_actions": 69,
+  "challenge_count": 2,
+  "api_requests": 0,
+  "online_fingerprint_matches": false,
+  "steps": [
+    {
+      "step": 1,
+      "status": "complete",
+      "labels": {
+        "new_family": 1,
+        "overlap": [
+          1
+        ],
+        "valid_mask": true
+      },
+      "observed_family_ids": [
+        "F1",
+        "F2"
+      ],
+      "scored_actions": 15
+    },
+    {
+      "step": 2,
+      "status": "complete",
+      "labels": {
+        "new_family": 0,
+        "overlap": [
+          0,
+          0
+        ],
+        "valid_mask": true
+      },
+      "observed_family_ids": [],
+      "scored_actions": 15
+    },
+    {
+      "step": 3,
+      "status": "complete",
+      "labels": {
+        "new_family": 0,
+        "overlap": [
+          0,
+          0
+        ],
+        "valid_mask": true
+      },
+      "observed_family_ids": [],
+      "scored_actions": 14
+    },
+    {
+      "step": 4,
+      "status": "complete",
+      "labels": {
+        "new_family": 0,
+        "overlap": [
+          0,
+          0
+        ],
+        "valid_mask": true
+      },
+      "observed_family_ids": [],
+      "scored_actions": 13
+    },
+    {
+      "step": 5,
+      "status": "complete",
+      "labels": {
+        "new_family": 0,
+        "overlap": [
+          0,
+          0
+        ],
+        "valid_mask": true
+      },
+      "observed_family_ids": [],
+      "scored_actions": 12
+    }
+  ]
+}

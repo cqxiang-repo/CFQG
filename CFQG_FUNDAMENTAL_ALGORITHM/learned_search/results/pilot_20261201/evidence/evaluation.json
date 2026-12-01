@@ -1,0 +1,166 @@
+{
+  "split": "test",
+  "purpose": "pilot_development",
+  "mode": "real",
+  "metrics": {
+    "loss": 0.9702567458152771,
+    "novelty_loss": 0.6880154609680176,
+    "overlap_loss": 0.564482569694519,
+    "novelty": {
+      "count": 12,
+      "positive_rate": 0.5833333333333334,
+      "auroc": 0.7142857142857143,
+      "auprc": 0.8385281385281385,
+      "brier": 0.2471882160994617,
+      "ece": 0.07191936671733856,
+      "f1": 0.7368421052631579
+    },
+    "overlap": {
+      "count": 142,
+      "positive_rate": 0.08450704225352113,
+      "auroc": 0.6160256410256411,
+      "auprc": 0.11083578480845618,
+      "brier": 0.18826234612068535,
+      "ece": 0.3335633389127087,
+      "f1": 0.0,
+      "macro_action_f1": 0.0
+    }
+  },
+  "breakdown": {
+    "relation": {
+      "oEffect": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.12005141385830953,
+        "ece": 0.34648436307907104,
+        "f1": 1.0
+      },
+      "xNeed": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.11922823368678692,
+        "ece": 0.34529441595077515,
+        "f1": 1.0
+      },
+      "oReact": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.11880089980331832,
+        "ece": 0.34467506408691406,
+        "f1": 1.0
+      },
+      "HasSubEvent": {
+        "count": 1,
+        "positive_rate": 0.0,
+        "auroc": null,
+        "auprc": null,
+        "brier": 0.42558573018951407,
+        "ece": 0.6523693203926086,
+        "f1": 0.0
+      },
+      "oWant": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.11614849090655355,
+        "ece": 0.34080564975738525,
+        "f1": 1.0
+      },
+      "Causes": {
+        "count": 1,
+        "positive_rate": 0.0,
+        "auroc": null,
+        "auprc": null,
+        "brier": 0.42759584706631415,
+        "ece": 0.6539081335067749,
+        "f1": 0.0
+      },
+      "xReact": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.11912646104134694,
+        "ece": 0.3451470136642456,
+        "f1": 1.0
+      },
+      "xEffect": {
+        "count": 1,
+        "positive_rate": 0.0,
+        "auroc": null,
+        "auprc": null,
+        "brier": 0.42905213551512134,
+        "ece": 0.6550207138061523,
+        "f1": 0.0
+      },
+      "xAttr": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.11394148085697964,
+        "ece": 0.33755218982696533,
+        "f1": 1.0
+      },
+      "xReason": {
+        "count": 1,
+        "positive_rate": 0.0,
+        "auroc": null,
+        "auprc": null,
+        "brier": 0.42784470580592426,
+        "ece": 0.654098391532898,
+        "f1": 0.0
+      },
+      "isBefore": {
+        "count": 1,
+        "positive_rate": 1.0,
+        "auroc": null,
+        "auprc": 1.0,
+        "brier": 0.12040213538989519,
+        "ece": 0.34699010848999023,
+        "f1": 1.0
+      },
+      "xIntent": {
+        "count": 1,
+        "positive_rate": 0.0,
+        "auroc": null,
+        "auprc": null,
+        "brier": 0.42848105907347644,
+        "ece": 0.6545846462249756,
+        "f1": 0.0
+      }
+    },
+    "depth": {
+      "0": {
+        "count": 12,
+        "positive_rate": 0.5833333333333334,
+        "auroc": 0.7142857142857143,
+        "auprc": 0.8385281385281385,
+        "brier": 0.2471882160994617,
+        "ece": 0.07191936671733856,
+        "f1": 0.7368421052631579
+      }
+    },
+    "source_dataset": {
+      "teleantifraud": {
+        "count": 12,
+        "positive_rate": 0.5833333333333334,
+        "auroc": 0.7142857142857143,
+        "auprc": 0.8385281385281385,
+        "brier": 0.2471882160994617,
+        "ece": 0.07191936671733856,
+        "f1": 0.7368421052631579
+      }
+    }
+  },
+  "checkpoint_sha256": "3a78d2c6c9bb3a5e7d3d60aba1337be93dee85652254071ea6a7e584979e61ec",
+  "seed": 42,
+  "environment_version": "958338549d8f2204b043a78659962614c1e65c94f9137d463eac45cc0ce5dabc"
+}

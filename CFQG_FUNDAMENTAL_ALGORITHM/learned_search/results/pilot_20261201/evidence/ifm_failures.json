@@ -1,0 +1,1825 @@
+[
+  {
+    "claim_id": "ROC",
+    "run": "full_replay",
+    "historical_step": 6,
+    "projected_step": 6,
+    "error": "TechnicalError: Invalid IFM field subject",
+    "labels": {
+      "new_family": null,
+      "overlap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "valid_mask": false
+    },
+    "observed_family_ids": null,
+    "call": {
+      "call_id": "L00012",
+      "stage": "family",
+      "status": "success",
+      "prompt_digest": "f0bbbe9661389b8356041a7d62e205b2b2cb86c3ac125680c57575bf23939864",
+      "normalized_usage": {
+        "input_tokens": 3129,
+        "output_tokens": 4321,
+        "total_tokens": 7450,
+        "complete": true
+      },
+      "reasoning_tokens": 3702,
+      "latency_seconds": 36.683554099989124
+    },
+    "parser_event": {
+      "event_type": "parser_result",
+      "stage": "family",
+      "call_id": "L00012",
+      "accepted": false,
+      "error": "Invalid IFM field subject",
+      "mechanically_repaired": false
+    },
+    "request": {
+      "system_prompt_sha256": "32dead2f43ba59a9cd5ede2ab5d652a5b96027c52f0a7791e34985feeb10c8ea",
+      "claim": "[ROC-TEXT-0001]",
+      "objective": "veracity",
+      "candidates": [
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A6",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6",
+            "F8",
+            "F9",
+            "F10",
+            "F11",
+            "F12",
+            "F14"
+          ],
+          "candidate": {
+            "id": "C24",
+            "slot_id": "S24",
+            "source_node_id": "N9",
+            "frame_id": "Giving",
+            "anchor_role": "Giver",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 6,
+            "original_candidate_ids": [
+              "C24"
+            ],
+            "source_slot_ids": [
+              "S24"
+            ],
+            "target": "[ROC-TEXT-0098]",
+            "known_constraint": "[ROC-TEXT-0029]"
+          },
+          "frame": "Giving",
+          "node_text": "[ROC-TEXT-0102]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "definition": "[ROC-TEXT-0098]",
+          "value": [
+            "[ROC-TEXT-0003]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A6",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6",
+            "F8",
+            "F9",
+            "F10",
+            "F11",
+            "F12",
+            "F14"
+          ],
+          "candidate": {
+            "id": "C25",
+            "slot_id": "S25",
+            "source_node_id": "N9",
+            "frame_id": "Giving",
+            "anchor_role": "Theme",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 6,
+            "original_candidate_ids": [
+              "C25"
+            ],
+            "source_slot_ids": [
+              "S25"
+            ],
+            "target": "[ROC-TEXT-0099]",
+            "known_constraint": "[ROC-TEXT-0103]"
+          },
+          "frame": "Giving",
+          "node_text": "[ROC-TEXT-0102]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "definition": "[ROC-TEXT-0099]",
+          "value": [
+            "[ROC-TEXT-0100]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A6",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F6",
+            "F8",
+            "F9",
+            "F10",
+            "F11",
+            "F12",
+            "F14"
+          ],
+          "candidate": {
+            "id": "C26",
+            "slot_id": "S26",
+            "source_node_id": "N9",
+            "frame_id": "Giving",
+            "anchor_role": "Recipient",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 6,
+            "original_candidate_ids": [
+              "C26"
+            ],
+            "source_slot_ids": [
+              "S26"
+            ],
+            "target": "[ROC-TEXT-0101]",
+            "known_constraint": "[ROC-TEXT-0030]"
+          },
+          "frame": "Giving",
+          "node_text": "[ROC-TEXT-0102]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "definition": "[ROC-TEXT-0101]",
+          "value": [
+            "[ROC-TEXT-0004]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "frame_source": null,
+          "fe_type": null,
+          "extracted": false,
+          "source_action_id": "A6",
+          "eligible_family_ids": [
+            "F5",
+            "F7",
+            "F13"
+          ],
+          "candidate": {
+            "id": "C27",
+            "slot_id": "S27",
+            "source_node_id": "N9",
+            "frame_id": "",
+            "anchor_role": "event_existence",
+            "source_type": "event_existence",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 6,
+            "original_candidate_ids": [
+              "C27"
+            ],
+            "source_slot_ids": [
+              "S27"
+            ],
+            "target": "[ROC-TEXT-0102]",
+            "known_constraint": "[ROC-TEXT-0104]"
+          },
+          "frame": null,
+          "node_text": "[ROC-TEXT-0102]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "definition": "",
+          "value": null
+        }
+      ],
+      "families": [
+        {
+          "id": "F1",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0006]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F2",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0008]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F3",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0009]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F4",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0010]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F5",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[ROC-TEXT-0011]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F6",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0012]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F7",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[ROC-TEXT-0013]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F8",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0014]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F9",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0015]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F10",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0016]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F11",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0017]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F12",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0018]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F13",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[ROC-TEXT-0019]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "id": "F14",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[ROC-TEXT-0020]",
+          "episode_scope": "[ROC-TEXT-0002]",
+          "condition": "[ROC-TEXT-0007]"
+        }
+      ]
+    },
+    "response": {
+      "finish_reason": "stop",
+      "decisions": [
+        {
+          "candidate_id": "C24",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": "F1",
+          "reason": "[ROC-TEXT-0105]",
+          "checkable_aspect": "[ROC-TEXT-0106]",
+          "subject": "[ROC-TEXT-0003]",
+          "attribute": "[ROC-TEXT-0107]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "candidate_id": "C25",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": "F3",
+          "reason": "[ROC-TEXT-0108]",
+          "checkable_aspect": "[ROC-TEXT-0109]",
+          "subject": "[ROC-TEXT-0100]",
+          "attribute": "[ROC-TEXT-0110]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "candidate_id": "C26",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": "F2",
+          "reason": "[ROC-TEXT-0111]",
+          "checkable_aspect": "[ROC-TEXT-0112]",
+          "subject": "[ROC-TEXT-0004]",
+          "attribute": "[ROC-TEXT-0113]",
+          "condition": "[ROC-TEXT-0007]"
+        },
+        {
+          "candidate_id": "C27",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[ROC-TEXT-0114]",
+          "checkable_aspect": "[ROC-TEXT-0115]",
+          "subject": null,
+          "attribute": null,
+          "condition": null
+        }
+      ]
+    },
+    "family_state_after": [
+      {
+        "id": "F1",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T1",
+        "first_step": 0,
+        "canonical_target": "[ROC-TEXT-0006]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T1",
+          "T10"
+        ]
+      },
+      {
+        "id": "F2",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T2",
+        "first_step": 0,
+        "canonical_target": "[ROC-TEXT-0008]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T2",
+          "T12"
+        ]
+      },
+      {
+        "id": "F3",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T3",
+        "first_step": 0,
+        "canonical_target": "[ROC-TEXT-0009]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T3",
+          "T11"
+        ]
+      },
+      {
+        "id": "F4",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T4",
+        "first_step": 0,
+        "canonical_target": "[ROC-TEXT-0010]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T4",
+          "T5",
+          "T6",
+          "T21"
+        ]
+      },
+      {
+        "id": "F5",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T7",
+        "first_step": 1,
+        "canonical_target": "[ROC-TEXT-0011]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T7",
+          "T23"
+        ]
+      },
+      {
+        "id": "F6",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T8",
+        "first_step": 2,
+        "canonical_target": "[ROC-TEXT-0012]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T8"
+        ]
+      },
+      {
+        "id": "F7",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T9",
+        "first_step": 2,
+        "canonical_target": "[ROC-TEXT-0013]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T9"
+        ]
+      },
+      {
+        "id": "F8",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T13",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0014]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T13"
+        ]
+      },
+      {
+        "id": "F9",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T14",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0015]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T14"
+        ]
+      },
+      {
+        "id": "F10",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T15",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0016]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T15"
+        ]
+      },
+      {
+        "id": "F11",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T16",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0017]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T16"
+        ]
+      },
+      {
+        "id": "F12",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T17",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0018]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T17"
+        ]
+      },
+      {
+        "id": "F13",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T18",
+        "first_step": 3,
+        "canonical_target": "[ROC-TEXT-0019]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T18"
+        ]
+      },
+      {
+        "id": "F14",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T22",
+        "first_step": 5,
+        "canonical_target": "[ROC-TEXT-0020]",
+        "episode_scope": "[ROC-TEXT-0002]",
+        "condition": "[ROC-TEXT-0007]",
+        "member_target_ids": [
+          "T22"
+        ]
+      }
+    ]
+  },
+  {
+    "claim_id": "TAF",
+    "run": "full_replay",
+    "historical_step": 13,
+    "projected_step": 13,
+    "error": "TechnicalError: Invalid IFM field match",
+    "labels": {
+      "new_family": null,
+      "overlap": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "valid_mask": false
+    },
+    "observed_family_ids": null,
+    "call": {
+      "call_id": "L00026",
+      "stage": "family",
+      "status": "success",
+      "prompt_digest": "f0bbbe9661389b8356041a7d62e205b2b2cb86c3ac125680c57575bf23939864",
+      "normalized_usage": {
+        "input_tokens": 5040,
+        "output_tokens": 6693,
+        "total_tokens": 11733,
+        "complete": true
+      },
+      "reasoning_tokens": 5517,
+      "latency_seconds": 56.0039575999981
+    },
+    "parser_event": {
+      "event_type": "parser_result",
+      "stage": "family",
+      "call_id": "L00026",
+      "accepted": false,
+      "error": "Invalid IFM field match",
+      "mechanically_repaired": false
+    },
+    "request": {
+      "system_prompt_sha256": "32dead2f43ba59a9cd5ede2ab5d652a5b96027c52f0a7791e34985feeb10c8ea",
+      "claim": "[TAF-TEXT-0001]",
+      "objective": "veracity",
+      "candidates": [
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C54",
+            "slot_id": "S54",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Speaker(s)",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C54"
+            ],
+            "source_slot_ids": [
+              "S54"
+            ],
+            "target": "[TAF-TEXT-0240]",
+            "known_constraint": "[TAF-TEXT-0059]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0240]",
+          "value": [
+            "[TAF-TEXT-0003]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C55",
+            "slot_id": "S55",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Hearer(s)",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C55"
+            ],
+            "source_slot_ids": [
+              "S55"
+            ],
+            "target": "[TAF-TEXT-0241]",
+            "known_constraint": "[TAF-TEXT-0069]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0241]",
+          "value": [
+            "[TAF-TEXT-0004]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C56",
+            "slot_id": "S56",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Topic",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C56"
+            ],
+            "source_slot_ids": [
+              "S56"
+            ],
+            "target": "[TAF-TEXT-0242]",
+            "known_constraint": "[TAF-TEXT-0249]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0242]",
+          "value": [
+            "[TAF-TEXT-0243]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Peripheral",
+          "extracted": false,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C57",
+            "slot_id": "S57",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Manner",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C57"
+            ],
+            "source_slot_ids": [
+              "S57"
+            ],
+            "target": "[TAF-TEXT-0244]",
+            "known_constraint": "[TAF-TEXT-0114]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0244]",
+          "value": null
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Peripheral",
+          "extracted": false,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C58",
+            "slot_id": "S58",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Time",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C58"
+            ],
+            "source_slot_ids": [
+              "S58"
+            ],
+            "target": "[TAF-TEXT-0245]",
+            "known_constraint": "[TAF-TEXT-0114]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0245]",
+          "value": null
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Peripheral",
+          "extracted": false,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C59",
+            "slot_id": "S59",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Place",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C59"
+            ],
+            "source_slot_ids": [
+              "S59"
+            ],
+            "target": "[TAF-TEXT-0246]",
+            "known_constraint": "[TAF-TEXT-0114]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0246]",
+          "value": null
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Peripheral",
+          "extracted": false,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F7",
+            "F8",
+            "F10",
+            "F11",
+            "F13",
+            "F14",
+            "F15",
+            "F18"
+          ],
+          "candidate": {
+            "id": "C60",
+            "slot_id": "S60",
+            "source_node_id": "N22",
+            "frame_id": "Discussing",
+            "anchor_role": "Medium",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C60"
+            ],
+            "source_slot_ids": [
+              "S60"
+            ],
+            "target": "[TAF-TEXT-0247]",
+            "known_constraint": "[TAF-TEXT-0114]"
+          },
+          "frame": "Discussing",
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "[TAF-TEXT-0247]",
+          "value": null
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "frame_source": null,
+          "fe_type": null,
+          "extracted": false,
+          "source_action_id": "A13",
+          "eligible_family_ids": [
+            "F6",
+            "F9",
+            "F12",
+            "F16",
+            "F17"
+          ],
+          "candidate": {
+            "id": "C61",
+            "slot_id": "S61",
+            "source_node_id": "N22",
+            "frame_id": "",
+            "anchor_role": "event_existence",
+            "source_type": "event_existence",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 13,
+            "original_candidate_ids": [
+              "C61"
+            ],
+            "source_slot_ids": [
+              "S61"
+            ],
+            "target": "[TAF-TEXT-0248]",
+            "known_constraint": "[TAF-TEXT-0250]"
+          },
+          "frame": null,
+          "node_text": "[TAF-TEXT-0248]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "definition": "",
+          "value": null
+        }
+      ],
+      "families": [
+        {
+          "id": "F1",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0006]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0007]"
+        },
+        {
+          "id": "F2",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0008]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0009]"
+        },
+        {
+          "id": "F3",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0010]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0011]"
+        },
+        {
+          "id": "F4",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0012]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0013]"
+        },
+        {
+          "id": "F5",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0014]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0015]"
+        },
+        {
+          "id": "F6",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[TAF-TEXT-0016]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0017]"
+        },
+        {
+          "id": "F7",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0018]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0019]"
+        },
+        {
+          "id": "F8",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0020]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0021]"
+        },
+        {
+          "id": "F9",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[TAF-TEXT-0022]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0023]"
+        },
+        {
+          "id": "F10",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0024]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0025]"
+        },
+        {
+          "id": "F11",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0026]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0027]"
+        },
+        {
+          "id": "F12",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[TAF-TEXT-0028]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0029]"
+        },
+        {
+          "id": "F13",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0030]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0031]"
+        },
+        {
+          "id": "F14",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0032]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0033]"
+        },
+        {
+          "id": "F15",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0034]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0035]"
+        },
+        {
+          "id": "F16",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[TAF-TEXT-0036]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0037]"
+        },
+        {
+          "id": "F17",
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "canonical_target": "[TAF-TEXT-0038]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0037]"
+        },
+        {
+          "id": "F18",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[TAF-TEXT-0039]",
+          "episode_scope": "[TAF-TEXT-0002]",
+          "condition": "[TAF-TEXT-0033]"
+        }
+      ]
+    },
+    "response": {
+      "finish_reason": "stop",
+      "decisions": [
+        {
+          "candidate_id": "C54",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0251]",
+          "checkable_aspect": "[TAF-TEXT-0252]",
+          "subject": "[TAF-TEXT-0003]",
+          "attribute": "[TAF-TEXT-0253]",
+          "condition": "[TAF-TEXT-0254]"
+        },
+        {
+          "candidate_id": "C55",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0255]",
+          "checkable_aspect": "[TAF-TEXT-0256]",
+          "subject": "[TAF-TEXT-0004]",
+          "attribute": "[TAF-TEXT-0257]",
+          "condition": "[TAF-TEXT-0258]"
+        },
+        {
+          "candidate_id": "C56",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0259]",
+          "checkable_aspect": "[TAF-TEXT-0260]",
+          "subject": "[TAF-TEXT-0261]",
+          "attribute": "[TAF-TEXT-0262]",
+          "condition": "[TAF-TEXT-0263]"
+        },
+        {
+          "candidate_id": "C57",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0264]",
+          "checkable_aspect": "[TAF-TEXT-0265]",
+          "subject": "[TAF-TEXT-0261]",
+          "attribute": "[TAF-TEXT-0266]",
+          "condition": "[TAF-TEXT-0267]"
+        },
+        {
+          "candidate_id": "C58",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0268]",
+          "checkable_aspect": "[TAF-TEXT-0269]",
+          "subject": "[TAF-TEXT-0261]",
+          "attribute": "[TAF-TEXT-0270]",
+          "condition": "[TAF-TEXT-0271]"
+        },
+        {
+          "candidate_id": "C59",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0272]",
+          "checkable_aspect": "[TAF-TEXT-0273]",
+          "subject": "[TAF-TEXT-0261]",
+          "attribute": "[TAF-TEXT-0274]",
+          "condition": "[TAF-TEXT-0275]"
+        },
+        {
+          "candidate_id": "C60",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0276]",
+          "checkable_aspect": "[TAF-TEXT-0277]",
+          "subject": "[TAF-TEXT-0261]",
+          "attribute": "[TAF-TEXT-0278]",
+          "condition": "[TAF-TEXT-0279]"
+        },
+        {
+          "candidate_id": "C61",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[TAF-TEXT-0280]",
+          "checkable_aspect": "[TAF-TEXT-0281]",
+          "subject": "[TAF-TEXT-0282]",
+          "attribute": "[TAF-TEXT-0283]",
+          "condition": "[TAF-TEXT-0284]"
+        }
+      ]
+    },
+    "family_state_after": [
+      {
+        "id": "F1",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T1",
+        "first_step": 0,
+        "canonical_target": "[TAF-TEXT-0006]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0007]",
+        "member_target_ids": [
+          "T1",
+          "T31",
+          "T34",
+          "T41"
+        ]
+      },
+      {
+        "id": "F2",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T2",
+        "first_step": 0,
+        "canonical_target": "[TAF-TEXT-0008]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0009]",
+        "member_target_ids": [
+          "T2",
+          "T42"
+        ]
+      },
+      {
+        "id": "F3",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T3",
+        "first_step": 0,
+        "canonical_target": "[TAF-TEXT-0010]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0011]",
+        "member_target_ids": [
+          "T3",
+          "T32",
+          "T35",
+          "T43"
+        ]
+      },
+      {
+        "id": "F4",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T4",
+        "first_step": 0,
+        "canonical_target": "[TAF-TEXT-0012]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0013]",
+        "member_target_ids": [
+          "T4"
+        ]
+      },
+      {
+        "id": "F5",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T5",
+        "first_step": 1,
+        "canonical_target": "[TAF-TEXT-0014]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0015]",
+        "member_target_ids": [
+          "T5"
+        ]
+      },
+      {
+        "id": "F6",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T6",
+        "first_step": 1,
+        "canonical_target": "[TAF-TEXT-0016]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0017]",
+        "member_target_ids": [
+          "T6"
+        ]
+      },
+      {
+        "id": "F7",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T7",
+        "first_step": 2,
+        "canonical_target": "[TAF-TEXT-0018]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0019]",
+        "member_target_ids": [
+          "T7",
+          "T48"
+        ]
+      },
+      {
+        "id": "F8",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T8",
+        "first_step": 2,
+        "canonical_target": "[TAF-TEXT-0020]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0021]",
+        "member_target_ids": [
+          "T8",
+          "T49"
+        ]
+      },
+      {
+        "id": "F9",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T9",
+        "first_step": 2,
+        "canonical_target": "[TAF-TEXT-0022]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0023]",
+        "member_target_ids": [
+          "T9",
+          "T50"
+        ]
+      },
+      {
+        "id": "F10",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T10",
+        "first_step": 3,
+        "canonical_target": "[TAF-TEXT-0024]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0025]",
+        "member_target_ids": [
+          "T10"
+        ]
+      },
+      {
+        "id": "F11",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T11",
+        "first_step": 3,
+        "canonical_target": "[TAF-TEXT-0026]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0027]",
+        "member_target_ids": [
+          "T11"
+        ]
+      },
+      {
+        "id": "F12",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T33",
+        "first_step": 6,
+        "canonical_target": "[TAF-TEXT-0028]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0029]",
+        "member_target_ids": [
+          "T33",
+          "T36"
+        ]
+      },
+      {
+        "id": "F13",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T37",
+        "first_step": 8,
+        "canonical_target": "[TAF-TEXT-0030]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0031]",
+        "member_target_ids": [
+          "T37",
+          "T46"
+        ]
+      },
+      {
+        "id": "F14",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T38",
+        "first_step": 8,
+        "canonical_target": "[TAF-TEXT-0032]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0033]",
+        "member_target_ids": [
+          "T38"
+        ]
+      },
+      {
+        "id": "F15",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T39",
+        "first_step": 8,
+        "canonical_target": "[TAF-TEXT-0034]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0035]",
+        "member_target_ids": [
+          "T39"
+        ]
+      },
+      {
+        "id": "F16",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T40",
+        "first_step": 8,
+        "canonical_target": "[TAF-TEXT-0036]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0037]",
+        "member_target_ids": [
+          "T40"
+        ]
+      },
+      {
+        "id": "F17",
+        "episode_id": "N1",
+        "probe_mode": "EVENT_EXISTENCE",
+        "first_target_id": "T47",
+        "first_step": 10,
+        "canonical_target": "[TAF-TEXT-0038]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0037]",
+        "member_target_ids": [
+          "T47"
+        ]
+      },
+      {
+        "id": "F18",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T52",
+        "first_step": 12,
+        "canonical_target": "[TAF-TEXT-0039]",
+        "episode_scope": "[TAF-TEXT-0002]",
+        "condition": "[TAF-TEXT-0033]",
+        "member_target_ids": [
+          "T52"
+        ]
+      }
+    ]
+  },
+  {
+    "claim_id": "MSC",
+    "run": "full_replay",
+    "historical_step": 1,
+    "projected_step": 1,
+    "error": "TechnicalError: Invalid IFM field match",
+    "labels": {
+      "new_family": null,
+      "overlap": [
+        null,
+        null,
+        null
+      ],
+      "valid_mask": false
+    },
+    "observed_family_ids": null,
+    "call": {
+      "call_id": "L00004",
+      "stage": "family",
+      "status": "success",
+      "prompt_digest": "f0bbbe9661389b8356041a7d62e205b2b2cb86c3ac125680c57575bf23939864",
+      "normalized_usage": {
+        "input_tokens": 2206,
+        "output_tokens": 5714,
+        "total_tokens": 7920,
+        "complete": true
+      },
+      "reasoning_tokens": 5082,
+      "latency_seconds": 53.29452619999938
+    },
+    "parser_event": {
+      "event_type": "parser_result",
+      "stage": "family",
+      "call_id": "L00004",
+      "accepted": false,
+      "error": "Invalid IFM field match",
+      "mechanically_repaired": false
+    },
+    "request": {
+      "system_prompt_sha256": "32dead2f43ba59a9cd5ede2ab5d652a5b96027c52f0a7791e34985feeb10c8ea",
+      "claim": "[MSC-TEXT-0001]",
+      "objective": "veracity",
+      "candidates": [
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A1",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "candidate": {
+            "id": "C6",
+            "slot_id": "S6",
+            "source_node_id": "N3",
+            "frame_id": "Emotion",
+            "anchor_role": "Experiencer",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 1,
+            "original_candidate_ids": [
+              "C6"
+            ],
+            "source_slot_ids": [
+              "S6"
+            ],
+            "target": "[MSC-TEXT-0032]",
+            "known_constraint": "[MSC-TEXT-0021]"
+          },
+          "frame": "Emotion",
+          "node_text": "[MSC-TEXT-0037]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "definition": "[MSC-TEXT-0032]",
+          "value": [
+            "[MSC-TEXT-0004]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A1",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "candidate": {
+            "id": "C7",
+            "slot_id": "S7",
+            "source_node_id": "N3",
+            "frame_id": "Emotion",
+            "anchor_role": "Stimulus",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 1,
+            "original_candidate_ids": [
+              "C7"
+            ],
+            "source_slot_ids": [
+              "S7"
+            ],
+            "target": "[MSC-TEXT-0033]",
+            "known_constraint": "[MSC-TEXT-0038]"
+          },
+          "frame": "Emotion",
+          "node_text": "[MSC-TEXT-0037]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "definition": "[MSC-TEXT-0033]",
+          "value": [
+            "[MSC-TEXT-0034]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "frame_source": "llm_fallback",
+          "fe_type": "Core",
+          "extracted": true,
+          "source_action_id": "A1",
+          "eligible_family_ids": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "candidate": {
+            "id": "C8",
+            "slot_id": "S8",
+            "source_node_id": "N3",
+            "frame_id": "Emotion",
+            "anchor_role": "State",
+            "source_type": "frame_element",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 1,
+            "original_candidate_ids": [
+              "C8"
+            ],
+            "source_slot_ids": [
+              "S8"
+            ],
+            "target": "[MSC-TEXT-0035]",
+            "known_constraint": "[MSC-TEXT-0039]"
+          },
+          "frame": "Emotion",
+          "node_text": "[MSC-TEXT-0037]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "definition": "[MSC-TEXT-0035]",
+          "value": [
+            "[MSC-TEXT-0036]"
+          ]
+        },
+        {
+          "episode_id": "N1",
+          "probe_mode": "EVENT_EXISTENCE",
+          "frame_source": null,
+          "fe_type": null,
+          "extracted": false,
+          "source_action_id": "A1",
+          "eligible_family_ids": [],
+          "candidate": {
+            "id": "C9",
+            "slot_id": "S9",
+            "source_node_id": "N3",
+            "frame_id": "",
+            "anchor_role": "event_existence",
+            "source_type": "event_existence",
+            "epistemic_status": "hypothetical",
+            "discovered_at_step": 1,
+            "original_candidate_ids": [
+              "C9"
+            ],
+            "source_slot_ids": [
+              "S9"
+            ],
+            "target": "[MSC-TEXT-0037]",
+            "known_constraint": "[MSC-TEXT-0040]"
+          },
+          "frame": null,
+          "node_text": "[MSC-TEXT-0037]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "definition": "",
+          "value": null
+        }
+      ],
+      "families": [
+        {
+          "id": "F1",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[MSC-TEXT-0006]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "condition": "[MSC-TEXT-0007]"
+        },
+        {
+          "id": "F2",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[MSC-TEXT-0008]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "condition": "[MSC-TEXT-0009]"
+        },
+        {
+          "id": "F3",
+          "episode_id": "N1",
+          "probe_mode": "ATTRIBUTE_VALUE",
+          "canonical_target": "[MSC-TEXT-0010]",
+          "episode_scope": "[MSC-TEXT-0002]",
+          "condition": "[MSC-TEXT-0011]"
+        }
+      ]
+    },
+    "response": {
+      "finish_reason": "stop",
+      "decisions": [
+        {
+          "candidate_id": "C6",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[MSC-TEXT-0041]",
+          "checkable_aspect": "[MSC-TEXT-0042]",
+          "subject": "[MSC-TEXT-0004]",
+          "attribute": "[MSC-TEXT-0043]",
+          "condition": "[MSC-TEXT-0044]"
+        },
+        {
+          "candidate_id": "C7",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[MSC-TEXT-0045]",
+          "checkable_aspect": "[MSC-TEXT-0046]",
+          "subject": "[MSC-TEXT-0004]",
+          "attribute": "[MSC-TEXT-0047]",
+          "condition": "[MSC-TEXT-0048]"
+        },
+        {
+          "candidate_id": "C8",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[MSC-TEXT-0049]",
+          "checkable_aspect": "[MSC-TEXT-0050]",
+          "subject": "[MSC-TEXT-0004]",
+          "attribute": "[MSC-TEXT-0051]",
+          "condition": "[MSC-TEXT-0052]"
+        },
+        {
+          "candidate_id": "C9",
+          "relevant": "yes",
+          "checkable": "yes",
+          "counterfactual_usable": "yes",
+          "match": null,
+          "reason": "[MSC-TEXT-0053]",
+          "checkable_aspect": "[MSC-TEXT-0054]",
+          "subject": "[MSC-TEXT-0004]",
+          "attribute": "[MSC-TEXT-0055]",
+          "condition": "[MSC-TEXT-0056]"
+        }
+      ]
+    },
+    "family_state_after": [
+      {
+        "id": "F1",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T1",
+        "first_step": 0,
+        "canonical_target": "[MSC-TEXT-0006]",
+        "episode_scope": "[MSC-TEXT-0002]",
+        "condition": "[MSC-TEXT-0007]",
+        "member_target_ids": [
+          "T1"
+        ]
+      },
+      {
+        "id": "F2",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T2",
+        "first_step": 0,
+        "canonical_target": "[MSC-TEXT-0008]",
+        "episode_scope": "[MSC-TEXT-0002]",
+        "condition": "[MSC-TEXT-0009]",
+        "member_target_ids": [
+          "T2"
+        ]
+      },
+      {
+        "id": "F3",
+        "episode_id": "N1",
+        "probe_mode": "ATTRIBUTE_VALUE",
+        "first_target_id": "T3",
+        "first_step": 0,
+        "canonical_target": "[MSC-TEXT-0010]",
+        "episode_scope": "[MSC-TEXT-0002]",
+        "condition": "[MSC-TEXT-0011]",
+        "member_target_ids": [
+          "T3"
+        ]
+      }
+    ]
+  }
+]

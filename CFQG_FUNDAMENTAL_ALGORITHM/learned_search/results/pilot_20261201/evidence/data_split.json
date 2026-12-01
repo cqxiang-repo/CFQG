@@ -1,0 +1,73 @@
+{
+  "mode": "real",
+  "purpose": "pilot_development",
+  "seed": 42,
+  "version": "search28_20261126-v2-projected-pilot",
+  "environment_version": "958338549d8f2204b043a78659962614c1e65c94f9137d463eac45cc0ce5dabc",
+  "data_contracts": {
+    "projection": "online-graph-projection-v1",
+    "prefix_replay": "projected-prefix-replay-v2",
+    "training_sample": "action-family-outcome-v2"
+  },
+  "code": {
+    "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
+    "learned_source_sha256": "ff1f4bc926dfa427cdb2d06b8786ac0adb6dafb86a68246fafc81ee2c510acfa"
+  },
+  "counts": {
+    "train": {
+      "actions": 5,
+      "claims": 1,
+      "novelty": {
+        "1": 4,
+        "0": 1
+      },
+      "overlap": {
+        "0": 36,
+        "1": 6
+      }
+    },
+    "validation": {
+      "actions": 1,
+      "claims": 1,
+      "novelty": {
+        "0": 1
+      },
+      "overlap": {
+        "0": 1
+      }
+    },
+    "test": {
+      "actions": 12,
+      "claims": 1,
+      "novelty": {
+        "1": 7,
+        "0": 5
+      },
+      "overlap": {
+        "0": 130,
+        "1": 12
+      }
+    }
+  },
+  "excluded": 2,
+  "claim_split": {
+    "ROC": "train",
+    "TAF": "test",
+    "MSC": "validation"
+  },
+  "source_dataset_manifest_sha256": "cdc0abed5f73fc92e4585c7a508736d9bdff63cc2849b372eb8244bc4d88ea67",
+  "split_files": {
+    "train": {
+      "source_sha256": "c05687bfdb63e9affdebb9151fb481cabf714b4bb81217e3d7450f3abecacf4f",
+      "redacted_sha256": "6308f147ace8b6380b4fc8be1ffd8b664b2d01dfad93c19c14ebb877075fa2b7"
+    },
+    "validation": {
+      "source_sha256": "907562324e7bba739f33050c591e37a2a87ff6655ffd3e280766d0bb44454a32",
+      "redacted_sha256": "68f1dfb5d784aab3ef453bf4f4609b2717b607caa984cc0d39f81bb1ef79024e"
+    },
+    "test": {
+      "source_sha256": "6b735f67b6bca8fa188e8454f39bd7553d525ca328b25f29dd39b51fbe5e1a28",
+      "redacted_sha256": "39b3fc0e628e5bd90d709bb249297936073911920a4d08fb162bf102e789d5f5"
+    }
+  }
+}

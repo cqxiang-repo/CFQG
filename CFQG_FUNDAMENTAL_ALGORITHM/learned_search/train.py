@@ -142,30 +142,43 @@ def read_checkpoint(path, device):
     return torch.load(path, map_location=device, weights_only=True)
 
 
-def load_data_manifest(settings, dataset, mock):
+def load_data_manifest(settings, dataset, mock, *, saved_pilot=False):
     manifest = read_json(dataset / "dataset_manifest.json")
     mode = "mock" if mock else "real"
-    if manifest["mode"] != mode or manifest["environment_version"] != settings.environment(mock):
+    if manifest["mode"] != mode:
+        raise ValueError("Data mode differs from the selected config")
+    if saved_pilot and manifest.get("purpose") != "pilot_development":
+        raise ValueError("--saved-pilot requires a dataset marked pilot_development")
+    if not saved_pilot and manifest["environment_version"] != settings.environment(mock):
         raise ValueError("Data mode or environment differs from the selected config")
     if manifest.get("data_contracts") != DATA_CONTRACTS or set(manifest["split_sha256"]) != set(PARTITIONS):
         raise ValueError("Incompatible dataset contracts or incomplete split hashes")
     for split, expected in manifest["split_sha256"].items():
-        if source_hash(dataset / f"{split}.jsonl") != expected:
+        path = dataset / f"{split}.jsonl"
+        if source_hash(path) != expected:
             raise ValueError(f"Dataset partition hash mismatch: {split}")
+        if saved_pilot:
+            rows = read_jsonl(path)
+            if not rows or any(row.get("mode") != mode or
+                               row.get("environment_version") != manifest["environment_version"] or
+                               not validate_sample(row) for row in rows):
+                raise ValueError(f"Saved pilot partition contains mixed environments or invalid samples: {split}")
     return manifest
 
 
-def training_loop(settings, dataset, output, mock, resume=False):
+def training_loop(settings, dataset, output, mock, resume=False, *, saved_pilot=False):
     timer = perf_counter()
-    data = load_data_manifest(settings, dataset, mock)
+    data = load_data_manifest(settings, dataset, mock, saved_pilot=saved_pilot)
     cfg = settings.data["train"]
     device = torch.device(settings.data["assets"]["device"])
     value = settings.data["seed"]
     seed_all(value)
+    print(f"[AFIT] 数据集 {dataset.name} 已校验，正在准备本地文本编码，设备 {device}。", flush=True)
     encoder = make_encoder(settings, mock)
     cache = EmbeddingCache(encoder)
     train = ActionDataset(dataset / "train.jsonl", cache)
     val = ActionDataset(dataset / "validation.jsonl", cache)
+    print(f"[AFIT] 训练 {len(train)} 条，验证 {len(val)} 条，最多 {cfg['epochs']} 轮。", flush=True)
     generator = torch.Generator().manual_seed(value)
     loader = DataLoader(train, batch_size=cfg["batch_size"], shuffle=True,
                         generator=generator, collate_fn=collate_actions)
@@ -179,6 +192,8 @@ def training_loop(settings, dataset, output, mock, resume=False):
                "data_contracts": data["data_contracts"],
                "dataset_manifest_sha256": source_hash(dataset / "dataset_manifest.json"),
                "config": cfg, "seed": value, "code": settings.code}
+    if saved_pilot:
+        control["saved_pilot"] = True
     start, best, stale, history = 0, math.inf, 0, []
     if resume:
         saved = read_checkpoint(output / "last.pt", device)
@@ -215,20 +230,24 @@ def training_loop(settings, dataset, output, mock, resume=False):
             atomic_checkpoint(output / "best.pt", saved)
         atomic_checkpoint(output / "last.pt", saved)
         write_jsonl(output / "training_log.jsonl", history)
+        print(f"[AFIT] 第 {epoch+1}/{cfg['epochs']} 轮，训练损失 {train_metrics['loss']:.4f}，"
+              f"验证损失 {val_metrics['loss']:.4f}，" + ("已更新 best.pt" if improved else "已保存 last.pt"),
+              flush=True)
     write_jsonl(output / "training_log.jsonl", history)
     summary = {"mode": data["mode"], "epochs": len(history), "best_validation_loss": best,
                "elapsed_seconds": perf_counter()-timer}
     write_json(output / "training_summary.json", summary)
     report(output / "training_summary.md", "AFIT training", summary)
+    print(f"[AFIT] 训练完成，最佳 checkpoint：{output / 'best.pt'}", flush=True)
     return summary
 
 
-def restore_model(path, settings, encoder, mock):
+def _restore_model(path, settings, encoder, mock, expected_environment):
     device = torch.device(settings.data["assets"]["device"])
     saved = read_checkpoint(path, device)
     control = saved["control"]
     if (control["encoder"] != encoder.identity or control["mode"] != ("mock" if mock else "real") or
-            control["environment_version"] != settings.environment(mock) or
+            control["environment_version"] != expected_environment or
             control.get("data_contracts") != DATA_CONTRACTS):
         raise ValueError("Checkpoint mode, encoder, semantic environment or data contracts mismatch")
     if control["architecture"]["embedding_dim"] != encoder.dim:
@@ -236,6 +255,19 @@ def restore_model(path, settings, encoder, mock):
     model = AFIT(**control["architecture"]).to(device)
     model.load_state_dict(saved["model"])
     return model, control
+
+
+def restore_model(path, settings, encoder, mock):
+    return _restore_model(path, settings, encoder, mock, settings.environment(mock))
+
+
+def restore_dataset_model(path, settings, encoder, mock, dataset, *, saved_pilot=False):
+    """Restore for offline use with an integrity-checked frozen dataset."""
+    data = load_data_manifest(settings, dataset, mock, saved_pilot=saved_pilot)
+    model, control = _restore_model(path, settings, encoder, mock, data["environment_version"])
+    if control["dataset_manifest_sha256"] != source_hash(dataset / "dataset_manifest.json"):
+        raise ValueError("Checkpoint and requested split must use the same frozen dataset manifest")
+    return model, control, data
 
 
 def make_scorer(settings, mock):
@@ -254,12 +286,11 @@ def make_scorer(settings, mock):
     return scorer
 
 
-def evaluate_model(settings, dataset, checkpoint, split, output, mock):
-    data = load_data_manifest(settings, dataset, mock)
+def evaluate_model(settings, dataset, checkpoint, split, output, mock, *, saved_pilot=False):
     encoder = make_encoder(settings, mock)
-    model, control = restore_model(checkpoint, settings, encoder, mock)
-    if control["dataset_manifest_sha256"] != source_hash(dataset / "dataset_manifest.json"):
-        raise ValueError("Checkpoint and requested split must use the same frozen dataset manifest")
+    model, control, data = restore_dataset_model(checkpoint, settings, encoder, mock, dataset,
+                                                 saved_pilot=saved_pilot)
+    print(f"[AFIT] 数据集 {dataset.name} 已校验，开始本地评价 {split} 集。", flush=True)
     rows = ActionDataset(dataset / f"{split}.jsonl", EmbeddingCache(encoder))
     loader = DataLoader(rows, batch_size=settings.data["train"]["batch_size"], collate_fn=collate_actions)
     scores, predictions = run_epoch(model, loader, next(model.parameters()).device,
@@ -280,4 +311,5 @@ def evaluate_model(settings, dataset, checkpoint, split, output, mock):
     write_jsonl(output / "predictions.jsonl", predictions)
     csv_rows(output / "predictions.csv", predictions)
     report(output / "evaluation.md", "AFIT evaluation", {k: v for k, v in summary.items() if k != "breakdown"})
+    print(f"[AFIT] 评价完成，共输出 {len(predictions)} 条预测。报告：{output / 'evaluation.json'}", flush=True)
     return summary

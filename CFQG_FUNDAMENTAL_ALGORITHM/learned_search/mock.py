@@ -38,15 +38,14 @@ class MockLLM:
                 fid = next((f["id"] for f in data["families"] if
                             f["episode_id"] == entry["episode_id"] and
                             f["probe_mode"] == entry["probe_mode"]), None)
-                decisions.append({"candidate_id": c["id"], "relevant": "yes",
-                                  "checkable": "yes" if valid else "no",
-                                  "counterfactual_usable": "yes" if valid else "no",
+                if valid:
+                    decision = {"match": fid or "NEW:" + entry["probe_mode"], "subject": "Synthetic event",
+                                "attribute": c["anchor_role"], "condition": "NONE"}
+                else:
+                    decision = {"relevant": "yes", "checkable": "no", "counterfactual_usable": "no"}
+                decisions.append({"candidate_id": c["id"], "decision": decision,
                                   "reason": "Synthetic feasibility fixture",
-                                  "checkable_aspect": "Synthetic " + c["anchor_role"],
-                                  "subject": entry["node_text"] if valid else None,
-                                  "attribute": c["anchor_role"] if valid else None,
-                                  "condition": "Synthetic condition" if valid else None,
-                                  "match": (fid or "NEW:"+entry["probe_mode"]) if valid else None})
+                                  "checkable_aspect": "Synthetic " + c["anchor_role"]})
             text = json.dumps({"decisions": decisions})
         elif stage == "decomposition":
             text = json.dumps({"frame": None, "trigger": None, "elements": []})
