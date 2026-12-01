@@ -33,6 +33,11 @@ def analyze_runs(sources, output, judgments=None):
             challenges = read_jsonl(path / "challenges.jsonl")
             record = {"run": str(path), "run_key": run_key, "claim_id": cid, "mode": run["learned"]["mode"],
                       "policy": run["search_policy"], "status": run["status"], "stop": run.get("stop_reason"),
+                      "search_status": run.get("search_status"), "search_stop": run.get("search_stop_reason"),
+                      "generation_status": run.get("generation_status"), "generation_error": run.get("generation_error"),
+                      "family_shortfall": run.get("family_shortfall"),
+                      "generation_abstentions": run.get("generation_abstention_count"),
+                      "generation_failures": run.get("generation_failure_count"),
                       "families_online": len(families), "expansions": run.get("expansion_attempts"),
                       "estimated_api_cost": run["actual_cost"]["estimated_cost"],
                       "api_tokens": run["actual_cost"]["total_tokens"], "api_requests": run["totals"]["api_requests"],
@@ -95,6 +100,8 @@ def analyze_runs(sources, output, judgments=None):
     csv_rows(output / "coverage_independent.csv", coverage)
     summary = {"total_runs": len(rows), "mode": rows[0]["mode"], "claims": len({r["claim_id"] for r in rows}),
                "statuses": dict(Counter(r["status"] for r in rows)),
+               "search_statuses": dict(Counter(r["search_status"] or "legacy_unreported" for r in rows)),
+               "generation_statuses": dict(Counter(r["generation_status"] or "legacy_unreported" for r in rows)),
                "blind_targets": len(blind), "independent_judgments": bool(judgments),
                "api_requests": sum(r["api_requests"] for r in rows),
                "total_api_tokens": sum(r["api_tokens"] for r in rows)

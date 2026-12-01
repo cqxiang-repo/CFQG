@@ -1,7 +1,9 @@
 """Transactional incremental Feasibility and Family Matching."""
 from dataclasses import dataclass, field
 import json
+from pathlib import Path
 import re
+from string import Template
 
 from cfqg.schema import FeasibilityResult, plain
 from cfqg.utils import digest
@@ -9,19 +11,13 @@ from cfqg.utils import digest
 from .contracts import TechnicalError
 
 GATES = ("relevant", "checkable", "counterfactual_usable")
-MATCH_PROMPT = """Use the feasibility criteria above for all provided candidates.
-An FE may be present but still leave a specific detail unknown. Consider its
-definition and the source condition. Never infer missing or false facts from null.
-Use the provided probe_mode and episode_id. Among valid targets, match only the
-same concrete episode, object, attribute or event test, and compatible condition.
-Grouping by broad topic is invalid. For an existing family use its ID. For new
-families use NEW:<group>, reusing a group in this batch only for the same test.
-Return a JSON object with exactly one key decisions. Each decision has:
-candidate_id, relevant, checkable, counterfactual_usable (each yes or no), reason,
-checkable_aspect, match, subject, attribute, condition. For an invalid candidate
-use match=null. For a valid candidate every text field must be nonempty. Return
-one decision per ID. Existing family representatives are frozen."""
-IFM_REVISION = digest(MATCH_PROMPT)
+TARGET_FIELDS = ("match", "subject", "attribute", "condition")
+DECISION_FIELDS = {"candidate_id", *GATES, "reason", "checkable_aspect", *TARGET_FIELDS}
+IFM_PROMPT_VERSION = "ifm.v2"
+PROMPT_DIR = Path(__file__).with_name("prompts")
+IFM_SYSTEM = (PROMPT_DIR / f"{IFM_PROMPT_VERSION}.system.txt").read_text(encoding="utf-8")
+IFM_USER = Template((PROMPT_DIR / f"{IFM_PROMPT_VERSION}.user.txt").read_text(encoding="utf-8"))
+IFM_REVISION = digest([IFM_PROMPT_VERSION, IFM_SYSTEM, IFM_USER.template])
 
 
 @dataclass(frozen=True)
@@ -90,7 +86,7 @@ def update_families(claim, objective, candidates, state, provider, step):
         raise TechnicalError("IFM decisions must be an array")
     decisions = {}
     for decision in raw:
-        if not isinstance(decision, dict):
+        if not isinstance(decision, dict) or set(decision) != DECISION_FIELDS:
             raise TechnicalError("Malformed IFM decision")
         key = required_text(decision, "candidate_id")
         if key not in by_id or key in decisions:
@@ -105,10 +101,9 @@ def update_families(claim, objective, candidates, state, provider, step):
         gates = [decision.get(name) for name in GATES]
         if any(value not in ("yes", "no") for value in gates):
             raise TechnicalError(f"Missing or unknown feasibility gate for {cid}")
-        match = decision.get("match")
         eligible = all(value == "yes" for value in gates)
-        if not eligible and ("match" not in decision or match is not None):
-            raise TechnicalError(f"Invalid family assignment for infeasible candidate {cid}")
+        if not eligible and any(decision[key] is not None for key in TARGET_FIELDS):
+            raise TechnicalError(f"Target fields must be null for infeasible candidate {cid}")
         aspect = required_text(decision, "checkable_aspect")
         evaluated[cid] = FeasibilityResult(cid, aspect, *(v == "yes" for v in gates),
                                           required_text(decision, "reason"))
@@ -141,22 +136,20 @@ def update_families(claim, objective, candidates, state, provider, step):
 
 
 class JointProvider:
-    def __init__(self, llm, prompts, trace, max_characters):
-        self.llm, self.prompts, self.trace = llm, prompts, trace
+    def __init__(self, llm, max_characters):
+        self.llm = llm
         self.max_characters = max_characters
         self.last_call_id = None
 
     def __call__(self, claim, objective, candidates, families):
         self.last_call_id = None
-        system, _ = self.prompts.render("feasibility", verification_objective=objective,
-                                        original_claim=claim, candidate_blocks="")
-        # Preserve the three gate definitions and replace the old output format.
-        system = system.partition("Output exactly one block")[0] + "\n" + MATCH_PROMPT
-        user = json.dumps({"claim": claim, "objective": objective, "families": families,
-                           "candidates": plain(candidates)}, ensure_ascii=False)
-        if len(system) + len(user) > self.max_characters:
+        values = {"claim": claim, "objective": objective, "families": families,
+                  "candidates": plain(candidates)}
+        user = IFM_USER.substitute({key: json.dumps(value, ensure_ascii=False)
+                                    for key, value in values.items()})
+        if len(IFM_SYSTEM) + len(user) > self.max_characters:
             raise TechnicalError("IFM input exceeds configured character limit")
-        response = self.llm.call("family", system, user)
+        response = self.llm.call("family", IFM_SYSTEM, user)
         self.last_call_id = response.call_id
         result = json.loads(response.text)
         if not isinstance(result, dict) or set(result) != {"decisions"}:

@@ -1,63 +1,62 @@
-# CFQG V2.0 开发报告
+# CFQG V2.0 Pilot 开发与第一轮审查报告
 
-2026-12-01，代码开发与离线验证。开发前核对 GitHub `main` 为 `5588fa9a891b083199d6540671f8b4d574fcce57`。在 `CFQG_1201` 从同一提交的本地克隆建立 `cfqg-v2-pilot` 分支。改动均位于 `CFQG_FUNDAMENTAL_ALGORITHM/learned_search/`。
+2026-12-01。第一轮审查以 `cfqg-v2-pilot` 的 `4b648acff96d0693eca63a65f5d9f3bbb5143ebb` 为起点。改动集中在 `CFQG_FUNDAMENTAL_ALGORITHM/learned_search/`。审核范围沿用冻结的 AFIT、E5、双头 Pointwise BCE、策略、模型超参数及 ATOMIC Registry。
 
-## 文件清单、方案映射和代码审查索引
+## 1. 历史图投影和前缀重放
 
-| 阶段 | 文件与入口 | 优先审查 |
-|---|---|---|
-| P0 审计 | [audit.py](audit.py) 的 `archive_traces`、`inspect_trace`、`validate_step` | 共享根哈希、实际 Expansion 调用、Admission、合法动作池、前后状态及 delta |
-| P1 FGD | [fgd.py](fgd.py) 的 `FSTParser`、`FrameNetLookup`、`Decomposer`、`adapt_candidates` | 主 Frame、触发词定位、FE 类型与空值、一次 fallback、Slot 适配 |
-| P2 IFM | [families.py](families.py) 的 `update_families`、`JointProvider`， [runtime.py](runtime.py) 的 `SemanticSession.observe` | 三门判定、全批校验后提交、同批去重、首代表冻结 |
-| P2 Replay 和标签 | [replay.py](replay.py) 的 `replay_trace`、`base_sample`，[data.py](data.py) 的 `build_dataset`、`split_groups` | 先冻结前缀后接纳 delta、缺失屏蔽、Claim 分组、归档实体标记 |
-| P3 AFIT | [afit.py](afit.py) 的 `AFIT.forward`、`pointwise_loss`、`ActionScorer.score`，[train.py](train.py) 的 `training_loop`、`evaluate_model` | 空集哨兵、Padding、双头 BCE、向量缓存、checkpoint 恢复 |
-| P3 策略 | [policy.py](policy.py) 的 `select_action`，[contracts.py](contracts.py) 的 `canonical_path`、`action_features` | 近分距离、探索间隔、并列规则、路径因果性 |
-| P4 运行及分析 | [runtime.py](runtime.py) 的 `run_claim`、`expansion`，[__main__.py](__main__.py)、[analysis.py](analysis.py) | 安全上限、真实模式门控、结果与成本、训练组 Random、独立评价 |
+[projection.py](projection.py) 的 `project_trace` 以已审计的共享 Initialization 和连续历史步为输入，逐步构建在线图契约允许的节点。保留初始化主节点及经允许的 ATOMIC Admission 得到的节点。旧 `entity_reference` 节点和依赖它们的 ATOMIC 子树在重放前移除。当历史动作的来源被移除时，记录历史步和原因。该动作不会进入可监督样本，图中的旧 Slot、Target 或 Family 也不会进入新版状态。
 
-其余新文件为包入口 `__init__.py`、Mock 提供者 `mock.py`、输出工具 `outputs.py`、版本化配置 `configs/pilot.v2.json`、软件依赖 `requirements{,-real}.txt`、`examples/mock_claims.jsonl`、`tests/`、`.gitignore`、`README.md` 和 `RUNBOOK.md`。历史代码与原始轨迹没有文件改动。
+对保留动作在当前投影图中重算完整合法池、来源路径、深度和尝试次数，复查已存 Expansion 的结构 Admission，核对节点和边的因果关系。当前 Pilot 与归档的深度与尝试限制相同，测试也比对投影合法池与历史合法池中保留下来的部分。合法 ATOMIC Admission 直接接纳的 entity 类型仍可保留。使用归档节点 ID 追踪来源，`historical_step` 保留原始步号，`projected_step` 为过滤后的连续步号，兼容字段 `step` 等于历史步号。
 
-## 复用与实现
+[replay.py](replay.py) 的重放从投影初始图开始，只把保留节点交给共用的 `SemanticSession.observe`。Family 之前的快照、动作结果及 Family 之后的状态均由投影序列得到。历史 Expansion 只读。Replay 在 `projection.json` 记录节点与动作的过滤统计；`audit` 可单独生成相同结构统计，无需语义重放。合成测试用同一条干净前缀和含旧实体子树的前缀核对 FGD 调用、Family Before/After、Novelty 与 Overlap，并验证直接接纳的 entity 能保留。另测试来源路径、尝试次数异常时拒绝投影。
 
-- 直接使用基线 BFS 版 Registry、Claim Initialization、Expansion Prompt 和 Parser、结构化 Admission、GraphStore 和 Challenge Generation。新版适配对象带上已有 Candidate 和 Slot 类型，以及 Frame、FE、来源动作、作用域和 probe mode。
-- FGD 优先匹配主谓词词面或采用唯一合法 Frame，其他歧义进入 fallback。FrameNet 查询补齐全部 Core 和 Peripheral，保留同角色多值。未抽取置 `null`，Extra-thematic 过滤。Core-Unexpressed、未知及未锚定的角色值可追踪。旧分解 Prompt 会提名 Open Slot 并记录实体，因此采用遵循新契约的窄 fallback Prompt。
-- IFM 在一次结构化调用复用基线 `relevant`、`checkable`、`counterfactual_usable` 三门定义。程序执行合取，覆盖校验通过后创建 Family 或归入已有 ID。ID 按首次发现顺序稳定分配，代表与条件冻结，来源成员逐步追加。
-- 在线和 Replay 共用 `SemanticSession.observe`。Replay 使用已有 Expansion 和 Admission 的图，逐步重分解共享根和新接纳节点。共享根的 FGD 及已验证 IFM 结果可复用，每条轨迹维护自己的 Family 状态。旧 Family 和旧局部增益仅用于诊断。
-- Novel 标签是本步实际产出相对动作前 Family 集合的非空差集。Overlap 按动作前 Family 顺序对齐。正常 NONE 或结构拒绝形成观测零产出，未知技术步骤屏蔽并停止重放。训练按 Claim 分组，支持显式同源/近重复分组和冻结划分。
-- 在线对合法池批量打分，近分时使用 Node/Relation 的历史方向距离，每第 5 步由 seeded RNG 探索。为完整日志保留探索轮次的分数。默认从最早出现的不同 Family 取至多 K 个，由基线生成器选择可行成员，并传递 IFM 检验依据和来源条件。独立盲评可导出匿名目标并导入人工或统一评审判定。
+### 只读审计结果
 
-## 只读审计结果
+| 策略 | 历史轨迹数 | 原可靠前缀动作 | 投影保留动作 | 过滤动作 |
+|---|---:|---:|---:|---:|
+| BFS | 28 | 718 | 421 | 297 |
+| DFS | 28 | 705 | 426 | 279 |
+| Random | 28 | 659 | 231 | 428 |
+| 合计 | 84 | 2,082 | 1,078 | 1,004 |
 
-| 策略 | 轨迹 | 历史完整 | 历史部分 | 历史失败 | 可靠前缀动作 |
-|---|---:|---:|---:|---:|---:|
-| BFS | 28 | 11 | 17 | 0 | 718 |
-| DFS | 28 | 13 | 14 | 1 | 705 |
-| Random | 28 | 9 | 16 | 3 | 659 |
-| 合计 | 84 | 33 | 47 | 4 | 2,082 |
+原始档案中 33 条完整、47 条部分完成、4 条失败。结构投影通过 84 条轨迹，83 条轨迹和全部 28 条 Claim 仍有潜在可利用动作。84 条轨迹按各自连续前缀计，初始图节点合计从 201 降至 84，前缀终点节点合计从 3,306 降至 1,082。移除 1,451 个旧实体引用节点、773 个依赖实体引用的 ATOMIC 后代。过滤 784 个从旧实体引用节点执行的动作，以及 220 个从其后代执行的动作。
 
-28 条 Claim 均恢复至少一个动作，三策略的共享起点哈希一致。Claim 来源为 ROCStories 10、TeleAntiFraud 8、MSC 7、SHARE 3。归档清单记有 2,467 次 Expansion，事件有 2,463 个已提交步骤。26 条轨迹在首次 Expansion 技术失败处截断，另有缺失终态和未提交选择。四条历史失败轨迹也保留了可恢复前缀。按来源 ATOMIC 深度 0/1/2 分别有 802/485/795 个动作。新版监督标签数量要等真实重放后确定。
+实际执行关系覆盖从 22 类降至 15 类。七种在这批归档中失去执行覆盖的关系为 `AtLocation`、`CapableOf`、`Desires`、`HasProperty`、`MadeUpOf`、`NotDesires`、`ObjectUse`。审计产物包含逐策略和逐轨迹的节点及动作数量、过滤原因、各关系的选中频数和合法池暴露量。投影后的暴露量在保留决策的合法池上计数。
 
-历史环境签名分成各 42 条的两组，核心指纹分别为 `908f01a3…` 与 `e8ff194a…`。归档的 Expansion 模型 ID、Registry 哈希和 30/3 预算一致。报告记录逐轨迹签名供审查。已核对本地项目和下载目录，未找到可验证归属的 120/880 冻结清单。
+**剩余风险。** 1,078 是允许进入新版语义重放的动作上限，最终标签数有待有效性判断。历史行为策略曾在更大的图上选择动作，结构投影无法还原反事实选路。关系覆盖收缩需在后续 Pilot 解读中说明。现有归档和 Registry 下合法 ATOMIC entity 的保留能力由合成图验证。
 
-## AFIT 维度、训练与日志
+## 2. 独立 IFM Prompt
 
-- 冻结文本编码器产出 `d0` 维向量。动作输入为 `[B,N,4,d0]`，字段为 Claim、Node、Relation、Path。Meta 为 `[B,N,2]`，来自归一化深度和尝试次数。Family 输入为 `[B,M,d0]`，由布尔 mask 区分真实项和 padding。
-- 四路投影和 ACT 构成长度 5 的序列。每个动作独立通过 1 层、4 heads 的 Fusion Transformer，隐藏维 128、FFN 256。Family 经共享投影和 LayerNorm，对空集合启用 EMPTY_F。Padding 和哨兵均排除出 Overlap 的有效统计和损失。
-- Overlap logits 为 `[B,N,M]`，Novel logits 为 `[B,N]`。Novel Head 接收模型预测的 overlap max、mean、`log(1+M)` 与空集合标志。Novel BCE 对动作平均，辅助 BCE 先在各动作的有效 Family 对内平均再按动作平均，默认权重 0.5。
-- 训练使用 AdamW、CosineAnnealing、验证集 loss early stopping。保存优化器、调度器、随机状态、数据哈希和 encoder revision。在线复用特征构造、冻结向量缓存和投影后 Family 缓存。
-- 历史调用成本、新版 API usage 和本地推理分别计量。基线解析保留 reasoning token，避免重复计费。未知 usage 或未配置价格时完整费用保留为空。FST 内部 tokenizer token 暂无计量，本地时延和次数已记录。
+[System Prompt](prompts/ifm.v2.system.txt) 与 [User Prompt](prompts/ifm.v2.user.txt) 独立版本化。系统说明保留 relevant、checkable 与 counterfactual_usable 三项判断，以及 B 独立确认错误前提的要求。新增对已抽取 FE 的更细未知信息、Claim 已明确的信息、未抽取 FE 的适用性及 `checkable_aspect` 贴合候选的要求。Family 按相同的具体检验依据和兼容的作用域、条件及 probe mode 匹配。
 
-## 离线验收
+[families.py](families.py) 的 `JointProvider` 按新文件构造一次请求，`update_families` 校验 JSON 顶层、一候选一决策、精确字段集、三门 yes/no，以及有效候选的四个目标字段必须非空、无效候选对应四字段必须为 null。全部通过后才修改状态，稳定 ID 和冻结首代表机制沿用原实现。Mock 测试覆盖请求内容、额外字段、无效字段与事务无部分提交。
 
-- Python 3.11 和本机 PyTorch CPU 环境。新版 16 项 unittest 通过，覆盖 FGD、事务更新、可靠前缀、数据泄漏、Claim 分组、AFIT mask/空集/变长、损失与反向传播、checkpoint、批量推理、动作策略、预算和 Mock 端到端挑战生成。
-- 独立 Mock CLI 使用 3 条合成 Claim，执行 15 次模拟 Expansion，真实 API 请求数为 0。
-- BFS 通用离线回归 20/20；Search Revision 回归 19/20。原有 T18 使用的旧版兼容表拒绝了仓库中 CRLF 版 `costs.py` 的原始字节哈希。原始本地克隆直接检查得到同样结果。该文件归一化 LF 后的哈希与旧兼容表一致。
-- 本次执行静态编译、只读审计和 Mock/合成测试。真实 FST、FrameNet/WordNet、E5、模型服务、Replay、正式数据构建、真实 AFIT 训练及真实在线实验尚未运行。
+**剩余风险。** 真实模型对严格 JSON 和 FE 适用性要求的遵循率、Family 误合并与漏合并仍待审查后的受控 Pilot 验证。
 
-## 需要确认的研究口径
+## 3. FGD fallback 类型和异常
 
-1. **在线实体建图。** 旧分解器输出独立的 `ENTITIES`，在图中形成 `entity_reference` 边。V2.0 的 FST/FrameNet 接口仅返回 Frame 和 FE，FE 可能是时间或属性。当前在线以 Initialization 和 ATOMIC Admission 给出的节点建图，Replay 保留历史实体引用。在 2,082 个可靠动作中，1,004 个的来源路径经过旧实体引用边，其中 784 个直接从此类实体节点执行。数据记录 `uses_archived_entity_reference`。正式比较前需确认新版的实体抽取契约，以及开发训练应保留、分层报告还是过滤此类动作。
-2. **存在性候选。** 基线由 Slot 构建 Candidate，实际归档常见 Slot 来源为 `anchored_refinement` 和 `unexpressed_element`，没有独立的事件存在性候选分支。依照 V2.0 对非主根存在性候选的要求，当前把非主根 situation/state 的事件存在性作为一个候选交由 IFM, 主根仍保留所有合格 FE。需确认这条默认范围。
-3. **真实模型。** 已核对公开适配 API、发布包、模型版本和语料依赖。需手动验证 FST 在当前英文/中文 Claim 上的触发匹配与 fallback 比例、IFM 联合 Prompt 的有效性与归并、实际服务商 token/费用字段，及生成结果中核验者确认规则。真实 FGD 与 E5 的设备、最长输入和开发参数应在首轮小规模验证后冻结。
-4. **后续范围。** Pilot 提供盲评数据交换、新环境训练组 Random 采集和 AFIT 离线评价。正式多策略/Direct 对照、下游模拟和真人试验属于 P5/P6。在线与 Replay 从独立 Attempt 恢复，训练从 checkpoint 恢复。正式 Claim 分组和评估协议需单独冻结。
+[fgd.py](fgd.py) 的 `fallback_result` 保留 Core、Peripheral，将已知 Extra-thematic 与 Core-Unexpressed 过滤并写诊断。所有 FE 行先按结构、角色唯一性和抽取值锚定规则校验，未知类型与非法结构作为技术异常。FrameNet 查询侧也明确区分已知过滤类型与未知类型。合法空 Frame 仍可返回正常结果。合成验证覆盖过滤、合法空值、未知类型、非法字段、解析失败，以及 Replay 停在当前技术未知步并遮蔽 Novelty 标签。
 
-适配参考 [FST 发布包](https://pypi.org/project/frame-semantic-transformer/1.0.0/)、[FST 接口文档](https://frame-semantic-transformer.readthedocs.io/en/latest/usage.html)、[NLTK FrameNet API](https://www.nltk.org/howto/framenet.html) 与 [E5-small 模型卡](https://huggingface.co/intfloat/multilingual-e5-small)。
+**剩余风险。** 真实服务对类型命名和 span 的遵循率尚未验证，失败会在日志中暴露并减少可用样本。
+
+## 4. 环境指纹与数据契约
+
+[config.py](config.py) 将运行时节点处理、候选与 IFM 更新、Graph 投影和 Replay 源码纳入环境指纹；同时纳入 Registry、基线初始化/解析/Admission、Prompt 内容、API 约束与动作合法性限制。搜索与端到端配置共享同一语义指纹，生成开关、生成配额和每次运行的 Expansion 数量仍作为运行配置记录。
+
+三个独立版本为 `online-graph-projection-v1`、`projected-prefix-replay-v2` 与 `action-family-outcome-v2`。它们分别记录在投影产物、Replay lineage、样本和兼容性清单中。[data.py](data.py) 与 [train.py](train.py) 核对样本、冻结划分、数据清单和模型 checkpoint 的相关版本。旧监督数据需要从归档重新生成。合成测试验证旧样本、旧 lineage 与旧数据清单被拒绝，关键运行代码变化会改变语义指纹。
+
+**剩余风险。** 整文件哈希有意偏保守，相关模块的纯记录改动也可能令旧产物需要重新验证。
+
+## 5. Pilot 配置、预算和运行状态
+
+- [搜索验证配置](configs/pilot.v2.json) 关闭生成，[完整端到端验证配置](configs/pilot-e2e.v2.json) 开启生成，K=3。两个模板均保留 5 次 Expansion 与原有初始策略超参数。30 次仍可手动配置。
+- [runtime.py](runtime.py) 对初始化预留 Initialization、FGD fallback 与 IFM 各一次。每次扩展前预留 Expansion、可能的 FGD fallback 和 IFM 各一次。生成模式同时保留 K 次生成调用。若搜索达到安全上限，已有的可生成 Family 仍可使用预留调用，并记录搜索预算限制。
+- 运行清单、批次报告和分析分别记录搜索完成情况和生成结果。显式区分关停、未启动、成功、Family 不足、生成器主动拒绝以及技术失败。并列记录实际成功数、Family 缺额、主动拒绝数和失败数。合成测试覆盖这些状态及受限搜索先停、生成仍可执行的边界。
+
+**剩余风险。** 调用上限按尝试次数保守预留。真实运行的 token、超时与实际费用仍受所选服务和定价影响。
+
+## 离线验收与交付
+
+- Python 3.11、PyTorch CPU。新版 24 项 unittest 通过，编译和 Git diff 静态检查通过。原基线代码和归档本轮未改动。上一轮报告的基线 T18 CRLF 哈希校验问题仍属于既有问题。
+- 搜索和端到端 Mock CLI 各使用相同的 3 条合成 Claim，各执行 15 次模拟 Expansion。搜索模式全部搜索完成且生成关闭；端到端模式全部搜索完成，成功生成 5 个挑战，累计缺 4 个 Family 名额。两次运行都记录 0 次真实 API 请求。
+- 本轮只执行了历史日志结构审计、静态检查及 Mock/合成测试。真实历史重放、正式数据构建、真实训练、真实在线搜索和大型模型下载停留在待审查后的手动阶段。 [手动运行指南](RUNBOOK.md)

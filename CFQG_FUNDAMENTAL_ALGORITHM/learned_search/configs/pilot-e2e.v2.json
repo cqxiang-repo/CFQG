@@ -1,0 +1,32 @@
+{
+  "version": "cfqg-learned-v2.0",
+  "baseline_config": "../../BFS/config.search.example.json",
+  "allow_real_api": false,
+  "api_models": {},
+  "dataset_version": "search28_20261126-v2-projected-pilot",
+  "seed": 42,
+  "search": {
+    "policy": "afit",
+    "max_expansions": 5,
+    "max_atomic_depth": 3,
+    "max_attempts_per_action": 1,
+    "max_fgd_nodes": 6,
+    "near_top_delta": 0.05,
+    "explore_every": 5,
+    "challenge_enabled": true,
+    "challenge_k": 3
+  },
+  "limits": {"max_calls": 30, "max_input_characters": 180000, "ifm_input_characters": 45000},
+  "assets": {
+    "fst": {"repo": "chanind/frame-semantic-transformer-base", "revision": "1bec94a380e67b6275a4d23887e596354a0640ab", "package_version": "1.0.0", "path": "../models/fst-base"},
+    "encoder": {"repo": "intfloat/multilingual-e5-small", "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3", "path": "../models/e5-small", "prefix": "query: ", "max_length": 512, "batch_size": 32},
+    "framenet_release": "1.7",
+    "nltk_data": "../models/nltk_data",
+    "checkpoint": "../artifacts/train/best.pt",
+    "device": "cpu"
+  },
+  "replay": {"max_fgd_nodes": 100, "max_calls": 100},
+  "afit": {"hidden": 128, "heads": 4, "ffn": 256, "head_width": 128, "dropout": 0.1, "score_chunk_size": 128, "mock_embedding_dim": 24},
+  "train": {"batch_size": 32, "epochs": 30, "patience": 5, "lr": 0.0003, "weight_decay": 0.01, "overlap_weight": 0.5},
+  "split": {"fractions": {"train": 0.7, "validation": 0.15, "test": 0.15}, "purpose": "pilot_development"}
+}

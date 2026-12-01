@@ -1,4 +1,5 @@
 """Learned rollout and the semantic update shared with historical replay."""
+from collections import Counter
 from dataclasses import asdict, replace
 from importlib.metadata import version
 from random import Random
@@ -94,7 +95,7 @@ class SemanticSession:
         self.llm = BoundedClient(llm if llm is not None else (
             MockLLM(trace) if mock else LLMClient(settings.baseline, trace)),
                                  settings.data["limits"]["max_input_characters"])
-        self.joint = JointProvider(self.llm, settings.prompts, trace,
+        self.joint = JointProvider(self.llm,
                                    settings.data["limits"]["ifm_input_characters"])
         self.root_cache = root_cache
         self.state = FamilyState()
@@ -217,11 +218,15 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
     rows, counts, history, challenges = [], {}, [], []
     step_record = None
     status, stop, error = "complete", "expansion_budget", None
+    search_status, search_stop = "not_run", None
+    requested = search["challenge_k"] if search["challenge_enabled"] else 0
+    generation_error, selected_count = None, 0
+    cap = settings.data["limits"]["max_calls"]
     stage = "initialization"
     try:
         # Reserve initialization, one FGD fallback and one IFM call for step 0.
-        if settings.data["limits"]["max_calls"] < 3:
-            raise BudgetExhausted(stage, settings.data["limits"]["max_calls"])
+        if cap < 3 + requested:
+            raise BudgetExhausted(stage, cap)
         initial = initialize_claim(record, graph, session.llm, settings.prompts, trace)
         stage = "initial_family_state"
         session.observe(record["claim"], initial.objective, graph, list(graph.nodes), 0, None)
@@ -235,10 +240,11 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
                 stop = "empty_frontier"
                 break
             # One Expansion and at most one fallback and IFM for its admitted node.
-            if trace.totals["calls"] + 3 > settings.data["limits"]["max_calls"]:
-                raise BudgetExhausted(stage, settings.data["limits"]["max_calls"])
+            if trace.totals["calls"] + 3 + requested > cap:
+                status, stop = "budget_limited", "call_budget"
+                break
             if len(session.processed_nodes) >= search["max_fgd_nodes"]:
-                stop = "fgd_budget"
+                status, stop = "budget_limited", "fgd_budget"
                 break
             features = [action_features(graph, a, settings.registry, counts, search["max_atomic_depth"],
                                         search["max_attempts_per_action"]) for a in pool]
@@ -275,9 +281,14 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
             trace.event("step_completed_v2", **step_record)
             save_semantics(trace, graph, session, rows)
             step_record = None
-        if search["challenge_enabled"]:
+        search_status = "budget_limited" if status == "budget_limited" else "complete"
+        search_stop = stop
+        if requested:
             stage = "generation"
-            selected_families = list(session.state.families.values())[:search["challenge_k"]]
+            selected_families = list(session.state.families.values())[:requested]
+            selected_count = len(selected_families)
+            if trace.totals["calls"] + selected_count > cap:
+                raise BudgetExhausted(stage, cap)
             by_id = {c.candidate.id: c.candidate for c in session.candidates}
             candidates, evaluations, eligible_families = [], [], []
             for f in selected_families:
@@ -293,11 +304,18 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
                 evaluations, eligible_families, initial.objective, settings.baseline, session.llm,
                 settings.prompts, trace, normalized_main_claim=graph.nodes[graph.initial_roots[0]].text)
             if any(ch.generation_status == "failed" for ch in challenges):
-                status, error = "partial", "At least one challenge generation failed"
+                generation_error = error = "At least one challenge generation failed"
+                if status == "complete":
+                    status = "partial"
     except FAILURES as exc:
         status = "budget_limited" if isinstance(exc, BudgetExhausted) else "partial" if graph.nodes else "failed"
         error = trace.scrub(f"{type(exc).__name__}: {exc}")
         stop = "call_budget" if isinstance(exc, BudgetExhausted) else stage
+        if stage == "generation":
+            generation_error = error
+        else:
+            search_status = "budget_limited" if isinstance(exc, BudgetExhausted) else "technical_failure"
+            search_stop = stop
         if step_record is not None:
             call_id = (step_record.get("observation", {}).get("call_id")
                        or getattr(exc, "call_id", None))
@@ -313,13 +331,27 @@ def run_claim(record, directory, settings, decomposer, scorer, mock, *, llm=None
     if stage == "generation" and not challenges:
         challenges = read_jsonl(trace.directory / "challenges.jsonl", optional=True)
     trace.jsonl("challenges.jsonl", challenges)
+    challenge_statuses = Counter(ch["generation_status"] for ch in plain(challenges))
+    shortfall = requested - selected_count if stage == "generation" else None
+    generation_status = "disabled" if not requested else "not_run"
+    if stage == "generation":
+        if generation_error or challenge_statuses["failed"]:
+            generation_status = "technical_failure"
+        elif challenge_statuses["abstained"]:
+            generation_status = "abstained"
+        elif shortfall:
+            generation_status = "family_shortage"
+        else:
+            generation_status = "success"
     trace.finish(status, stop_reason=stop, error=error, local_inference=local.totals,
                  wall_seconds=perf_counter()-timer, family_count=len(session.state.families),
                  expansion_attempts=trace.totals["calls_by_stage"].get("expansion", 0),
-                 requested_challenges=search["challenge_k"] if search["challenge_enabled"] else 0,
-                 selected_families_for_generation=min(search["challenge_k"], len(session.state.families))
-                 if search["challenge_enabled"] and stage == "generation" else 0,
-                 challenge_count=sum(ch["generation_status"] == "success" for ch in plain(challenges)))
+                 search_status=search_status, search_stop_reason=search_stop,
+                 generation_status=generation_status, generation_error=generation_error,
+                 requested_challenges=requested, selected_families_for_generation=selected_count,
+                 family_shortfall=shortfall, generation_abstention_count=challenge_statuses["abstained"],
+                 generation_failure_count=challenge_statuses["failed"],
+                 challenge_count=challenge_statuses["success"])
     if status != "complete" and error and error.startswith("KeyboardInterrupt:"):
         raise KeyboardInterrupt
     return trace.manifest

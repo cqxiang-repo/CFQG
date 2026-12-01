@@ -12,8 +12,10 @@ from cfqg.utils import digest, read_json, write_json, write_jsonl
 from .analysis import analyze_runs
 from .audit import archive_traces, audit_report
 from .config import DEFAULT, Settings, download_assets
+from .contracts import DATA_CONTRACTS
 from .data import build_dataset, split_groups
 from .outputs import csv_rows, report
+from .projection import project_trace
 from .replay import replay_batch
 from .runtime import make_decomposer, run_claim
 
@@ -100,6 +102,7 @@ def collect_output_rows(run_dir, record, manifest, mock):
          "behavior_policy": manifest["search_policy"], "step": row["step"],
          "mode": "mock" if mock else "real", "dataset_version": manifest["dataset_version"],
          "environment_version": manifest["learned"]["environment_version"],
+         "sample_contract": manifest["learned"]["data_contracts"]["training_sample"],
          "lineage": {"kind": "v2_on_policy", "seed": manifest["seed"],
                      "run": str(run_dir), "registry_hash": manifest["registry_hash"]},
          **{k: row.get(k) for k in ("action", "families_before", "status", "labels",
@@ -129,7 +132,8 @@ def run_batch(args, settings, mock):
         if not args.training_split:
             raise ValueError("Real Random collection requires a frozen training split manifest")
         split = read_json(args.training_split)
-        if split.get("mode") != "real" or split.get("environment_version") != settings.environment(False):
+        if (split.get("data_contracts") != DATA_CONTRACTS or split.get("mode") != "real" or
+                split.get("environment_version") != settings.environment(False)):
             raise ValueError("Random collection requires a real split from the same semantic environment")
         if any(split["claim_split"].get(c["claim_id"]) != "train" or
                split["claim_hashes"].get(c["claim_id"]) != sha256(c["claim"].encode()).hexdigest()
@@ -149,6 +153,13 @@ def run_batch(args, settings, mock):
         manifest = run_claim(record, run_dir, settings, decomposer, scorer, mock, confirmed=args.real)
         manifests.append({"claim_id": record["claim_id"], "directory": rid,
                           "status": manifest["status"], "error": manifest["error"],
+                          "search_status": manifest["search_status"],
+                          "search_stop_reason": manifest["search_stop_reason"],
+                          "generation_status": manifest["generation_status"],
+                          "generation_error": manifest["generation_error"],
+                          "family_shortfall": manifest["family_shortfall"],
+                          "generation_abstentions": manifest["generation_abstention_count"],
+                          "generation_failures": manifest["generation_failure_count"],
                           "expansions": manifest["expansion_attempts"],
                           "families": manifest["family_count"], "challenges": manifest["challenge_count"]})
         outcomes.extend(collect_output_rows(run_dir, record, manifest, mock))
@@ -174,9 +185,11 @@ def execute(args):
         output = new_output(args.output, [args.raw])
         traces = list(archive_traces(args.raw, settings.registry))
         if command == "audit":
-            audit_report(traces, output)
+            audit_report(traces, output, settings.registry, settings.data["search"])
+            audit = read_json(output / "trace_audit.json")
+            kept = {r["trajectory_id"] for r in audit["trajectories"] if r.get("projected_actions")}
             entries = [{"claim_id": t.manifest["claim_id"], "claim": t.manifest["original_claim"]}
-                       for t in traces if t.initial and t.steps]
+                       for t in traces if t.id in kept]
             if len({e["claim_id"] for e in entries}) >= 3:
                 write_json(output / "pilot_claim_split.json", {
                     "purpose": "pilot_development", "seed": settings.data["seed"],
@@ -188,7 +201,12 @@ def execute(args):
             if args.max_steps < 1:
                 raise ValueError("Replay max steps must be positive")
             selected = [replace(t, steps=t.steps[:args.max_steps]) for t in selected]
-        result = replay_batch(selected, output, settings, make_decomposer(settings, mock), mock, confirmed=args.real)
+        projected = [(t, project_trace(t, settings.registry, settings.data["search"])) for t in selected]
+        empty = [t.id for t, projection in projected if not projection.steps]
+        if empty:
+            raise ValueError(f"No potential actions in the selected projected prefixes: {empty}")
+        result = replay_batch(projected, output, settings, make_decomposer(settings, mock),
+                              mock, confirmed=args.real)
         return int(any(t["status"] != "complete" for t in result["trajectories"]))
     if command == "run":
         return run_batch(args, settings, mock)

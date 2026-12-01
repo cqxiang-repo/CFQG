@@ -1,0 +1,6 @@
+{
+  "claim": $claim,
+  "objective": $objective,
+  "candidates": $candidates,
+  "families": $families
+}

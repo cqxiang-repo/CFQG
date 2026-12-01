@@ -13,11 +13,12 @@ from cfqg.utils import digest
 from .contracts import CandidateContext, TechnicalError, canonical_path
 
 ALLOWED = {"core": "Core", "peripheral": "Peripheral"}
+FILTERED = {"extra-thematic", "core-unexpressed"}
 FALLBACK_PROMPT = """Describe only the internal semantic frame of this node.
 Reuse the central predicate when available. Return one JSON object with keys frame,
 trigger and elements. The frame and trigger are strings or null. Each element has
 name, type, definition and value (array of verbatim text spans, or null). Allowed
-type terms include Core, Peripheral and Extra-thematic. Include unexpressed roles
+types are Core, Peripheral, Extra-thematic, and Core-Unexpressed. Include unexpressed roles
 when applicable. If there is no usable frame use null and an empty elements list.
 Do not propose other events, judge checkability, or decompose any role."""
 FALLBACK_REVISION = digest(FALLBACK_PROMPT)
@@ -114,23 +115,27 @@ def fallback_result(payload, text):
         raise TechnicalError("invalid fallback frame")
     if trigger is not None and (not isinstance(trigger, str) or not trigger.strip() or trigger not in text):
         raise TechnicalError("invalid fallback trigger")
-    elements, seen = [], set()
+    elements, seen, diagnostics = [], set(), []
     for fe in items:
         if not isinstance(fe, dict) or set(fe) != {"name", "type", "definition", "value"}:
             raise TechnicalError("invalid fallback FE")
         name, kind, description, values = (fe[k] for k in ("name", "type", "definition", "value"))
         if not all(isinstance(x, str) and x.strip() for x in (name, kind, description)):
             raise TechnicalError("empty fallback FE field")
-        if kind.strip().casefold() not in ALLOWED:
-            continue
         if name.casefold() in seen or (values is not None and (
                 not isinstance(values, list) or not values or
                 not all(isinstance(s, str) and s.strip() and s in text for s in values))):
             raise TechnicalError("duplicated FE or unanchored fallback value")
         seen.add(name.casefold())
-        elements.append(Element(name, ALLOWED[kind.strip().casefold()], description,
-                                tuple(values) if values else None))
-    return Decomposition(frame, trigger, "llm_fallback", tuple(elements))
+        norm = kind.strip().casefold()
+        if norm in FILTERED:
+            diagnostics.append(f"filtered_fe:{name}:{kind}")
+        elif norm in ALLOWED:
+            elements.append(Element(name, ALLOWED[norm], description,
+                                    tuple(values) if values else None))
+        else:
+            raise TechnicalError(f"unknown fallback FE type: {kind}")
+    return Decomposition(frame, trigger, "llm_fallback", tuple(elements), tuple(diagnostics))
 
 
 class Decomposer:
@@ -163,8 +168,10 @@ class Decomposer:
                 if norm in ALLOWED:
                     elements.append(Element(name, ALLOWED[norm], definition,
                                             tuple(values[name.casefold()]) or None))
-                elif norm != "extra-thematic":
+                elif norm in FILTERED:
                     diagnostics.append(f"filtered_fe:{name}:{kind}")
+                else:
+                    raise TechnicalError(f"unknown FrameNet FE type: {kind}")
             result = Decomposition(frame.name, frame.trigger, "framenet", tuple(elements),
                                    tuple(diagnostics), frame.offset)
         except (TechnicalError, LookupError, ValueError, TypeError, AttributeError, RuntimeError,

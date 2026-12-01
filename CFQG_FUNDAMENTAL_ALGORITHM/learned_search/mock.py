@@ -43,8 +43,9 @@ class MockLLM:
                                   "counterfactual_usable": "yes" if valid else "no",
                                   "reason": "Synthetic feasibility fixture",
                                   "checkable_aspect": "Synthetic " + c["anchor_role"],
-                                  "subject": entry["node_text"], "attribute": c["anchor_role"],
-                                  "condition": "Synthetic condition",
+                                  "subject": entry["node_text"] if valid else None,
+                                  "attribute": c["anchor_role"] if valid else None,
+                                  "condition": "Synthetic condition" if valid else None,
                                   "match": (fid or "NEW:"+entry["probe_mode"]) if valid else None})
             text = json.dumps({"decisions": decisions})
         elif stage == "decomposition":

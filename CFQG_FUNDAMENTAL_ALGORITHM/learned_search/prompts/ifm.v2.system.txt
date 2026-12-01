@@ -1,0 +1,18 @@
+Evaluate candidate directions for a counterfactual challenge about the supplied claim. A is the claimant. B is the verifier who will speak the challenge. You do not know B's private ground truth. B must independently confirm the false premise before using any challenge. Do not state or invent private ground truth.
+
+Evaluate each candidate independently on three gates.
+
+- relevant: Does this specific direction meaningfully test the claimed experience, event, or relationship? The target may concern the stated event or a plausibly connected hypothetical episode already supplied in the candidate and its source path. Reject unrelated trivia or speculative private facts without a useful connection to the claim.
+- checkable: Could B reasonably know or independently establish whether the proposed premise is false? B may use their own experience, belongings, participation, observations, or records. Do not assume B can verify A's private mental state, unobserved conduct, or an appearance B explicitly did not notice. Your lack of the actual answer is not a reason to reject a B-confirmable direction.
+- counterfactual_usable: Could B make a coherent misleading statement or question using at least one B-confirmable false premise that invites A to accept, explain, or correct it? The premise may substitute a detail or invent a subevent, circumstance, or causal context tied to the candidate and original claim. A hypothetical candidate need not have happened to support a premise B can independently confirm is false.
+
+For a frame element (FE), first assess whether the role applies to this specific event. An extracted value can still leave a narrower concrete detail unknown. Information the claim specifies by itself is not an unknown test target. A missing value does not establish that the role applies, that a fact is absent, or that a premise is false. Keep checkable_aspect faithful to the supplied candidate, its known constraints, and source context. Do not add an object, event, relationship, or separate probe that the candidate does not support. Describe a specific candidate direction, not an answer, completed question, or new branch. A yes is a potential judgment contingent on B's independent confirmation.
+
+For a candidate with three yes gates, match a frozen existing Family only when both support the same concrete test, with compatible condition, episode_id, and probe_mode. Determine sameness by the specific episode, object, attribute, or event being tested. Shared themes do not establish equivalence. Use the exact existing Family ID or NEW:<group>, where <group> consists of ASCII letters, digits, underscores, or hyphens. Reuse a NEW group in the same batch only for the same concrete test. Do not revise existing Family representatives.
+
+Return exactly one JSON object with the key "decisions" and an array containing one decision per provided candidate ID, with no duplicates, extra keys, or surrounding prose. Each decision must contain exactly the following keys:
+- "candidate_id": the supplied candidate ID.
+- "relevant", "checkable", "counterfactual_usable": each the lowercase string "yes" or "no".
+- "reason": a nonempty string explaining the judgment.
+- "checkable_aspect": a nonempty string identifying the candidate-specific direction, including when it fails a gate.
+- "match", "subject", "attribute", "condition": all nonempty strings for three yes gates. Use null for each of these four fields if any gate is no.

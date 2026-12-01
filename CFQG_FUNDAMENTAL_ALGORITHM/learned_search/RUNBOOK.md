@@ -44,20 +44,21 @@ python -m $entry download-assets --asset encoder --confirm-download
 python -m $entry audit --output "$art/audit"
 ```
 
-默认读取 `CFQG_FUNDAMENTAL_ALGORITHM/results/search28_20261126/raw`。可用 `--raw` 指向相同布局的目录，内含 `bfs_28`、`dfs_28`、`random_28` 和 `shared`。检查 `trace_audit.{json,csv,md}` 的可靠前缀长度、问题、版本和成本。为三组开发划分选择至少三个不同 Claim 的轨迹。审计的 `pilot_claim_split.json` 供参考，构建阶段基于选中且有可用标签的 Claim 冻结实际划分。无 API 费用，无需 GPU。
+默认读取 `CFQG_FUNDAMENTAL_ALGORITHM/results/search28_20261126/raw`。可用 `--raw` 指向相同布局的目录，内含 `bfs_28`、`dfs_28`、`random_28` 和 `shared`。检查 `trace_audit.{json,csv,md}` 的可靠前缀长度、投影状态、节点/动作过滤原因、Relation 频数、版本和成本。`projected_actions` 大于零表示该轨迹有潜在监督动作，最终有效标签在语义重放后确定。为三组开发划分选择至少三个不同 Claim 的轨迹。审计的 `pilot_claim_split.json` 供参考，构建阶段基于选中且有可用标签的 Claim 冻结实际划分。无 API 费用，无需 GPU。
 
 ## 4. Mock 在线测试
 
 ```powershell
-python -m $entry run --mock --claims "$v2/examples/mock_claims.jsonl" --limit 3 --output "$art/mock_run"
-python -m $entry analyze --runs "$art/mock_run" --output "$art/mock_analysis"
+python -m $entry --config "$v2/configs/pilot.v2.json" run --mock --claims "$v2/examples/mock_claims.jsonl" --limit 3 --output "$art/mock_search"
+python -m $entry --config "$v2/configs/pilot-e2e.v2.json" run --mock --claims "$v2/examples/mock_claims.jsonl" --limit 3 --output "$art/mock_e2e"
+python -m $entry analyze --runs "$art/mock_e2e" --output "$art/mock_analysis"
 ```
 
 检查 `batch.json` 的三条运行和 `claim_*` 内的 `steps.jsonl`、`graph.json` 和 `run_manifest.json`。默认每条预算 5，第 5 步为固定间隔随机探索。Mock 分数和输出仅用于软件验收。更完整的合成重放、训练、评价和生成测试通过 unittest 运行。无 API 费用，CPU 可运行。
 
 ## 5. 真实模式配置
 
-保持模板与本地配置同目录，使模型路径继续按配置目录解析。
+选择搜索验证模板 `pilot.v2.json` 或完整端到端模板 `pilot-e2e.v2.json`。前者关闭生成，后者开启生成且 K=3。保持模板与本地配置同目录，使模型路径继续按配置目录解析。
 
 ```powershell
 Copy-Item "$v2/configs/pilot.v2.json" "$v2/configs/pilot.local.json"
@@ -67,17 +68,17 @@ $real = "$v2/configs/pilot.local.json"
 
 将 `pilot.local.json` 的 `baseline_config` 设为 `baseline.local.json`，把 `allow_real_api` 设为 `true`。在 `api_models` 或基线配置的 `model` 中设置 `initialization`、`decomposition`（fallback）、`expansion`、`family`（联合 IFM）和 `generation` 的模型。API 密钥通过进程环境变量 `CFQG_API_KEY` 提供，端点按需使用 `CFQG_BASE_URL`。计价与每阶段生成 token 上限在基线配置中填写，各阶段输入长度及逻辑调用上限在新版配置中填写。
 
-在线 Pilot 默认为 5 次 Expansion、深度 3、FGD 上限 6。切换到 30 次时同步设置 `max_expansions=30`、`max_fgd_nodes=31` 并审查 `limits.max_calls`。挑战生成通过 `challenge_enabled` 打开，`challenge_k` 默认为 3。Replay 有独立调用和 FGD 预算。
+在线 Pilot 默认为 5 次 Expansion、深度 3、FGD 上限 6、总调用上限 30。初始化及每次扩展最多各预留三次调用，端到端模式另保留 K 次生成调用。切换到 30 次时设置 `max_expansions=30`、`max_fgd_nodes=31`。按最坏情况覆盖到预算上限时，搜索配置至少预留 93 次，K=3 的端到端配置至少预留 96 次。更低的安全上限可能提前结束搜索。开启生成时，已发现的 Family 仍可使用预留调用。Replay 有独立调用和 FGD 预算。
 
 ## 6. 真实前缀重放
 
-审查通过后手动执行。以下三个示例 ID 均通过只读审计，亦可按报告选择四到五条不同轨迹。
+审查通过后手动执行。以下三个示例 ID 均通过只读审计，亦可按报告选择四到五条不同轨迹。`--max-steps 5` 限制读取的历史步数，然后在该前缀内投影。选中前缀至少需要一个保留动作。
 
 ```powershell
 python -m $entry --config $real replay --real --output "$art/replay_real" --trajectory 'bfs:ROCStories-596ee812b65e40b52a88:attempt_001' --trajectory 'bfs:TeleAntiFraud-28k-9678a459b015d40cb9eb:attempt_001' --trajectory 'bfs:MSC-085307f1b05fc4da1644:attempt_001' --max-steps 5
 ```
 
-检查 `action_family_outcomes.jsonl`、`replay_summary.{json,csv,md}` 及每条 `trace_*` 的状态。该阶段可能产生 fallback 和 IFM API 费用。GPU 可选。技术中断后，用新目录按轨迹 ID 重跑，再将选择的不重叠产物传给构建步骤。
+检查 `action_family_outcomes.jsonl`、`replay_summary.{json,csv,md}` 和每条 `trace_*/projection.json`，核对 `historical_step`、`projected_step`、过滤原因及契约版本。旧实体引用分支及其后代在语义重放前移除，旧版 outcomes、split 与 checkpoint 需重建。该阶段可能产生 fallback 和 IFM API 费用。GPU 可选。技术中断后，用新目录按轨迹 ID 重跑，再将选择的不重叠产物传给构建步骤。
 
 ## 7. 构建 AFIT 数据
 
@@ -115,7 +116,7 @@ python -m $entry --config $real evaluate --real --dataset "$art/dataset_real" --
 python -m $entry --config $real run --real --claims "$art/pilot_claims.jsonl" --limit 3 --output "$art/pilot_run"
 ```
 
-可重复 `--claim-id` 精确选择 3–5 条。检查 `run_manifest.json` 的状态、配置、成本，`steps.jsonl` 的合法池、分数、前后 Family 和实际标签，以及 `challenges.jsonl` 中的核验者确认规则。该阶段可能产生 API 费用，GPU 可选。中断后选取需要补跑的 Claim 并新建目录。
+可重复 `--claim-id` 精确选择 3–5 条。核对 `run_manifest.json` 与批次报告的 `search_status`、`search_stop_reason`、`generation_status`、Family 缺额、主动拒绝和技术失败数。Family 不足时仍可有成功挑战，详见实际成功数和 `challenges.jsonl`。检查 `steps.jsonl` 的合法池、分数、前后 Family 和标签，以及挑战输出中的核验者确认规则。该阶段可能产生 API 费用，GPU 可选。中断后选取需要补跑的 Claim 并新建目录。
 
 ### 可选训练组 Random 采集
 

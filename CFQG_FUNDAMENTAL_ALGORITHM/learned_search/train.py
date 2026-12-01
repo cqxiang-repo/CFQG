@@ -14,7 +14,8 @@ from cfqg.utils import digest, read_json, write_json, write_jsonl
 
 from .afit import (AFIT, ActionScorer, EmbeddingCache, action_meta, action_texts, family_text,
                    make_encoder, model_kwargs, pointwise_loss)
-from .data import source_hash, validate_sample
+from .contracts import DATA_CONTRACTS
+from .data import PARTITIONS, source_hash, validate_sample
 from .outputs import csv_rows, report
 
 
@@ -146,6 +147,8 @@ def load_data_manifest(settings, dataset, mock):
     mode = "mock" if mock else "real"
     if manifest["mode"] != mode or manifest["environment_version"] != settings.environment(mock):
         raise ValueError("Data mode or environment differs from the selected config")
+    if manifest.get("data_contracts") != DATA_CONTRACTS or set(manifest["split_sha256"]) != set(PARTITIONS):
+        raise ValueError("Incompatible dataset contracts or incomplete split hashes")
     for split, expected in manifest["split_sha256"].items():
         if source_hash(dataset / f"{split}.jsonl") != expected:
             raise ValueError(f"Dataset partition hash mismatch: {split}")
@@ -173,6 +176,7 @@ def training_loop(settings, dataset, output, mock, resume=False):
     lr = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=cfg["epochs"])
     control = {"architecture": kwargs, "encoder": encoder.identity, "mode": data["mode"],
                "environment_version": data["environment_version"], "dataset_version": data["version"],
+               "data_contracts": data["data_contracts"],
                "dataset_manifest_sha256": source_hash(dataset / "dataset_manifest.json"),
                "config": cfg, "seed": value, "code": settings.code}
     start, best, stale, history = 0, math.inf, 0, []
@@ -224,8 +228,9 @@ def restore_model(path, settings, encoder, mock):
     saved = read_checkpoint(path, device)
     control = saved["control"]
     if (control["encoder"] != encoder.identity or control["mode"] != ("mock" if mock else "real") or
-            control["environment_version"] != settings.environment(mock)):
-        raise ValueError("Checkpoint mode, encoder or semantic environment mismatch")
+            control["environment_version"] != settings.environment(mock) or
+            control.get("data_contracts") != DATA_CONTRACTS):
+        raise ValueError("Checkpoint mode, encoder, semantic environment or data contracts mismatch")
     if control["architecture"]["embedding_dim"] != encoder.dim:
         raise ValueError("Checkpoint embedding dimension mismatch")
     model = AFIT(**control["architecture"]).to(device)

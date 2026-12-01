@@ -10,7 +10,8 @@ from cfqg.registry import Registry
 from cfqg.utils import digest, read_json
 
 from . import BASELINE, VERSION
-from .families import IFM_REVISION
+from .contracts import DATA_CONTRACTS
+from .families import IFM_PROMPT_VERSION, IFM_REVISION
 from .fgd import FALLBACK_REVISION
 
 HERE = Path(__file__).resolve().parent
@@ -49,7 +50,7 @@ class Settings:
                 s["max_fgd_nodes"] < 1 + s["max_expansions"] or
                 s["max_attempts_per_action"] != 1 or not 0 <= s["near_top_delta"] <= 1 or
                 min(limits.values()) < 1 or s["policy"] not in {"afit", "random"} or
-                type(s["challenge_enabled"]) is not bool):
+                type(s["challenge_enabled"]) is not bool or (s["challenge_enabled"] and s["challenge_k"] < 1)):
             raise ValueError("Incompatible search or safety limits")
         if (set(d["split"]["fractions"]) != {"train", "validation", "test"} or
                 min(d["split"]["fractions"].values()) <= 0 or
@@ -72,9 +73,8 @@ class Settings:
             raise ValueError("Pilot expects the archived one-tail, no-merge Registry contract")
         self.registry = Registry(BASELINE / "config" / "atomic_registry.json")
         self.prompts = PromptLibrary(BASELINE / "prompts")
-        self.original_prompts = self.prompts.versions.copy()
         self.prompts.versions["decomposition"] = FALLBACK_REVISION
-        self.prompts.versions["family"] = digest([self.original_prompts["feasibility"], IFM_REVISION])
+        self.prompts.versions["family"] = IFM_REVISION
         if (min(d["replay"].values()) < 1 or d["afit"]["score_chunk_size"] < 1 or
                 min(d["train"][k] for k in ("batch_size", "epochs", "patience")) < 1):
             raise ValueError("Positive replay, AFIT chunk and training limits are required")
@@ -91,25 +91,32 @@ class Settings:
         d.pop("allow_real_api", None)
         d.pop("api_models", None)
         return {"mode": "mock" if mock else "real", "config": d, "code": self.code,
-                "environment_version": self.environment(mock)}
+                "environment_version": self.environment(mock), "data_contracts": DATA_CONTRACTS.copy()}
 
     def semantic_contract(self, mock):
         d = self.data
         b = self.baseline
         api = api_settings(b, require_key=False)
+        learned = ("contracts", "fgd", "families", "runtime", "projection", "replay") + (("mock",) if mock else ())
         return {"version": VERSION, "candidate_contract": "core-peripheral-plus-nonroot-proposition-v1",
                 "mock": mock, "registry": self.registry.hash,
                 "baseline_semantics": files_hash(BASELINE.joinpath("src", "cfqg", f + ".py") for f in
-                    ("initialize", "admission", "expand", "entities", "graph_store", "parsers", "registry")),
-                "learned_semantics": files_hash(HERE / f"{module}.py" for module in
-                                               ("contracts", "fgd", "families")),
+                    ("initialize", "admission", "expand", "entities", "graph_store", "parsers",
+                     "registry", "schema", "llm_client", "prompts", "utils")),
+                "learned_semantics": files_hash(HERE / f"{module}.py" for module in learned),
+                "online_graph": "initialization-and-admitted-atomic",
+                "legal_action_config": {key: d["search"][key] for key in
+                                        ("max_atomic_depth", "max_attempts_per_action")},
+                "prompt_input_caps": {key: d["limits"][key] for key in
+                                      ("max_input_characters", "ifm_input_characters")},
                 "prompts": self.prompts.versions, "model": b["model"], "sampling": b["llm_sampling"],
                 "api": {"endpoint": None if mock else api["base_url"],
                         "extra_body_digest": digest(api["extra_body"]),
                         "extra_headers_digest": digest(api["extra_headers"]),
                         "token_limit_field": api["token_limit_field"], "send_temperature": api["send_temperature"]},
                 "fst": {k: v for k, v in d["assets"]["fst"].items() if k != "path"},
-                "framenet": d["assets"]["framenet_release"], "ifm": IFM_REVISION}
+                "framenet": d["assets"]["framenet_release"], "ifm_prompt_version": IFM_PROMPT_VERSION,
+                "ifm": IFM_REVISION}
 
     def environment(self, mock):
         return digest(self.semantic_contract(mock))

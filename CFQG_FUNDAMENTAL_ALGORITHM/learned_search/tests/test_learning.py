@@ -12,11 +12,11 @@ from cfqg.utils import read_json, write_json, write_jsonl
 from ..afit import AFIT, ActionScorer, MockEncoder, action_texts, family_text, pointwise_loss
 from ..analysis import analyze_runs
 from ..config import Settings, download_assets
-from ..contracts import TechnicalError
+from ..contracts import DATA_CONTRACTS, SAMPLE_CONTRACT_VERSION, TechnicalError
 from ..data import build_dataset, claim_groups, split_groups, validate_sample
 from ..runtime import BoundedClient, make_decomposer, run_claim
 from ..train import (ActionDataset, collate_actions, evaluate_model, make_scorer, read_checkpoint,
-                     restore_model, training_loop)
+                     load_data_manifest, restore_model, training_loop)
 from ..__main__ import collect_output_rows, new_output
 from .test_semantics import OfflineCase
 
@@ -38,7 +38,7 @@ def synthetic_row(cid, i, settings, policy="bfs"):
             "observed_family_ids": ["F1", "F2"] if i else [], "mode": "mock",
             "action_executed": True, "status": "complete", "behavior_policy": policy,
             "source_dataset": "synthetic", "environment_version": settings.environment(True),
-            "lineage": {"kind": "synthetic_fixture"}}
+            "sample_contract": SAMPLE_CONTRACT_VERSION, "lineage": {"kind": "v2_on_policy"}}
 
 
 class TestAFIT(OfflineCase):
@@ -124,6 +124,52 @@ class TestDatasetAndTraining(OfflineCase):
         self.assertEqual(claim_groups([{"claim_id": "a", "claim": "same"},
                                       {"claim_id": "b", "claim": "same"}]), {"a": "a", "b": "a"})
 
+    def test_legacy_outcome_and_manifest_are_incompatible(self):
+        settings, data, manifest = self.prepare()
+        row = synthetic_row("C", 1, settings)
+        old = dict(row)
+        old.pop("sample_contract")
+        with self.assertRaisesRegex(ValueError, "Incompatible training sample"):
+            validate_sample(old)
+        old["sample_contract"] = SAMPLE_CONTRACT_VERSION
+        old["lineage"] = {"kind": "legacy_behavior_graph"}
+        with self.assertRaisesRegex(ValueError, "Incompatible outcome lineage"):
+            validate_sample(old)
+        old["lineage"] = {"kind": "projected_legacy_behavior_graph",
+                          "projection_version": "wrong", "prefix_replay_version": DATA_CONTRACTS["prefix_replay"]}
+        with self.assertRaisesRegex(ValueError, "Incompatible historical projection"):
+            validate_sample(old)
+        manifest.pop("data_contracts")
+        write_json(data / "dataset_manifest.json", manifest)
+        with self.assertRaisesRegex(ValueError, "Incompatible dataset contracts"):
+            load_data_manifest(settings, data, True)
+
+    def test_semantic_fingerprint_includes_runtime_and_gate_prompts(self):
+        from ..config import HERE, files_hash
+        first = Settings()
+        e2e = Settings(HERE / "configs" / "pilot-e2e.v2.json")
+        self.assertFalse(first.data["search"]["challenge_enabled"])
+        self.assertTrue(e2e.data["search"]["challenge_enabled"])
+        self.assertTrue(all(s.data["search"]["max_expansions"] == 5 for s in (first, e2e)))
+        self.assertEqual(e2e.data["search"]["challenge_k"], 3)
+        old_environment = first.environment(True)
+        self.assertEqual(old_environment, e2e.environment(True))
+        contract = first.semantic_contract(True)
+        self.assertEqual(contract["prompts"]["family"], contract["ifm"])
+        changed = set()
+
+        def simulated_hash(paths):
+            paths = tuple(paths)
+            base = files_hash(paths)
+            return base + "-new" if changed & {path.name for path in paths} else base
+
+        with patch("CFQG_FUNDAMENTAL_ALGORITHM.learned_search.config.files_hash", simulated_hash):
+            for name in ("runtime.py", "families.py", "projection.py", "replay.py"):
+                changed = {name}
+                self.assertNotEqual(first.environment(True), old_environment)
+        e2e.data["limits"]["ifm_input_characters"] -= 1
+        self.assertNotEqual(e2e.environment(True), old_environment)
+
     def test_synthetic_train_checkpoint_resume_and_evaluate(self):
         settings, data, manifest = self.prepare()
         train_dir = self.output / "training"
@@ -163,6 +209,8 @@ class TestRuntime(OfflineCase):
         manifest = run_claim(claim, run_dir, settings, make_decomposer(settings, True), scorer, True)
         self.assertEqual(manifest["status"], "complete", manifest["error"])
         self.assertEqual(manifest["expansion_attempts"], 5)
+        self.assertEqual(manifest["search_status"], "complete")
+        self.assertEqual(manifest["generation_status"], "family_shortage")
         self.assertEqual(manifest["totals"]["api_requests"], 0)
         self.assertGreater(manifest["challenge_count"], 0)
         steps = read_jsonl(run_dir / "steps.jsonl")
@@ -179,6 +227,45 @@ class TestRuntime(OfflineCase):
         summary = analyze_runs([run_dir], self.output / "report")
         self.assertEqual(summary["api_requests"], 0)
         self.assertGreater(summary["blind_targets"], 0)
+
+    def test_generation_status_and_call_reservation(self):
+        from dataclasses import replace
+        from ..config import HERE
+        from ..mock import MockLLM
+        settings = Settings(HERE / "configs" / "pilot-e2e.v2.json")
+        search = settings.data["search"]
+        search.update(policy="random", challenge_k=1)
+        settings.data["limits"]["max_calls"] = 4
+        settings.baseline["limits"]["max_logical_calls_per_claim"] = 4
+        claim = {"claim_id": "MOCK-generation", "claim": "We went camping together last summer."}
+
+        def run(directory):
+            return run_claim(claim, self.output / directory, settings, make_decomposer(settings, True), None, True)
+
+        reserved = run("reserved")
+        self.assertEqual(reserved["search_status"], "budget_limited")
+        self.assertEqual(reserved["search_stop_reason"], "call_budget")
+        self.assertEqual(reserved["expansion_attempts"], 0)
+        self.assertEqual(reserved["generation_status"], "success")
+        self.assertEqual(reserved["challenge_count"], 1)
+        self.assertLessEqual(reserved["totals"]["calls"], 4)
+
+        settings.data["limits"]["max_calls"] = 30
+        settings.baseline["limits"]["max_logical_calls_per_claim"] = 30
+        original = MockLLM.call
+        for reply, status in (("[NO_CHALLENGE]\nreason: fixture\n[/NO_CHALLENGE]", "abstained"),
+                              ("invalid generation", "technical_failure")):
+            def generation(client, stage, system, user):
+                response = original(client, stage, system, user)
+                return replace(response, text=reply) if stage == "generation" else response
+
+            with patch.object(MockLLM, "call", generation):
+                tested = run(status)
+            self.assertEqual(tested["search_status"], "complete")
+            self.assertEqual(tested["generation_status"], status)
+            self.assertEqual(tested["challenge_count"], 0)
+            self.assertEqual(tested["generation_abstention_count"], int(status == "abstained"))
+            self.assertEqual(tested["generation_failure_count"], int(status == "technical_failure"))
 
     def test_call_cap_and_unknown_expansion_status(self):
         settings = Settings()
@@ -208,6 +295,8 @@ class TestRuntime(OfflineCase):
                                  make_scorer(settings, True), True)
         rows = read_jsonl(path / "steps.jsonl")
         self.assertEqual(manifest["status"], "partial")
+        self.assertEqual(manifest["search_status"], "technical_failure")
+        self.assertEqual(manifest["generation_status"], "disabled")
         self.assertEqual(manifest["expansion_attempts"], 1)
         self.assertFalse(rows[0]["labels"]["valid_mask"])
         self.assertIsNone(rows[0]["labels"]["new_family"])

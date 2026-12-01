@@ -13,7 +13,8 @@ from cfqg.parsers import parse_expansion
 from cfqg.shared_initial import state_digest
 from cfqg.utils import digest, read_json
 
-from .contracts import TechnicalError
+from .contracts import PROJECTION_VERSION, TechnicalError
+from .projection import project_trace
 
 POLICIES = ("bfs", "dfs", "random")
 SOURCE_NAMES = {"rocstories": "rocstories", "share": "share", "msc": "msc",
@@ -272,11 +273,29 @@ def archive_traces(raw, registry):
             yield trace
 
 
-def audit_report(traces, output):
+def audit_report(traces, output, registry, search):
     from .outputs import csv_rows, report
     from cfqg.utils import write_json
 
     rows = [trace.row() for trace in traces]
+    total = Counter()
+    distribution = {key: Counter() for key in ("removed_nodes_by_reason", "filtered_actions_by_reason",
+                    "relations_before", "relations_after", "relation_exposure_before", "relation_exposure_after")}
+    for trace, row in zip(traces, rows, strict=True):
+        if trace.initial is None:
+            row["projection_status"] = "missing_initial"
+            continue
+        try:
+            stats = project_trace(trace, registry, search).statistics
+        except TechnicalError as exc:
+            row.update(projection_status="technical_failure", projection_error=str(exc))
+            continue
+        row.update(projection_status="verified", projection=stats,
+                   projected_actions=stats["actions_after"], projected_nodes=stats["nodes_after"])
+        total.update({key: stats[key] for key in ("initial_nodes_before", "initial_nodes_after",
+                                                 "nodes_before", "nodes_after", "actions_before", "actions_after")})
+        for key, counter in distribution.items():
+            counter.update(stats[key])
     counts = Counter(row["archive_status"] for row in rows)
     problems = Counter(reason.split(":")[0] for row in rows for reason in row["issues"])
     actions, exposures, depths = Counter(), Counter(), Counter()
@@ -299,6 +318,14 @@ def audit_report(traces, output):
                "executed_expansions": sum(row["executed_expansions"] for row in rows),
                "committed_actions": sum(row["committed_actions"] for row in rows),
                "known_new_semantic_labels": None,
+               "projection": {"version": PROJECTION_VERSION, **dict(total),
+                              **{k: dict(v) for k, v in distribution.items()},
+                              "statuses": dict(Counter(r["projection_status"] for r in rows)),
+                              "claims_with_actions": len({r["claim_id"] for r in rows if r.get("projected_actions")}),
+                              "trajectories_with_actions": sum(bool(r.get("projected_actions")) for r in rows),
+                              "actions_after_by_policy": {
+                                  p: sum(r.get("projected_actions", 0) for r in rows if r["policy"] == p)
+                                  for p in POLICIES}},
                "shared_start_mismatches": {
                    cid: sorted(str(h) for h in hashes)
                    for cid in {r["claim_id"] for r in rows}

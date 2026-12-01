@@ -7,6 +7,13 @@ from itertools import count
 from cfqg.schema import Candidate
 
 
+PROJECTION_VERSION = "online-graph-projection-v1"
+PREFIX_REPLAY_VERSION = "projected-prefix-replay-v2"
+SAMPLE_CONTRACT_VERSION = "action-family-outcome-v2"
+DATA_CONTRACTS = {"projection": PROJECTION_VERSION, "prefix_replay": PREFIX_REPLAY_VERSION,
+                  "training_sample": SAMPLE_CONTRACT_VERSION}
+
+
 class TechnicalError(ValueError):
     """An observation is incomplete or inconsistent."""
 

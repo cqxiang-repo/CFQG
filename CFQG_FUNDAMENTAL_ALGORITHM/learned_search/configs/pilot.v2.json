@@ -3,7 +3,7 @@
   "baseline_config": "../../BFS/config.search.example.json",
   "allow_real_api": false,
   "api_models": {},
-  "dataset_version": "search28_20261126-v2-pilot",
+  "dataset_version": "search28_20261126-v2-projected-pilot",
   "seed": 42,
   "search": {
     "policy": "afit",

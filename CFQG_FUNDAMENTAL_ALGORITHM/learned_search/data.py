@@ -6,6 +6,7 @@ from random import Random
 from cfqg.action_outcomes import read_jsonl
 from cfqg.utils import normalize, read_json, write_json, write_jsonl
 
+from .contracts import DATA_CONTRACTS, PREFIX_REPLAY_VERSION, PROJECTION_VERSION, SAMPLE_CONTRACT_VERSION
 from .outputs import csv_rows, report
 
 PARTITIONS = ("train", "validation", "test")
@@ -55,6 +56,19 @@ def split_groups(entries, fractions, seed):
 
 
 def validate_sample(row):
+    if row.get("sample_contract") != SAMPLE_CONTRACT_VERSION:
+        raise ValueError("Incompatible training sample contract; rebuild the outcomes")
+    lineage = row.get("lineage", {})
+    if lineage.get("kind") == "projected_legacy_behavior_graph":
+        historical, projected = row.get("historical_step"), row.get("projected_step")
+        if (lineage.get("projection_version") != PROJECTION_VERSION or
+                lineage.get("prefix_replay_version") != PREFIX_REPLAY_VERSION or
+                type(historical) is not int or type(projected) is not int or
+                row.get("step") != historical or not 1 <= projected <= historical or
+                any(p.get("edge_type") == "entity_reference" for p in row["action"]["path"])):
+            raise ValueError("Incompatible historical projection or prefix replay lineage")
+    elif lineage.get("kind") != "v2_on_policy":
+        raise ValueError("Incompatible outcome lineage")
     before, labels = row["families_before"], row["labels"]
     ids = [f["id"] for f in before]
     if len(set(ids)) != len(ids) or len(labels["overlap"]) != len(ids):
@@ -105,7 +119,8 @@ def build_dataset(inputs, output, settings, mode, group_manifest=None, frozen_sp
     groups = [grouped_claims[r["claim_id"]] for r in accepted]
     if frozen_split:
         frozen = read_json(frozen_split)
-        if (frozen["mode"] != mode or frozen["environment_version"] not in environments):
+        if (frozen.get("data_contracts") != DATA_CONTRACTS or frozen["mode"] != mode or
+                frozen["environment_version"] not in environments):
             raise ValueError("Frozen split mode or semantic environment mismatch")
         assignment = dict(frozen["claim_split"])
         if set(assignment.values()) - set(PARTITIONS) or any(g["claim_id"] not in assignment for g in groups):
@@ -135,7 +150,8 @@ def build_dataset(inputs, output, settings, mode, group_manifest=None, frozen_sp
     csv_rows(output / "claim_split.csv", split_rows)
     manifest = {"mode": mode, "purpose": settings.data["split"]["purpose"],
                 "seed": settings.data["seed"], "version": settings.data["dataset_version"],
-                "environment_version": environments.pop(), "code": settings.code,
+                "environment_version": environments.pop(), "data_contracts": DATA_CONTRACTS.copy(),
+                "code": settings.code,
                 "inputs": {str(p): source_hash(p) for p in inputs}, "claim_split": assignment,
                 "split_sha256": {part: source_hash(output / f"{part}.jsonl") for part in PARTITIONS},
                 "excluded": len(rejected), "frozen_split": source_hash(frozen_split) if frozen_split else None,

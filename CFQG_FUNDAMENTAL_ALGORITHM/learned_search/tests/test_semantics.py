@@ -20,8 +20,8 @@ from .. import BASELINE
 from ..audit import inspect_trace
 from ..config import Settings
 from ..contracts import TechnicalError, canonical_path, labels_for
-from ..families import FamilyState, update_families
-from ..fgd import Decomposer, FrameNetLookup, Instance, adapt_candidates, fallback_result
+from ..families import IFM_SYSTEM, FamilyState, JointProvider, update_families
+from ..fgd import Decomposer, FrameNetLookup, Instance, adapt_candidates, fallback_result, llm_fallback
 from ..mock import lookup
 from ..policy import select_action
 from ..replay import replay_trace
@@ -110,6 +110,23 @@ class TestFGD(OfflineCase):
         with self.assertRaises(TechnicalError):
             fallback_result({"frame": None, "trigger": "sold", "elements": []}, node.text)
 
+    def test_fallback_validates_filtered_fe_and_rejects_unknown_type(self):
+        _, node = make_graph()
+        entry = {"name": "Seller", "type": "Core-Unexpressed", "definition": "Who sells", "value": None}
+        payload = {"frame": "Sale", "trigger": "sold", "elements": [entry]}
+        result = fallback_result(payload, node.text)
+        self.assertEqual(result.elements, ())
+        self.assertEqual(result.diagnostics, ("filtered_fe:Seller:Core-Unexpressed",))
+        for kind, value in (("Extra-thematic", [2]), ("UnexpectedFE", None)):
+            with self.assertRaises(TechnicalError):
+                fallback_result({**payload, "elements": [{**entry, "type": kind, "value": value}]}, node.text)
+        payload["elements"] = [{**entry, "type": "UnexpectedFE"}]
+        client = SimpleNamespace(call=lambda *a: SimpleNamespace(call_id="MOCK-CALL", text=json.dumps(payload)))
+        trace = SimpleNamespace(record_parse=unittest.mock.Mock())
+        with self.assertRaisesRegex(TechnicalError, "unknown fallback FE type"):
+            llm_fallback(client, trace, node)
+        self.assertFalse(trace.record_parse.call_args.args[2])
+
     def test_path_uses_prefix_and_atomic_depth(self):
         graph, root = make_graph()
         middle = graph.add_node(text="child", kind="situation", created_at_step=1)
@@ -153,6 +170,32 @@ class TestFamilies(OfflineCase):
         self.assertEqual(before, state.compact())
         self.assertEqual(len(snapshot[0]["members"]), 2)
         self.assertEqual(len(state.snapshot()[0]["members"]), 4)
+
+    def test_joint_prompt_and_response_schema(self):
+        graph, node = make_graph()
+        fgd = make_decomposer(Settings(), True)
+        candidates = adapt_candidates(graph, node, fgd.decompose(node, self.fail, FakeTrace()), 0, None)
+        invalid = [{"candidate_id": c.candidate.id, "relevant": "yes", "checkable": "no",
+                    "counterfactual_usable": "yes", "reason": "fixture", "checkable_aspect": c.definition,
+                    "match": None, "subject": None, "attribute": None, "condition": None} for c in candidates]
+        llm = SimpleNamespace(call=unittest.mock.Mock(return_value=SimpleNamespace(
+            call_id="MOCK-IFM", text=json.dumps({"decisions": invalid}))))
+        joint = JointProvider(llm, 20000)
+        self.assertEqual(update_families(node.text, "veracity", candidates, FamilyState(), joint, 0), [])
+        llm.call.assert_called_once()
+        stage, system, user = llm.call.call_args.args
+        self.assertEqual(stage, "family")
+        self.assertEqual(system, IFM_SYSTEM)
+        self.assertNotIn("Output exactly one block", system)
+        self.assertIn("B must independently confirm", system)
+        self.assertEqual(set(json.loads(user)), {"claim", "objective", "candidates", "families"})
+        for fields in ({"unexpected": "extra"}, {"condition": "unexpected non-null"}):
+            decisions = invalid[:1] + [{**invalid[1], **fields}]
+            fresh = FamilyState()
+            with self.assertRaises(TechnicalError):
+                update_families(node.text, "veracity", candidates, fresh, lambda *args: decisions, 0)
+            self.assertEqual(fresh.evaluated, {})
+            self.assertEqual(fresh.snapshot(), [])
 
     def test_incomplete_batch_does_not_commit(self):
         graph, node = make_graph()
