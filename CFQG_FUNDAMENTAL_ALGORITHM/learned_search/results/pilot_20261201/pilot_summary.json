@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-01",
+  "purpose": "engineering_pilot",
+  "replay": {
+    "mode": "real",
+    "ifm_protocol": "ifm.v2",
+    "status": "partial",
+    "projected_actions": 51,
+    "logged_rows": 20,
+    "valid_rows": 17,
+    "unknown_rows": 3,
+    "trajectories": [
+      {
+        "projected_actions": 16,
+        "status": "partial",
+        "valid_samples": 5,
+        "unknown_samples": 1,
+        "source_dataset": "ROCStories"
+      },
+      {
+        "projected_actions": 17,
+        "status": "partial",
+        "valid_samples": 12,
+        "unknown_samples": 1,
+        "source_dataset": "TeleAntiFraud"
+      },
+      {
+        "projected_actions": 18,
+        "status": "failed",
+        "valid_samples": 0,
+        "unknown_samples": 1,
+        "source_dataset": "MSC"
+      }
+    ],
+    "earlier_msc_valid_rows_reused": 1
+  },
+  "dataset": {
+    "environment_version": "958338549d8f2204b043a78659962614c1e65c94f9137d463eac45cc0ce5dabc",
+    "data_contracts": {
+      "projection": "online-graph-projection-v1",
+      "prefix_replay": "projected-prefix-replay-v2",
+      "training_sample": "action-family-outcome-v2"
+    },
+    "counts": {
+      "train": {
+        "actions": 5,
+        "claims": 1,
+        "novelty": {
+          "1": 4,
+          "0": 1
+        },
+        "overlap": {
+          "0": 36,
+          "1": 6
+        }
+      },
+      "validation": {
+        "actions": 1,
+        "claims": 1,
+        "novelty": {
+          "0": 1
+        },
+        "overlap": {
+          "0": 1
+        }
+      },
+      "test": {
+        "actions": 12,
+        "claims": 1,
+        "novelty": {
+          "1": 7,
+          "0": 5
+        },
+        "overlap": {
+          "0": 130,
+          "1": 12
+        }
+      }
+    },
+    "manifest_sha256": "cdc0abed5f73fc92e4585c7a508736d9bdff63cc2849b372eb8244bc4d88ea67"
+  },
+  "training": {
+    "mode": "real",
+    "epochs": 6,
+    "best_validation_loss": 1.382889300584793,
+    "elapsed_seconds": 8.928583300003083,
+    "saved_pilot": true,
+    "architecture": {
+      "embedding_dim": 384,
+      "hidden": 128,
+      "heads": 4,
+      "ffn": 256,
+      "head_width": 128,
+      "dropout": 0.1
+    },
+    "encoder": {
+      "repo": "intfloat/multilingual-e5-small",
+      "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "prefix": "query: ",
+      "max_length": 512
+    },
+    "configuration": {
+      "batch_size": 32,
+      "epochs": 30,
+      "patience": 5,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "overlap_weight": 0.5
+    }
+  },
+  "evaluation": {
+    "mode": "real",
+    "split": "test",
+    "predictions": 12,
+    "metrics": {
+      "loss": 0.9702567458152771,
+      "novelty_loss": 0.6880154609680176,
+      "overlap_loss": 0.564482569694519,
+      "novelty": {
+        "count": 12,
+        "positive_rate": 0.5833333333333334,
+        "auroc": 0.7142857142857143,
+        "auprc": 0.8385281385281385,
+        "brier": 0.2471882160994617,
+        "ece": 0.07191936671733856,
+        "f1": 0.7368421052631579
+      },
+      "overlap": {
+        "count": 142,
+        "positive_rate": 0.08450704225352113,
+        "auroc": 0.6160256410256411,
+        "auprc": 0.11083578480845618,
+        "brier": 0.18826234612068535,
+        "ece": 0.3335633389127087,
+        "f1": 0.0,
+        "macro_action_f1": 0.0
+      }
+    },
+    "checkpoint_sha256": "3a78d2c6c9bb3a5e7d3d60aba1337be93dee85652254071ea6a7e584979e61ec"
+  },
+  "end_to_end_smoke": {
+    "mode": "offline_smoke",
+    "semantic_services": "mock",
+    "steps_completed": 5,
+    "scored_actions": 69,
+    "challenge_count": 2,
+    "api_requests": 0,
+    "online_fingerprint_matches": false,
+    "challenges_requested": 3,
+    "generation_status": "family_shortage",
+    "checkpoint_sha256": "3a78d2c6c9bb3a5e7d3d60aba1337be93dee85652254071ea6a7e584979e61ec"
+  },
+  "provenance": {
+    "replay_and_dataset": {
+      "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
+      "learned_source_sha256": "ff1f4bc926dfa427cdb2d06b8786ac0adb6dafb86a68246fafc81ee2c510acfa"
+    },
+    "training": {
+      "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
+      "learned_source_sha256": "02ecf3445001a61d83bc0436e6345d8d3115e793298be005a76dedaf46d70ad2"
+    },
+    "end_to_end": {
+      "git_head": "d22409cd550bb3d536cc2d46d151df39925084fe",
+      "learned_source_sha256": "02ecf3445001a61d83bc0436e6345d8d3115e793298be005a76dedaf46d70ad2"
+    }
+  }
+}
