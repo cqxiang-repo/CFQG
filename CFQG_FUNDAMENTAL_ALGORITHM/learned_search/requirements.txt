@@ -1,0 +1,2 @@
+# Python 3.11. Install the appropriate CPU/CUDA PyTorch wheel for the host.
+torch>=2.6,<3

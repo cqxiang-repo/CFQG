@@ -1,0 +1,214 @@
+from copy import deepcopy
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import torch
+
+from cfqg.action_outcomes import read_jsonl
+from cfqg.llm_client import LLMError
+from cfqg.utils import read_json, write_json, write_jsonl
+
+from ..afit import AFIT, ActionScorer, MockEncoder, action_texts, family_text, pointwise_loss
+from ..analysis import analyze_runs
+from ..config import Settings, download_assets
+from ..contracts import TechnicalError
+from ..data import build_dataset, claim_groups, split_groups, validate_sample
+from ..runtime import BoundedClient, make_decomposer, run_claim
+from ..train import (ActionDataset, collate_actions, evaluate_model, make_scorer, read_checkpoint,
+                     restore_model, training_loop)
+from ..__main__ import collect_output_rows, new_output
+from .test_semantics import OfflineCase
+
+
+def setUpModule():
+    torch.set_num_threads(1)
+
+
+def synthetic_row(cid, i, settings, policy="bfs"):
+    return {"sample_id": f"{cid}:{i}:{policy}", "claim_id": cid, "claim": f"Mock claim {cid}",
+            "action": {"node": "A went camping with B.", "kind": "situation", "source": "claim_asserted",
+                       "roles": {"x": "A", "others": ["B"]}, "path": [{"node_id": "N1", "text": "mock"}],
+                       "relation": "xNeed", "relation_definition": {"name": "xNeed", "description": "Synthetic"},
+                       "atomic_depth": 0, "attempt_count": 0, "depth_limit": 3, "attempt_limit": 1},
+            "families_before": [{"id": "F1", "episode_id": "N1", "episode_scope": "mock camp",
+                                 "canonical_target": "Campground identity", "probe_mode": "ATTRIBUTE_VALUE",
+                                 "condition": "known trip"}] if i else [],
+            "labels": {"new_family": i, "overlap": [1] if i else [], "valid_mask": True},
+            "observed_family_ids": ["F1", "F2"] if i else [], "mode": "mock",
+            "action_executed": True, "status": "complete", "behavior_policy": policy,
+            "source_dataset": "synthetic", "environment_version": settings.environment(True),
+            "lineage": {"kind": "synthetic_fixture"}}
+
+
+class TestAFIT(OfflineCase):
+    def test_shapes_padding_subsets_permutation_and_backward(self):
+        torch.manual_seed(1)
+        net = AFIT(12, hidden=16, heads=4, ffn=32, head_width=16, dropout=0).eval()
+        action, meta = torch.randn(3, 5, 4, 12), torch.rand(3, 5, 2)
+        families = torch.randn(3, 4, 12)
+        mask = torch.tensor([[False]*4, [True, False, False, False], [True]*4])
+        result = net(action, families, meta, mask)
+        self.assertEqual(result.novelty.shape, (3, 5))
+        self.assertEqual(result.overlap.shape, (3, 5, 4))
+        self.assertTrue(result.novelty.isfinite().all())
+        empty = net(action[:1], families[:1, :0], meta[:1], mask[:1, :0])
+        torch.testing.assert_close(result.novelty[:1], empty.novelty)
+        corrupted = families.masked_fill(~mask[..., None], 1e22)
+        torch.testing.assert_close(result.novelty, net(action, corrupted, meta, mask).novelty)
+        perm = [2, 0, 3, 1]
+        other = net(action, families[:, perm], meta, mask[:, perm])
+        torch.testing.assert_close(result.novelty, other.novelty)
+        torch.testing.assert_close(result.overlap[:, :, perm], other.overlap)
+        single = net(action[:, 2:3], families, meta[:, 2:3], mask)
+        torch.testing.assert_close(result.novelty[:, 2:3], single.novelty)
+        y = torch.ones((3, 5))
+        y[2, 3] = float("nan")
+        m = torch.ones((3, 5, 4))
+        total, novel, overlap = pointwise_loss(result, y, m, y.isfinite(), 0.5)
+        self.assertAlmostEqual(float(total.detach()), float(novel.detach()) + 0.5*float(overlap.detach()), places=6)
+        total.backward()
+        for head in (net.action_fields[0], net.cross, net.family_encoder[0], net.overlap_head[0],
+                     net.novel_head[0]):
+            self.assertTrue(any(p.grad is not None and torch.count_nonzero(p.grad) for p in head.parameters()))
+        self.assertEqual(net.empty_family.grad.shape, (16,))
+
+    def test_batch_cache_and_chunk_equivalence(self):
+        settings = Settings()
+        row = synthetic_row("M", 1, settings)
+        actions = [{**row["action"], "node": f"Mock node {i}"} for i in range(7)]
+        pool = [("N"+str(i), "xNeed") for i in range(7)]
+        model = AFIT(12, hidden=16, heads=4, ffn=32, head_width=16, dropout=0)
+        scorer = ActionScorer(model, MockEncoder(12), 7)
+        first = scorer.score(pool, row["claim"], actions, row["families_before"])
+        cached = len(scorer.cache.vectors)
+        self.assertEqual(len(scorer.projected_families), 1)
+        scorer.chunk_size = 2
+        second = scorer.score(pool, row["claim"], actions, row["families_before"])
+        self.assertEqual(cached, len(scorer.cache.vectors))
+        for a, b in zip(first, second, strict=True):
+            self.assertAlmostEqual(a["novelty"], b["novelty"], places=6)
+            self.assertAlmostEqual(a["overlap"][0], b["overlap"][0], places=6)
+        modified = deepcopy(row)
+        modified["action"]["node_id"] = "future"
+        modified["families_before"][0].update(id="unrelated", episode_id="N99")
+        self.assertEqual(action_texts(row["claim"], row["action"]),
+                         action_texts(modified["claim"], modified["action"]))
+        self.assertEqual(family_text(row["families_before"][0]), family_text(modified["families_before"][0]))
+
+
+class TestDatasetAndTraining(OfflineCase):
+    def prepare(self):
+        settings = Settings()
+        settings.data["afit"].update(hidden=16, heads=4, ffn=32, head_width=16)
+        settings.data["train"].update(epochs=2, patience=2, batch_size=2)
+        path, data = self.output / "rows.jsonl", self.output / "dataset"
+        rows = [synthetic_row(f"C{j}", i, settings, "bfs" if not i else "dfs")
+                for j in range(5) for i in range(2)]
+        write_jsonl(path, rows)
+        manifest = build_dataset([path], data, settings, "mock")
+        return settings, data, manifest
+
+    def test_split_and_unobserved_mask(self):
+        settings, data, build = self.prepare()
+        self.assertEqual(sum(group["actions"] for group in build["counts"].values()), 10)
+        for part in ("train", "validation", "test"):
+            rows = read_jsonl(data / f"{part}.jsonl")
+            by_id = {row["claim_id"] for row in rows}
+            self.assertEqual(len(rows), 2*len(by_id))
+            self.assertTrue(all(build["claim_split"][cid] == part for cid in by_id))
+        unknown = synthetic_row("unknown", 1, settings)
+        unknown.update(status="technical_unknown", action_executed=False,
+                       labels={"valid_mask": False, "new_family": None, "overlap": [None]})
+        self.assertFalse(validate_sample(unknown))
+        self.assertEqual(claim_groups([{"claim_id": "a", "claim": "same"},
+                                      {"claim_id": "b", "claim": "same"}]), {"a": "a", "b": "a"})
+
+    def test_synthetic_train_checkpoint_resume_and_evaluate(self):
+        settings, data, manifest = self.prepare()
+        train_dir = self.output / "training"
+        result = training_loop(settings, data, train_dir, True)
+        self.assertEqual(result["epochs"], 2)
+        best = train_dir / "best.pt"
+        saved = read_checkpoint(best, "cpu")
+        model, version = restore_model(best, settings, MockEncoder(24), True)
+        self.assertEqual(saved["control"], version)
+        state = training_loop(settings, data, train_dir, True, resume=True)
+        self.assertEqual(state["best_validation_loss"], result["best_validation_loss"])
+        evaluation = evaluate_model(settings, data, best, "test", self.output / "evaluation", True)
+        self.assertEqual(evaluation["mode"], "mock")
+        self.assertEqual(evaluation["metrics"]["novelty"]["count"], manifest["counts"]["test"]["actions"])
+        self.assertIsNotNone(evaluation["metrics"]["novelty"]["auroc"])
+
+
+class TestRuntime(OfflineCase):
+    def test_guards_and_input_path_protection(self):
+        settings = Settings()
+        with self.assertRaisesRegex(ValueError, "Real API"):
+            settings.guard_real(True)
+        with self.assertRaisesRegex(ValueError, "require --confirm"):
+            download_assets(settings, ["fst"], False)
+        with self.assertRaisesRegex(ValueError, "independent"):
+            new_output(self.output / "sub", [self.output])
+        with self.assertRaises(TechnicalError):
+            BoundedClient(None, 5).call("fake", "long", "value")
+
+    def test_complete_mock_budget_depth_challenge_and_reports(self):
+        settings = Settings()
+        settings.data["search"]["challenge_enabled"] = True
+        settings.data["search"]["max_atomic_depth"] = 1
+        scorer = make_scorer(settings, True)
+        claim = {"claim_id": "MOCK-integrated", "claim": "We went camping together last summer."}
+        run_dir = self.output / "pilot"
+        manifest = run_claim(claim, run_dir, settings, make_decomposer(settings, True), scorer, True)
+        self.assertEqual(manifest["status"], "complete", manifest["error"])
+        self.assertEqual(manifest["expansion_attempts"], 5)
+        self.assertEqual(manifest["totals"]["api_requests"], 0)
+        self.assertGreater(manifest["challenge_count"], 0)
+        steps = read_jsonl(run_dir / "steps.jsonl")
+        self.assertEqual(steps[-1]["selection"]["mode"], "scheduled_exploration")
+        self.assertEqual(len({tuple(step["action_id"]) for step in steps}), len(steps))
+        self.assertTrue(all(step["action"]["atomic_depth"] == 0 for step in steps))
+        self.assertTrue(all(step["labels"]["valid_mask"] for step in steps))
+        self.assertTrue(all(len(step["pool"]) == len(step["scores"]) for step in steps))
+        families = read_json(run_dir / "families.json")
+        self.assertEqual(len({f["id"] for f in families}), len(families))
+        for challenge in read_jsonl(run_dir / "challenges.jsonl"):
+            self.assertTrue(challenge["requires_verifier_confirmation"])
+        self.assertEqual(len(collect_output_rows(run_dir, claim, manifest, True)), 5)
+        summary = analyze_runs([run_dir], self.output / "report")
+        self.assertEqual(summary["api_requests"], 0)
+        self.assertGreater(summary["blind_targets"], 0)
+
+    def test_call_cap_and_unknown_expansion_status(self):
+        settings = Settings()
+        settings.data["limits"]["max_calls"] = 3
+        settings.baseline["limits"]["max_logical_calls_per_claim"] = 3
+        claim = {"claim_id": "MOCK-budget", "claim": "We went camping together last summer."}
+        path = self.output / "limited"
+        manifest = run_claim(claim, path, settings, make_decomposer(settings, True),
+                             make_scorer(settings, True), True)
+        self.assertEqual(manifest["status"], "budget_limited")
+        self.assertEqual(manifest["expansion_attempts"], 0)
+        self.assertEqual(read_jsonl(path / "steps.jsonl"), [])
+        settings = Settings()
+        from ..mock import MockLLM
+        original = MockLLM.call
+
+        def fail(client, stage, system, user):
+            if stage != "expansion":
+                return original(client, stage, system, user)
+            row = client.trace.begin_call(stage, "synthetic-error", {}, system, user)
+            client.trace.finish_call(row, None, "", {}, 0, "fixture")
+            raise LLMError("Fixture", row["call_id"])
+
+        with patch.object(MockLLM, "call", fail):
+            path = self.output / "failed"
+            manifest = run_claim(claim, path, settings, make_decomposer(settings, True),
+                                 make_scorer(settings, True), True)
+        rows = read_jsonl(path / "steps.jsonl")
+        self.assertEqual(manifest["status"], "partial")
+        self.assertEqual(manifest["expansion_attempts"], 1)
+        self.assertFalse(rows[0]["labels"]["valid_mask"])
+        self.assertIsNone(rows[0]["labels"]["new_family"])
+        self.assertTrue(rows[0]["action_executed"])
