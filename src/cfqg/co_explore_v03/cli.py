@@ -11,7 +11,7 @@ from cfqg.utils import write_json
 from .engine import run
 from .fgd import configured_fgd
 from .mock import ScriptedTransport
-from .schema import Config, METHODS
+from .schema import Config, FAIR_METHODS, METHODS
 
 
 def claims_from(path):
@@ -50,7 +50,13 @@ def main(argv=None):
     parser.add_argument("--provider-config", type=Path, help="Existing CFQG provider/registry JSON")
     policy = parser.add_mutually_exclusive_group()
     policy.add_argument("--method", choices=METHODS)
-    policy.add_argument("--compare", action="store_true", help="Run all five methods with the same config")
+    policy.add_argument("--compare", action="store_true", help="Compare the five shared-protocol methods")
+    parser.add_argument("--no-guided-actions", action="store_true", help="Co-Explore ablation: open actions only")
+    cache = parser.add_mutually_exclusive_group()
+    cache.add_argument("--cache-feedback", dest="cache_feedback", action="store_true", default=None,
+                       help="Enable feedback from cached results")
+    cache.add_argument("--no-cache-feedback", dest="cache_feedback", action="store_false",
+                       help="Disable feedback from cached results")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--limit", type=int)
     parser.add_argument("--output-dir", type=Path, default=Path("runs"))
@@ -62,7 +68,13 @@ def main(argv=None):
         cfg = Config.load(args.config) if args.config else Config()
         if args.seed is not None:
             cfg.seed = args.seed
-        methods = METHODS if args.compare else (args.method or cfg.method,)
+        if args.no_guided_actions:
+            if args.compare or (args.method or cfg.method) != "co_explore_v03":
+                parser.error("--no-guided-actions selects a Co-Explore run, use --method co_explore_v03")
+            cfg.search.allow_guided_actions = False
+        if args.cache_feedback is not None:
+            cfg.search.cache_feedback = args.cache_feedback
+        methods = FAIR_METHODS if args.compare else (args.method or cfg.method,)
         rows = [(args.claim_id, args.claim)] if args.claim is not None else list(claims_from(args.claims))
         rows = rows[:args.limit]
         if not rows:
@@ -83,7 +95,8 @@ def main(argv=None):
         if args.compare:
             from uuid import uuid4
             name = f"comparison_seed_{cfg.seed}_{uuid4().hex}.json"
-            write_json(args.output_dir / name, {"software_fixture": args.mock, "runs": summary})
+            write_json(args.output_dir / name, {"software_fixture": args.mock, "methods": list(methods),
+                                               "shared_config": cfg.model_dump(mode="json"), "runs": summary})
         return int(any(item["status"] in {"error", "budget_too_small"} for item in summary))
     except (OSError, ValueError, ValidationError) as exc:
         print(f"co_explore_v03: {exc}", file=sys.stderr)

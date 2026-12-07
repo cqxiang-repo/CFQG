@@ -224,7 +224,7 @@ python -m cfqg.co_explore_v03 --mock --claim "我是你的小学同学。" --out
 
 ### 真实模型和批量对比
 
-从 `config.example.json` 复制生成本地 `config.json`，填写兼容 Chat Completions 的 `api.base_url`，在环境中设置 `CFQG_API_KEY`。共享模型取 `config.co_explore_v03.example.json` 的 `model`，为空时取 `config.json` 的 `model.generation`。复制新版配置后即可调整模型、温度、预算、随机种子、输出上限及 FGD。所有实际模型请求共用这一套设置。对于本地 FST/FrameNet，使用已有 CFQG V2 推理环境，安装 `.[co-explore]`，在新版配置的 `fgd` 中填入本地 FST 目录和含 FrameNet 1.7、WordNet、OMW 的 `nltk_data` 目录。未指定本地资产或本地返回空结果时使用带预算的 FGD fallback。
+从 `config.example.json` 复制生成本地 `config.json`，填写兼容 Chat Completions 的 `api.base_url`，在环境中设置 `CFQG_API_KEY`。共享模型取 `config.co_explore_v03.example.json` 的 `model`，为空时取 `config.json` 的 `model.generation`。复制新版配置后即可调整模型、温度、预算、随机种子、输出上限及 FGD。所有实际模型请求共用这一套设置。对于本地 FST/FrameNet，使用已有 CFQG V2 推理环境，安装 `.[co-explore]`，在新版配置的 `fgd` 中填入本地 FST 目录和含 FrameNet 1.7、WordNet、OMW 的 `nltk_data` 目录。本地 FGD 优先分解并提交 Core FE，在同一优先级按 Frame 轮转。默认允许带独立预算检查的模型 fallback，可在配置中设置 `fgd.fallback_enabled=false`。有效启用状态写入每次运行的 manifest。
 
 ```powershell
 Copy-Item config.co_explore_v03.example.json config.co_explore_v03.local.json
@@ -233,6 +233,17 @@ $claims = "CFQG_FUNDAMENTAL_ALGORITHM/results/search28_20261126/raw/claims_28.js
 python -m cfqg.co_explore_v03 --claims $claims --limit 2 --compare --config config.co_explore_v03.local.json --provider-config config.json --seed 42 --output-dir runs/v03-compare
 ```
 
-`--compare` 为每条 Claim 运行 `co_explore_v03`、`direct_llm`、`reasoning_direct`、`semantic_search`、`strong_search_agent`。也可用 `--method` 选其中一个方法。JSONL 每行使用 `claim_id` 和 `claim`，支持同结构 JSON 数组，评测标签和其他元数据留在输入数据中。每个方法和样本单独记账，`comparison_seed_*.json` 汇总候选数、输出数、调用和 token 等工程指标。用完相同上限内的不同实际预算是正常结果。
+`--compare` 为每条 Claim 运行 `co_explore_v03`、`direct_llm`、`reasoning_direct`、`open_semantic_search`、`strong_search_agent`。`open_semantic_search` 在执行开放语义操作前有同样的初始 Target 发现机会。历史的先搜索版本仍可通过 `--method semantic_search` 单独运行。也可用 `--method` 选一个公平比较方法。JSONL 每行使用 `claim_id` 和 `claim`，支持同结构 JSON 数组，评测标签和其他元数据留在输入数据中。每个方法和样本单独记账，`comparison_seed_*.json` 汇总候选数、输出数、调用和 token 等工程指标。用完相同上限内的不同实际预算是正常结果。
 
 单次运行产出 Challenge、Target、语义图、推理路径、Action 缓存、模型账本、事件轨迹及 manifest。将 `output.save_raw_model_io` 设为 `false` 可保存调用元数据和严格计量，同时省去模型 Prompt 与原始响应。对比汇总中的数量是候选及输出条数，质量评价和形式验收另行记录。详见 `IMPLEMENTATION_PLAN.md` 和 `IMPLEMENTATION_REPORT.md`。
+
+### 严格开放搜索消融
+
+`--no-guided-actions` 适用于单独运行 `co_explore_v03`。调度器只从不带 scope 的开放池执行动作。可通过 `--cache-feedback` 或 `--no-cache-feedback` 显式选择历史结果是否向新请求或重试请求反馈。关闭缓存反馈时，同一次新执行的超限批次仍可按预算完成交付，也可将 `search.max_replay_steps` 设为 0 以停用额外交付。两种设置均写入 manifest。
+
+```powershell
+python -m cfqg.co_explore_v03 --claims $claims --limit 2 --method co_explore_v03 --no-guided-actions --cache-feedback --config config.co_explore_v03.local.json --provider-config config.json --output-dir runs/v03-open-cache
+python -m cfqg.co_explore_v03 --claims $claims --limit 2 --method co_explore_v03 --no-guided-actions --no-cache-feedback --config config.co_explore_v03.local.json --provider-config config.json --output-dir runs/v03-open-no-cache
+```
+
+结果中的 `stop_reason` 记录搜索停止原因，`failure_reason` 则区分空目标、推理或生成无效、输入过长和预算不足。Target 的 `provenance.delivered_refs` 是程序可验证的本轮引用，`provenance.search_support` 记录模型对具体支持的说明。

@@ -68,19 +68,24 @@ class SemanticStore:
             raise ValueError("empty participant binding")
         if any(ref not in entities for group in groups for ref in group):
             raise ValueError("unknown entity binding")
-        if len(draft.participants.get("x", [])) > 1:
-            raise ValueError("x must identify at most one focal participant")
-        if set(draft.participants.get("x", [])) & set(draft.participants.get("others", [])):
-            raise ValueError("x cannot also be an other participant")
+        participants = {ref for refs in draft.participants.values() for ref in refs}
+        roles = draft.atomic_roles
+        assigned = [*roles.others, *([roles.x] if roles.x else [])]
+        if not set(assigned) <= participants:
+            raise ValueError("ATOMIC roles must reference declared participants of this node")
+        if len(assigned) != len(set(assigned)):
+            raise ValueError("ATOMIC X and Other bindings must be distinct")
+        if roles.others and not roles.x:
+            raise ValueError("ATOMIC Other requires an explicit X to contrast with")
 
     def insert_node(self, draft, depth, action_id):
         key = (normalize(draft.text), draft.kind, "s0",
                tuple(sorted((role, tuple(sorted(ids))) for role, ids in draft.participants.items())),
-               tuple(sorted(draft.object_refs)))
+               tuple(sorted(draft.object_refs)), draft.atomic_roles.x, tuple(sorted(draft.atomic_roles.others)))
         if key not in self.node_keys:
             node_id = f"N{len(self.nodes)}"
             self.node_keys[key] = node_id
-            self.nodes[node_id] = dict(draft.model_dump(), id=node_id, situation_id="s0",
+            self.nodes[node_id] = dict(draft.model_dump(exclude={"relation_subjects"}), id=node_id, situation_id="s0",
                                        depth=depth, created_step=self.trace.step,
                                        epistemic_status="hypothetical" if action_id else "claim_asserted",
                                        source_action_ids=[])
@@ -89,16 +94,17 @@ class SemanticStore:
             node["source_action_ids"].append(action_id)
         return node
 
-    def insert_edge(self, head, tail, relation, action_id):
+    def insert_edge(self, head, tail, relation, action_id, subjects=()):
         key = (head, relation, tail)
         if key not in self.edge_keys:
             edge_id = f"E{len(self.edges) + 1}"
             self.edge_keys[key] = edge_id
             self.edges[edge_id] = dict(id=edge_id, head=head, tail=tail, relation=relation,
-                                       created_step=self.trace.step, source_action_ids=[])
+                                       created_step=self.trace.step, source_action_ids=[], relation_subjects=[])
             self.by_head[head].append(edge_id)
             self.by_tail[tail].append(edge_id)
         edge = self.edges[self.edge_keys[key]]
+        edge["relation_subjects"] = sorted(set(edge["relation_subjects"]) | set(subjects))
         if action_id not in edge["source_action_ids"]:
             edge["source_action_ids"].append(action_id)
         return edge
@@ -160,10 +166,8 @@ class SemanticStore:
 
     @staticmethod
     def registry_roles(node):
-        parts = node["participants"]
-        x_ids = parts.get("x", parts.get("agent", parts.get("actor", [])))
-        focus = x_ids[0] if len(x_ids) == 1 else "unknown"
-        return {"x": focus, "others": sorted(actors(node) - {focus}) if focus != "unknown" else parts.get("others", [])}
+        roles = node["atomic_roles"]
+        return {"x": roles["x"] or "unknown", "others": roles["others"]}
 
     def validate_action(self, spec, visible=None):
         if spec.node_id not in self.nodes or (visible is not None and spec.node_id not in visible):
@@ -222,14 +226,21 @@ class SemanticStore:
             raise ValueError("explicit scope binding is absent")
         head_roles = self.registry_roles(anchor)
         requires = self.registry.by_name[spec.relation]["requires"]
-        focal = head_roles["x"]
-        written_focal = item.participants.get("x", [])
-        if "x" in requires and written_focal and focal not in written_focal:
-            raise ValueError("candidate changes the relation's focal participant")
-        if spec.relation.startswith("o") and not set(head_roles["others"]) & actors(item.model_dump()):
-            raise ValueError("other-participant relation requires an explicitly bound other")
+        subjects = set(item.relation_subjects)
+        if len(subjects) != len(item.relation_subjects):
+            raise ValueError("duplicate relation subject")
+        if "other" in requires:
+            if not subjects or not subjects <= set(head_roles["others"]):
+                raise ValueError("relation subject must be a Head Other")
+        elif "x" in requires:
+            if head_roles["x"] == "unknown" or subjects != {head_roles["x"]}:
+                raise ValueError("relation subject must be Head X")
+        elif subjects:
+            raise ValueError("relation has no distinguished subject")
+        if spec.relation != "xNeed" and not subjects <= actors(item.model_dump()):
+            raise ValueError("affected or experiencing relation subject must participate in Tail")
         node = self.insert_node(item, anchor["depth"] + 1, action_id)
-        edge = self.insert_edge(anchor["id"], node["id"], spec.relation, action_id)
+        edge = self.insert_edge(anchor["id"], node["id"], spec.relation, action_id, subjects)
         self.update_depths(anchor["id"], node["id"])
         result["node_ids"].append(node["id"])
         result["edge_ids"].append(edge["id"])
@@ -261,6 +272,14 @@ def result_refs(result):
 class SemanticOperators:
     def __init__(self, graph, local=None):
         self.graph, self.local = graph, local
+
+    def available(self, spec):
+        return spec.operator == "expand" or self.local is not None or self.graph.config.fgd.fallback_enabled
+
+    def affordable(self, spec, call, ledger, reserve):
+        if spec.operator == "fgd" and self.local is not None:
+            return ledger.can(**reserve)
+        return self.available(spec) and ledger.can(call, **reserve)
 
     def prepare(self, spec, claim):
         graph = self.graph
@@ -295,6 +314,11 @@ class SemanticOperators:
             finally:
                 self.graph.trace.event("local_inference", node_id=spec.node_id,
                                        elapsed_seconds=perf_counter() - started)
+        if not self.graph.config.fgd.fallback_enabled:
+            return [], [], "empty"
+        if not ledger.can(call, **reserve):
+            self.graph.trace.event("fgd_fallback_skipped", node_id=spec.node_id, reason="budget_exhausted")
+            return [], [], "budget_exhausted"
         draft, ids, status = ledger.ask(call, Fallback, **reserve)
         slots = [dict(item.model_dump(), frame_id=None, fe_name=None, source="llm_fallback")
                  for item in draft.slots] if draft else []

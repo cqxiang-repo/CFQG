@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from cfqg.utils import normalize
+from .search import problem_signature
 
 
 def condition_key(data):
@@ -69,26 +70,50 @@ class ReasoningStore:
                     revision_origin=parent["id"] if op == "revise" else None,
                     version=1, condition_ids=self.condition_ids(conditions), status="open",
                     terminal_reason=None, pending_action=action, created_step=self.trace.step,
+                    problem_signature=problem_signature(draft.missing, draft.expected_result,
+                                                        (condition_key(item) for item in conditions)),
                     redirect_count=(parent["redirect_count"] + int(op == "revise")) if parent else 0,
                     progress_refs=list(parent["progress_refs"]) if parent and not independent else [])
         self.paths[path_id] = path
         self.open_paths.add(path_id)
         self.path_keys.add(key)
-        for ref in path["semantic_refs"]:
-            item = self.graph.lookup(ref)
-            if ref in self.graph.nodes:
-                self.node_to_paths[ref].add(path_id)
-            elif ref in self.graph.edges:
-                self.node_to_paths[item["tail"]].add(path_id)
-            else:
-                self.node_to_paths[item["node_id"]].add(path_id)
-        self.node_to_paths[action.node_id].add(path_id)
+        self.reindex(path, set())
         if path["parent_id"]:
             self.children[path["parent_id"]].add(path_id)
         self.pool.request(path)
         return path_id
 
-    def plan_target(self, draft, visible, inherited=None):
+    def indexed_nodes(self, path):
+        nodes = set()
+        action = path["pending_action"]
+        if action:
+            nodes.add(action.node_id)
+        for ref in path["semantic_refs"]:
+            item = self.graph.lookup(ref)
+            if ref in self.graph.nodes:
+                nodes.add(ref)
+            elif ref in self.graph.edges:
+                nodes.add(item["tail"])
+            else:
+                nodes.add(item["node_id"])
+        return nodes
+
+    def reindex(self, path, previous):
+        current = self.indexed_nodes(path)
+        for node_id in previous - current:
+            self.node_to_paths[node_id].remove(path["id"])
+            if not self.node_to_paths[node_id]:
+                del self.node_to_paths[node_id]
+        for node_id in current - previous:
+            self.node_to_paths[node_id].add(path["id"])
+
+    def prospective_problem(self, plan, parent=None):
+        draft, _, conditions, _, _ = plan
+        return {"lineage_id": parent["lineage_id"] if parent else "",
+                "missing": draft.missing, "problem_signature": problem_signature(
+                    draft.missing, draft.expected_result, (condition_key(item) for item in conditions))}
+
+    def plan_target(self, draft, visible, inherited=None, delivery=None):
         conditions = self.grounded(draft, visible)
         proposition = normalize(draft.proposition_schema)
         disclosed = [*self.claim["disclosed_information"],
@@ -96,17 +121,26 @@ class ReasoningStore:
                      self.claim["original_claim"]]
         if proposition in {normalize(text) for text in disclosed}:
             raise ValueError("target repeats a disclosed proposition")
-        return draft, (inherited or []) + conditions
+        delivered_refs = (sorted(set(draft.semantic_refs) & set(delivery.refs))
+                          if delivery and delivery.action_id else [])
+        reported = draft.search_support
+        if reported and (not reported.refs or not set(reported.refs) <= set(delivered_refs)):
+            raise ValueError("search support must cite actual delivered evidence also referenced by the target")
+        attribution = {"delivered_refs": delivered_refs, "search_support": reported.model_dump() if reported else None,
+                       "delivery_id": delivery.id if delivery else None,
+                       "result_id": delivery.result_id if delivery else None,
+                       "reuse_type": delivery.reuse_type if delivery else None}
+        return draft, (inherited or []) + conditions, attribution
 
     def commit_target(self, plan, origin, path_id=None):
-        draft, conditions = plan
+        draft, conditions, attribution = plan
         refs = sorted(set(draft.semantic_refs))
         commitments = sorted(set(draft.commitment_refs))
         cond_ids = self.condition_ids(conditions)
         key = (normalize(draft.proposition_schema), tuple(refs), tuple(commitments),
                tuple(sorted(cond_ids)), draft.construction_mode, normalize(draft.knowledge_basis),
                normalize(draft.alternative_access))
-        provenance = {"source_path_id": path_id, "origin": origin, "step": self.trace.step}
+        provenance = {"source_path_id": path_id, "origin": origin, "step": self.trace.step, **attribution}
         if key in self.target_keys:
             target = self.targets[self.target_keys[key]]
             if provenance not in target["provenance"]:
@@ -114,7 +148,7 @@ class ReasoningStore:
             self.trace.event("target_merged", target=target)
             return target["id"]
         target_id = f"T{len(self.targets) + 1}"
-        target = draft.model_dump(exclude={"added_conditions"})
+        target = draft.model_dump(exclude={"added_conditions", "search_support"})
         target.update(id=target_id, semantic_refs=refs, commitment_refs=commitments,
                       condition_ids=cond_ids, source_path_id=path_id, origin=origin,
                       created_step=self.trace.step, provenance=[provenance])
@@ -127,7 +161,9 @@ class ReasoningStore:
         self.pool.remove(path)
         self.open_paths.discard(path["id"])
         previous = path["version"]
+        anchors = self.indexed_nodes(path)
         path.update(status=status, terminal_reason=reason, version=previous + 1, pending_action=None)
+        self.reindex(path, anchors)
         self.trace.event("path_transition", path_id=path["id"], from_version=previous,
                          version=path["version"], status=status, reason=reason,
                          condition_ids=path["condition_ids"], **details)
@@ -135,7 +171,7 @@ class ReasoningStore:
     def apply_decision(self, path, decision, delivery, visible, max_children, max_targets, available):
         op = decision.op
         children, targets, refs = decision.children, decision.targets, set(decision.matched_refs)
-        if not refs <= set(delivery.refs):
+        if not refs <= set(delivery.refs) & visible:
             raise ValueError("matched_refs must be from this delivery")
         if len(children) > max_children or len(targets) > max_targets:
             raise ValueError("reasoning step cap exceeded")
@@ -155,7 +191,9 @@ class ReasoningStore:
             retry = self.graph.validate_action(decision.retry_action, visible)
             if available(retry, path, delivery.result_id):
                 self.pool.remove(path)
+                anchors = self.indexed_nodes(path)
                 path.update(version=path["version"] + 1, pending_action=retry)
+                self.reindex(path, anchors)
                 self.pool.request(path)
                 self.trace.event("path_transition", path_id=path["id"], version=path["version"],
                                  status="open", reason="no_match_retry", explanation=decision.explanation)
@@ -169,7 +207,9 @@ class ReasoningStore:
         for child in children:
             plan = self.plan_child(child, visible, inherited, path, op, keys)
             keys.add(plan[3])
-            if not available(plan[1], path, delivery.result_id, missing=child.missing):
+            child_problem = self.prospective_problem(plan, path)
+            same_problem = child_problem["problem_signature"] == path["problem_signature"]
+            if not available(plan[1], child_problem, delivery.result_id if same_problem else None):
                 raise ValueError("child has no executable action or compatible result")
             if op == "bind" and not refs.intersection(child.semantic_refs):
                 raise ValueError("bound child does not cite matched structure")
@@ -177,7 +217,7 @@ class ReasoningStore:
         for target in targets:
             if not refs.intersection(target.semantic_refs):
                 raise ValueError("search-bound target does not cite matched structure")
-        target_plans = [self.plan_target(target, visible, inherited) for target in targets]
+        target_plans = [self.plan_target(target, visible, inherited, delivery) for target in targets]
         # All semantic/reference/cap checks complete before state is touched.
         if op in {"bind", "complete"}:
             path["progress_refs"] = list(dict.fromkeys([*path["progress_refs"], *sorted(refs)]))
@@ -189,7 +229,7 @@ class ReasoningStore:
                    children=child_ids, targets=target_ids, explanation=decision.explanation)
         return len(plans), len(target_plans)
 
-    def apply(self, draft, delivery, visible, available):
+    def apply(self, draft, delivery, visible, available, *, path_proposals=True, failure=None):
         decisions = defaultdict(list)
         remaining_paths = self.cfg.search.max_new_paths_per_step
         remaining_targets = self.cfg.search.max_new_targets_per_step
@@ -207,7 +247,13 @@ class ReasoningStore:
             path = self.paths[key[0]]
             items = decisions[key]
             try:
+                if not delivery.final_fragment and (not items or (
+                        len(items) == 1 and items[0].op not in {"bind", "complete"})):
+                    continue
                 if len(items) != 1:
+                    if failure:
+                        self.close(path, "suspended", failure)
+                        continue
                     raise ValueError("omitted or duplicated decision")
                 decision = items[0]
                 new_ids = [child.local_id for child in decision.children]
@@ -222,16 +268,17 @@ class ReasoningStore:
                 accepted.append({"path_id": key[0], "version": key[1], "op": decision.op})
             except ValueError as exc:
                 self.trace.reject("reasoning", exc, request=key)
-                self.close(path, "suspended", "invalid_or_missing_decision")
+                if delivery.final_fragment:
+                    self.close(path, "suspended", "invalid_or_missing_decision")
         if draft and not delivery.discover and (draft.new_paths or draft.direct_targets):
             self.trace.reject("reasoning", "discover proposals on a continuation-only delivery")
         if draft and delivery.discover:
-            for child in draft.new_paths:
+            for child in draft.new_paths if path_proposals else ():
                 try:
                     if not remaining_paths or child.local_id in local_ids:
                         raise ValueError("new path cap reached or duplicate local_id")
                     plan = self.plan_child(child, visible, [])
-                    if not available(plan[1], None, None):
+                    if not available(plan[1], self.prospective_problem(plan), None):
                         raise ValueError("new path has no action opportunity")
                     self.commit_child(plan)
                     local_ids.add(child.local_id)
@@ -242,14 +289,17 @@ class ReasoningStore:
                 if not remaining_targets:
                     self.trace.reject("reasoning", "target cap reached")
                     break
-                origin = "new_discovery" if set(delivery.refs).intersection(target.semantic_refs) and delivery.action_id else "direct"
-                if self.add_target(target, visible, origin):
+                if self.add_discovered_target(target, visible, delivery):
                     remaining_targets -= 1
         self.trace.event("reasoning_committed", **delivery.export(), accepted=accepted)
 
-    def add_target(self, draft, visible, origin):
+    def add_discovered_target(self, draft, visible, delivery):
+        cited = bool(delivery.action_id and set(delivery.refs) & set(draft.semantic_refs))
+        return self.add_target(draft, visible, "semantic_context" if cited else "direct", delivery)
+
+    def add_target(self, draft, visible, origin, delivery=None):
         try:
-            return self.commit_target(self.plan_target(draft, visible), origin)
+            return self.commit_target(self.plan_target(draft, visible, delivery=delivery), origin)
         except ValueError as exc:
             self.trace.reject("target", exc)
             return None

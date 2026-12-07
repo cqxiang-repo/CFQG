@@ -20,6 +20,7 @@ def ordered_targets(targets):
 
 def generate(config, trace, ledger, state):
     admitted, omitted = [], []
+    within_input = False
     data = {"claim": state.claim["original_claim"], "max_challenges": config.output.max_challenges,
             "targets": admitted}
     call = pack(config, "generation", Generation, data)
@@ -29,15 +30,18 @@ def generate(config, trace, ledger, state):
         target["conditions"] = [state.conditions[c]["text"] for c in item["condition_ids"]]
         admitted.append(target)
         candidate = pack(config, "generation", Generation, data)
-        if candidate.input_tokens <= config.budget.generation_max_input and ledger.can(candidate):
+        fits_input = candidate.input_tokens <= config.budget.generation_max_input
+        within_input |= fits_input
+        if fits_input and ledger.can(candidate):
             call = candidate
         else:
             omitted.append(admitted.pop()["id"])
     if omitted:
         trace.event("input_truncated", stage="generation", omitted_target_ids=omitted)
     if not admitted:
-        trace.event("generation_committed", challenges=[], rejected=[], status="budget")
-        return [], "generation_budget_exhausted"
+        status = "generation_budget_exhausted" if within_input else "input_budget"
+        trace.event("generation_committed", challenges=[], rejected=[], status=status)
+        return [], status
     draft, _, status = ledger.ask(call, Generation)
     if not draft:
         trace.event("generation_committed", challenges=[], rejected=[], status=status)
@@ -45,6 +49,7 @@ def generate(config, trace, ledger, state):
 
     eligible = {item["id"] for item in admitted}
     used, rejected, challenges, rejected_ids = set(), [], [], set()
+    invalid = False
     for item in draft.challenges:
         try:
             if item.target_id not in eligible or item.target_id in used:
@@ -79,9 +84,11 @@ def generate(config, trace, ledger, state):
                                    usage_conditions=conditions))
             used.add(item.target_id)
         except ValueError as exc:
+            invalid = True
             trace.reject("generation", exc, target_id=item.target_id)
     for item in draft.rejected:
         if item.target_id not in eligible or item.target_id in used or item.target_id in rejected_ids:
+            invalid = True
             trace.reject("generation", "invalid rejected target ID", target_id=item.target_id)
             continue
         rejected.append(item.model_dump())
@@ -92,5 +99,6 @@ def generate(config, trace, ledger, state):
         state.targets[item["target_id"]]["generation_reason"] = item["reason"]
     for target_id in omitted:
         state.targets[target_id]["generation_reason"] = "generation input truncated"
-    trace.event("generation_committed", challenges=challenges, rejected=rejected, status="ok")
-    return challenges, "generation_complete" if challenges else "no_valid_challenges"
+    status = "generation_complete" if challenges else "generation_invalid" if invalid else "no_valid_challenges"
+    trace.event("generation_committed", challenges=challenges, rejected=rejected, status=status)
+    return challenges, status

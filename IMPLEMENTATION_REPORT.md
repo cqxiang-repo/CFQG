@@ -43,3 +43,25 @@
 - 结构验证可以检查来源引用、字段、预算与状态一致性。关系语义、模型提出的适用条件、修订依据独立性、模型假定的错误前提和最终话术质量仍需人工验证。完整 28 条的正式比较和下游应答实验待开展。
 
 安装、批量输入和正式比较命令见 `README.md` 的 CFQG C-design v0.3 小节。
+
+## v0.3.2 代码审查修复
+
+审查基准为 `co_explore_v03` 的 `7ca8156deb856943081e1a17e856a9e204bdbd2a`。先加入确定性回归并在原实现运行。随后在该提交的独立临时副本中，用原 schema 复查开放角色推断、语义内容截断、引用归因、缓存消费碰撞和 `no_match` 索引错误。历史真实试跑表适用于上一版 Prompt 和旧比较组。
+
+| 项目 | 基准复现 | 实际修复与回归 |
+| --- | --- | --- |
+| P0 ATOMIC 角色 | 复现。开放标签 `agent` 被用来推断 X，其他参与者被直接视为 Other。旧检查把关系指向对象与 Tail 的焦点角色混用。 | Claim Analysis 与 Expansion 在原响应中同时提供 `participants` 和 `atomic_roles`。校验 X/Other 均为当前节点明确参与者且互斥。Expansion 的 `relation_subjects` 单独验证 Head X 或 Head Other。覆盖外部主体促成 `xNeed`、`xEffect` 的受影响者与 Tail X 不同、`oEffect` 指向错误角色等用例。 |
+| P0 推理输入 | 复现。旧实现将已交付 Slot 的语义截短，极端情况下替换为空字符串。 | 先省略外围摘要及历史上下文，随后拆分路径批次或节点、边和槽位交付。保留实际交付的完整 text/meaning、原 missing、expected_result 和 Conditions。半批收到的负面决策延期，额外交付使用统一的推理、重放、调用和 token 额度。测试逐字检查交付正文，并拒绝引用图中存在但模型实际未收到的结构。 |
+| P0 搜索归因 | 复现。单纯引用当前新节点就得到 `new_discovery` 标签。 | 在原 Target 输出契约加入可选 `search_support`。程序核对本轮真实交付引用，单独记录模型报告的具体支持；引用本身只记录语义上下文或路径绑定。离线证据引用可以验证，真实算法贡献仍需受控比较。 |
+| P0 公平比较 | 复现。历史 `semantic_search` 在搜索前没有 Target 发现机会，`epsilon=1` 仍可在开放池为空时退回 Guided。 | 保留历史入口。公平默认组改用 `open_semantic_search`，先运行同一个初始 Reasoning Step，再做开放搜索。严格消融在枚举阶段禁用 Guided，缓存反馈用独立开关。测试覆盖初始发现、开放池候选与禁缓存时仍可交付同一新执行的分批结果。 |
+| P1 关系定义 | 复现。旧推理包只有合法关系名称。 | Reasoning Step 与 Strong Search Agent 均从原 Registry 打包合法关系的简义及 Head/Tail 方向。测试检查当前实发的 `isAfter` 表示 Tail 更早。 |
+| P1 缓存消费 | 复现。同 lineage 和 missing 的不同 expected_result 或 Conditions 发生消费标识碰撞，队列只检查请求是否仍活跃。 | `problem_signature` 使用规范化 missing、expected_result 及完整条件键，组合 lineage 与结果 ID 记账。出队重查当前版本与消费状态，保留 `exact` 和 `compatible_subset`，并标记同次执行的待交付批次。测试覆盖签名碰撞、过期版本、重复消费和缓存开关。 |
+| P1 FGD 与预算 | 复现。旧实现按 Frame 依次取槽，前一 Frame 可挤占上限；即使本地可用也先要求预留 fallback 调用。 | 在 Core 优先级内稳定跨 Frame 轮转，然后处理外围 FE。只在本地无结果时独立核算 fallback 预算。显式开关和实际本地启用状态写入 manifest。示例配置默认本地路径为空，fallback 启用。离线集成用原本地 FST 与 FrameNet 1.7、关闭 fallback，3 个 Frame 的 16 个槽位全部保留完整语义并交付，模型 fallback 调用为 0。 |
+| P2 路径状态索引 | 复现。更换 Action 后请求版本前进，新节点缺少对应路径的索引。 | 按语义引用与当前 Action 锚点同步更新索引，终止时清理只由待执行 Action 引入的索引。测试核对 `node_to_paths`、活跃请求和导出版本。 |
+| 失败诊断 | 复现。旧结果将部分格式失败或输入预算问题折叠为空输出或较宽泛的搜索停止原因。 | 保留已有 `status` 与 `stop_reason`，新增 `failure_reason`、推理失败计数和独立生成状态。回归区分 `no_targets`、`reasoning_invalid`、`generation_invalid`、`input_budget`、`budget_exhausted`，生成合法但空的结果也有独立状态。 |
+
+### 验证与剩余风险
+
+- `python scripts/run_tests.py` 通过 82 项，其中本次新增 18 项确定性审查回归。相同的 V2 命令通过 32 项历史回归。另在禁用网络请求的进程中，使用实际 FST/FrameNet 资产和脚本化模型完成端到端软件验收。
+- 本次验收使用确定性回归、离线集成与本地资产检查。新 Prompt 下真实服务端的字段符合率、分包频率和成本分布待正式试跑校验。若单个语义单元连同完整 Conditions 超过输入上限，或额外交付耗尽预算，运行记录对应失败和未交付引用。调用记录仍以服务端 usage 为首选，分包使用本地输入估算。
+- 结构检查确认角色引用和包内证据一致。模型对开放角色的抽取、谁实际受影响的语义判断，以及模型报告的 Target 形成依据，仍需离线评审。

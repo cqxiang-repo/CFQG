@@ -25,14 +25,16 @@ ROOT_SPEC = {"node_id": "N0", "operator": "expand", "relation": "HasSubEvent",
              "actor_scope": ["A"], "object_scope": ["paper"]}
 EXP = {"candidates": [
     {"text": "A 与 B 讨论论文结构", "kind": "situation",
-     "participants": {"x": ["A"], "others": ["B"]}, "object_refs": ["paper"]}
+     "participants": {"x": ["A"], "others": ["B"]}, "object_refs": ["paper"],
+     "atomic_roles": {"x": "A", "others": ["B"]}, "relation_subjects": []}
 ]}
 COND = {"text": "A 实际讨论过修改", "kind": "experience", "source_refs": ["N0", "c1"]}
 
 
 def analysis(claim=CLAIM):
     draft = ScriptedTransport().default("analysis", {"claim": claim})
-    draft["root"].update(participants={"x": ["A"], "others": ["B"]}, object_refs=["paper"])
+    draft["root"].update(participants={"x": ["A"], "others": ["B"]}, object_refs=["paper"],
+                         atomic_roles={"x": "A", "others": ["B"]})
     draft["entities"].append({"id": "paper", "label": "B 的论文", "kind": "document"})
     draft["unresolved_interpretations"] = ["可能给建议，也可能亲自编辑；方式未披露"]
     return draft
@@ -149,6 +151,7 @@ class CoreTests(TestCase):
         self.assertEqual(len(engine.claim["commitments"]), 1)
         altered = deepcopy(EXP)
         altered["candidates"][0]["participants"] = {"x": ["B"], "others": ["A"]}
+        altered["candidates"][0]["atomic_roles"] = {"x": "B", "others": ["A"]}
         graph.add_result(SimpleNamespace(spec=spec, id="A4"), graph_drafts(altered), "ok", [])
         self.assertEqual(len(graph.nodes), 3)
         graph.insert_edge("N1", "N2", "HasSubEvent", "A5")
@@ -290,16 +293,21 @@ class IntegrationTests(TestCase):
         cfg = Config(search=Search(max_depth=0, max_semantic_ops=1))
         slots = [{"frame_id": f"Fixture_{n}", "fe_name": f"Context_{n}", "bound_refs": [],
                   "source": "framenet", "meaning": ("复杂的框架槽位说明" * 66)[:290]} for n in range(16)]
-        outputs = ScriptedTransport({"analysis": [analysis()], "reasoning": [
-            result(targets=[target()]), result(targets=[target("S16", "末轮的框架目标")]),
-        ]})
+        class LastSlotTransport(ScriptedTransport):
+            def default(self, stage, data):
+                if stage == "reasoning" and "S16" in data["delivery"]["delivered_refs"]:
+                    return result(targets=[target("S16", "末轮的框架目标")])
+                return super().default(stage, data)
+
+        outputs = LastSlotTransport({"analysis": [analysis()]})
         run_result = run(CLAIM, cfg, output_dir=None, transport=outputs,
                          local_fgd=lambda node, entities: slots)
-        self.assertEqual(run_result.usage["model_calls"], 4)
-        last_reason = [data for stage, data in outputs.calls if stage == "reasoning"][-1]
-        self.assertEqual(len(last_reason["delivery"]["delivered_refs"]), 16)
-        self.assertIn("S16", {structure["id"] for structure in last_reason["structures"]})
-        self.assertTrue(any(item["origin"] == "new_discovery" for item in run_result.targets))
+        packets = [data for stage, data in outputs.calls if stage == "reasoning"]
+        full_meanings = {row["id"]: row["meaning"] for data in packets for row in data["structures"]
+                         if row["id"] in data["delivery"]["delivered_refs"] and "meaning" in row}
+        self.assertEqual(full_meanings, {f"S{n}": slot["meaning"] for n, slot in enumerate(slots, 1)})
+        self.assertEqual(run_result.usage["model_calls"], len(packets) + 2)
+        self.assertTrue(any(item["origin"] == "semantic_context" for item in run_result.targets))
 
     def test_overflow_replay_uses_existing_graph_and_disables_discovery(self):
         cfg = Config(search=Search(epsilon=0, max_semantic_ops=1, max_paths_per_delivery=1))

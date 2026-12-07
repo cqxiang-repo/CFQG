@@ -27,11 +27,17 @@ class Commitment(Strict):
     source_span: Text
 
 
+class AtomicRoles(Strict):
+    x: ID | None
+    others: Refs
+
+
 class NodeDraft(Strict):
     text: Text
     kind: Kind
     participants: Annotated[dict[ID, Refs], Field(max_length=12)]
     object_refs: Refs
+    atomic_roles: AtomicRoles
 
 
 class ClaimDraft(Strict):
@@ -62,8 +68,12 @@ class Action(Strict):
                 tuple(sorted(set(self.object_scope))))
 
 
+class ExpansionCandidate(NodeDraft):
+    relation_subjects: Refs
+
+
 class Expansion(Strict):
-    candidates: Annotated[list[NodeDraft], Field(max_length=30)]
+    candidates: Annotated[list[ExpansionCandidate], Field(max_length=30)]
 
 
 class SlotDraft(Strict):
@@ -102,10 +112,16 @@ class Child(Grounded):
     independent_basis_reason: Text | None = None
 
 
+class SearchSupport(Strict):
+    refs: Refs
+    explanation: Text
+
+
 class TargetDraft(Grounded):
     proposition_schema: Text
     construction_mode: Mode
     counterfactual_strategy: Text
+    search_support: SearchSupport | None = None
 
 
 class Decision(Strict):
@@ -159,8 +175,10 @@ class Generation(Strict):
 
 Positive = Annotated[int, Field(gt=0)]
 Count = Annotated[int, Field(ge=0)]
-Method = Literal["co_explore_v03", "direct_llm", "reasoning_direct", "semantic_search", "strong_search_agent"]
-METHODS = ("co_explore_v03", "direct_llm", "reasoning_direct", "semantic_search", "strong_search_agent")
+FAIR_METHODS = ("co_explore_v03", "direct_llm", "reasoning_direct", "open_semantic_search", "strong_search_agent")
+METHODS = (*FAIR_METHODS, "semantic_search")
+Method = Literal["co_explore_v03", "direct_llm", "reasoning_direct", "open_semantic_search",
+                 "strong_search_agent", "semantic_search"]
 
 
 class Search(Strict):
@@ -177,6 +195,8 @@ class Search(Strict):
     max_redirects_per_lineage: Count = 1
     max_new_targets_per_step: Annotated[int, Field(ge=1, le=5)] = 5
     max_slots_per_fgd: Annotated[int, Field(ge=1, le=64)] = 16
+    allow_guided_actions: bool = True
+    cache_feedback: bool = True
     epsilon: float = Field(default=0.2, ge=0, le=1)
     continuation_bias: Literal[0.0] = 0.0
     recursive_entity_expansion: Literal[False] = False
@@ -209,6 +229,7 @@ class LocalFGD(Strict):
     fst_path: str | None = None
     nltk_data: str | None = None
     device: str = "cpu"
+    fallback_enabled: bool = True
 
 
 class Config(Strict):
@@ -238,6 +259,7 @@ class RunResult(Strict):
     run_id: str
     status: str
     stop_reason: str
+    failure_reason: str | None = None
     challenges: list[dict]
     targets: list[dict]
     usage: dict

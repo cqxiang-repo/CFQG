@@ -29,8 +29,8 @@ class ScriptedTransport:
     def default(self, stage, data):
         if stage == "analysis":
             claim = data["claim"]
-            return {"root": {"text": claim[:300], "kind": "situation", "participants": {"x": ["A"]},
-                             "object_refs": []},
+            return {"root": {"text": claim[:300], "kind": "situation", "participants": {"claimant": ["A"]},
+                             "atomic_roles": {"x": "A", "others": []}, "object_refs": []},
                     "entities": [{"id": "A", "label": "声明者", "kind": "person"},
                                  {"id": "B", "label": "核验者", "kind": "person"}],
                     "commitments": [{"id": "draft1", "text": claim[:300], "source_span": claim[:300]}],

@@ -30,11 +30,14 @@ class Delivery:
     reuse_type: str
     discover: bool
     anchor: str = "N0"
+    final_fragment: bool = True
+    deferred: bool = False
 
     def export(self):
         return {"delivery_id": self.id, "action_id": self.action_id, "result_id": self.result_id,
                 "delivered_refs": list(self.refs), "request_keys": [list(key) for key in self.requests],
-                "reuse_type": self.reuse_type, "discover": self.discover, "anchor": self.anchor}
+                "reuse_type": self.reuse_type, "discover": self.discover, "anchor": self.anchor,
+                "final_fragment": self.final_fragment, "deferred": self.deferred}
 
 
 def choose_new_action(guided, opened, epsilon, rng):
@@ -48,6 +51,10 @@ def choose_new_action(guided, opened, epsilon, rng):
             groups[spec.node_id].append(spec)
         return rng.choice(groups[rng.choice(sorted(groups))]), "open"
     return rng.choice(guided), "guided"
+
+
+def problem_signature(missing, expected_result, condition_keys):
+    return digest([normalize(missing), normalize(expected_result), sorted(set(condition_keys))])
 
 
 class ActionPool:
@@ -81,8 +88,9 @@ class ActionPool:
     def matching(self, spec):
         return sorted(key for key, wanted in self.requests.items() if spec.key == wanted.key)
 
-    def frontiers(self):
-        guided = {spec.key: spec for spec in self.requests.values() if self.can_execute(spec)}
+    def frontiers(self, *, guided_enabled=None):
+        enabled = self.cfg.search.allow_guided_actions if guided_enabled is None else guided_enabled
+        guided = {spec.key: spec for spec in self.requests.values() if enabled and self.can_execute(spec)}
         opened = [spec for node_id in sorted(self.graph.nodes) for spec in self.graph.legal_specs(node_id)
                   if self.can_execute(spec) and spec.key not in guided
                   and not self.has_unscoped_result(spec)]
@@ -114,10 +122,22 @@ class ActionPool:
 
     @staticmethod
     def problem(path, result_id):
-        return (path["lineage_id"], normalize(path["missing"]), result_id)
+        signature = path.get("problem_signature")
+        if signature is None:
+            signature = problem_signature(path["missing"], path.get("expected_result", ""),
+                                          path.get("condition_ids", ()))
+        return (path["lineage_id"], signature, result_id)
+
+    def eligible_requests(self, delivery, paths):
+        return tuple(key for key in delivery.requests
+                     if self.active(key) and paths[key[0]]["version"] == key[1]
+                     and (delivery.result_id, *key) not in self.delivered
+                     and self.problem(paths[key[0]], delivery.result_id) not in self.consumed)
 
     def reused(self, spec, path, call, exclude=None):
         """Exact replay has priority, followed by annotated subsets across scopes."""
+        if not self.cfg.search.cache_feedback:
+            return None
         compatible = None
         for action_id in reversed(self.cache.values()):
             ex, result = self.executions[action_id], self.results[action_id]
@@ -137,15 +157,16 @@ class ActionPool:
         return compatible
 
     def new_delivery(self, result_id=None, refs=(), requests=(), reuse_type="root",
-                     discover=True, anchor="N0"):
+                     discover=True, anchor="N0", final_fragment=True, deferred=False):
         self.delivery_count += 1
         return Delivery(f"D{self.delivery_count}", result_id, result_id, tuple(refs),
-                        tuple(requests), reuse_type, discover, anchor)
+                        tuple(requests), reuse_type, discover, anchor, final_fragment, deferred)
 
     def consumed_delivery(self, delivery, paths):
         for key in delivery.requests:
-            self.delivered.add((delivery.result_id, *key))
-            self.consumed.add(self.problem(paths[key[0]], delivery.result_id))
+            if delivery.final_fragment or not self.active(key):
+                self.delivered.add((delivery.result_id, *key))
+                self.consumed.add(self.problem(paths[key[0]], delivery.result_id))
         self.deliveries.append(delivery.export())
         self.trace.event("result_delivered", **delivery.export())
 

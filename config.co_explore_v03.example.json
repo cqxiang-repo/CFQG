@@ -17,7 +17,9 @@
     "max_slots_per_fgd": 16,
     "epsilon": 0.2,
     "continuation_bias": 0.0,
-    "recursive_entity_expansion": false
+    "recursive_entity_expansion": false,
+    "allow_guided_actions": true,
+    "cache_feedback": true
   },
   "budget": {
     "max_total_tokens": 65000,
@@ -43,7 +45,8 @@
   "fgd": {
     "fst_path": null,
     "nltk_data": null,
-    "device": "cpu"
+    "device": "cpu",
+    "fallback_enabled": true
   },
   "model": null,
   "temperature": 0.0,

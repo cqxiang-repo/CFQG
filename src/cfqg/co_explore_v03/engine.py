@@ -1,5 +1,7 @@
 """Claim-only runs, shared comparison policies, and the co-exploration loop."""
+import json
 import os
+from collections import Counter, deque
 from dataclasses import replace
 from time import perf_counter
 
@@ -32,6 +34,11 @@ class Engine:
         self.claim = self.state = None
         self.challenges = []
         self.generation_status = None
+        self.reasoning_failures = Counter()
+        self.inspectable_nodes = set()
+        self.guided_enabled = (cfg.search.allow_guided_actions if cfg.method == "co_explore_v03"
+                               else cfg.method == "strong_search_agent")
+        self.feedback_enabled = cfg.search.cache_feedback and cfg.method in {"co_explore_v03", "strong_search_agent"}
 
     def commit_state(self, *sections):
         states = {}
@@ -65,24 +72,28 @@ class Engine:
         self.commit_state("semantic_graph", "reasoning_paths", "targets")
         return None
 
-    def action_opportunity(self, spec, path, current_result, missing=None):
+    def action_opportunity(self, spec, path, current_result):
         search = self.cfg.search
-        if (self.pool.can_execute(spec) and self.ledger.usage["semantic_ops"] < search.max_semantic_ops
+        if not self.operators.available(spec):
+            return False
+        unscoped = not spec.actor_scope and not spec.object_scope
+        if ((self.guided_enabled or unscoped) and self.pool.can_execute(spec)
+                and self.ledger.usage["semantic_ops"] < search.max_semantic_ops
                 and self.ledger.usage["reasoning_steps"] < search.max_reasoning_steps):
             return True
-        if self.ledger.usage["replay_steps"] >= search.max_replay_steps:
+        if not self.feedback_enabled or self.ledger.usage["replay_steps"] >= search.max_replay_steps:
             return False
         problem = path or {"lineage_id": "", "missing": ""}
-        if missing is not None:
-            problem = dict(problem, missing=missing)
         call = self.operators.prepare(spec, self.claim)
         return self.pool.reused(spec, problem, call, exclude=current_result) is not None
 
-    def reason_input(self, delivery, stage, schema, memory=None, inspect=None, compact=False):
+    def reason_input(self, delivery, stage, schema, memory=None, inspect=None, excluded_refs=()):
         graph, cfg = self.graph, self.cfg
         paths = []
-        anchored = {ROOT, delivery.anchor}
-        visible = set(delivery.refs) | anchored
+        anchors = {ROOT, delivery.anchor}
+        if inspect:
+            anchors.add(inspect)
+        required = set(delivery.refs)
         for key in delivery.requests:
             path = self.state.paths[key[0]]
             conditions = [self.state.conditions[c] for c in path["condition_ids"]]
@@ -90,131 +101,195 @@ class Engine:
                          "knowledge_basis", "alternative_access", "missing", "expected_result",
                          "construction_hint", "redirect_count")}, "conditions": conditions,
                           "pending_action": path["pending_action"].model_dump(mode="json")})
-            anchored.add(path["pending_action"].node_id)
-            visible.update(path["semantic_refs"])
-            visible.update(ref for cond in conditions for ref in cond["source_refs"] if graph.lookup(ref))
-        if inspect:
-            anchored.add(inspect)
-        visible.update(anchored)
-        for ref in list(visible):
+            anchors.add(path["pending_action"].node_id)
+            required.update(path["semantic_refs"])
+            required.update(ref for cond in conditions for ref in cond["source_refs"] if graph.lookup(ref))
+        required.update(anchors)
+        for ref in tuple(required):
             if ref in graph.edges:
-                visible.update(graph.edges[ref][key] for key in ("head", "tail"))
+                required.update(graph.edges[ref][key] for key in ("head", "tail"))
             if ref in graph.slots:
-                visible.add(graph.slots[ref]["node_id"])
+                required.add(graph.slots[ref]["node_id"])
 
-        def context(refs):
-            return [{k: v for k, v in graph.lookup(ref).items()
-                     if k not in {"created_step", "source_action_ids", "source_action_id"}}
-                    for ref in sorted(refs)]
+        def structure(ref):
+            return {k: v for k, v in graph.lookup(ref).items()
+                    if k not in {"created_step", "source_action_ids", "source_action_id", "situation_id", "depth"}
+                    and (v or v == 0)}
 
-        def legal(refs):
+        def action_catalog(refs):
             if stage not in {"reasoning", "agent"}:
-                return {}
-            return {ref: [spec.relation or "fgd" for spec in graph.legal_specs(ref)
-                          if self.action_opportunity(spec, None, delivery.result_id)]
-                    for ref in sorted(refs & graph.nodes.keys())}
+                return {}, {}
+            actions = {ref: [spec.relation or "fgd" for spec in graph.legal_specs(ref)
+                             if self.action_opportunity(spec, None, delivery.result_id)]
+                       for ref in sorted(refs & graph.nodes.keys())}
+            definitions = {name: (graph.registry.by_name[name]["atomic_meaning_zh"]
+                                  if name != "fgd" else "Head → Tail: decompose Head into semantic slots.")
+                           for name in sorted({name for names in actions.values() for name in names})}
+            return actions, definitions
 
+        path_proposals = cfg.method == "co_explore_v03"
         data = {"claim": self.claim, "delivery": delivery.export(), "paths": paths,
-                "structures": context(visible), "legal_actions": legal(visible),
-                "limits": {"new_paths": cfg.search.max_new_paths_per_step,
+                "structures": [structure(ref) for ref in sorted(required) if graph.lookup(ref)],
+                "limits": {"new_paths": cfg.search.max_new_paths_per_step if path_proposals else 0,
                            "children_per_parent": cfg.search.max_children_per_parent,
-                           "new_targets": cfg.search.max_new_targets_per_step},
+                           "new_targets": cfg.search.max_new_targets_per_step,
+                           "path_proposals": path_proposals,
+                           "guided_actions": self.guided_enabled, "cache_feedback": self.feedback_enabled},
                 "existing_targets": [], "other_requests": []}
+        data["legal_actions"], data["relation_definitions"] = action_catalog(required)
         if delivery.result_id:
-            result = self.pool.results[delivery.result_id]
-            data["result_status"] = result["status"]
+            data["result_status"] = self.pool.results[delivery.result_id]["status"]
         if stage == "agent":
             data["memory"] = memory
             data["inspectable_nodes"] = sorted(graph.nodes)
         cap = cfg.budget.reasoning_max_input
         call = pack(cfg, stage, schema, data)
-
-        if compact and call.input_tokens > cap:
-            # Keep the original claim, all evidence IDs, and complete path predicates.
-            data["claim"] = dict(data["claim"], unresolved_interpretations=[], disclosed_information=[])
-            baseline = data["structures"]
-            for excerpt_limit in (100, 56, 24, 0):
-                structures = []
-                for item in baseline:
-                    row = {k: v for k, v in item.items() if v and k not in {"situation_id", "depth"}}
+        if call.input_tokens > cap:
+            # Keep claim evidence, every Condition, and full text for the actual delta.
+            data["claim"] = {k: v for k, v in self.claim.items()
+                             if k not in {"unresolved_interpretations", "disclosed_information"}}
+            for row in data["structures"]:
+                if row["id"] not in delivery.refs:
                     for field in ("text", "meaning"):
-                        if field in row and len(row[field]) > excerpt_limit:
-                            row[field] = row[field][:excerpt_limit] + "…" if excerpt_limit else ""
-                    structures.append(row)
-                data["structures"] = structures
-                call = pack(cfg, stage, schema, data)
-                if call.input_tokens <= cap:
-                    break
-            self.trace.event("input_truncated", stage=stage, field="surrounding_context",
-                             structural_excerpt_limit=excerpt_limit, packed_tokens=call.input_tokens)
+                        if field in row and len(row[field]) > 80:
+                            row[field] = row[field][:79] + "…"
+            if stage == "agent":
+                data["inspectable_nodes"] = [ref for ref in data["inspectable_nodes"] if ref in required]
+            call = pack(cfg, stage, schema, data)
 
         def add(field, values):
             nonlocal call
-            accepted = 0
-            for value in values:
+            for index, value in enumerate(values):
                 data[field].append(value)
                 candidate = pack(cfg, stage, schema, data)
                 if candidate.input_tokens > cap:
                     data[field].pop()
+                    self.trace.event("input_truncated", stage=stage, field=field, dropped=len(values) - index)
                     break
                 call = candidate
-                accepted += 1
-            if accepted < len(values):
-                self.trace.event("input_truncated", stage=stage, field=field, dropped=len(values) - accepted)
-            return accepted
 
         if call.input_tokens <= cap:
-            extra = set()
-            for ref in sorted(anchored):
-                local = graph.local_context(ref, include_slots=delivery.discover or ref == inspect)
-                extra.update(item["id"] for name in ("nodes", "edges", "slots") for item in local[name])
-            for ref in sorted(extra - visible):
-                if add("structures", context({ref})):
-                    visible.add(ref)
-            data["legal_actions"] = legal(visible)
-            with_legal = pack(cfg, stage, schema, data)
-            if with_legal.input_tokens <= cap:
-                call = with_legal
-            else:
-                data["legal_actions"] = legal({item["id"] for item in data["structures"]} & anchored)
-                call = pack(cfg, stage, schema, data)
             summaries = [{"id": item["id"], "proposition": item["proposition_schema"]}
                          for item in self.state.targets.values()]
             add("existing_targets", summaries[::-1])
             add("other_requests", [spec.model_dump(mode="json")
                 for key, spec in sorted(self.pool.requests.items()) if key not in delivery.requests][:12])
+            optional = set()
+            for ref in sorted(anchors):
+                local = graph.local_context(ref, include_slots=ref == inspect)
+                optional.update(item["id"] for name in ("nodes", "edges", "slots") for item in local[name])
+            add("structures", [structure(ref) for ref in sorted(optional - required - set(excluded_refs))])
+            seen = {row["id"] for row in data["structures"]}
+            if seen - required:
+                expanded = dict(data)
+                expanded["legal_actions"], expanded["relation_definitions"] = action_catalog(seen)
+                candidate = pack(cfg, stage, schema, expanded)
+                if candidate.input_tokens <= cap:
+                    call = candidate
+        visible = {row["id"] for row in data["structures"]}
         return call, visible
 
+    def split_delivery(self, delivery):
+        if len(delivery.requests) > 1:
+            cut = (len(delivery.requests) + 1) // 2
+            return (replace(delivery, requests=delivery.requests[:cut]),
+                    self.pool.new_delivery(delivery.result_id, delivery.refs, delivery.requests[cut:],
+                                           delivery.reuse_type, False, delivery.anchor,
+                                           final_fragment=delivery.final_fragment, deferred=True))
+        if len(delivery.refs) > 1:
+            refs = set(delivery.refs)
+            groups = {}
+            for ref in delivery.refs:
+                tail = self.graph.edges.get(ref, {}).get("tail")
+                key = tail if tail in refs else ref
+                groups.setdefault(key, []).append(ref)
+            if len(groups) > 1:
+                parts = list(groups.values())
+                cut = (len(parts) + 1) // 2
+                first = tuple(ref for group in parts[:cut] for ref in group)
+                rest = tuple(ref for group in parts[cut:] for ref in group)
+            else:
+                cut = (len(delivery.refs) + 1) // 2
+                first, rest = delivery.refs[:cut], delivery.refs[cut:]
+            return (replace(delivery, refs=first, final_fragment=False),
+                    self.pool.new_delivery(delivery.result_id, rest, delivery.requests,
+                                           delivery.reuse_type, delivery.discover, delivery.anchor,
+                                           final_fragment=delivery.final_fragment, deferred=True))
+        return ()
+
     def process_reasoning(self, delivery, stage="reasoning", schema=ReasoningResult, memory=None, inspect=None):
-        # Preserve every included path's original expected result and conditions.
-        call, visible = self.reason_input(delivery, stage, schema, memory, inspect)
-        while call.input_tokens > self.cfg.budget.reasoning_max_input and len(delivery.requests) > 1:
-            overflow = self.pool.new_delivery(delivery.result_id, delivery.refs, delivery.requests[-1:],
-                                              "exact", False, delivery.anchor)
-            self.pool.queue.appendleft(overflow)
-            delivery = replace(delivery, requests=delivery.requests[:-1])
-            call, visible = self.reason_input(delivery, stage, schema, memory, inspect)
-        if call.input_tokens > self.cfg.budget.reasoning_max_input:
-            call, visible = self.reason_input(delivery, stage, schema, memory, inspect, compact=True)
-        self.trace.step += 1
-        self.ledger.usage["reasoning_steps"] += 1
-        self.trace.event("reasoning_started", **delivery.export(), stage=stage)
-        draft = None
-        if call.input_tokens <= self.cfg.budget.reasoning_max_input:
-            draft, _, status = self.ledger.ask(call, schema, **self.ledger.reserve())
-        else:
-            status = "input_budget"
-        if not draft:
-            self.trace.reject(stage, status, delivery=delivery.id)
-        if stage == "reasoning":
-            self.state.apply(draft, delivery, visible, self.action_opportunity)
-        elif draft:
-            for target in draft.targets[:self.cfg.search.max_new_targets_per_step]:
-                origin = "new_discovery" if delivery.action_id and set(delivery.refs) & set(target.semantic_refs) else "direct"
-                self.state.add_target(target, visible, origin)
-        self.pool.consumed_delivery(delivery, self.state.paths)
-        self.commit_state("reasoning_paths", "targets")
+        pending = deque([delivery])
+        original_refs = set(delivery.refs)
+        draft, visible, processed = None, set(), 0
+        while pending:
+            packet = pending.popleft()
+            live = self.pool.eligible_requests(packet, self.state.paths)
+            if packet.requests and not live and not packet.discover:
+                continue
+            packet = replace(packet, requests=live)
+            if processed and (not self.remaining() or
+                              self.ledger.usage["replay_steps"] >= self.cfg.search.max_replay_steps):
+                self.reasoning_failure(stage, "budget_exhausted", packet)
+                self.trace.event("delivery_unavailable", **packet.export(), reason="budget_exhausted")
+                if stage == "reasoning" and packet.final_fragment:
+                    self.state.apply(None, packet, set(), self.action_opportunity, failure="budget_exhausted")
+                if stage == "agent":
+                    draft = None
+                continue
+            call, visible = self.reason_input(packet, stage, schema, memory, inspect, original_refs - set(packet.refs))
+            over_cap = call.input_tokens > self.cfg.budget.reasoning_max_input
+            split = self.split_delivery(packet) if over_cap else ()
+            if split:
+                pending.extendleft(reversed(split))
+                self.trace.event("delivery_split", **packet.export(), parts=[part.export() for part in split])
+                continue
+
+            self.trace.step += 1
+            self.ledger.usage["reasoning_steps"] += 1
+            if processed:
+                self.ledger.usage["replay_steps"] += 1
+            processed += 1
+            draft, ids, status = None, [], "input_budget"
+            if not over_cap:
+                self.trace.event("reasoning_started", **packet.export(), stage=stage)
+                draft, ids, status = self.ledger.ask(call, schema, **self.ledger.reserve())
+            failure = None
+            if not draft:
+                failure = self.reasoning_failure(stage, status, packet)
+                if status == "input_budget":
+                    self.trace.event("reasoning_input_budget", delivery_id=packet.id, estimated_input=call.input_tokens,
+                                     input_limit=self.cfg.budget.reasoning_max_input)
+                if not ids:
+                    self.trace.event("delivery_unavailable", **packet.export(), reason=failure)
+            if stage == "agent" and ids:
+                self.inspectable_nodes = set(json.loads(call.user)["inspectable_nodes"])
+            if stage == "reasoning":
+                rejected = self.trace.rejected_count
+                self.state.apply(draft, packet, visible, self.action_opportunity,
+                                 path_proposals=self.cfg.method == "co_explore_v03", failure=failure)
+                if draft and self.trace.rejected_count > rejected:
+                    self.reasoning_failures["reasoning_invalid"] += 1
+            elif draft:
+                rejected = self.trace.rejected_count
+                for target in draft.targets[:self.cfg.search.max_new_targets_per_step]:
+                    self.state.add_discovered_target(target, visible, packet)
+                if self.trace.rejected_count > rejected:
+                    self.reasoning_failures["reasoning_invalid"] += 1
+                if stage == "agent":
+                    memory = draft.memory
+                    if not packet.final_fragment:
+                        draft = None
+            if ids:
+                self.pool.consumed_delivery(packet, self.state.paths)
+            self.commit_state("reasoning_paths", "targets")
         return draft, visible
+
+    def reasoning_failure(self, stage, status, delivery):
+        reason = {"invalid": "reasoning_invalid", "error": "reasoning_error",
+                  "budget": "budget_exhausted"}.get(status, status)
+        self.reasoning_failures[reason] += 1
+        self.trace.reject(stage, reason, delivery=delivery.id)
+        return reason
 
     def result_delivery(self, result, requests, *, discover=True, reuse_type="new"):
         result_id = result["result_id"]
@@ -222,7 +297,7 @@ class Engine:
         cap = self.cfg.search.max_paths_per_delivery
         for offset in range(cap, len(requests), cap):
             self.pool.queue.append(self.pool.new_delivery(result_id, result_refs(result),
-                requests[offset:offset+cap], "exact", False, ex.spec.node_id))
+                requests[offset:offset+cap], "exact", False, ex.spec.node_id, deferred=True))
         return self.pool.new_delivery(result_id, result_refs(result), requests[:cap],
                                       reuse_type, discover and result["status"] == "ok", ex.spec.node_id)
 
@@ -230,7 +305,9 @@ class Engine:
         pool, state = self.pool, self.state
         while pool.queue:
             batch = pool.queue.popleft()
-            active = tuple(key for key in batch.requests if pool.active(key))
+            if not batch.deferred and not self.feedback_enabled:
+                continue
+            active = pool.eligible_requests(batch, state.paths)
             if active:
                 return replace(batch, requests=active)
         matches = {}
@@ -287,7 +364,7 @@ class Engine:
                             self.state.close(self.state.paths[key[0]], "suspended", "replay_limit")
             if self.ledger.usage["semantic_ops"] >= c.max_semantic_ops:
                 return "semantic_budget_exhausted"
-            guided, opened = self.pool.frontiers()
+            guided, opened = self.executable_frontiers()
             if not guided and not opened:
                 return "no_legal_action"
             choice, call, counts = self.select(guided, opened, c.epsilon)
@@ -297,10 +374,15 @@ class Engine:
             self.process_reasoning(self.execute(spec, mode, call, counts))
         return "budget_exhausted"
 
+    def executable_frontiers(self, *, guided_enabled=None):
+        guided, opened = self.pool.frontiers(guided_enabled=guided_enabled)
+        return list(filter(self.operators.available, guided)), list(filter(self.operators.available, opened))
+
     def select(self, guided, opened, epsilon):
         reserve = self.ledger.reserve(reasoning=True)
         calls = {spec.key: self.operators.prepare(spec, self.claim) for spec in [*guided, *opened]}
-        affordable = {key for key, call in calls.items() if self.ledger.can(call, **reserve)}
+        affordable = {spec.key for spec in [*guided, *opened]
+                      if self.operators.affordable(spec, calls[spec.key], self.ledger, reserve)}
         filtered_guided = [spec for spec in guided if spec.key in affordable]
         filtered_open = [spec for spec in opened if spec.key in affordable]
         choice = choose_new_action(filtered_guided, filtered_open, epsilon, self.pool.rng)
@@ -314,9 +396,13 @@ class Engine:
                 return "direct_complete"
         return "budget_exhausted"
 
+    def open_semantic_baseline(self):
+        self.process_reasoning(self.pool.new_delivery(refs=[ROOT]))
+        return self.semantic_baseline()
+
     def semantic_baseline(self):
         while self.remaining() and self.ledger.usage["semantic_ops"] < self.cfg.search.max_semantic_ops:
-            _, opened = self.pool.frontiers()
+            _, opened = self.executable_frontiers(guided_enabled=False)
             if not opened:
                 return "no_legal_action"
             choice, call, counts = self.select([], opened, 1)
@@ -339,7 +425,7 @@ class Engine:
                 if draft.action and inspect:
                     raise ValueError("agent requested both an action and an inspection")
                 if inspect:
-                    if inspect not in self.graph.nodes or inspect in inspected:
+                    if inspect not in self.inspectable_nodes or inspect in inspected:
                         raise ValueError("unknown or already inspected node")
                     inspected.add(inspect)
                     delivery = self.pool.new_delivery(refs=[inspect], anchor=inspect)
@@ -368,7 +454,7 @@ class Engine:
                 delivery = self.pool.new_delivery(result_id, refs, (), kind, False, spec.node_id)
                 continue
             if (self.ledger.usage["semantic_ops"] >= self.cfg.search.max_semantic_ops
-                    or not self.ledger.can(call, **self.ledger.reserve(reasoning=True))):
+                    or not self.operators.affordable(spec, call, self.ledger, self.ledger.reserve(reasoning=True))):
                 return "budget_exhausted"
             if not self.pool.can_execute(spec):
                 self.trace.reject("agent", "action exhausted", spec=spec.model_dump(mode="json"))
@@ -386,6 +472,7 @@ class Engine:
             return self.finish(status, issue)
 
         methods = {"co_explore_v03": self.co_explore, "semantic_search": self.semantic_baseline,
+                   "open_semantic_search": self.open_semantic_baseline,
                    "strong_search_agent": self.agent, "direct_llm": lambda: self.direct("direct"),
                    "reasoning_direct": lambda: self.direct("reasoning_direct")}
         stop = methods[self.cfg.method]()
@@ -396,14 +483,32 @@ class Engine:
         self.challenges, self.generation_status = generate(self.cfg, self.trace, self.ledger, self.state)
         return self.finish("ok" if self.challenges else "no_challenges", stop)
 
+    def failure_reason(self, status, stop):
+        if status == "no_targets":
+            for reason in ("input_budget", "reasoning_invalid", "reasoning_error", "budget_exhausted"):
+                if self.reasoning_failures[reason]:
+                    return reason
+            return "no_targets"
+        if status == "no_challenges":
+            if self.generation_status in {"generation_budget", "generation_budget_exhausted"}:
+                return "budget_exhausted"
+            return self.generation_status
+        if status == "budget_too_small":
+            return "budget_exhausted"
+        if status == "error":
+            return "budget_exhausted" if stop == "analysis_budget" else stop
+        return None
+
     def finish(self, status, stop):
         trace = self.trace
         targets = list(self.state.targets.values()) if self.state else []
         usage = self.ledger.usage
+        failure = self.failure_reason(status, stop)
         self.commit_state("semantic_graph", "reasoning_paths", "targets")
         trace.event("run_stopped", status=status, stop_reason=stop, usage=usage,
-                    generation_status=self.generation_status)
+                    generation_status=self.generation_status, failure_reason=failure)
         metrics = {"status": status, "stop_reason": stop, "usage": usage,
+                   "failure_reason": failure, "reasoning_failures": dict(self.reasoning_failures),
                    "generation_status": self.generation_status,
                    "elapsed_seconds": perf_counter() - self.started,
                    "node_count": len(self.graph.nodes), "edge_count": len(self.graph.edges),
@@ -428,8 +533,14 @@ class Engine:
                        "code_revision": revision() if trace.directory else None, "prompt_version": VERSION,
                        "prompt_hash": digest(PROMPTS), "config_hash": self.identity,
                        "registry_hash": self.graph.registry.hash, "started_at": trace.started_at,
+                       "fgd": {"local_enabled": self.operators.local is not None,
+                               "local_version": getattr(self.operators.local, "version", None),
+                               "fallback_enabled": self.cfg.fgd.fallback_enabled},
+                       "search_policy": {"guided_actions": self.guided_enabled,
+                                         "cache_feedback": self.feedback_enabled},
                        "finished_at": utc_now(), "files": [*files, "manifest.json"], "status": status})
-        return RunResult(run_id=trace.run_id, status=status, stop_reason=stop, challenges=self.challenges,
+        return RunResult(run_id=trace.run_id, status=status, stop_reason=stop, failure_reason=failure,
+                         challenges=self.challenges,
                          targets=targets, usage=usage, output_dir=str(trace.directory) if trace.directory else None)
 
 
@@ -447,7 +558,7 @@ def run(claim: str, config: Config, *, claim_id="C001", output_dir="runs",
         transport = ProviderTransport(legacy, config, trace)
         if registry is None:
             registry = load_registry(resolve_path(legacy, legacy["registry_path"]))
-    if local_fgd is None and config.fgd.fst_path:
+    if local_fgd is None and (config.fgd.fst_path or config.fgd.nltk_data):
         local_fgd = configured_fgd(config.fgd)
     engine = Engine(claim, claim_id, config, trace, registry or load_registry(), transport, local_fgd)
     try:

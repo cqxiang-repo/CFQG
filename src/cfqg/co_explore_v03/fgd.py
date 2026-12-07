@@ -1,4 +1,6 @@
 """Use every usable local FrameNet frame before attempting LLM decomposition."""
+from collections import defaultdict
+from itertools import zip_longest
 from pathlib import Path
 
 from cfqg.utils import digest, normalize
@@ -28,13 +30,20 @@ class FrameAdapter:
                                           if normalize(value) in {normalize(ref), normalize(entity["label"])})
                 if key not in slots:
                     slots[key] = {"frame_id": frame.name, "fe_name": name, "meaning": definition.strip()[:300],
-                                  "bound_refs": [], "source": "framenet"}
+                                  "bound_refs": [], "source": "framenet", "fe_type": kind.casefold()}
                 slots[key]["bound_refs"] = sorted(associated | set(slots[key]["bound_refs"]))
-        return list(slots.values())
+        groups = defaultdict(list)
+        for slot in slots.values():
+            groups[slot["fe_type"], slot["frame_id"]].append(slot)
+        return [slot for kind in ("core", "peripheral")
+                for round_slots in zip_longest(*(group for (tier, _), group in groups.items() if tier == kind))
+                for slot in round_slots if slot is not None]
 
 
 def configured_fgd(config):
     if not config.fst_path:
+        if config.nltk_data:
+            raise ValueError("FGD nltk_data also requires a local fst_path")
         return None
     if not config.nltk_data:
         raise ValueError("FGD fst_path also requires a local nltk_data directory")
