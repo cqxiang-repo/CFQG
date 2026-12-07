@@ -1,0 +1,52 @@
+{
+  "method": "co_explore_v03",
+  "seed": 42,
+  "search": {
+    "max_semantic_ops": 12,
+    "max_expansion_candidates": 3,
+    "max_depth": 3,
+    "max_base_attempts": 2,
+    "max_fgd_per_node": 1,
+    "max_reasoning_steps": 16,
+    "max_replay_steps": 3,
+    "max_new_paths_per_step": 3,
+    "max_children_per_parent": 2,
+    "max_paths_per_delivery": 6,
+    "max_redirects_per_lineage": 1,
+    "max_new_targets_per_step": 5,
+    "max_slots_per_fgd": 16,
+    "epsilon": 0.2,
+    "continuation_bias": 0.0,
+    "recursive_entity_expansion": false
+  },
+  "budget": {
+    "max_total_tokens": 65000,
+    "max_model_calls": 40,
+    "max_format_retries": 1,
+    "max_transport_retries": 1,
+    "analysis_max_output": 1500,
+    "expansion_max_output": 1500,
+    "fgd_fallback_max_output": 1500,
+    "reasoning_max_output": 2500,
+    "generation_max_output": 3000,
+    "reasoning_max_input": 4500,
+    "generation_max_input": 10000
+  },
+  "output": {
+    "max_challenges": 5,
+    "max_field_chars": 300,
+    "language": "match_claim",
+    "save_raw_model_io": true,
+    "save_snapshots": true,
+    "save_trace": true
+  },
+  "fgd": {
+    "fst_path": null,
+    "nltk_data": null,
+    "device": "cpu"
+  },
+  "model": null,
+  "temperature": 0.0,
+  "external_retrieval": false,
+  "visualization": false
+}

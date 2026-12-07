@@ -208,3 +208,31 @@ python scripts\replay_prefix.py --run runs\pilot01 --steps 3 6 9 12 --postproces
 每次 API 请求现在显示开始/完成、阶段、耗时及思考 token 数。Ctrl+C 会结束当前调用的日志记录，并将未返回的 usage 标为未知。旧批次不会被覆盖；修改思考模式或 Prompt 后请启动新批次。
 
 Family 的候选成员分区完整通过校验后，组顺序和 F 编号由程序按最早成员位置确定，不再只因模型的组排列不同而终止。不会改变组成员、增删分组或重做语义判断。若旧版运行仅因 `GROUP order must follow the earliest member` 失败，可执行 `python scripts\recover_family_order.py --run <批次目录>`：复用已有搜索、判断和原始分组回复，只新增原本尚未执行的题目生成请求。旧失败 manifest 会保存到该 claim 的 `recovery/`，调用/费用累计保留。
+
+
+## CFQG C-design v0.3
+
+新版入口为 `co_explore_v03`。完整配置见 `config.co_explore_v03.example.json`。环境与以下命令均从仓库根目录运行。
+
+### 安装和确定性验证
+
+```powershell
+python -m pip install -e '.[co-explore]'
+python scripts/run_tests.py
+python -m cfqg.co_explore_v03 --mock --claim "我是你的小学同学。" --output-dir runs/v03-mock
+```
+
+### 真实模型和批量对比
+
+从 `config.example.json` 复制生成本地 `config.json`，填写兼容 Chat Completions 的 `api.base_url`，在环境中设置 `CFQG_API_KEY`。共享模型取 `config.co_explore_v03.example.json` 的 `model`，为空时取 `config.json` 的 `model.generation`。复制新版配置后即可调整模型、温度、预算、随机种子、输出上限及 FGD。所有实际模型请求共用这一套设置。对于本地 FST/FrameNet，使用已有 CFQG V2 推理环境，安装 `.[co-explore]`，在新版配置的 `fgd` 中填入本地 FST 目录和含 FrameNet 1.7、WordNet、OMW 的 `nltk_data` 目录。未指定本地资产或本地返回空结果时使用带预算的 FGD fallback。
+
+```powershell
+Copy-Item config.co_explore_v03.example.json config.co_explore_v03.local.json
+python -m cfqg.co_explore_v03 --claim "我以前用 Git 管理过项目代码。" --config config.co_explore_v03.local.json --provider-config config.json --output-dir runs/v03
+$claims = "CFQG_FUNDAMENTAL_ALGORITHM/results/search28_20261126/raw/claims_28.jsonl"
+python -m cfqg.co_explore_v03 --claims $claims --limit 2 --compare --config config.co_explore_v03.local.json --provider-config config.json --seed 42 --output-dir runs/v03-compare
+```
+
+`--compare` 为每条 Claim 运行 `co_explore_v03`、`direct_llm`、`reasoning_direct`、`semantic_search`、`strong_search_agent`。也可用 `--method` 选其中一个方法。JSONL 每行使用 `claim_id` 和 `claim`，支持同结构 JSON 数组，评测标签和其他元数据留在输入数据中。每个方法和样本单独记账，`comparison_seed_*.json` 汇总候选数、输出数、调用和 token 等工程指标。用完相同上限内的不同实际预算是正常结果。
+
+单次运行产出 Challenge、Target、语义图、推理路径、Action 缓存、模型账本、事件轨迹及 manifest。将 `output.save_raw_model_io` 设为 `false` 可保存调用元数据和严格计量，同时省去模型 Prompt 与原始响应。对比汇总中的数量是候选及输出条数，质量评价和形式验收另行记录。详见 `IMPLEMENTATION_PLAN.md` 和 `IMPLEMENTATION_REPORT.md`。

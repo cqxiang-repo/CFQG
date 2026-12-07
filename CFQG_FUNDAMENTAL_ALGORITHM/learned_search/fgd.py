@@ -2,8 +2,6 @@
 from collections import defaultdict
 from dataclasses import dataclass
 import json
-from pathlib import Path
-import re
 from time import perf_counter
 
 from cfqg.graph_store import path_text
@@ -11,6 +9,11 @@ from cfqg.schema import Candidate, OpenSlotSpec
 from cfqg.utils import digest
 
 from .contracts import CandidateContext, TechnicalError, canonical_path
+
+if __package__ == "learned_search":
+    from frame_backend import FSTParser, FrameNetLookup, Instance
+else:
+    from ..frame_backend import FSTParser, FrameNetLookup, Instance
 
 ALLOWED = {"core": "Core", "peripheral": "Peripheral"}
 FILTERED = {"extra-thematic", "core-unexpressed"}
@@ -22,14 +25,6 @@ types are Core, Peripheral, Extra-thematic, and Core-Unexpressed. Include unexpr
 when applicable. If there is no usable frame use null and an empty elements list.
 Do not propose other events, judge checkability, or decompose any role."""
 FALLBACK_REVISION = digest(FALLBACK_PROMPT)
-
-
-@dataclass(frozen=True)
-class Instance:
-    name: str
-    trigger: str | None
-    offset: int | None
-    values: tuple[tuple[str, str], ...]
 
 
 @dataclass(frozen=True)
@@ -48,47 +43,6 @@ class Decomposition:
     elements: tuple[Element, ...]
     diagnostics: tuple[str, ...] = ()
     trigger_offset: int | None = None
-
-
-class FSTParser:
-    def __init__(self, model_path, device):
-        from frame_semantic_transformer import FrameSemanticTransformer
-
-        model_path = Path(model_path).resolve()
-        if not (model_path / "config.json").is_file():
-            raise FileNotFoundError(f"Install the local FST snapshot: {model_path}")
-        gpu = False if device == "cpu" else int(device.partition(":")[2] or "0")
-        self.model = FrameSemanticTransformer(str(model_path), use_gpu=gpu)
-        self.model.setup()
-        self.model.model.eval().requires_grad_(False)
-
-    def __call__(self, text):
-        import torch
-
-        with torch.inference_mode():
-            result = self.model.detect_frames(text)
-        frames = []
-        for frame in result.frames:
-            offset = frame.trigger_location
-            match = re.match(r"\w+(?:[-']\w+)*", text[offset:]) if 0 <= offset < len(text) else None
-            frames.append(Instance(frame.name, match[0] if match else None, offset,
-                                   tuple((fe.name, fe.text) for fe in frame.frame_elements)))
-        return frames
-
-
-class FrameNetLookup:
-    def __init__(self, reader=None):
-        if reader is None:
-            from nltk.corpus import framenet
-            framenet.ensure_loaded()
-            reader = framenet
-        self.reader = reader
-
-    def __call__(self, name):
-        if not re.fullmatch(r"[A-Za-z0-9_]+", name):
-            raise LookupError(f"Invalid FrameNet name: {name}")
-        frame = self.reader.frame_by_name(name)
-        return {role: (fe.coreType, fe.definition) for role, fe in frame.FE.items()}
 
 
 def main_frame(instances, predicate):

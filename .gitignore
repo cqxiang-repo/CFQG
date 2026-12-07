@@ -8,3 +8,5 @@ build/
 dist/
 runs/
 cache/
+
+config.co_explore_v03.local.json

@@ -1,0 +1,263 @@
+"""Validation and atomic application of model-proposed path transitions."""
+from collections import defaultdict
+
+from cfqg.utils import normalize
+
+
+def condition_key(data):
+    return (data["kind"], normalize(data["text"]), tuple(sorted(set(data["source_refs"]))))
+
+
+class ReasoningStore:
+    def __init__(self, graph, pool, config, trace, claim):
+        self.graph, self.pool, self.cfg, self.trace, self.claim = graph, pool, config, trace, claim
+        self.commitments = {item["id"] for item in claim["commitments"]}
+        self.conditions, self.condition_keys, self.paths, self.targets, self.target_keys = {}, {}, {}, {}, {}
+        self.path_keys, self.open_paths = set(), set()
+        self.children, self.node_to_paths = defaultdict(set), defaultdict(set)
+
+    def condition_data(self, drafts, visible):
+        entries = [draft.model_dump() for draft in drafts]
+        if any(not item["source_refs"] or not set(item["source_refs"]) <= visible | self.commitments
+               for item in entries):
+            raise ValueError("condition requires visible source references")
+        return entries
+
+    def condition_ids(self, entries):
+        ids = []
+        for entry in entries:
+            key = condition_key(entry)
+            if key not in self.condition_keys:
+                cond_id = f"C{len(self.conditions) + 1}"
+                self.condition_keys[key] = cond_id
+                self.conditions[cond_id] = dict(entry, id=cond_id)
+            ids.append(self.condition_keys[key])
+        return list(dict.fromkeys(ids))
+
+    def grounded(self, draft, visible):
+        if not draft.semantic_refs or not set(draft.semantic_refs) <= visible:
+            raise ValueError("proposal cites nonexistent or invisible semantic references")
+        if not draft.commitment_refs or not set(draft.commitment_refs) <= self.commitments:
+            raise ValueError("proposal lacks a valid commitment")
+        return self.condition_data(draft.added_conditions, visible)
+
+    def plan_child(self, draft, visible, inherited, parent=None, op=None, step_keys=None):
+        extra = self.grounded(draft, visible)
+        action = self.graph.validate_action(draft.action, visible)
+        independent = draft.independent_basis
+        parent_refs = set(parent["semantic_refs"]) if parent else set()
+        if independent and (op != "revise" or not draft.independent_basis_reason
+                            or not set(draft.semantic_refs) - parent_refs
+                            or normalize(draft.knowledge_basis) == normalize(parent["knowledge_basis"])):
+            raise ValueError("independent revise requires a different basis and new semantic anchor")
+        if draft.independent_basis_reason and not independent:
+            raise ValueError("unexpected independent basis reason")
+        conditions = extra if independent else inherited + extra
+        key = (normalize(draft.missing), normalize(draft.expected_result), action.key,
+               tuple(sorted(set(draft.semantic_refs))), tuple(sorted(set(draft.commitment_refs))),
+               tuple(sorted({condition_key(item) for item in conditions})))
+        if key in self.path_keys or (step_keys is not None and key in step_keys):
+            raise ValueError("duplicate path")
+        return draft, action, conditions, key, independent
+
+    def commit_child(self, plan, parent=None, op=None):
+        draft, action, conditions, key, independent = plan
+        path_id = f"P{len(self.paths) + 1}"
+        path = draft.model_dump(exclude={"added_conditions", "local_id", "action", "independent_basis"})
+        path.update(id=path_id, parent_id=parent["id"] if parent and not independent else None,
+                    lineage_id=parent["lineage_id"] if parent else path_id,
+                    revision_origin=parent["id"] if op == "revise" else None,
+                    version=1, condition_ids=self.condition_ids(conditions), status="open",
+                    terminal_reason=None, pending_action=action, created_step=self.trace.step,
+                    redirect_count=(parent["redirect_count"] + int(op == "revise")) if parent else 0,
+                    progress_refs=list(parent["progress_refs"]) if parent and not independent else [])
+        self.paths[path_id] = path
+        self.open_paths.add(path_id)
+        self.path_keys.add(key)
+        for ref in path["semantic_refs"]:
+            item = self.graph.lookup(ref)
+            if ref in self.graph.nodes:
+                self.node_to_paths[ref].add(path_id)
+            elif ref in self.graph.edges:
+                self.node_to_paths[item["tail"]].add(path_id)
+            else:
+                self.node_to_paths[item["node_id"]].add(path_id)
+        self.node_to_paths[action.node_id].add(path_id)
+        if path["parent_id"]:
+            self.children[path["parent_id"]].add(path_id)
+        self.pool.request(path)
+        return path_id
+
+    def plan_target(self, draft, visible, inherited=None):
+        conditions = self.grounded(draft, visible)
+        proposition = normalize(draft.proposition_schema)
+        disclosed = [*self.claim["disclosed_information"],
+                     *(item["text"] for item in self.claim["commitments"]),
+                     self.claim["original_claim"]]
+        if proposition in {normalize(text) for text in disclosed}:
+            raise ValueError("target repeats a disclosed proposition")
+        return draft, (inherited or []) + conditions
+
+    def commit_target(self, plan, origin, path_id=None):
+        draft, conditions = plan
+        refs = sorted(set(draft.semantic_refs))
+        commitments = sorted(set(draft.commitment_refs))
+        cond_ids = self.condition_ids(conditions)
+        key = (normalize(draft.proposition_schema), tuple(refs), tuple(commitments),
+               tuple(sorted(cond_ids)), draft.construction_mode, normalize(draft.knowledge_basis),
+               normalize(draft.alternative_access))
+        provenance = {"source_path_id": path_id, "origin": origin, "step": self.trace.step}
+        if key in self.target_keys:
+            target = self.targets[self.target_keys[key]]
+            if provenance not in target["provenance"]:
+                target["provenance"].append(provenance)
+            self.trace.event("target_merged", target=target)
+            return target["id"]
+        target_id = f"T{len(self.targets) + 1}"
+        target = draft.model_dump(exclude={"added_conditions"})
+        target.update(id=target_id, semantic_refs=refs, commitment_refs=commitments,
+                      condition_ids=cond_ids, source_path_id=path_id, origin=origin,
+                      created_step=self.trace.step, provenance=[provenance])
+        self.targets[target_id] = target
+        self.target_keys[key] = target_id
+        self.trace.event("target_added", target=target)
+        return target_id
+
+    def close(self, path, status, reason, **details):
+        self.pool.remove(path)
+        self.open_paths.discard(path["id"])
+        previous = path["version"]
+        path.update(status=status, terminal_reason=reason, version=previous + 1, pending_action=None)
+        self.trace.event("path_transition", path_id=path["id"], from_version=previous,
+                         version=path["version"], status=status, reason=reason,
+                         condition_ids=path["condition_ids"], **details)
+
+    def apply_decision(self, path, decision, delivery, visible, max_children, max_targets, available):
+        op = decision.op
+        children, targets, refs = decision.children, decision.targets, set(decision.matched_refs)
+        if not refs <= set(delivery.refs):
+            raise ValueError("matched_refs must be from this delivery")
+        if len(children) > max_children or len(targets) > max_targets:
+            raise ValueError("reasoning step cap exceeded")
+        if op in {"bind", "complete"} and not refs:
+            raise ValueError("binding requires actual delivered structure")
+        if op == "bind" and not children or op == "complete" and (children or not targets):
+            raise ValueError("invalid bind/complete fields")
+        if op == "revise" and (not children or targets
+                               or path["redirect_count"] >= self.cfg.search.max_redirects_per_lineage):
+            raise ValueError("invalid revise fields or redirects exhausted")
+        if op in {"no_match", "suspend"} and (refs or children or targets or decision.added_conditions):
+            raise ValueError("terminal/no_match decision cannot add progress or conditions")
+        if op != "no_match" and decision.retry_action is not None:
+            raise ValueError("retry_action only applies to no_match")
+        inherited = [self.conditions[c] for c in path["condition_ids"]]
+        if op == "no_match" and decision.retry_action:
+            retry = self.graph.validate_action(decision.retry_action, visible)
+            if available(retry, path, delivery.result_id):
+                self.pool.remove(path)
+                path.update(version=path["version"] + 1, pending_action=retry)
+                self.pool.request(path)
+                self.trace.event("path_transition", path_id=path["id"], version=path["version"],
+                                 status="open", reason="no_match_retry", explanation=decision.explanation)
+                return 0, 0
+        if op in {"suspend", "no_match"}:
+            self.close(path, "suspended", op, explanation=decision.explanation)
+            return 0, 0
+
+        inherited += self.condition_data(decision.added_conditions, visible)
+        plans, keys = [], set()
+        for child in children:
+            plan = self.plan_child(child, visible, inherited, path, op, keys)
+            keys.add(plan[3])
+            if not available(plan[1], path, delivery.result_id, missing=child.missing):
+                raise ValueError("child has no executable action or compatible result")
+            if op == "bind" and not refs.intersection(child.semantic_refs):
+                raise ValueError("bound child does not cite matched structure")
+            plans.append(plan)
+        for target in targets:
+            if not refs.intersection(target.semantic_refs):
+                raise ValueError("search-bound target does not cite matched structure")
+        target_plans = [self.plan_target(target, visible, inherited) for target in targets]
+        # All semantic/reference/cap checks complete before state is touched.
+        if op in {"bind", "complete"}:
+            path["progress_refs"] = list(dict.fromkeys([*path["progress_refs"], *sorted(refs)]))
+        child_ids = [self.commit_child(plan, path, op) for plan in plans]
+        origin = "revised" if path["redirect_count"] else "search_bound"
+        target_ids = [self.commit_target(plan, origin, path["id"]) for plan in target_plans]
+        reason = {"bind": "branched", "complete": "target_created", "revise": "redirected"}[op]
+        self.close(path, "suspended" if op == "revise" else "completed", reason,
+                   children=child_ids, targets=target_ids, explanation=decision.explanation)
+        return len(plans), len(target_plans)
+
+    def apply(self, draft, delivery, visible, available):
+        decisions = defaultdict(list)
+        remaining_paths = self.cfg.search.max_new_paths_per_step
+        remaining_targets = self.cfg.search.max_new_targets_per_step
+        accepted, local_ids = [], set()
+        if draft:
+            for item in draft.continuations:
+                key = (item.path_id, item.path_version)
+                if key in delivery.requests:
+                    decisions[key].append(item)
+                else:
+                    self.trace.reject("reasoning", "stale or unsolicited decision", request=key)
+        for key in delivery.requests:
+            if not self.pool.active(key):
+                continue
+            path = self.paths[key[0]]
+            items = decisions[key]
+            try:
+                if len(items) != 1:
+                    raise ValueError("omitted or duplicated decision")
+                decision = items[0]
+                new_ids = [child.local_id for child in decision.children]
+                if len(set(new_ids)) != len(new_ids) or set(new_ids) & local_ids:
+                    raise ValueError("duplicate child local_id in response")
+                n_paths, n_targets = self.apply_decision(
+                    path, decision, delivery, visible, min(remaining_paths, self.cfg.search.max_children_per_parent),
+                    remaining_targets, available)
+                local_ids.update(new_ids)
+                remaining_paths -= n_paths
+                remaining_targets -= n_targets
+                accepted.append({"path_id": key[0], "version": key[1], "op": decision.op})
+            except ValueError as exc:
+                self.trace.reject("reasoning", exc, request=key)
+                self.close(path, "suspended", "invalid_or_missing_decision")
+        if draft and not delivery.discover and (draft.new_paths or draft.direct_targets):
+            self.trace.reject("reasoning", "discover proposals on a continuation-only delivery")
+        if draft and delivery.discover:
+            for child in draft.new_paths:
+                try:
+                    if not remaining_paths or child.local_id in local_ids:
+                        raise ValueError("new path cap reached or duplicate local_id")
+                    plan = self.plan_child(child, visible, [])
+                    if not available(plan[1], None, None):
+                        raise ValueError("new path has no action opportunity")
+                    self.commit_child(plan)
+                    local_ids.add(child.local_id)
+                    remaining_paths -= 1
+                except ValueError as exc:
+                    self.trace.reject("reasoning", exc, local_id=child.local_id)
+            for target in draft.direct_targets:
+                if not remaining_targets:
+                    self.trace.reject("reasoning", "target cap reached")
+                    break
+                origin = "new_discovery" if set(delivery.refs).intersection(target.semantic_refs) and delivery.action_id else "direct"
+                if self.add_target(target, visible, origin):
+                    remaining_targets -= 1
+        self.trace.event("reasoning_committed", **delivery.export(), accepted=accepted)
+
+    def add_target(self, draft, visible, origin):
+        try:
+            return self.commit_target(self.plan_target(draft, visible), origin)
+        except ValueError as exc:
+            self.trace.reject("target", exc)
+            return None
+
+    def export(self):
+        paths = [dict(path, pending_action=path["pending_action"].model_dump(mode="json")
+                      if path["pending_action"] else None) for path in self.paths.values()]
+        return {"paths": paths, "conditions": list(self.conditions.values()),
+                "children": {k: sorted(v) for k, v in self.children.items()},
+                "node_to_paths": {k: sorted(v) for k, v in self.node_to_paths.items()},
+                "open_paths": sorted(self.open_paths)}
