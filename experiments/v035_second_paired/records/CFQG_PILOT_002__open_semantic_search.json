@@ -1,0 +1,2618 @@
+{
+  "identity": {
+    "schema_version": "0.3.5",
+    "run_id": "30a3dd7766c4447cb484562460d65177",
+    "claim_id": "CFQG_PILOT_002",
+    "method": "open_semantic_search",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.5-r1",
+    "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+    "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+    "started_at": "2026-12-08T03:15:19.983226+00:00",
+    "finished_at": "2026-12-08T03:19:03.377622+00:00"
+  },
+  "model_parameters": {
+    "temperature": 0.0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "sampling_options": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "fgd": {
+    "local_enabled": false,
+    "local_version": null,
+    "fallback_enabled": true
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "budget_exhausted",
+    "usage": {
+      "model_calls": 31,
+      "input_tokens": 31768,
+      "output_tokens": 15655,
+      "total_tokens": 47423,
+      "estimated_calls": 0,
+      "failed_calls": 18,
+      "semantic_ops": 9,
+      "reasoning_steps": 10,
+      "replay_steps": 0,
+      "latency_seconds": 222.67434879997745,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 8
+    },
+    "generation_status": "generation_invalid",
+    "target_pool": {
+      "proposed": 1,
+      "unique": 1,
+      "merged": 0,
+      "rejected_or_capped": 0
+    },
+    "elapsed_seconds": 223.31227170000784,
+    "node_count": 18,
+    "edge_count": 18,
+    "slot_count": 4,
+    "path_count": 0,
+    "target_count": 1,
+    "challenge_count": 0,
+    "action_modes": {
+      "open": 9
+    },
+    "rejected_count": 30
+  },
+  "claim": {
+    "disclosed_information": [
+      "A claims to have purchased a used car in the past."
+    ],
+    "unresolved_interpretations": [
+      "The specific identity, model, or condition of the used car is not specified.",
+      "The exact time of the purchase is not specified."
+    ],
+    "verifier_relation": "B is the addressee of the claim and is not a participant in the asserted purchase event.",
+    "scope_status": "supported",
+    "claim_id": "CFQG_PILOT_002",
+    "original_claim": "我之前买过一辆二手车。",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "used_car": {
+        "id": "used_car",
+        "label": "used car",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "A previously purchased a used car.",
+        "source_span": "我之前买过一辆二手车"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A has direct memory of the transaction, including the specific car, price, and location.",
+      "claimant_access_without_experience": "A can only guess or fabricate details if the purchase did not happen.",
+      "verifier_confirmation": "B can check if A provides consistent, specific details that match a real transaction, or if B has independent knowledge of the purchase.",
+      "counterfactual_strategy": "Ask for specific details of the purchase (e.g., car model, year, price) that only a participant would know.",
+      "condition_ids": [],
+      "id": "T1",
+      "proposition_schema": "A purchased a specific used car at a specific time and place.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A"
+        ],
+        "object_ids": [
+          "used_car"
+        ]
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A has direct memory of the transaction, including the specific car, price, and location.",
+          "claimant_access_without_experience": "A can only guess or fabricate details if the purchase did not happen.",
+          "verifier_confirmation": "B can check if A provides consistent, specific details that match a real transaction, or if B has independent knowledge of the purchase.",
+          "counterfactual_strategy": "Ask for specific details of the purchase (e.g., car model, year, price) that only a participant would know.",
+          "condition_ids": [],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    }
+  ],
+  "challenges": [],
+  "reasoning_paths": {
+    "paths": [],
+    "conditions": [],
+    "children": {},
+    "node_to_paths": {},
+    "open_paths": []
+  },
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "b65e0ae46b7bbca79ed4f127124c64bff743cbfa59f07853f2bb2368fad7e17f",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N0",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A2",
+        "spec": {
+          "node_id": "N2",
+          "operator": "expand",
+          "relation": "isAfter",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "bdd36bae716de7eafb1b4ae9dd3ca28dfaf339e6d9b73f9dd6ae2984a66cc318",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N2",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "isAfter"
+          },
+          "anchor_id": "N2",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头事件在尾事件之后；尾项是较早发生的事件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "露营 → isAfter → 出发前整理装备",
+            "expansion_guard": "必须是可能先于当前情境、且能定位到该次经历的事件；不得声称真实发生。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "isAfter",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "earlier_event"
+          }
+        }
+      },
+      {
+        "action_id": "A3",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "59a919abc7bf9f45a5ce134d5187f43daf77a7bdd2c174482a687951a64567cb",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N1",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "owner": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A拥有这辆二手车。"
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A4",
+        "spec": {
+          "node_id": "N5",
+          "operator": "expand",
+          "relation": "HasSubEvent",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "c3449cfa4a145ae05bcf34a74f82f66f6bfdc90b8ebac95c1e420658c0d01604",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N5",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HasSubEvent"
+          },
+          "anchor_id": "N5",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N5"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "negotiator": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A与二手车卖家进行价格谈判。"
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项描述头事件的可能组成活动",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "共同就学 → HasSubEvent → 参加学校组织的某次活动",
+            "expansion_guard": "要构成当前活动/持续性经历的可能内部活动，而非纯一般常识或值的细化；纯静态关系可能没有合格结果。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HasSubEvent",
+            "notes": "这里将经历性关系作为情境头项，属于 CFQG 对 ATOMIC 事件输入的显式适配，不等于 ATOMIC 原文证明所有关系均可分解。",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "component_event"
+          }
+        }
+      },
+      {
+        "action_id": "A5",
+        "spec": {
+          "node_id": "N8",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "37076315ae62adf81733efd7a7d5cb8f2c1ff4834201586fd778ab42d03e1359",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "anchor_id": "N8",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N5"
+              },
+              {
+                "head": "N5",
+                "id": "E9",
+                "relation": "HasSubEvent",
+                "relation_subjects": [],
+                "tail": "N8"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "negotiator": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A与二手车卖家进行价格谈判。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N8",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "negotiator": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A与卖家确认二手车的最终价格。"
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A6",
+        "spec": {
+          "node_id": "N6",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "2bf866c7c164b74a0643eae09f033e11bb010da8271aa56bbc5a6543a1f10922",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N6",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N6",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E6",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N6"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N6",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "inspector": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A检查二手车的车况。"
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A7",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "HinderedBy",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "d2e460f3c0a4e98964dd25c7bdb7d8ef84fdfcb39d7dab5f0f10ce3b53b1cebd",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HinderedBy"
+          },
+          "anchor_id": "N0",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项是可能阻碍实现头事件或目标的事件/条件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "尝试拜访对方 → HinderedBy → 对方不在家",
+            "expansion_guard": "候选是潜在阻碍，不意味着原 Claim 中的尝试失败，也不意味着已完成行为事实上没有完成。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HinderedBy",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "hindrance_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A8",
+        "spec": {
+          "node_id": "N11",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "63bc467e82631309ff3b33033a35e8421990065b43b3390d12f4e1408222e2a0",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "anchor_id": "N11",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E6",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N6"
+              },
+              {
+                "head": "N6",
+                "id": "E12",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N11"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N6",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "inspector": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A检查二手车的车况。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N11",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "requester": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A要求卖家提供维修记录。"
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A9",
+        "spec": {
+          "node_id": "N4",
+          "operator": "expand",
+          "relation": "xReason",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "37f97cee04cf1865d92b55872bb02fec838bca4b07714cc3ff3652df58292365",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N4",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "xReason"
+          },
+          "anchor_id": "N4",
+          "claim": "我之前买过一辆二手车。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E4",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N4"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "used_car",
+                "kind": "object",
+                "label": "used car"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "buyer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A previously purchased a used car."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "payer": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A需要支付购买二手车的费用。"
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N4",
+                "kind": "situation",
+                "object_refs": [
+                  "used_car"
+                ],
+                "participants": {
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A去二手车市场看车。"
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项为头事件发生的可能解释性原因",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "A 被迫取消拜访 → xReason → 道路封闭",
+            "expansion_guard": "与 xIntent 的行动者意图区分；原因可以是外部条件，不得构造为原 Claim 的已知真相。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "xReason",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "reason_event_or_state"
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "ok",
+        "node_ids": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "edge_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00004"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A2",
+        "result_id": "A2",
+        "status": "ok",
+        "node_ids": [
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "edge_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00007"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A3",
+        "result_id": "A3",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00010"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A4",
+        "result_id": "A4",
+        "status": "ok",
+        "node_ids": [
+          "N7",
+          "N6",
+          "N8"
+        ],
+        "edge_ids": [
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00013"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A5",
+        "result_id": "A5",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S1",
+          "S2"
+        ],
+        "model_call_ids": [
+          "L00016"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A6",
+        "result_id": "A6",
+        "status": "ok",
+        "node_ids": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "edge_ids": [
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00019"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A7",
+        "result_id": "A7",
+        "status": "ok",
+        "node_ids": [
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "edge_ids": [
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00022"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A8",
+        "result_id": "A8",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S3",
+          "S4"
+        ],
+        "model_call_ids": [
+          "L00025"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A9",
+        "result_id": "A9",
+        "status": "ok",
+        "node_ids": [
+          "N15",
+          "N16",
+          "N17"
+        ],
+        "edge_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00028"
+        ],
+        "error": null
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "N1",
+          "N2",
+          "N3",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": "A2",
+        "result_id": "A2",
+        "delivered_refs": [
+          "N4",
+          "N5",
+          "N6",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": "A3",
+        "result_id": "A3",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": "A4",
+        "result_id": "A4",
+        "delivered_refs": [
+          "N7",
+          "N6",
+          "N8",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N5",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": "A5",
+        "result_id": "A5",
+        "delivered_refs": [
+          "S1",
+          "S2"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N8",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": "A6",
+        "result_id": "A6",
+        "delivered_refs": [
+          "N9",
+          "N10",
+          "N11",
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N6",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D8",
+        "action_id": "A7",
+        "result_id": "A7",
+        "delivered_refs": [
+          "N12",
+          "N13",
+          "N14",
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D8",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D9",
+        "action_id": "A8",
+        "result_id": "A8",
+        "delivered_refs": [
+          "S3",
+          "S4"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N11",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D9",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D10",
+        "action_id": "A9",
+        "result_id": "A9",
+        "delivered_refs": [
+          "N15",
+          "N16",
+          "N17",
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N4",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D10",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "HinderedBy"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N11",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "expand",
+          "isAfter"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N4",
+          "expand",
+          "xReason"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N5",
+          "expand",
+          "HasSubEvent"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N6",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N8",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "b65e0ae46b7bbca79ed4f127124c64bff743cbfa59f07853f2bb2368fad7e17f",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A1"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "expand",
+          "isAfter",
+          [],
+          [],
+          1,
+          "bdd36bae716de7eafb1b4ae9dd3ca28dfaf339e6d9b73f9dd6ae2984a66cc318",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A2"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "59a919abc7bf9f45a5ce134d5187f43daf77a7bdd2c174482a687951a64567cb",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A3"
+      },
+      {
+        "execution_key": [
+          "N5",
+          "expand",
+          "HasSubEvent",
+          [],
+          [],
+          1,
+          "c3449cfa4a145ae05bcf34a74f82f66f6bfdc90b8ebac95c1e420658c0d01604",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A4"
+      },
+      {
+        "execution_key": [
+          "N8",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "37076315ae62adf81733efd7a7d5cb8f2c1ff4834201586fd778ab42d03e1359",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A5"
+      },
+      {
+        "execution_key": [
+          "N6",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "2bf866c7c164b74a0643eae09f033e11bb010da8271aa56bbc5a6543a1f10922",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A6"
+      },
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "HinderedBy",
+          [],
+          [],
+          1,
+          "d2e460f3c0a4e98964dd25c7bdb7d8ef84fdfcb39d7dab5f0f10ce3b53b1cebd",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A7"
+      },
+      {
+        "execution_key": [
+          "N11",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "63bc467e82631309ff3b33033a35e8421990065b43b3390d12f4e1408222e2a0",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A8"
+      },
+      {
+        "execution_key": [
+          "N4",
+          "expand",
+          "xReason",
+          [],
+          [],
+          1,
+          "37f97cee04cf1865d92b55872bb02fec838bca4b07714cc3ff3652df58292365",
+          "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6"
+        ],
+        "result_id": "A9"
+      }
+    ]
+  },
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "used_car",
+        "label": "used car",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "A previously purchased a used car.",
+        "kind": "situation",
+        "participants": {
+          "buyer": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      },
+      {
+        "text": "A拥有这辆二手车。",
+        "kind": "state",
+        "participants": {
+          "owner": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N1",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A需要支付购买二手车的费用。",
+        "kind": "situation",
+        "participants": {
+          "payer": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N2",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A获得了这辆二手车的控制权。",
+        "kind": "state",
+        "participants": {
+          "controller": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N3",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A去二手车市场看车。",
+        "kind": "situation",
+        "participants": {
+          "visitor": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N4",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "A与二手车卖家进行价格谈判。",
+        "kind": "situation",
+        "participants": {
+          "negotiator": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N5",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "A检查二手车的车况。",
+        "kind": "situation",
+        "participants": {
+          "inspector": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N6",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2",
+          "A4"
+        ]
+      },
+      {
+        "text": "A与二手车卖家讨价还价。",
+        "kind": "situation",
+        "participants": {
+          "negotiator": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N7",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 4,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A4"
+        ]
+      },
+      {
+        "text": "A与卖家确认二手车的最终价格。",
+        "kind": "situation",
+        "participants": {
+          "negotiator": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N8",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 4,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A4"
+        ]
+      },
+      {
+        "text": "A发现二手车存在机械故障。",
+        "kind": "situation",
+        "participants": {
+          "discoverer": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N9",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "A决定放弃购买该二手车。",
+        "kind": "situation",
+        "participants": {
+          "decider": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N10",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "A要求卖家提供维修记录。",
+        "kind": "situation",
+        "participants": {
+          "requester": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N11",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "The used car had a hidden engine defect.",
+        "kind": "state",
+        "participants": {
+          "defect": [
+            "used_car"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N12",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 7,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A7"
+        ]
+      },
+      {
+        "text": "The used car had a complex title history.",
+        "kind": "state",
+        "participants": {
+          "title_history": [
+            "used_car"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N13",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 7,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A7"
+        ]
+      },
+      {
+        "text": "The used car required immediate major repairs.",
+        "kind": "state",
+        "participants": {
+          "repair_need": [
+            "used_car"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N14",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 7,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A7"
+        ]
+      },
+      {
+        "text": "二手车市场举办促销活动。",
+        "kind": "state",
+        "participants": {
+          "market": [
+            "used_car"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N15",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "A 的旧车需要更换。",
+        "kind": "state",
+        "participants": {
+          "owner": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N16",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "A 收到二手车市场的邀请。",
+        "kind": "situation",
+        "participants": {
+          "invited": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N17",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E3",
+        "head": "N0",
+        "tail": "N3",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E4",
+        "head": "N2",
+        "tail": "N4",
+        "relation": "isAfter",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E5",
+        "head": "N2",
+        "tail": "N5",
+        "relation": "isAfter",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E6",
+        "head": "N2",
+        "tail": "N6",
+        "relation": "isAfter",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E7",
+        "head": "N5",
+        "tail": "N7",
+        "relation": "HasSubEvent",
+        "created_step": 4,
+        "source_action_ids": [
+          "A4"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E8",
+        "head": "N5",
+        "tail": "N6",
+        "relation": "HasSubEvent",
+        "created_step": 4,
+        "source_action_ids": [
+          "A4"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E9",
+        "head": "N5",
+        "tail": "N8",
+        "relation": "HasSubEvent",
+        "created_step": 4,
+        "source_action_ids": [
+          "A4"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E10",
+        "head": "N6",
+        "tail": "N9",
+        "relation": "Causes",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E11",
+        "head": "N6",
+        "tail": "N10",
+        "relation": "Causes",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E12",
+        "head": "N6",
+        "tail": "N11",
+        "relation": "Causes",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E13",
+        "head": "N0",
+        "tail": "N12",
+        "relation": "HinderedBy",
+        "created_step": 7,
+        "source_action_ids": [
+          "A7"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E14",
+        "head": "N0",
+        "tail": "N13",
+        "relation": "HinderedBy",
+        "created_step": 7,
+        "source_action_ids": [
+          "A7"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E15",
+        "head": "N0",
+        "tail": "N14",
+        "relation": "HinderedBy",
+        "created_step": 7,
+        "source_action_ids": [
+          "A7"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E16",
+        "head": "N4",
+        "tail": "N15",
+        "relation": "xReason",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E17",
+        "head": "N4",
+        "tail": "N16",
+        "relation": "xReason",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E18",
+        "head": "N4",
+        "tail": "N17",
+        "relation": "xReason",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      }
+    ],
+    "slots": [
+      {
+        "meaning": "The person who is confirming the final price of the used car.",
+        "bound_refs": [
+          "A"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S1",
+        "node_id": "N8",
+        "source_action_id": "A5"
+      },
+      {
+        "meaning": "The used car whose final price is being confirmed.",
+        "bound_refs": [
+          "used_car"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S2",
+        "node_id": "N8",
+        "source_action_id": "A5"
+      },
+      {
+        "meaning": "The person who makes the request",
+        "bound_refs": [
+          "A"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S3",
+        "node_id": "N11",
+        "source_action_id": "A8"
+      },
+      {
+        "meaning": "The document or record being requested",
+        "bound_refs": [
+          "used_car"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S4",
+        "node_id": "N11",
+        "source_action_id": "A8"
+      }
+    ]
+  },
+  "stage_cost": {
+    "analysis": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 799,
+      "output_tokens": 298,
+      "total_tokens": 1097
+    },
+    "reasoning": {
+      "requests": 2,
+      "estimated_calls": 0,
+      "input_tokens": 2814,
+      "output_tokens": 478,
+      "total_tokens": 3292
+    },
+    "expansion": {
+      "requests": 7,
+      "estimated_calls": 0,
+      "input_tokens": 6466,
+      "output_tokens": 2204,
+      "total_tokens": 8670
+    },
+    "semantic_search": {
+      "requests": 18,
+      "estimated_calls": 0,
+      "input_tokens": 19955,
+      "output_tokens": 12320,
+      "total_tokens": 32275
+    },
+    "fgd_fallback": {
+      "requests": 2,
+      "estimated_calls": 0,
+      "input_tokens": 1097,
+      "output_tokens": 173,
+      "total_tokens": 1270
+    },
+    "generation": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 637,
+      "output_tokens": 182,
+      "total_tokens": 819
+    }
+  },
+  "retry_cost": {
+    "requests": 10,
+    "estimated_calls": 0,
+    "input_tokens": 11705,
+    "output_tokens": 5664,
+    "total_tokens": 17369
+  },
+  "generation_attempts": [
+    {
+      "call_id": "L00031",
+      "status": "ok",
+      "datum": {
+        "claim": "我之前买过一辆二手车。",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "construction_mode": "private_template",
+            "id": "T1",
+            "proposition_schema": "A purchased a specific used car at a specific time and place.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A has direct memory of the transaction, including the specific car, price, and location.",
+                "claimant_access_without_experience": "A can only guess or fabricate details if the purchase did not happen.",
+                "conditions": [],
+                "counterfactual_strategy": "Ask for specific details of the purchase (e.g., car model, year, price) that only a participant would know.",
+                "id": "U1",
+                "verifier_confirmation": "B can check if A provides consistent, specific details that match a real transaction, or if B has independent knowledge of the purchase."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A"
+              ],
+              "object_ids": [
+                "used_car"
+              ],
+              "situation_id": "s0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "generation_events": [
+    {
+      "event": "generation_input",
+      "event_seq": 155,
+      "payload": {
+        "targets": [
+          {
+            "id": "T1",
+            "support_ids": [
+              "U1"
+            ]
+          }
+        ]
+      },
+      "run_id": "30a3dd7766c4447cb484562460d65177",
+      "step": 10
+    },
+    {
+      "event": "error",
+      "event_seq": 158,
+      "payload": {
+        "item_index": 0,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T1"
+      },
+      "run_id": "30a3dd7766c4447cb484562460d65177",
+      "step": 10
+    },
+    {
+      "event": "generation_committed",
+      "event_seq": 159,
+      "payload": {
+        "challenges": [],
+        "outcomes": {
+          "accepted": 0,
+          "program_item_rejected": 1
+        },
+        "rejected": [
+          {
+            "reason": "not selected",
+            "target_id": "T1"
+          }
+        ],
+        "status": "generation_invalid"
+      },
+      "run_id": "30a3dd7766c4447cb484562460d65177",
+      "step": 10
+    }
+  ],
+  "frontiers": []
+}

@@ -1,0 +1,401 @@
+{
+  "frozen_config": {
+    "method": "co_explore_v03",
+    "seed": 42,
+    "search": {
+      "max_semantic_ops": 12,
+      "max_expansion_candidates": 3,
+      "max_depth": 3,
+      "max_base_attempts": 2,
+      "max_fgd_per_node": 1,
+      "max_reasoning_steps": 16,
+      "max_replay_steps": 3,
+      "max_new_paths_per_step": 3,
+      "max_children_per_parent": 2,
+      "max_paths_per_delivery": 6,
+      "max_redirects_per_lineage": 1,
+      "max_new_targets_per_step": 5,
+      "max_slots_per_fgd": 16,
+      "epsilon": 0.2,
+      "continuation_bias": 0.0,
+      "recursive_entity_expansion": false,
+      "allow_guided_actions": true,
+      "cache_feedback": true
+    },
+    "budget": {
+      "max_total_tokens": 65000,
+      "max_model_calls": 40,
+      "max_format_retries": 1,
+      "max_transport_retries": 1,
+      "analysis_max_output": 1500,
+      "expansion_max_output": 1500,
+      "fgd_fallback_max_output": 1500,
+      "reasoning_max_output": 2500,
+      "generation_max_output": 3000,
+      "reasoning_max_input": 4500,
+      "generation_max_input": 10000
+    },
+    "output": {
+      "max_challenges": 5,
+      "max_field_chars": 300,
+      "language": "match_claim",
+      "save_raw_model_io": true,
+      "save_snapshots": true,
+      "save_trace": true
+    },
+    "fgd": {
+      "fst_path": null,
+      "nltk_data": null,
+      "device": "cpu",
+      "fallback_enabled": true
+    },
+    "model": "Qwen3.8-27B-1",
+    "temperature": 0.0,
+    "external_retrieval": false,
+    "visualization": false
+  },
+  "main_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+  "totals": {
+    "requests": 132,
+    "estimated_calls": 0,
+    "input_tokens": 146849,
+    "output_tokens": 56872,
+    "total_tokens": 203721
+  },
+  "rows": [
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "b8d99f2d7d784229a893e70f671423a8",
+        "claim_id": "CFQG_PILOT_001",
+        "method": "co_explore_v03",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "started_at": "2026-12-08T03:11:32.344842+00:00",
+        "finished_at": "2026-12-08T03:14:30.018501+00:00"
+      },
+      "metrics": {
+        "status": "no_challenges",
+        "stop_reason": "budget_exhausted",
+        "usage": {
+          "model_calls": 29,
+          "input_tokens": 37205,
+          "output_tokens": 10477,
+          "total_tokens": 47682,
+          "estimated_calls": 0,
+          "failed_calls": 8,
+          "semantic_ops": 9,
+          "reasoning_steps": 11,
+          "replay_steps": 1,
+          "latency_seconds": 176.9199690000387,
+          "budget_overrun": false
+        },
+        "failure_reason": "generation_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 9
+        },
+        "generation_status": "generation_invalid",
+        "target_pool": {
+          "proposed": 6,
+          "unique": 1,
+          "merged": 0,
+          "rejected_or_capped": 5
+        },
+        "elapsed_seconds": 177.58287739998195,
+        "node_count": 10,
+        "edge_count": 9,
+        "slot_count": 10,
+        "path_count": 2,
+        "target_count": 1,
+        "challenge_count": 0,
+        "action_modes": {
+          "open": 8,
+          "guided": 1
+        },
+        "rejected_count": 30
+      }
+    },
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "d608e9675a2244449d588c485cdfe276",
+        "claim_id": "CFQG_PILOT_002",
+        "method": "co_explore_v03",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "started_at": "2026-12-08T03:14:30.021081+00:00",
+        "finished_at": "2026-12-08T03:17:10.195450+00:00"
+      },
+      "metrics": {
+        "status": "no_challenges",
+        "stop_reason": "budget_exhausted",
+        "usage": {
+          "model_calls": 27,
+          "input_tokens": 36954,
+          "output_tokens": 10441,
+          "total_tokens": 47395,
+          "estimated_calls": 0,
+          "failed_calls": 10,
+          "semantic_ops": 8,
+          "reasoning_steps": 10,
+          "replay_steps": 1,
+          "latency_seconds": 158.96249479951803,
+          "budget_overrun": false
+        },
+        "failure_reason": "generation_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 9
+        },
+        "generation_status": "generation_invalid",
+        "target_pool": {
+          "proposed": 1,
+          "unique": 1,
+          "merged": 0,
+          "rejected_or_capped": 0
+        },
+        "elapsed_seconds": 160.0928709000582,
+        "node_count": 15,
+        "edge_count": 14,
+        "slot_count": 6,
+        "path_count": 3,
+        "target_count": 1,
+        "challenge_count": 0,
+        "action_modes": {
+          "open": 6,
+          "guided": 2
+        },
+        "rejected_count": 21
+      }
+    },
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "546b5bedf3b04b72817889dabba0f560",
+        "claim_id": "CFQG_PILOT_001",
+        "method": "open_semantic_search",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "started_at": "2026-12-08T03:11:32.344897+00:00",
+        "finished_at": "2026-12-08T03:15:19.980988+00:00"
+      },
+      "metrics": {
+        "status": "no_targets",
+        "stop_reason": "budget_exhausted",
+        "usage": {
+          "model_calls": 33,
+          "input_tokens": 29494,
+          "output_tokens": 13538,
+          "total_tokens": 43032,
+          "estimated_calls": 0,
+          "failed_calls": 7,
+          "semantic_ops": 12,
+          "reasoning_steps": 13,
+          "replay_steps": 0,
+          "latency_seconds": 227.05224100023042,
+          "budget_overrun": false
+        },
+        "failure_reason": "reasoning_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 13
+        },
+        "generation_status": null,
+        "target_pool": {
+          "proposed": 13,
+          "unique": 0,
+          "merged": 0,
+          "rejected_or_capped": 13
+        },
+        "elapsed_seconds": 227.54318310006056,
+        "node_count": 10,
+        "edge_count": 9,
+        "slot_count": 12,
+        "path_count": 0,
+        "target_count": 0,
+        "challenge_count": 0,
+        "action_modes": {
+          "open": 12
+        },
+        "rejected_count": 32
+      }
+    },
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "30a3dd7766c4447cb484562460d65177",
+        "claim_id": "CFQG_PILOT_002",
+        "method": "open_semantic_search",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "e885514673774d9aaec0981bd80a274dfb186f313f0c29f4b08e76b9b7c7bbc6",
+        "started_at": "2026-12-08T03:15:19.983226+00:00",
+        "finished_at": "2026-12-08T03:19:03.377622+00:00"
+      },
+      "metrics": {
+        "status": "no_challenges",
+        "stop_reason": "budget_exhausted",
+        "usage": {
+          "model_calls": 31,
+          "input_tokens": 31768,
+          "output_tokens": 15655,
+          "total_tokens": 47423,
+          "estimated_calls": 0,
+          "failed_calls": 18,
+          "semantic_ops": 9,
+          "reasoning_steps": 10,
+          "replay_steps": 0,
+          "latency_seconds": 222.67434879997745,
+          "budget_overrun": false
+        },
+        "failure_reason": "generation_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 8
+        },
+        "generation_status": "generation_invalid",
+        "target_pool": {
+          "proposed": 1,
+          "unique": 1,
+          "merged": 0,
+          "rejected_or_capped": 0
+        },
+        "elapsed_seconds": 223.31227170000784,
+        "node_count": 18,
+        "edge_count": 18,
+        "slot_count": 4,
+        "path_count": 0,
+        "target_count": 1,
+        "challenge_count": 0,
+        "action_modes": {
+          "open": 9
+        },
+        "rejected_count": 30
+      }
+    },
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+        "claim_id": "CFQG_PILOT_001",
+        "method": "reasoning_direct",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "21048f172d1b682daf6b37adce863f946de05534fce2cb6b2abe9fb5689d85c5",
+        "started_at": "2026-12-08T03:11:32.375488+00:00",
+        "finished_at": "2026-12-08T03:12:40.148971+00:00"
+      },
+      "metrics": {
+        "status": "no_challenges",
+        "stop_reason": "direct_complete",
+        "usage": {
+          "model_calls": 7,
+          "input_tokens": 7010,
+          "output_tokens": 4101,
+          "total_tokens": 11111,
+          "estimated_calls": 0,
+          "failed_calls": 3,
+          "semantic_ops": 0,
+          "reasoning_steps": 3,
+          "replay_steps": 0,
+          "latency_seconds": 67.62716440006625,
+          "budget_overrun": false
+        },
+        "failure_reason": "generation_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 1
+        },
+        "generation_status": "generation_invalid",
+        "target_pool": {
+          "proposed": 6,
+          "unique": 6,
+          "merged": 0,
+          "rejected_or_capped": 0
+        },
+        "elapsed_seconds": 67.68625869997777,
+        "node_count": 1,
+        "edge_count": 0,
+        "slot_count": 0,
+        "path_count": 0,
+        "target_count": 6,
+        "challenge_count": 0,
+        "action_modes": {},
+        "rejected_count": 9
+      }
+    },
+    {
+      "identity": {
+        "schema_version": "0.3.5",
+        "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+        "claim_id": "CFQG_PILOT_002",
+        "method": "reasoning_direct",
+        "seed": 42,
+        "model": "Qwen3.8-27B-1",
+        "prompt_version": "c-design-v0.3.5-r1",
+        "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+        "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+        "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+        "config_hash": "21048f172d1b682daf6b37adce863f946de05534fce2cb6b2abe9fb5689d85c5",
+        "started_at": "2026-12-08T03:12:40.150917+00:00",
+        "finished_at": "2026-12-08T03:13:23.917069+00:00"
+      },
+      "metrics": {
+        "status": "no_challenges",
+        "stop_reason": "direct_complete",
+        "usage": {
+          "model_calls": 5,
+          "input_tokens": 4418,
+          "output_tokens": 2660,
+          "total_tokens": 7078,
+          "estimated_calls": 0,
+          "failed_calls": 2,
+          "semantic_ops": 0,
+          "reasoning_steps": 2,
+          "replay_steps": 0,
+          "latency_seconds": 43.658347200020216,
+          "budget_overrun": false
+        },
+        "failure_reason": "generation_invalid",
+        "reasoning_failures": {
+          "reasoning_invalid": 1
+        },
+        "generation_status": "generation_invalid",
+        "target_pool": {
+          "proposed": 3,
+          "unique": 3,
+          "merged": 0,
+          "rejected_or_capped": 0
+        },
+        "elapsed_seconds": 43.68835069995839,
+        "node_count": 1,
+        "edge_count": 0,
+        "slot_count": 0,
+        "path_count": 0,
+        "target_count": 3,
+        "challenge_count": 0,
+        "action_modes": {},
+        "rejected_count": 6
+      }
+    }
+  ]
+}

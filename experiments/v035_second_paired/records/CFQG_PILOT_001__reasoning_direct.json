@@ -1,0 +1,1098 @@
+{
+  "identity": {
+    "schema_version": "0.3.5",
+    "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+    "claim_id": "CFQG_PILOT_001",
+    "method": "reasoning_direct",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.5-r1",
+    "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+    "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "21048f172d1b682daf6b37adce863f946de05534fce2cb6b2abe9fb5689d85c5",
+    "started_at": "2026-12-08T03:11:32.375488+00:00",
+    "finished_at": "2026-12-08T03:12:40.148971+00:00"
+  },
+  "model_parameters": {
+    "temperature": 0.0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "sampling_options": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "fgd": {
+    "local_enabled": false,
+    "local_version": null,
+    "fallback_enabled": true
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "direct_complete",
+    "usage": {
+      "model_calls": 7,
+      "input_tokens": 7010,
+      "output_tokens": 4101,
+      "total_tokens": 11111,
+      "estimated_calls": 0,
+      "failed_calls": 3,
+      "semantic_ops": 0,
+      "reasoning_steps": 3,
+      "replay_steps": 0,
+      "latency_seconds": 67.62716440006625,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 1
+    },
+    "generation_status": "generation_invalid",
+    "target_pool": {
+      "proposed": 6,
+      "unique": 6,
+      "merged": 0,
+      "rejected_or_capped": 0
+    },
+    "elapsed_seconds": 67.68625869997777,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 6,
+    "challenge_count": 0,
+    "action_modes": {},
+    "rejected_count": 9
+  },
+  "claim": {
+    "disclosed_information": [
+      "A asserts a past social relationship with B during elementary school."
+    ],
+    "unresolved_interpretations": [
+      "The specific elementary school or time period is not specified.",
+      "The nature of the 'classmate' relationship (e.g., same class, same school) is not detailed."
+    ],
+    "verifier_relation": "B is the referent of the claimed relationship.",
+    "scope_status": "supported",
+    "claim_id": "CFQG_PILOT_001",
+    "original_claim": "我是你的小学同学。",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "A is B's elementary school classmate.",
+        "source_span": "我是你的小学同学"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A attended the same elementary school as B and recalls specific shared events, teachers, or classmates.",
+      "claimant_access_without_experience": "A has no direct memory of attending school with B and cannot recall specific shared details.",
+      "verifier_confirmation": "B confirms or denies the specific school and shared event named by A.",
+      "counterfactual_strategy": "If A is not a classmate, A must have fabricated the relationship or confused B with someone else.",
+      "condition_ids": [
+        "C1",
+        "C2"
+      ],
+      "id": "T1",
+      "proposition_schema": "A can name a specific elementary school and a specific shared event or teacher that B can confirm.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A attended the same elementary school as B and recalls specific shared events, teachers, or classmates.",
+          "claimant_access_without_experience": "A has no direct memory of attending school with B and cannot recall specific shared details.",
+          "verifier_confirmation": "B confirms or denies the specific school and shared event named by A.",
+          "counterfactual_strategy": "If A is not a classmate, A must have fabricated the relationship or confused B with someone else.",
+          "condition_ids": [
+            "C1",
+            "C2"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A remembers the specific class or grade level they shared with B.",
+      "claimant_access_without_experience": "A cannot recall the specific class or grade level shared with B.",
+      "verifier_confirmation": "B confirms or denies the specific class or grade level named by A.",
+      "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall the specific class or grade level.",
+      "condition_ids": [
+        "C3",
+        "C4"
+      ],
+      "id": "T2",
+      "proposition_schema": "A can specify the exact class or grade level they shared with B.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A remembers the specific class or grade level they shared with B.",
+          "claimant_access_without_experience": "A cannot recall the specific class or grade level shared with B.",
+          "verifier_confirmation": "B confirms or denies the specific class or grade level named by A.",
+          "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall the specific class or grade level.",
+          "condition_ids": [
+            "C3",
+            "C4"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A can identify another mutual classmate from that time.",
+      "claimant_access_without_experience": "A cannot identify another mutual classmate from that time.",
+      "verifier_confirmation": "B confirms or denies the existence of the mutual classmate named by A.",
+      "counterfactual_strategy": "If A is not a classmate, A cannot identify another mutual classmate.",
+      "condition_ids": [
+        "C5",
+        "C6"
+      ],
+      "id": "T3",
+      "proposition_schema": "A can name another mutual classmate from the same elementary school.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A can identify another mutual classmate from that time.",
+          "claimant_access_without_experience": "A cannot identify another mutual classmate from that time.",
+          "verifier_confirmation": "B confirms or denies the existence of the mutual classmate named by A.",
+          "counterfactual_strategy": "If A is not a classmate, A cannot identify another mutual classmate.",
+          "condition_ids": [
+            "C5",
+            "C6"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A can describe a specific physical feature of the elementary school.",
+      "claimant_access_without_experience": "A cannot describe a specific physical feature of the elementary school.",
+      "verifier_confirmation": "B confirms or denies the specific physical feature of the school named by A.",
+      "counterfactual_strategy": "If A is not a classmate, A cannot accurately describe a specific physical feature of the school.",
+      "condition_ids": [
+        "C1",
+        "C7"
+      ],
+      "id": "T4",
+      "proposition_schema": "A can describe a specific physical feature of the elementary school that B can confirm.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A can describe a specific physical feature of the elementary school.",
+          "claimant_access_without_experience": "A cannot describe a specific physical feature of the elementary school.",
+          "verifier_confirmation": "B confirms or denies the specific physical feature of the school named by A.",
+          "counterfactual_strategy": "If A is not a classmate, A cannot accurately describe a specific physical feature of the school.",
+          "condition_ids": [
+            "C1",
+            "C7"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A can recall a specific teacher's name from that time.",
+      "claimant_access_without_experience": "A cannot recall a specific teacher's name from that time.",
+      "verifier_confirmation": "B confirms or denies the specific teacher's name named by A.",
+      "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall a specific teacher's name.",
+      "condition_ids": [
+        "C1",
+        "C8"
+      ],
+      "id": "T5",
+      "proposition_schema": "A can name a specific teacher from the elementary school that B can confirm.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A can recall a specific teacher's name from that time.",
+          "claimant_access_without_experience": "A cannot recall a specific teacher's name from that time.",
+          "verifier_confirmation": "B confirms or denies the specific teacher's name named by A.",
+          "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall a specific teacher's name.",
+          "condition_ids": [
+            "C1",
+            "C8"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A recalls a specific shared activity or unique nickname used between them during elementary school.",
+      "claimant_access_without_experience": "A has no specific memory of a shared activity or nickname and cannot provide one.",
+      "verifier_confirmation": "B confirms the specific activity or nickname as accurate to their shared history.",
+      "counterfactual_strategy": "If A is lying, they cannot recall a specific, verifiable shared activity or nickname that B would also remember.",
+      "condition_ids": [
+        "C9"
+      ],
+      "id": "T6",
+      "proposition_schema": "A can name a specific shared activity or unique nickname from elementary school that B can confirm.",
+      "construction_mode": "domain_generated",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A recalls a specific shared activity or unique nickname used between them during elementary school.",
+          "claimant_access_without_experience": "A has no specific memory of a shared activity or nickname and cannot provide one.",
+          "verifier_confirmation": "B confirms the specific activity or nickname as accurate to their shared history.",
+          "counterfactual_strategy": "If A is lying, they cannot recall a specific, verifiable shared activity or nickname that B would also remember.",
+          "condition_ids": [
+            "C9"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 2,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D2",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Domain generated item requires a distinct ordinary model_reference_fact and rule_scope, which are not provided in the input for this specific construction mode context, or it is redundant with the private templates which cover the core verification logic more directly for this claim type."
+    }
+  ],
+  "challenges": [],
+  "reasoning_paths": {
+    "paths": [],
+    "conditions": [
+      {
+        "text": "A must have attended the same elementary school as B.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C1"
+      },
+      {
+        "text": "B must be able to confirm or deny the specific school and event.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C2"
+      },
+      {
+        "text": "A must have been in the same class or grade as B.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C3"
+      },
+      {
+        "text": "B must be able to confirm the specific class or grade level.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C4"
+      },
+      {
+        "text": "A must have attended the same elementary school as B and another mutual classmate.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C5"
+      },
+      {
+        "text": "B must be able to confirm the existence of the mutual classmate.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C6"
+      },
+      {
+        "text": "B must be able to confirm the specific physical feature of the school.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C7"
+      },
+      {
+        "text": "B must be able to confirm the specific teacher's name.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C8"
+      },
+      {
+        "text": "A and B participated in the same elementary school environment.",
+        "source_refs": [
+          "c1"
+        ],
+        "kind": "experience",
+        "id": "C9"
+      }
+    ],
+    "children": {},
+    "node_to_paths": {},
+    "open_paths": []
+  },
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [],
+    "results": [],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [],
+    "cache": []
+  },
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "A claims to be B's elementary school classmate.",
+        "kind": "state",
+        "participants": {
+          "claimant": [
+            "A"
+          ],
+          "referent": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": []
+  },
+  "stage_cost": {
+    "analysis": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 798,
+      "output_tokens": 280,
+      "total_tokens": 1078
+    },
+    "reasoning_direct": {
+      "requests": 5,
+      "estimated_calls": 0,
+      "input_tokens": 4722,
+      "output_tokens": 3149,
+      "total_tokens": 7871
+    },
+    "generation": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 1490,
+      "output_tokens": 672,
+      "total_tokens": 2162
+    }
+  },
+  "retry_cost": {
+    "requests": 2,
+    "estimated_calls": 0,
+    "input_tokens": 2037,
+    "output_tokens": 517,
+    "total_tokens": 2554
+  },
+  "generation_attempts": [
+    {
+      "call_id": "L00007",
+      "status": "ok",
+      "datum": {
+        "claim": "我是你的小学同学。",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "construction_mode": "private_template",
+            "id": "T1",
+            "proposition_schema": "A can name a specific elementary school and a specific shared event or teacher that B can confirm.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A attended the same elementary school as B and recalls specific shared events, teachers, or classmates.",
+                "claimant_access_without_experience": "A has no direct memory of attending school with B and cannot recall specific shared details.",
+                "conditions": [
+                  "A must have attended the same elementary school as B.",
+                  "B must be able to confirm or deny the specific school and event."
+                ],
+                "counterfactual_strategy": "If A is not a classmate, A must have fabricated the relationship or confused B with someone else.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms or denies the specific school and shared event named by A."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "private_template",
+            "id": "T2",
+            "proposition_schema": "A can specify the exact class or grade level they shared with B.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A remembers the specific class or grade level they shared with B.",
+                "claimant_access_without_experience": "A cannot recall the specific class or grade level shared with B.",
+                "conditions": [
+                  "A must have been in the same class or grade as B.",
+                  "B must be able to confirm the specific class or grade level."
+                ],
+                "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall the specific class or grade level.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms or denies the specific class or grade level named by A."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "private_template",
+            "id": "T3",
+            "proposition_schema": "A can name another mutual classmate from the same elementary school.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A can identify another mutual classmate from that time.",
+                "claimant_access_without_experience": "A cannot identify another mutual classmate from that time.",
+                "conditions": [
+                  "A must have attended the same elementary school as B and another mutual classmate.",
+                  "B must be able to confirm the existence of the mutual classmate."
+                ],
+                "counterfactual_strategy": "If A is not a classmate, A cannot identify another mutual classmate.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms or denies the existence of the mutual classmate named by A."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "private_template",
+            "id": "T4",
+            "proposition_schema": "A can describe a specific physical feature of the elementary school that B can confirm.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A can describe a specific physical feature of the elementary school.",
+                "claimant_access_without_experience": "A cannot describe a specific physical feature of the elementary school.",
+                "conditions": [
+                  "A must have attended the same elementary school as B.",
+                  "B must be able to confirm the specific physical feature of the school."
+                ],
+                "counterfactual_strategy": "If A is not a classmate, A cannot accurately describe a specific physical feature of the school.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms or denies the specific physical feature of the school named by A."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "private_template",
+            "id": "T5",
+            "proposition_schema": "A can name a specific teacher from the elementary school that B can confirm.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A can recall a specific teacher's name from that time.",
+                "claimant_access_without_experience": "A cannot recall a specific teacher's name from that time.",
+                "conditions": [
+                  "A must have attended the same elementary school as B.",
+                  "B must be able to confirm the specific teacher's name."
+                ],
+                "counterfactual_strategy": "If A is not a classmate, A cannot accurately recall a specific teacher's name.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms or denies the specific teacher's name named by A."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "domain_generated",
+            "id": "T6",
+            "proposition_schema": "A can name a specific shared activity or unique nickname from elementary school that B can confirm.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A recalls a specific shared activity or unique nickname used between them during elementary school.",
+                "claimant_access_without_experience": "A has no specific memory of a shared activity or nickname and cannot provide one.",
+                "conditions": [
+                  "A and B participated in the same elementary school environment."
+                ],
+                "counterfactual_strategy": "If A is lying, they cannot recall a specific, verifiable shared activity or nickname that B would also remember.",
+                "id": "U1",
+                "verifier_confirmation": "B confirms the specific activity or nickname as accurate to their shared history."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "generation_events": [
+    {
+      "event": "generation_input",
+      "event_seq": 35,
+      "payload": {
+        "targets": [
+          {
+            "id": "T1",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T2",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T3",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T4",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T5",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T6",
+            "support_ids": [
+              "U1"
+            ]
+          }
+        ]
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "error",
+      "event_seq": 38,
+      "payload": {
+        "item_index": 0,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T1"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "error",
+      "event_seq": 39,
+      "payload": {
+        "item_index": 1,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T2"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "error",
+      "event_seq": 40,
+      "payload": {
+        "item_index": 2,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T3"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "error",
+      "event_seq": 41,
+      "payload": {
+        "item_index": 3,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T4"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "error",
+      "event_seq": 42,
+      "payload": {
+        "item_index": 4,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T5"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    },
+    {
+      "event": "generation_committed",
+      "event_seq": 43,
+      "payload": {
+        "challenges": [],
+        "outcomes": {
+          "accepted": 0,
+          "model_rejected": 1,
+          "model_unconstructible": 0,
+          "program_item_rejected": 5
+        },
+        "rejected": [
+          {
+            "reason": "Domain generated item requires a distinct ordinary model_reference_fact and rule_scope, which are not provided in the input for this specific construction mode context, or it is redundant with the private templates which cover the core verification logic more directly for this claim type.",
+            "reason_code": "redundant",
+            "target_id": "T6"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T1"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T2"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T3"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T4"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T5"
+          }
+        ],
+        "status": "generation_invalid"
+      },
+      "run_id": "e6f4f0de03224c748f3698df2841c9ed",
+      "step": 3
+    }
+  ],
+  "frontiers": []
+}

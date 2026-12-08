@@ -1,0 +1,275 @@
+{
+  "code_revision": "f231f889",
+  "reason_for_retry": "Shorthand promoted response into an apparent envelope and symmetric participant output gave Other without X. The first execution was stopped for protocol repair; retain the last flushed state.",
+  "runs": [
+    {
+      "claim_id": "CFQG_PILOT_001",
+      "method": "co_explore_v03",
+      "run_id": "4e78b8c9e19046429f4bd77bc83ab2c1",
+      "terminal": null,
+      "captured_cost": {
+        "requests": 8,
+        "estimated_calls": 0,
+        "input_tokens": 9710,
+        "output_tokens": 4793,
+        "total_tokens": 14503
+      },
+      "errors": [
+        {
+          "call_id": "L00002",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di... 'refs': ['N0', 'c1']}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00003",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di...'}], 'observations': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": false,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "delivery": "D1",
+          "reason": "reasoning_invalid",
+          "stage": "reasoning"
+        },
+        {
+          "call_id": "L00005",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di... 'refs': ['N0', 'c1']}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00006",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [{'op':... 'refs': ['N0', 'N1']}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": false,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "delivery": "D2",
+          "reason": "reasoning_invalid",
+          "stage": "reasoning"
+        },
+        {
+          "call_id": "L00008",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N6']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N6']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'N6']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di... 'refs': ['N0', 'N6']}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "reasoning",
+          "status": "invalid"
+        }
+      ],
+      "starts_without_completed_record": [
+        "L00009"
+      ]
+    },
+    {
+      "claim_id": "CFQG_PILOT_001",
+      "method": "open_semantic_search",
+      "run_id": "1038c8d3402a45fd86ac554a1328c075",
+      "terminal": {
+        "failure_reason": "analysis_invalid",
+        "generation_status": null,
+        "status": "error",
+        "stop_reason": "analysis_invalid",
+        "usage": {
+          "budget_overrun": false,
+          "estimated_calls": 0,
+          "failed_calls": 0,
+          "input_tokens": 798,
+          "latency_seconds": 4.308391400030814,
+          "model_calls": 1,
+          "output_tokens": 253,
+          "reasoning_steps": 0,
+          "replay_steps": 0,
+          "semantic_ops": 0,
+          "total_tokens": 1051
+        }
+      },
+      "captured_cost": {
+        "requests": 1,
+        "estimated_calls": 0,
+        "input_tokens": 798,
+        "output_tokens": 253,
+        "total_tokens": 1051
+      },
+      "errors": [
+        {
+          "reason": "ATOMIC Other requires an explicit X to contrast with",
+          "stage": "analysis"
+        }
+      ],
+      "starts_without_completed_record": []
+    },
+    {
+      "claim_id": "CFQG_PILOT_002",
+      "method": "open_semantic_search",
+      "run_id": "b160ab5bef5e4e6f8e7b773ebefaa258",
+      "terminal": null,
+      "captured_cost": {
+        "requests": 10,
+        "estimated_calls": 0,
+        "input_tokens": 9955,
+        "output_tokens": 4034,
+        "total_tokens": 13989
+      },
+      "errors": [
+        {
+          "call_id": "L00001",
+          "reason": "Expecting value: line 1 column 1 (char 0)",
+          "retry": true,
+          "stage": "analysis",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00003",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...}], 'observations': []}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di...e}], 'observations': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00004",
+          "reason": "4 validation errors for ReasoningResult\ncontinuations\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nnew_paths\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\ndirect_targets\n  Field required [type=missing, input_value={'response': {'continuati...'refs': ['N0', 'c1']}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'continuations': [], 'di... 'refs': ['N0', 'c1']}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": false,
+          "stage": "reasoning",
+          "status": "invalid"
+        },
+        {
+          "delivery": "D1",
+          "reason": "reasoning_invalid",
+          "stage": "reasoning"
+        },
+        {
+          "call_id": "L00005",
+          "reason": "Expecting value: line 1 column 1 (char 0)",
+          "retry": true,
+          "stage": "expansion",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00007",
+          "reason": "2 validation errors for DirectResult\ntargets\n  Field required [type=missing, input_value={'response': {'observatio...ion as the buyer.'}]}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'observations': [{'expla...tion as the buyer.'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "semantic_search",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00008",
+          "reason": "2 validation errors for DirectResult\ntargets\n  Field required [type=missing, input_value={'response': {'observatio... of the purchase.'}]}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'observations': [{'expla...e of the purchase.'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": false,
+          "stage": "semantic_search",
+          "status": "invalid"
+        },
+        {
+          "delivery": "D2",
+          "reason": "reasoning_invalid",
+          "stage": "semantic_search"
+        },
+        {
+          "call_id": "L00010",
+          "reason": "2 validation errors for DirectResult\ntargets\n  Field required [type=missing, input_value={'response': {'observatio...d signing events.'}]}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'observations': [{'expla...nd signing events.'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "semantic_search",
+          "status": "invalid"
+        }
+      ],
+      "starts_without_completed_record": [
+        "L00011"
+      ]
+    },
+    {
+      "claim_id": "CFQG_PILOT_001",
+      "method": "reasoning_direct",
+      "run_id": "391b3e841ebe41bca8f3f91b44b0519c",
+      "terminal": {
+        "failure_reason": "analysis_invalid",
+        "generation_status": null,
+        "status": "error",
+        "stop_reason": "analysis_invalid",
+        "usage": {
+          "budget_overrun": false,
+          "estimated_calls": 0,
+          "failed_calls": 0,
+          "input_tokens": 798,
+          "latency_seconds": 4.314499399974011,
+          "model_calls": 1,
+          "output_tokens": 255,
+          "reasoning_steps": 0,
+          "replay_steps": 0,
+          "semantic_ops": 0,
+          "total_tokens": 1053
+        }
+      },
+      "captured_cost": {
+        "requests": 1,
+        "estimated_calls": 0,
+        "input_tokens": 798,
+        "output_tokens": 255,
+        "total_tokens": 1053
+      },
+      "errors": [
+        {
+          "reason": "ATOMIC Other requires an explicit X to contrast with",
+          "stage": "analysis"
+        }
+      ],
+      "starts_without_completed_record": []
+    },
+    {
+      "claim_id": "CFQG_PILOT_002",
+      "method": "reasoning_direct",
+      "run_id": "2291d20c4e43444a8c1d0f3c2ec03668",
+      "terminal": {
+        "failure_reason": "reasoning_invalid",
+        "generation_status": null,
+        "status": "no_targets",
+        "stop_reason": "direct_complete",
+        "usage": {
+          "budget_overrun": false,
+          "estimated_calls": 0,
+          "failed_calls": 2,
+          "input_tokens": 2301,
+          "latency_seconds": 21.934916099882685,
+          "model_calls": 3,
+          "output_tokens": 1216,
+          "reasoning_steps": 1,
+          "replay_steps": 0,
+          "semantic_ops": 0,
+          "total_tokens": 3517
+        }
+      },
+      "captured_cost": {
+        "requests": 3,
+        "estimated_calls": 0,
+        "input_tokens": 2301,
+        "output_tokens": 1216,
+        "total_tokens": 3517
+      },
+      "errors": [
+        {
+          "call_id": "L00002",
+          "reason": "2 validation errors for DirectResult\ntargets\n  Field required [type=missing, input_value={'response': {'observatio..._ids': ['used_car']}}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'observations': [], 'tar...t_ids': ['used_car']}}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": true,
+          "stage": "reasoning_direct",
+          "status": "invalid"
+        },
+        {
+          "call_id": "L00003",
+          "reason": "2 validation errors for DirectResult\ntargets\n  Field required [type=missing, input_value={'response': {'targets': ...ncy with A's claim.\"}]}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/missing\nresponse\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'targets': [{'claimant_a...ency with A's claim.\"}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.12/v/extra_forbidden",
+          "retry": false,
+          "stage": "reasoning_direct",
+          "status": "invalid"
+        },
+        {
+          "delivery": "D1",
+          "reason": "reasoning_invalid",
+          "stage": "reasoning_direct"
+        }
+      ],
+      "starts_without_completed_record": []
+    }
+  ]
+}

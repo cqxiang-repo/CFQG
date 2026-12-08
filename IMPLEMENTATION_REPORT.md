@@ -115,4 +115,20 @@
 | 重试与成本 | 格式重试携带实际错误反馈，沿用原预算和次数。用量日志记录 retry_kind。统一推理使用简明字段契约、去重目标概要和相关路径。 |
 | 观测 | 指标记录提议、入池、合并与拒绝数量，轨迹记录两 Frontier 的候选及可负担大小、无法引导的原因、Generation 入参和逐项处置。 |
 
-根目录 100 项测试通过，其中 7 项为本轮新增。此前的实验档案和老方法入口保留。第二轮冻结配置及两条仅含 claim 的输入位于 experiments/v035_second_paired。完整实验报告另见 EXPERIMENT_ANALYSIS_V035.md。
+最初冻结提交 `f231f889` 通过 100 项根目录测试。首次试跑复现了简写契约被误作 `response` 外壳的系统性解析失败，并发现无焦点的对称事件被填入无法成立的相对 Other。保留初次运行已写出的原始记录和验证失败。提交 `7e6ee0f7` 将契约改为直接声明顶层键，仅对契合预期结构的单层外壳或完整 JSON 围栏做无损规范化。当 Other 为已注册的真实参与者且事件未声明 X 时，从相对角色字段清除多余的 Other，开放参与者仍保留。此修复附有确定性回归。本轮最终通过根目录 **101 项**软件测试（含 8 项本轮新增）和 **32 项**历史 V2 回归。初次失败与唯一一次复跑的证据见 [首批原始记录](experiments/v035_second_paired/first_attempt/summary.json)。
+
+正式复跑六组均有终态。按配置共保留 12 个独立 Target，合并 0 个精确重复，最终 Challenge 为 0。5 组进入 Generation，11 条候选通过数组解析后触发逐项语言校验，模型另主动拒绝 1 条。另一组没有入池 Target，具体失败为 `reasoning_invalid`。正式复跑共 132 次模型请求、203,721 token，均为服务端记账。未再修改实验 Prompt 或复跑。
+
+路径类别与实际语义的吻合、A 的替代来源、检验条件及构造方式的可靠性仍需审读。本轮有语义调度而没有成功的 Bind/Complete/Revise 或附有 `search_support` 的入池 Target。去重与多支持隔离由确定性测试验证，实跑未出现可合并的精确重复。[完整结果与审读](EXPERIMENT_ANALYSIS_V035.md) · [复跑配置、请求、验证失败与搜索轨迹](experiments/v035_second_paired/README.md)
+
+### 复现命令
+
+在仓库根目录运行。真实模型调用使用已有 `config.json` 的模型服务配置，并在本地设置 `CFQG_API_KEY`。命令默认使用冻结文件中的模型、种子及预算，输出目录应使用一个新的本地路径。
+
+```powershell
+python scripts/run_tests.py
+python -m unittest CFQG_FUNDAMENTAL_ALGORITHM.learned_search.tests.test_semantics CFQG_FUNDAMENTAL_ALGORITHM.learned_search.tests.test_projection CFQG_FUNDAMENTAL_ALGORITHM.learned_search.tests.test_learning -v
+foreach ($pilotMethod in 'reasoning_direct', 'open_semantic_search', 'co_explore_v03') {
+    python -m cfqg.co_explore_v03 --claims experiments/v035_second_paired/claims.jsonl --config experiments/v035_second_paired/config.json --provider-config config.json --method $pilotMethod --output-dir runs/v035-reproduction
+}
+```

@@ -1,0 +1,2586 @@
+{
+  "identity": {
+    "schema_version": "0.3.5",
+    "run_id": "b8d99f2d7d784229a893e70f671423a8",
+    "claim_id": "CFQG_PILOT_001",
+    "method": "co_explore_v03",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.5-r1",
+    "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+    "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+    "started_at": "2026-12-08T03:11:32.344842+00:00",
+    "finished_at": "2026-12-08T03:14:30.018501+00:00"
+  },
+  "model_parameters": {
+    "temperature": 0.0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "sampling_options": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "fgd": {
+    "local_enabled": false,
+    "local_version": null,
+    "fallback_enabled": true
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "budget_exhausted",
+    "usage": {
+      "model_calls": 29,
+      "input_tokens": 37205,
+      "output_tokens": 10477,
+      "total_tokens": 47682,
+      "estimated_calls": 0,
+      "failed_calls": 8,
+      "semantic_ops": 9,
+      "reasoning_steps": 11,
+      "replay_steps": 1,
+      "latency_seconds": 176.9199690000387,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 9
+    },
+    "generation_status": "generation_invalid",
+    "target_pool": {
+      "proposed": 6,
+      "unique": 1,
+      "merged": 0,
+      "rejected_or_capped": 5
+    },
+    "elapsed_seconds": 177.58287739998195,
+    "node_count": 10,
+    "edge_count": 9,
+    "slot_count": 10,
+    "path_count": 2,
+    "target_count": 1,
+    "challenge_count": 0,
+    "action_modes": {
+      "open": 8,
+      "guided": 1
+    },
+    "rejected_count": 30
+  },
+  "claim": {
+    "disclosed_information": [
+      "A asserts a past social relationship with B during elementary school."
+    ],
+    "unresolved_interpretations": [
+      "The specific elementary school or time period is not specified."
+    ],
+    "verifier_relation": "B is the addressee and the other party in the asserted classmate relationship.",
+    "scope_status": "supported",
+    "claim_id": "CFQG_PILOT_001",
+    "original_claim": "我是你的小学同学。",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "A is B's elementary school classmate",
+        "source_span": "我是你的小学同学"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A can recall specific shared events, teachers, or classmates from that school year.",
+      "claimant_access_without_experience": "A cannot access specific shared memories if the relationship did not occur.",
+      "verifier_confirmation": "B can confirm or deny specific shared memories, teachers, or school details.",
+      "counterfactual_strategy": "If true, A has direct episodic memory of shared classes; if false, A has no such memory.",
+      "condition_ids": [
+        "C1"
+      ],
+      "id": "T1",
+      "proposition_schema": "A and B attended the same elementary school during the same academic year.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A",
+          "B"
+        ],
+        "object_ids": []
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 7,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A can recall specific shared events, teachers, or classmates from that school year.",
+          "claimant_access_without_experience": "A cannot access specific shared memories if the relationship did not occur.",
+          "verifier_confirmation": "B can confirm or deny specific shared memories, teachers, or school details.",
+          "counterfactual_strategy": "If true, A has direct episodic memory of shared classes; if false, A has no such memory.",
+          "condition_ids": [
+            "C1"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 7,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D7",
+              "result_id": "A6",
+              "reuse_type": "new"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 7,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D7",
+          "result_id": "A6",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "not selected"
+    }
+  ],
+  "challenges": [],
+  "reasoning_paths": {
+    "paths": [
+      {
+        "semantic_refs": [
+          "N0"
+        ],
+        "commitment_refs": [
+          "c1"
+        ],
+        "claimant_access_if_true": "A can provide specific details about the school, year, or class.",
+        "claimant_access_without_experience": "A cannot provide accurate specific details if the relationship is false.",
+        "verifier_confirmation": null,
+        "missing_kind": "semantic_structure",
+        "construction_hint": "private_template",
+        "missing": "Specific school name, year, or class details that would allow verification.",
+        "expected_result": "Identification of specific verifiable details (school, year) that B can confirm or deny.",
+        "independent_basis_reason": null,
+        "id": "P1",
+        "parent_id": null,
+        "lineage_id": "P1",
+        "revision_origin": null,
+        "version": 2,
+        "condition_ids": [
+          "C2"
+        ],
+        "status": "suspended",
+        "terminal_reason": "invalid_or_missing_decision",
+        "pending_action": null,
+        "created_step": 7,
+        "problem_signature": "883a41838f266712a84b201abdd7088b1f51f7e11d1eb9b8e189dc6bce0efa72",
+        "redirect_count": 0,
+        "progress_refs": []
+      },
+      {
+        "semantic_refs": [
+          "N0"
+        ],
+        "commitment_refs": [
+          "c1"
+        ],
+        "claimant_access_if_true": "A can recall and state the specific school name and the academic year they attended together.",
+        "claimant_access_without_experience": "A cannot provide a specific school name or year that matches B's records if the relationship is false.",
+        "verifier_confirmation": null,
+        "missing_kind": "semantic_structure",
+        "construction_hint": "private_template",
+        "missing": "The specific name of the elementary school and the academic year of attendance.",
+        "expected_result": "A provides a specific school name and year, which B can verify against their own memory or records.",
+        "independent_basis_reason": null,
+        "id": "P2",
+        "parent_id": null,
+        "lineage_id": "P2",
+        "revision_origin": null,
+        "version": 2,
+        "condition_ids": [],
+        "status": "suspended",
+        "terminal_reason": "no_match",
+        "pending_action": null,
+        "created_step": 8,
+        "problem_signature": "891d2176af203059ba5cdd85e87fd4b2cdc78b382906d2fc644e88738b70903d",
+        "redirect_count": 0,
+        "progress_refs": []
+      }
+    ],
+    "conditions": [
+      {
+        "text": "A and B were in the same class or school during elementary school.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C1"
+      },
+      {
+        "text": "The claim implies a specific, verifiable time and place.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "applicability",
+        "id": "C2"
+      }
+    ],
+    "children": {},
+    "node_to_paths": {
+      "N0": [
+        "P1",
+        "P2"
+      ]
+    },
+    "open_paths": []
+  },
+  "actions": {
+    "active_requests": [],
+    "requests": [
+      {
+        "path_id": "P1",
+        "path_version": 1,
+        "action": {
+          "node_id": "N0",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        }
+      },
+      {
+        "path_id": "P2",
+        "path_version": 1,
+        "action": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        }
+      }
+    ],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "926223ff2e03e5055407325234e3219512da23a87e042033b6f4763071f28e83",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N0",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A2",
+        "spec": {
+          "node_id": "N2",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "bd6a5ffe75aa9c47037c609ca3ec18cf10c8940e64298a5418cf30984c7059fc",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N2",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N2",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "experiencer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A3",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "isBefore",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "4d0f7af1d0e1151d5a98d997b11b4ee650b702d99cb77498c800d1bcee0c91ca",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "isBefore"
+          },
+          "anchor_id": "N1",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "verifier": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to verify the claim."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头事件在尾事件之前；尾项是较晚发生的事件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "一起露营 → isBefore → 离开露营地后整理物品",
+            "expansion_guard": "不得把时间相邻偷换为因果；不得把已终止事件改写为必然有某后续活动。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "isBefore",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "later_event"
+          }
+        }
+      },
+      {
+        "action_id": "A4",
+        "spec": {
+          "node_id": "N5",
+          "operator": "expand",
+          "relation": "HasSubEvent",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "96d66d5f6939f2082cd09fd98b7db5d5bc6a86aa6f57a45554c175826acac661",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N5",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HasSubEvent"
+          },
+          "anchor_id": "N5",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N5"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "experiencer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "actor": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "B begins to search for information about their former elementary school classmates."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项描述头事件的可能组成活动",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "共同就学 → HasSubEvent → 参加学校组织的某次活动",
+            "expansion_guard": "要构成当前活动/持续性经历的可能内部活动，而非纯一般常识或值的细化；纯静态关系可能没有合格结果。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HasSubEvent",
+            "notes": "这里将经历性关系作为情境头项，属于 CFQG 对 ATOMIC 事件输入的显式适配，不等于 ATOMIC 原文证明所有关系均可分解。",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "component_event"
+          }
+        }
+      },
+      {
+        "action_id": "A5",
+        "spec": {
+          "node_id": "N5",
+          "operator": "expand",
+          "relation": "xWant",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "44874701c9e7189c6d85e5587874d0cbb8a3fa55cdc92d214b54b8d5f55be228",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N5",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "xWant"
+          },
+          "anchor_id": "N5",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N5"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "experiencer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "actor": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "B begins to search for information about their former elementary school classmates."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "情境之后 X 可能希望做什么",
+            "category": "social",
+            "entity_subkinds": null,
+            "example": "A 与 B 合作完成项目 → xWant → A 想再合作",
+            "expansion_guard": "愿望不等于实际完成，新增节点须保留 want 模态。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "xWant",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [
+              "x"
+            ],
+            "tail_semantics": "x_desire_state"
+          }
+        }
+      },
+      {
+        "action_id": "A6",
+        "spec": {
+          "node_id": "N8",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "0125cc217f27c4ddaea047fefdf57296f1597965d724bee600643b84e20bca01",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "anchor_id": "N8",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N5"
+              },
+              {
+                "head": "N5",
+                "id": "E8",
+                "relation": "xWant",
+                "relation_subjects": [
+                  "B"
+                ],
+                "tail": "N8"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "experiencer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "actor": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "B begins to search for information about their former elementary school classmates."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N8",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "actor": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "B wants to find contact information for their former elementary school classmates."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A7",
+        "spec": {
+          "node_id": "N0",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "guided",
+        "input_hash": "fe3a3975de016258efd6d80e165009f8e1ba5d298489dc366d2815fd7e906119",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "anchor_id": "N0",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A8",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "HinderedBy",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "438062c87a54c677dea0d156a5afba6dc471f2529ad81e8c94ccca6ae91ad9cd",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HinderedBy"
+          },
+          "anchor_id": "N1",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "verifier": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to verify the claim."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项是可能阻碍实现头事件或目标的事件/条件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "尝试拜访对方 → HinderedBy → 对方不在家",
+            "expansion_guard": "候选是潜在阻碍，不意味着原 Claim 中的尝试失败，也不意味着已完成行为事实上没有完成。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HinderedBy",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "hindrance_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A9",
+        "spec": {
+          "node_id": "N2",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "98e2410fd8e7ee02ef57c1ccd211e111497b06a11636953d914f015e92d332e5",
+        "config_hash": "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718",
+        "context_snapshot": {
+          "anchor_id": "N2",
+          "claim": "我是你的小学同学。",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "classmate": [
+                    "A",
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [],
+                "participants": {
+                  "claimant": [
+                    "A"
+                  ],
+                  "experiencer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "ok",
+        "node_ids": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "edge_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00003"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A2",
+        "result_id": "A2",
+        "status": "ok",
+        "node_ids": [
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "edge_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00006"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A3",
+        "result_id": "A3",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00009",
+          "L00010"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A4",
+        "result_id": "A4",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00012"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A5",
+        "result_id": "A5",
+        "status": "ok",
+        "node_ids": [
+          "N7",
+          "N8",
+          "N9"
+        ],
+        "edge_ids": [
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00014"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A6",
+        "result_id": "A6",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S1",
+          "S2"
+        ],
+        "model_call_ids": [
+          "L00017"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A7",
+        "result_id": "A7",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "model_call_ids": [
+          "L00019"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A8",
+        "result_id": "A8",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00023"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A9",
+        "result_id": "A9",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "model_call_ids": [
+          "L00026"
+        ],
+        "error": null
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "N1",
+          "N2",
+          "N3",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": "A2",
+        "result_id": "A2",
+        "delivered_refs": [
+          "N4",
+          "N5",
+          "N6",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": "A3",
+        "result_id": "A3",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": "A4",
+        "result_id": "A4",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N5",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": "A5",
+        "result_id": "A5",
+        "delivered_refs": [
+          "N7",
+          "N8",
+          "N9",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N5",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": "A6",
+        "result_id": "A6",
+        "delivered_refs": [
+          "S1",
+          "S2"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N8",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D8",
+        "action_id": "A7",
+        "result_id": "A7",
+        "delivered_refs": [
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "request_keys": [
+          [
+            "P1",
+            1
+          ]
+        ],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D8",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D9",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "N1",
+          "N2",
+          "N3",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "request_keys": [
+          [
+            "P2",
+            1
+          ]
+        ],
+        "reuse_type": "exact",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D9",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D10",
+        "action_id": "A8",
+        "result_id": "A8",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D10",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D11",
+        "action_id": "A9",
+        "result_id": "A9",
+        "delivered_refs": [
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D11",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N0",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "HinderedBy"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "isBefore"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N5",
+          "expand",
+          "HasSubEvent"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N5",
+          "expand",
+          "xWant"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N8",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "926223ff2e03e5055407325234e3219512da23a87e042033b6f4763071f28e83",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A1"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "bd6a5ffe75aa9c47037c609ca3ec18cf10c8940e64298a5418cf30984c7059fc",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A2"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "isBefore",
+          [],
+          [],
+          1,
+          "4d0f7af1d0e1151d5a98d997b11b4ee650b702d99cb77498c800d1bcee0c91ca",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A3"
+      },
+      {
+        "execution_key": [
+          "N5",
+          "expand",
+          "HasSubEvent",
+          [],
+          [],
+          1,
+          "96d66d5f6939f2082cd09fd98b7db5d5bc6a86aa6f57a45554c175826acac661",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A4"
+      },
+      {
+        "execution_key": [
+          "N5",
+          "expand",
+          "xWant",
+          [],
+          [],
+          1,
+          "44874701c9e7189c6d85e5587874d0cbb8a3fa55cdc92d214b54b8d5f55be228",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A5"
+      },
+      {
+        "execution_key": [
+          "N8",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "0125cc217f27c4ddaea047fefdf57296f1597965d724bee600643b84e20bca01",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A6"
+      },
+      {
+        "execution_key": [
+          "N0",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "fe3a3975de016258efd6d80e165009f8e1ba5d298489dc366d2815fd7e906119",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A7"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "HinderedBy",
+          [],
+          [],
+          1,
+          "438062c87a54c677dea0d156a5afba6dc471f2529ad81e8c94ccca6ae91ad9cd",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A8"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "98e2410fd8e7ee02ef57c1ccd211e111497b06a11636953d914f015e92d332e5",
+          "04cd8b8e46f4ac13547fd3fbadbdcb3d4b3401fb27bdfa56ece09388c95bf718"
+        ],
+        "result_id": "A9"
+      }
+    ]
+  },
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "A claims to be B's elementary school classmate.",
+        "kind": "state",
+        "participants": {
+          "classmate": [
+            "A",
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      },
+      {
+        "text": "A claims to be B's elementary school classmate, causing B to verify the claim.",
+        "kind": "situation",
+        "participants": {
+          "verifier": [
+            "B"
+          ],
+          "claimant": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N1",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A claims to be B's elementary school classmate, causing B to recall memories of elementary school.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "claimant": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N2",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A claims to be B's elementary school classmate, causing B to feel surprised.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "claimant": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N3",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "B feels a sense of nostalgia for their elementary school days.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N4",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "B begins to search for information about their former elementary school classmates.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N5",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "B becomes uncertain about the authenticity of A's claim.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N6",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "B wants to verify the identity of the person claiming to be their classmate.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N7",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      },
+      {
+        "text": "B wants to find contact information for their former elementary school classmates.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N8",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      },
+      {
+        "text": "B wants to confirm the specific elementary school they attended together.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": []
+        },
+        "id": "N9",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E3",
+        "head": "N0",
+        "tail": "N3",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E4",
+        "head": "N2",
+        "tail": "N4",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E5",
+        "head": "N2",
+        "tail": "N5",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E6",
+        "head": "N2",
+        "tail": "N6",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E7",
+        "head": "N5",
+        "tail": "N7",
+        "relation": "xWant",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": [
+          "B"
+        ]
+      },
+      {
+        "id": "E8",
+        "head": "N5",
+        "tail": "N8",
+        "relation": "xWant",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": [
+          "B"
+        ]
+      },
+      {
+        "id": "E9",
+        "head": "N5",
+        "tail": "N9",
+        "relation": "xWant",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": [
+          "B"
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "meaning": "The individual who desires the outcome",
+        "bound_refs": [
+          "B"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S1",
+        "node_id": "N8",
+        "source_action_id": "A6"
+      },
+      {
+        "meaning": "The specific information or entity sought",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S2",
+        "node_id": "N8",
+        "source_action_id": "A6"
+      },
+      {
+        "meaning": "The person making the claim of being a classmate.",
+        "bound_refs": [
+          "A"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S3",
+        "node_id": "N0",
+        "source_action_id": "A7"
+      },
+      {
+        "meaning": "The person to whom the claim of being a classmate is directed.",
+        "bound_refs": [
+          "B"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S4",
+        "node_id": "N0",
+        "source_action_id": "A7"
+      },
+      {
+        "meaning": "The specific social relationship or status being asserted (elementary school classmate).",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S5",
+        "node_id": "N0",
+        "source_action_id": "A7"
+      },
+      {
+        "meaning": "The person making the claim of being a classmate",
+        "bound_refs": [
+          "A"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S6",
+        "node_id": "N2",
+        "source_action_id": "A9"
+      },
+      {
+        "meaning": "The person to whom the claim is addressed and who is the target of the classmate relationship",
+        "bound_refs": [
+          "B"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S7",
+        "node_id": "N2",
+        "source_action_id": "A9"
+      },
+      {
+        "meaning": "The specific type of social relationship asserted (elementary school classmate)",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S8",
+        "node_id": "N2",
+        "source_action_id": "A9"
+      },
+      {
+        "meaning": "The epistemic status of the claim (asserted by A)",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S9",
+        "node_id": "N2",
+        "source_action_id": "A9"
+      },
+      {
+        "meaning": "The causal effect on the verifier (recalling memories)",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S10",
+        "node_id": "N2",
+        "source_action_id": "A9"
+      }
+    ]
+  },
+  "stage_cost": {
+    "analysis": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 798,
+      "output_tokens": 255,
+      "total_tokens": 1053
+    },
+    "reasoning": {
+      "requests": 17,
+      "estimated_calls": 0,
+      "input_tokens": 27920,
+      "output_tokens": 7639,
+      "total_tokens": 35559
+    },
+    "expansion": {
+      "requests": 7,
+      "estimated_calls": 0,
+      "input_tokens": 6597,
+      "output_tokens": 2001,
+      "total_tokens": 8598
+    },
+    "fgd_fallback": {
+      "requests": 3,
+      "estimated_calls": 0,
+      "input_tokens": 1257,
+      "output_tokens": 393,
+      "total_tokens": 1650
+    },
+    "generation": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 633,
+      "output_tokens": 189,
+      "total_tokens": 822
+    }
+  },
+  "retry_cost": {
+    "requests": 7,
+    "estimated_calls": 0,
+    "input_tokens": 11287,
+    "output_tokens": 2746,
+    "total_tokens": 14033
+  },
+  "generation_attempts": [
+    {
+      "call_id": "L00029",
+      "status": "ok",
+      "datum": {
+        "claim": "我是你的小学同学。",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "construction_mode": "private_template",
+            "id": "T1",
+            "proposition_schema": "A and B attended the same elementary school during the same academic year.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A can recall specific shared events, teachers, or classmates from that school year.",
+                "claimant_access_without_experience": "A cannot access specific shared memories if the relationship did not occur.",
+                "conditions": [
+                  "A and B were in the same class or school during elementary school."
+                ],
+                "counterfactual_strategy": "If true, A has direct episodic memory of shared classes; if false, A has no such memory.",
+                "id": "U1",
+                "verifier_confirmation": "B can confirm or deny specific shared memories, teachers, or school details."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A",
+                "B"
+              ],
+              "object_ids": [],
+              "situation_id": "s0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "generation_events": [
+    {
+      "event": "generation_input",
+      "event_seq": 178,
+      "payload": {
+        "targets": [
+          {
+            "id": "T1",
+            "support_ids": [
+              "U1"
+            ]
+          }
+        ]
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 11
+    },
+    {
+      "event": "error",
+      "event_seq": 181,
+      "payload": {
+        "item_index": 0,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T1"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 11
+    },
+    {
+      "event": "generation_committed",
+      "event_seq": 182,
+      "payload": {
+        "challenges": [],
+        "outcomes": {
+          "accepted": 0,
+          "program_item_rejected": 1
+        },
+        "rejected": [
+          {
+            "reason": "not selected",
+            "target_id": "T1"
+          }
+        ],
+        "status": "generation_invalid"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 11
+    }
+  ],
+  "frontiers": [
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 14,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          2
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          2
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 1
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 31,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          21
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          21
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 2
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 49,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          37
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          37
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 3
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 68,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          37
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          37
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 4
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 85,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          37
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          37
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 5
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 101,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          39
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          39
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 6
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 115,
+      "payload": {
+        "active_requests": 1,
+        "affordable": [
+          1,
+          37
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          1,
+          37
+        ],
+        "no_guided_reason": null
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 7
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 141,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          37
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          37
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 9
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 160,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          6
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          37
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 10
+    },
+    {
+      "event": "frontier_evaluated",
+      "event_seq": 177,
+      "payload": {
+        "active_requests": 0,
+        "affordable": [
+          0,
+          0
+        ],
+        "blocked_requests": [],
+        "eligible": [
+          0,
+          36
+        ],
+        "no_guided_reason": "no_active_requests"
+      },
+      "run_id": "b8d99f2d7d784229a893e70f671423a8",
+      "step": 11
+    }
+  ]
+}

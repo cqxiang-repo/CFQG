@@ -1,0 +1,675 @@
+{
+  "identity": {
+    "schema_version": "0.3.5",
+    "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+    "claim_id": "CFQG_PILOT_002",
+    "method": "reasoning_direct",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.5-r1",
+    "code_revision": "7e6ee0f752a18eb4729c35cbf05a80ce8fde1a05",
+    "prompt_hash": "4dc30e68231c0014465993584075e8ab700b722704903485c6343dd232642a22",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "21048f172d1b682daf6b37adce863f946de05534fce2cb6b2abe9fb5689d85c5",
+    "started_at": "2026-12-08T03:12:40.150917+00:00",
+    "finished_at": "2026-12-08T03:13:23.917069+00:00"
+  },
+  "model_parameters": {
+    "temperature": 0.0,
+    "send_temperature": true,
+    "token_limit_field": "max_tokens",
+    "sampling_options": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "fgd": {
+    "local_enabled": false,
+    "local_version": null,
+    "fallback_enabled": true
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "direct_complete",
+    "usage": {
+      "model_calls": 5,
+      "input_tokens": 4418,
+      "output_tokens": 2660,
+      "total_tokens": 7078,
+      "estimated_calls": 0,
+      "failed_calls": 2,
+      "semantic_ops": 0,
+      "reasoning_steps": 2,
+      "replay_steps": 0,
+      "latency_seconds": 43.658347200020216,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 1
+    },
+    "generation_status": "generation_invalid",
+    "target_pool": {
+      "proposed": 3,
+      "unique": 3,
+      "merged": 0,
+      "rejected_or_capped": 0
+    },
+    "elapsed_seconds": 43.68835069995839,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 3,
+    "challenge_count": 0,
+    "action_modes": {},
+    "rejected_count": 6
+  },
+  "claim": {
+    "disclosed_information": [
+      "A claims to have purchased a used car in the past."
+    ],
+    "unresolved_interpretations": [
+      "The specific identity, model, or condition of the used car is not specified."
+    ],
+    "verifier_relation": "B is the addressee of the claim but is not a participant in the asserted purchase event.",
+    "scope_status": "supported",
+    "claim_id": "CFQG_PILOT_002",
+    "original_claim": "我之前买过一辆二手车。",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "used_car": {
+        "id": "used_car",
+        "label": "used car",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "A previously purchased a used car.",
+        "source_span": "我之前买过一辆二手车"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A has direct memory of the transaction, including the specific dealer, price, and vehicle details.",
+      "claimant_access_without_experience": "A has no direct memory of the transaction and cannot provide specific details about the purchase.",
+      "verifier_confirmation": "B can check if A's provided details match any known records or if A can produce a title or receipt.",
+      "counterfactual_strategy": "If A did not buy the car, they would lack the specific transactional details (price, date, dealer) that a genuine buyer would recall.",
+      "condition_ids": [
+        "C1"
+      ],
+      "id": "T1",
+      "proposition_schema": "A can provide specific, verifiable details about the used car purchase (e.g., model, year, price, dealer name) that are consistent with a real transaction.",
+      "construction_mode": "domain_generated",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A"
+        ],
+        "object_ids": [
+          "used_car"
+        ]
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A has direct memory of the transaction, including the specific dealer, price, and vehicle details.",
+          "claimant_access_without_experience": "A has no direct memory of the transaction and cannot provide specific details about the purchase.",
+          "verifier_confirmation": "B can check if A's provided details match any known records or if A can produce a title or receipt.",
+          "counterfactual_strategy": "If A did not buy the car, they would lack the specific transactional details (price, date, dealer) that a genuine buyer would recall.",
+          "condition_ids": [
+            "C1"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A has access to the vehicle's title or registration documents.",
+      "claimant_access_without_experience": "A does not have access to the vehicle's title or registration documents.",
+      "verifier_confirmation": "B can inspect the document to verify A's name and the vehicle details.",
+      "counterfactual_strategy": "If A did not buy the car, they would not have the title or registration documents in their name.",
+      "condition_ids": [
+        "C2"
+      ],
+      "id": "T2",
+      "proposition_schema": "A can produce a vehicle title or registration document in their name for a used car.",
+      "construction_mode": "private_template",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A"
+        ],
+        "object_ids": [
+          "used_car"
+        ]
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A has access to the vehicle's title or registration documents.",
+          "claimant_access_without_experience": "A does not have access to the vehicle's title or registration documents.",
+          "verifier_confirmation": "B can inspect the document to verify A's name and the vehicle details.",
+          "counterfactual_strategy": "If A did not buy the car, they would not have the title or registration documents in their name.",
+          "condition_ids": [
+            "C2"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "claimant_access_if_true": "A has a memory of the specific condition of the car at the time of purchase.",
+      "claimant_access_without_experience": "A has no memory of the specific condition of the car at the time of purchase.",
+      "verifier_confirmation": "B can ask A to describe the condition and check for consistency with a real used car.",
+      "counterfactual_strategy": "If A did not buy the car, they would not have a memory of its condition at the time of purchase.",
+      "condition_ids": [
+        "C3"
+      ],
+      "id": "T3",
+      "proposition_schema": "A can describe the specific condition of the used car at the time of purchase (e.g., mileage, damage, features).",
+      "construction_mode": "domain_generated",
+      "verification_scope": {
+        "situation_id": "s0",
+        "actor_ids": [
+          "A"
+        ],
+        "object_ids": [
+          "used_car"
+        ]
+      },
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "supports": [
+        {
+          "semantic_refs": [
+            "N0"
+          ],
+          "commitment_refs": [
+            "c1"
+          ],
+          "claimant_access_if_true": "A has a memory of the specific condition of the car at the time of purchase.",
+          "claimant_access_without_experience": "A has no memory of the specific condition of the car at the time of purchase.",
+          "verifier_confirmation": "B can ask A to describe the condition and check for consistency with a real used car.",
+          "counterfactual_strategy": "If A did not buy the car, they would not have a memory of its condition at the time of purchase.",
+          "condition_ids": [
+            "C3"
+          ],
+          "provenance": [
+            {
+              "source_path_id": null,
+              "origin": "direct",
+              "step": 1,
+              "delivered_refs": [],
+              "carried_refs": [],
+              "search_support": null,
+              "delivery_id": "D1",
+              "result_id": null,
+              "reuse_type": "root"
+            }
+          ],
+          "id": "U1"
+        }
+      ],
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    }
+  ],
+  "challenges": [],
+  "reasoning_paths": {
+    "paths": [],
+    "conditions": [
+      {
+        "text": "A must have been the buyer in the transaction.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C1"
+      },
+      {
+        "text": "B must be able to inspect the document.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "verifier_access",
+        "id": "C2"
+      },
+      {
+        "text": "A must have inspected the car before purchase.",
+        "source_refs": [
+          "N0"
+        ],
+        "kind": "experience",
+        "id": "C3"
+      }
+    ],
+    "children": {},
+    "node_to_paths": {},
+    "open_paths": []
+  },
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [],
+    "results": [],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [],
+    "cache": []
+  },
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "used_car",
+        "label": "used car",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "A previously purchased a used car.",
+        "kind": "situation",
+        "participants": {
+          "buyer": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "used_car"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": []
+  },
+  "stage_cost": {
+    "analysis": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 799,
+      "output_tokens": 285,
+      "total_tokens": 1084
+    },
+    "reasoning_direct": {
+      "requests": 3,
+      "estimated_calls": 0,
+      "input_tokens": 2609,
+      "output_tokens": 1790,
+      "total_tokens": 4399
+    },
+    "generation": {
+      "requests": 1,
+      "estimated_calls": 0,
+      "input_tokens": 1010,
+      "output_tokens": 585,
+      "total_tokens": 1595
+    }
+  },
+  "retry_cost": {
+    "requests": 1,
+    "estimated_calls": 0,
+    "input_tokens": 972,
+    "output_tokens": 217,
+    "total_tokens": 1189
+  },
+  "generation_attempts": [
+    {
+      "call_id": "L00005",
+      "status": "ok",
+      "datum": {
+        "claim": "我之前买过一辆二手车。",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "construction_mode": "domain_generated",
+            "id": "T1",
+            "proposition_schema": "A can provide specific, verifiable details about the used car purchase (e.g., model, year, price, dealer name) that are consistent with a real transaction.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A has direct memory of the transaction, including the specific dealer, price, and vehicle details.",
+                "claimant_access_without_experience": "A has no direct memory of the transaction and cannot provide specific details about the purchase.",
+                "conditions": [
+                  "A must have been the buyer in the transaction."
+                ],
+                "counterfactual_strategy": "If A did not buy the car, they would lack the specific transactional details (price, date, dealer) that a genuine buyer would recall.",
+                "id": "U1",
+                "verifier_confirmation": "B can check if A's provided details match any known records or if A can produce a title or receipt."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A"
+              ],
+              "object_ids": [
+                "used_car"
+              ],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "private_template",
+            "id": "T2",
+            "proposition_schema": "A can produce a vehicle title or registration document in their name for a used car.",
+            "supports": [
+              {
+                "claimant_access_if_true": "A has access to the vehicle's title or registration documents.",
+                "claimant_access_without_experience": "A does not have access to the vehicle's title or registration documents.",
+                "conditions": [
+                  "B must be able to inspect the document."
+                ],
+                "counterfactual_strategy": "If A did not buy the car, they would not have the title or registration documents in their name.",
+                "id": "U1",
+                "verifier_confirmation": "B can inspect the document to verify A's name and the vehicle details."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A"
+              ],
+              "object_ids": [
+                "used_car"
+              ],
+              "situation_id": "s0"
+            }
+          },
+          {
+            "construction_mode": "domain_generated",
+            "id": "T3",
+            "proposition_schema": "A can describe the specific condition of the used car at the time of purchase (e.g., mileage, damage, features).",
+            "supports": [
+              {
+                "claimant_access_if_true": "A has a memory of the specific condition of the car at the time of purchase.",
+                "claimant_access_without_experience": "A has no memory of the specific condition of the car at the time of purchase.",
+                "conditions": [
+                  "A must have inspected the car before purchase."
+                ],
+                "counterfactual_strategy": "If A did not buy the car, they would not have a memory of its condition at the time of purchase.",
+                "id": "U1",
+                "verifier_confirmation": "B can ask A to describe the condition and check for consistency with a real used car."
+              }
+            ],
+            "verification_scope": {
+              "actor_ids": [
+                "A"
+              ],
+              "object_ids": [
+                "used_car"
+              ],
+              "situation_id": "s0"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "generation_events": [
+    {
+      "event": "generation_input",
+      "event_seq": 23,
+      "payload": {
+        "targets": [
+          {
+            "id": "T1",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T2",
+            "support_ids": [
+              "U1"
+            ]
+          },
+          {
+            "id": "T3",
+            "support_ids": [
+              "U1"
+            ]
+          }
+        ]
+      },
+      "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+      "step": 2
+    },
+    {
+      "event": "error",
+      "event_seq": 26,
+      "payload": {
+        "item_index": 0,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T1"
+      },
+      "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+      "step": 2
+    },
+    {
+      "event": "error",
+      "event_seq": 27,
+      "payload": {
+        "item_index": 1,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T2"
+      },
+      "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+      "step": 2
+    },
+    {
+      "event": "error",
+      "event_seq": 28,
+      "payload": {
+        "item_index": 2,
+        "outcome": "program_item_rejected",
+        "reason": "challenge or response does not follow the claim language",
+        "stage": "generation",
+        "target_id": "T3"
+      },
+      "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+      "step": 2
+    },
+    {
+      "event": "generation_committed",
+      "event_seq": 29,
+      "payload": {
+        "challenges": [],
+        "outcomes": {
+          "accepted": 0,
+          "program_item_rejected": 3
+        },
+        "rejected": [
+          {
+            "reason": "not selected",
+            "target_id": "T1"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T2"
+          },
+          {
+            "reason": "not selected",
+            "target_id": "T3"
+          }
+        ],
+        "status": "generation_invalid"
+      },
+      "run_id": "a811edf796cf4001b8b3e64bcdb9775c",
+      "step": 2
+    }
+  ],
+  "frontiers": []
+}
