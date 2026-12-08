@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "max_depth": 2,
+  "max_candidates": 3,
+  "model": null,
+  "temperature": 0.0,
+  "budget": {
+    "max_model_calls": 5,
+    "max_total_tokens": 8000,
+    "max_expansions": 3,
+    "max_output_tokens": 512,
+    "max_format_retries": 1
+  },
+  "fgd": {
+    "enabled": true,
+    "fst_path": null,
+    "nltk_data": null,
+    "device": "cpu",
+    "max_slots_per_node": 12,
+    "remote_fallback": false
+  }
+}
