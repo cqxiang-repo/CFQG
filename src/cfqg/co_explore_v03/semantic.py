@@ -41,7 +41,16 @@ class SemanticStore:
                 raise ValueError(f"{ref} is reserved for a person")
             entities[ref] = {"id": ref, "kind": "person", "label": explicit["label"] if explicit else label}
         entities.update(proposed)
-        self.validate_node(draft.root, entities)
+        root = draft.root
+        roles = root.atomic_roles
+        if roles.x is None and roles.others:
+            participants = {ref for refs in root.participants.values() for ref in refs}
+            if len(roles.others) == len(set(roles.others)) and set(roles.others) <= participants:
+                # Other is relative to X. Preserve the participants and make the
+                # undefined binding empty rather than inventing a focal actor.
+                root = root.model_copy(update={"atomic_roles": roles.model_copy(update={"others": []})})
+                self.trace.event("protocol_normalized", stage="analysis", kind="no_focal_atomic_others")
+        self.validate_node(root, entities)
         if draft.root.kind == "entity":
             raise ValueError("a supported claim must express a situation or state")
         if not draft.commitments:
@@ -56,7 +65,7 @@ class SemanticStore:
                      commitments=[{"id": f"c{i}", "text": c.text, "source_span": c.source_span}
                                   for i, c in enumerate(draft.commitments, 1)])
         self.entities = entities
-        self.insert_node(draft.root, 0, None)
+        self.insert_node(root, 0, None)
         return state
 
     def validate_node(self, draft, entities=None):

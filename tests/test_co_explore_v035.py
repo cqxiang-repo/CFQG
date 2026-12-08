@@ -113,6 +113,22 @@ class GenerationTests(TestCase):
         self.assertEqual(output.status, "ok")
         self.assertEqual(output.usage["model_calls"], 3)
 
+    def test_initialization_and_reasoning_allow_lossless_protocol_normalization(self):
+        from cfqg.co_explore_v03.trace import dumps
+        reply = analysis()
+        reply["root"]["atomic_roles"] = {"x": None, "others": ["A", "B"]}
+        wrapped = {"response": result(targets=[target()])}
+        raw = chr(96) * 3 + "json\n" + dumps(wrapped) + "\n" + chr(96) * 3
+        model = ScriptedTransport({"analysis": [reply], "reasoning": [raw]})
+        cfg = Config(search=Search(max_semantic_ops=0))
+        with TemporaryDirectory() as directory:
+            output = run(CLAIM, cfg, transport=model, output_dir=directory)
+            self.assertEqual(output.status, "ok")
+            self.assertEqual(output.usage["model_calls"], 3)
+            node = read(output.output_dir, "semantic_graph.json")["nodes"][0]
+            self.assertEqual(node["atomic_roles"], {"x": None, "others": []})
+            self.assertEqual(node["participants"], reply["root"]["participants"])
+
     def test_format_retry_has_real_error_feedback_and_is_charged(self):
         class Capture(ScriptedTransport):
             def __init__(self):
