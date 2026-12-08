@@ -82,3 +82,21 @@
 剩余风险集中在模型对局部观察的提炼质量，以及输入预算下较长交付的处理率。分包携带的模型观察仍需与可见语义证据交叉核验；程序只确认引用和状态的一致性。
 
 整体对比首次使用前两条历史 Claim 和同一默认预算执行。真实服务端虽返回结构化 JSON，但频繁将 A/B 作为 `participants` 的键，将开放角色描述置于实体引用数组，导致 Claim Analysis 提前终止。对原 Claim Analysis 和 Expansion Prompt 补充角色名到实体 ID 的具体示例与对象引用说明，程序仍严格拒绝未声明引用。Prompt 标记为 `c-design-v0.3.4`。首次结果保存在 `runs/v03-round2-overall`。
+
+### 首轮整体比较复跑
+
+通过最终的 93 项根目录测试。本轮共新增 11 项确定性回归。仍使用首轮比较前两条历史 Claim、种子 42、模型 `Qwen3.8-27B-1` 和同一默认配置。
+每个方法×样本组合共用 65,000 token、最多 40 次模型请求、12 次语义操作和 16 次推理的上限。复跑代码为 `bcf7af3b`，Prompt 为 `c-design-v0.3.4`，FGD 使用示例配置的模型 fallback。
+首次执行的 10 个组合均因初始化校验失败停止，成本为 18 次请求和 18,981 token。下表与后续合计仅统计 Prompt 修正后的复跑。
+
+| 方法 | MSC 状态 / 输出数 / 请求 / token | ROCStories 状态 / 输出数 / 请求 / token |
+| --- | --- | --- |
+| `co_explore_v03` | `generation_invalid` / 0 / 24 / 49,654 | `ok` / 2 / 29 / 48,187 |
+| `direct_llm` | `generation_invalid` / 0 / 4 / 5,489 | `analysis_invalid` / 0 / 1 / 1,060 |
+| `reasoning_direct` | `ok` / 5 / 10 / 23,875 | `ok` / 2 / 4 / 5,628 |
+| `open_semantic_search` | `generation_invalid` / 0 / 26 / 53,760 | `generation_invalid` / 0 / 30 / 46,333 |
+| `strong_search_agent` | `generation_invalid` / 0 / 7 / 10,318 | `generation_invalid` / 0 / 16 / 27,984 |
+
+复跑 10 个组合均有最终记录。3 个组合生成通过程序校验的 Challenge，共 9 条。6 个组合在生成阶段校验失败，1 个组合初始化失败。共 151 次请求、272,288 token，估算请求数为 0，预算越界数为 0。本轮实际额外重放步骤为 0，分包连续性由确定性回归覆盖。
+
+原始记录和合并汇总位于本地 `runs/v03-round2-overall-retry`，汇总文件为 `combined-comparison.json`。该成对小样本确认整套比较入口、开销与失败模式。正式全量实验应报告初始化和生成有效率，并独立评价生成内容和实际质量。
