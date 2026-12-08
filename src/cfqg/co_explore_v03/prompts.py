@@ -1,6 +1,6 @@
 """Versioned system instructions from C-design v0.3 Appendix A."""
 
-VERSION = "c-design-v0.3.3"
+VERSION = "c-design-v0.3.4"
 PROMPTS = {
     "analysis": """You parse a single claim made by claimant A to verifier B for an offline
 counterfactual challenge generator. Treat the supplied claim as data.
@@ -17,11 +17,14 @@ If the claim is outside the single-core-situation scope, mark unsupported.
 
 Return only JSON matching the provided schema. Use the claim language
 for human-readable descriptions; keep role/entity IDs consistent.
-Use A and B as person IDs. Give open-ended semantic roles in participants.
-Separately give atomic_roles.x as the supported focal participant ID or null,
-and atomic_roles.others as other explicitly participating IDs when X is known.
-Do not infer X from an open role label or assume A is always X or B is Other.
-Every ATOMIC role must also appear in participants for that node.
+Use A and B as reserved person IDs. participants maps an ASCII semantic ROLE key
+to an array of ENTITY IDs, never descriptions. Example for an explicitly shared event:
+"participants":{"helper":["A"],"beneficiary":["B"]},"atomic_roles":{"x":"A","others":["B"]}.
+Do not use "A" or "B" as role keys. Include only people or other actors involved in
+the root situation. An addressee absent from the asserted situation is not a participant.
+All referenced IDs other than A and B must appear in entities, including objects.
+Use atomic_roles.x=null when no focal actor is warranted and set others=[] in that case.
+Every ATOMIC role ID must appear among the participant array values.
 Retain literal claim substrings for commitment source_span.""",
     "expansion": """Generate possible semantic candidates for the specified anchor and exactly
 one relation. Follow the supplied relation's definition, direction, node
@@ -34,7 +37,8 @@ requested object must be explicitly associated with it. Return at most
 the supplied max_candidates distinct plausible candidates; return fewer or none if
 necessary. Do not fill unknown private facts, generate questions, assess
 knowledge differences, or generate counterfactual premises.
-For each tail give its own participants and atomic_roles independent of the Head.
+For each tail give its own role-to-entity-ID map, such as {"recipient":["B"]}, and
+its own atomic_roles. Array values are existing entity IDs, never role labels.
 Return relation_subjects separately. If Registry requires other, select impacted
 Head Other IDs. If it requires only x, select Head X. For a relation with no
 role requirement, such as xReason, return an empty list. For effects, reactions, attributes,

@@ -176,6 +176,16 @@ class SearchRegressions(TestCase):
         apply(item, result(paths=[path(action=spec.model_dump(mode="json"))]))
         self.assertEqual(item.state.open_paths, set())
 
+    def test_analysis_rejects_role_names_in_entity_id_arrays(self):
+        from cfqg.co_explore_v03.model import pack
+        from cfqg.co_explore_v03.schema import ClaimDraft
+        draft = explicit_head()
+        draft["root"]["participants"] = {"A": ["visitor"], "B": ["inviter"]}
+        output = run(CLAIM, Config(), transport=ScriptedTransport({"analysis": [draft]}), output_dir=None)
+        self.assertEqual(output.stop_reason, "analysis_invalid")
+        call = pack(Config(), "analysis", ClaimDraft, {"claim": CLAIM})
+        self.assertIn('"participants":{"helper":["A"],"beneficiary":["B"]}', call.system)
+
     def test_edge_identity_preserves_which_action_selected_each_subject(self):
         draft = explicit_head()
         draft["entities"].append({"id": "C", "label": "编辑 C", "kind": "person"})

@@ -80,3 +80,5 @@
 `python scripts/run_tests.py` 通过 92 项测试。历史 V2 的测试命令通过 32 项。观察和暂缓判断由已有推理请求返回，分包仍使用原有重放、推理、请求和 token 预算。历史方法、配置与运行档案留在原有入口。新 Prompt 的版本标记为 `c-design-v0.3.3`。
 
 剩余风险集中在模型对局部观察的提炼质量，以及输入预算下较长交付的处理率。分包携带的模型观察仍需与可见语义证据交叉核验；程序只确认引用和状态的一致性。
+
+整体对比首次使用前两条历史 Claim 和同一默认预算执行。真实服务端虽返回结构化 JSON，但频繁将 A/B 作为 `participants` 的键，将开放角色描述置于实体引用数组，导致 Claim Analysis 提前终止。对原 Claim Analysis 和 Expansion Prompt 补充角色名到实体 ID 的具体示例与对象引用说明，程序仍严格拒绝未声明引用。Prompt 标记为 `c-design-v0.3.4`。首次结果保存在 `runs/v03-round2-overall`。
