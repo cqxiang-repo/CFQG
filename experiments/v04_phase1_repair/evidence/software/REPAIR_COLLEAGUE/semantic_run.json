@@ -1,0 +1,362 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1-repair",
+    "run_id": "6924cdace4a4484cadde8fb83f177499",
+    "code_revision": "3fe507bb13dd2366fef29cb2c20e1b210f48332e",
+    "started_at": "2026-12-08T13:18:58.359177+00:00",
+    "finished_at": "2026-12-08T13:18:58.488422+00:00",
+    "mode": "scripted_diagnostic",
+    "config_hash": "8c119127af0ceca5525d0040dc25cd5fbeb4c38a0eb1aa972b99fb4e00709a33",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1-repair",
+    "prompt_hash": "6be9e883070a7a261212077b47319f4dca28448c75c82eb19c16175bedb171db",
+    "seed": 42,
+    "model": "scripted-diagnostic",
+    "provider": null,
+    "fgd": {
+      "mode": "fake",
+      "model_version": "fixture-v1",
+      "remote_fallback": false,
+      "setup_seconds": 0.0,
+      "reason": null,
+      "policy": "root_only"
+    }
+  },
+  "claim_id": "REPAIR_COLLEAGUE",
+  "claim": "我们曾是同事。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B used to be colleagues.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": []
+      },
+      {
+        "id": "N1",
+        "text": "A and B carried out work within a shared professional setting.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "contextual_episode",
+        "epistemic_status": "claim_conditioned",
+        "step": 0,
+        "context": []
+      },
+      {
+        "id": "N2",
+        "text": "A and B coordinated shared work responsibilities.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "contextual_episode",
+        "epistemic_status": "conditional_hypothesis",
+        "step": 0,
+        "context": [
+          [
+            "N0",
+            "Their assigned responsibilities overlapped."
+          ]
+        ]
+      },
+      {
+        "id": "N3",
+        "text": "A worked on duties associated with a role in that setting.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1,
+        "context": []
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "contextual_episode",
+        "step": 0,
+        "basis": "The colleague relationship directly implies a shared professional setting."
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "contextual_episode",
+        "step": 0,
+        "basis": "Colleagues may coordinate on overlapping work.",
+        "condition": "Their assigned responsibilities overlapped."
+      },
+      {
+        "id": "E3",
+        "head": "N1",
+        "tail": "N3",
+        "relation": "HasSubEvent",
+        "step": 1
+      }
+    ],
+    "slots": [
+      {
+        "detection": 1,
+        "frame": "Fixture_frame",
+        "fe": "Mention",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "A",
+        "definition": "A literal test span",
+        "source": "framenet",
+        "model_version": "fixture-v1",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Fixture_frame",
+        "fe": "Detail",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "An unfilled test FE",
+        "source": "framenet",
+        "model_version": "fixture-v1",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N2": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N3": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "contextual_episode",
+      "added": [
+        "N1",
+        "N2"
+      ],
+      "edges_added": [
+        "E1",
+        "E2"
+      ],
+      "candidates": [
+        {
+          "index": 0,
+          "status": "node_created",
+          "node_id": "N1",
+          "edge_id": "E1",
+          "created": true,
+          "semantic_review": "unchecked"
+        },
+        {
+          "index": 1,
+          "status": "node_created",
+          "node_id": "N2",
+          "edge_id": "E2",
+          "created": true,
+          "semantic_review": "unchecked"
+        }
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00001"
+      ],
+      "source": "inline_analysis",
+      "status": "ok",
+      "step": 0
+    },
+    {
+      "node_id": "N1",
+      "relation": "HasSubEvent",
+      "added": [
+        "N3"
+      ],
+      "edges_added": [
+        "E3"
+      ],
+      "candidates": [
+        {
+          "index": 0,
+          "status": "node_created",
+          "node_id": "N3",
+          "edge_id": "E3",
+          "created": true,
+          "semantic_review": "unchecked"
+        }
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00002"
+      ],
+      "attempt": 1,
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Fixture_frame",
+          "trigger": "A",
+          "offset": 0,
+          "values": [
+            {
+              "fe": "Mention",
+              "text": "A"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 9.210000280290842e-05,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2"
+      ],
+      "model_version": "fixture-v1"
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 1255,
+    "output_tokens": 315,
+    "total_tokens": 1570,
+    "elapsed_seconds": 0.00028060004115104675,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 1,
+    "attempted_expansions": 1,
+    "local_fgd_seconds": 9.210000280290842e-05
+  }
+}
