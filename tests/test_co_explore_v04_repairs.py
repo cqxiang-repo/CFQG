@@ -61,6 +61,7 @@ class Repairs(unittest.TestCase):
         self.assertEqual(st.ground_state("N0")["status"], "empty")
         self.assertEqual(st.ground_state("N0")["status"], "already_completed")
         self.assertEqual(st.calls.usage["model_calls"], 2)
+        self.assertEqual(st.calls.usage["retry_calls"], 0)
         self.assertFalse(st.graph.edges)
 
     def test_misplaced_metadata_does_not_become_a_fact_or_hide_bad_candidates(self):

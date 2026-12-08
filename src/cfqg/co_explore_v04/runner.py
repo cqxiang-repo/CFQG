@@ -183,7 +183,8 @@ class SemanticRun:
         else:
             stage, system, user = "expansion", EXPANSION, self.expansion_user(head, relation)
         retry_of = next((row["call_ids"][0] for row in self.actions if
-                         (row["node_id"], row["relation"]) == key and row["call_ids"]), None)
+                         (row["node_id"], row["relation"]) == key and row["call_ids"]
+                         and row.get("source") != "inline_analysis"), None)
         while self.attempts[key] < limit:
             result = self._result(*key, attempt=self.attempts[key] + 1)
             self.trace.step += 1
