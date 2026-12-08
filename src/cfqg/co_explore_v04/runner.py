@@ -49,7 +49,11 @@ class SemanticRun:
         def validate(raw):
             if isinstance(raw, dict) and set(raw) == {"unsupported"} and isinstance(raw["unsupported"], str):
                 return raw["unsupported"][:400] or "unsupported claim"
-            draft = ClaimDraft.model_validate(raw)
+            normalized, misplaced = ClaimDraft.normalize_root(raw)
+            if misplaced:
+                self.trace.event("analysis_normalization_warning", call_id=self.calls.current_ids[-1],
+                                 removed_root_fields=misplaced, reason="episode_fields_at_root")
+            draft = ClaimDraft.model_validate(normalized)
             validate_root(self.claim, draft)
             return draft
 
@@ -72,7 +76,8 @@ class SemanticRun:
                 result = self._result(root.id, EPISODE, source="inline_analysis")
                 result["call_ids"] = ids
                 status = self._admit(draft.episodes, root, EPISODE, result)
-                if status != "format_invalid_candidates":
+                # Inline analysis with no admitted episode leaves one explicit grounding available.
+                if result["edges_added"]:
                     self._complete((root.id, EPISODE))
                 self.record_action(result, status)
         self.save()

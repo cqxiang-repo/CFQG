@@ -49,6 +49,14 @@ class ClaimDraft(NodeDraft):
     # Optional secondary output is admitted separately from the main assertion.
     episodes: Any = None
 
+    @staticmethod
+    def normalize_root(raw: Any) -> tuple[Any, list[str]]:
+        """Remove only known episode fields misplaced on the analysis root."""
+        if not isinstance(raw, dict):
+            return raw, []
+        misplaced = sorted({"grounding", "condition", "basis"}.intersection(raw))
+        return {key: value for key, value in raw.items() if key not in misplaced}, misplaced
+
 
 class EpisodeDraft(NodeDraft):
     kind: Literal["situation"] = "situation"

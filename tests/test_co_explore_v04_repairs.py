@@ -27,6 +27,71 @@ def session(claim, *answers, config=None, local=None):
 
 
 class Repairs(unittest.TestCase):
+    def test_real_misplaced_episode_fields_recover_root_and_preserve_evidence(self):
+        raw = (
+            '{"text": "A is B\'s elementary school classmate.", "kind": "state", "x": "B", '
+            '"others": ["A"], "episodes": [], "grounding": "claim_conditioned", "condition": null}'
+        )
+        with TemporaryDirectory() as work:
+            st = run("我是你的小学同学。", output_dir=work, transport=Scripted(raw))
+            self.assertEqual((st.status, st.analysis_status), ("completed", "ok"))
+            root = st.graph.nodes["N0"]
+            self.assertEqual((root.text, root.kind, root.x, root.others),
+                             ("A is B's elementary school classmate.", "state", "B", ("A",)))
+            self.assertEqual(set(st.graph.nodes), {"N0"})
+            self.assertFalse(st.graph.edges)
+            self.assertEqual(st.actions[0]["status"], "empty")
+            self.assertEqual(st.calls.usage["model_calls"], 1)
+            request = next(Path(work).rglob("llm_calls.jsonl"))
+            call = json.loads(request.read_text(encoding="utf-8"))
+            events = [json.loads(line) for line in request.with_name("trace.jsonl").read_text(
+                encoding="utf-8").splitlines()]
+            warning, = [row["payload"] for row in events if row["event"] == "analysis_normalization_warning"]
+            self.assertEqual(warning["removed_root_fields"], ["condition", "grounding"])
+            self.assertEqual(warning["call_id"], call["call_id"])
+            self.assertEqual(call["response"], raw)
+
+    def test_clean_empty_analysis_can_try_one_explicit_grounding(self):
+        draft = dict(node("A shares a studio with B.", "state", x="B", others=["A"]), episodes=[])
+        st = session(draft["text"], draft, {"candidates": []})
+        with patch.object(st.trace, "event", wraps=st.trace.event) as trace:
+            self.assertTrue(st.initialize())
+            self.assertEqual(st.calls.usage["model_calls"], 1)
+            self.assertNotIn("analysis_normalization_warning", [call.args[0] for call in trace.call_args_list])
+        self.assertEqual(st.ground_state("N0")["status"], "empty")
+        self.assertEqual(st.ground_state("N0")["status"], "already_completed")
+        self.assertEqual(st.calls.usage["model_calls"], 2)
+        self.assertFalse(st.graph.edges)
+
+    def test_misplaced_metadata_does_not_become_a_fact_or_hide_bad_candidates(self):
+        claim = "A shares a studio with B."
+        valid = episode("A and B arrange equipment together.", "They share work space.",
+                        "They schedule a joint setup.", ["B"])
+        draft = dict(node(claim, "state", others=["B"]), basis="A paid a secret deposit of 9999 dollars.",
+                     grounding="claim_conditioned", condition="A bought the studio.",
+                     episodes=[{"text": "A paid 9999 dollars."}, valid])
+        st = run(claim, output_dir=None, transport=Scripted(draft))
+        self.assertEqual(st.graph.nodes["N0"].text, claim)
+        edge, = st.graph.edges.values()
+        self.assertEqual((edge["basis"], edge["condition"]), (valid["basis"], valid["condition"]))
+        self.assertEqual(set(st.graph.nodes), {"N0", "N1"})
+        self.assertEqual(st.actions[0]["rejected"][0]["code"], "candidate_schema")
+        self.assertEqual(st.actions[0]["candidates"][0]["index"], 1)
+        self.assertNotIn("9999", json.dumps(st.graph.export()))
+
+    def test_root_validation_stays_strict_after_normalization(self):
+        claim = "我不是你的同事。"
+        right = node("A is not B's colleague.", "state", x="B", others=["A"])
+        for raw in (dict(right, unknown=True), dict(right, kind=42),
+                    {key: value for key, value in right.items() if key != "x"},
+                    dict(right, others=["B"]), dict(right, text="A has no colleague here."),
+                    dict(right, text="A is B's colleague.")):
+            with self.subTest(response=raw):
+                cfg = Config(budget=Budget(max_format_retries=0))
+                st = run(claim, cfg, output_dir=None, transport=Scripted(dict(raw, grounding="claim_conditioned")))
+                self.assertEqual((st.status, st.analysis_status), ("analysis_failed", "format_invalid"))
+                self.assertFalse(st.graph.nodes)
+
     def test_unseen_states_support_varied_concrete_activities_or_no_episode(self):
         table = [
             ("A and B previously worked for the same employer.",
