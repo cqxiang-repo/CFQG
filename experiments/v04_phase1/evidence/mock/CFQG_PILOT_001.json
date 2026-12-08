@@ -1,0 +1,296 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1",
+    "run_id": "4ed61335370b4956a00778c619408b54",
+    "code_revision": "359cfcf9e511be60c9de06a96f605510e15084e8",
+    "started_at": "2026-12-08T12:47:50.428615+00:00",
+    "finished_at": "2026-12-08T12:47:50.540855+00:00",
+    "mode": "mock_archive_replay",
+    "config_hash": "ef458eddc088c18c9b26ac0145fe6b9960f1fbb11276307e5e40203d1e40057e",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1",
+    "prompt_hash": "fe8e92f807449b59f43d1972c6bc617a127a8fd7fe4913df2e6a0b1ab5c32424",
+    "seed": 42,
+    "model": "scripted-mock",
+    "provider": null,
+    "fgd": {
+      "mode": "unavailable",
+      "model_version": null,
+      "remote_fallback": false,
+      "setup_seconds": 1.6700010746717453e-05,
+      "reason": "FileNotFoundError: Set both fgd.fst_path and fgd.nltk_data to local asset directories."
+    }
+  },
+  "claim_id": "CFQG_PILOT_001",
+  "claim": "我是你的小学同学。",
+  "status": "ready",
+  "situation_view_reason": "shared_role_preserved",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B were elementary school classmates.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0
+      },
+      {
+        "id": "N1",
+        "text": "A and B spent time as elementary school classmates.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "contextual_view",
+        "epistemic_status": "interpretation",
+        "step": 0
+      },
+      {
+        "id": "N2",
+        "text": "A paid attention to an unexpected practical detail during the activity.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      },
+      {
+        "id": "N3",
+        "text": "A took a moment to understand how the activity was organized.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "contextual_view",
+        "step": 0
+      },
+      {
+        "id": "E2",
+        "head": "N1",
+        "tail": "N2",
+        "relation": "HasSubEvent",
+        "step": 1
+      },
+      {
+        "id": "E3",
+        "head": "N1",
+        "tail": "N3",
+        "relation": "HasSubEvent",
+        "step": 1
+      }
+    ],
+    "slots": [],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N2": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N3": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [],
+      "rejected": [],
+      "call_ids": [],
+      "status": "head_kind",
+      "step": 0
+    },
+    {
+      "node_id": "N1",
+      "relation": "HasSubEvent",
+      "added": [
+        "N2",
+        "N3"
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00002"
+      ],
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "fgd": [
+    {
+      "status": "fgd_unavailable",
+      "frames": [],
+      "errors": [
+        "FileNotFoundError: Set both fgd.fst_path and fgd.nltk_data to local asset directories."
+      ],
+      "cached": false,
+      "seconds": 0.0,
+      "node_id": "N0",
+      "slot_ids": [],
+      "model_version": null
+    },
+    {
+      "status": "fgd_unavailable",
+      "frames": [],
+      "errors": [
+        "FileNotFoundError: Set both fgd.fst_path and fgd.nltk_data to local asset directories."
+      ],
+      "cached": false,
+      "seconds": 0.0,
+      "node_id": "N1",
+      "slot_ids": [],
+      "model_version": null
+    },
+    {
+      "status": "fgd_unavailable",
+      "frames": [],
+      "errors": [
+        "FileNotFoundError: Set both fgd.fst_path and fgd.nltk_data to local asset directories."
+      ],
+      "cached": false,
+      "seconds": 0.0,
+      "node_id": "N2",
+      "slot_ids": [],
+      "model_version": null
+    },
+    {
+      "status": "fgd_unavailable",
+      "frames": [],
+      "errors": [
+        "FileNotFoundError: Set both fgd.fst_path and fgd.nltk_data to local asset directories."
+      ],
+      "cached": false,
+      "seconds": 0.0,
+      "node_id": "N3",
+      "slot_ids": [],
+      "model_version": null
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 1026,
+    "output_tokens": 200,
+    "total_tokens": 1226,
+    "elapsed_seconds": 0.0013886000961065292,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 1,
+    "local_fgd_seconds": 0.0
+  }
+}

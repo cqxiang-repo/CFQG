@@ -1,0 +1,705 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1",
+    "run_id": "3621cf85a89844f29a2d325ce81c718d",
+    "code_revision": "359cfcf9e511be60c9de06a96f605510e15084e8",
+    "started_at": "2026-12-08T12:50:30.993466+00:00",
+    "finished_at": "2026-12-08T12:50:34.430034+00:00",
+    "mode": "mock_archive_replay",
+    "config_hash": "8267b5249e229ce63ceb3fb09a104df0e90c53c991670b809c4f55f6845a79d7",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1",
+    "prompt_hash": "fe8e92f807449b59f43d1972c6bc617a127a8fd7fe4913df2e6a0b1ab5c32424",
+    "seed": 42,
+    "model": "scripted-mock",
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 48.40951650007628,
+      "reason": null
+    }
+  },
+  "claim_id": "CFQG_PILOT_002",
+  "claim": "我之前买过一辆二手车。",
+  "status": "ready",
+  "situation_view_reason": "not_proposed",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A previously purchased a used car.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0
+      },
+      {
+        "id": "N1",
+        "text": "A paid attention to an unexpected practical detail during the activity.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      },
+      {
+        "id": "N2",
+        "text": "A took a moment to understand how the activity was organized.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "HasSubEvent",
+        "step": 1
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "HasSubEvent",
+        "step": 1
+      }
+    ],
+    "slots": [
+      {
+        "frame": "Commerce_buy",
+        "fe": "Buyer",
+        "fe_type": "core",
+        "definition": "The Buyer wants the Goods and offers Money to a Seller in exchange for them. 'Jess bought a coat.' 'Lee bought a textbook from Abby.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Vehicle",
+        "fe": "Vehicle",
+        "fe_type": "core",
+        "definition": "Vehicle is the transportation device that the human beings use to travel.This FE is incorporated into each LU in this frame.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Goods",
+        "fe_type": "core",
+        "definition": "The FE Goods is anything (including labor or time, for example) which is exchanged for Money in a transaction.  ' Only one winner purchased the paintings'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the purchasing event which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). It may also indicate salient characteristics of the Buyer that affect the action (presumptuously, coldly, deliberately, eagerly, carefully). 'She gleefully bought the rock.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Vehicle",
+        "fe": "Descriptor",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies a characteristic or description of the Vehicle.  'Kim drove a  used car.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "definition": "The Means by which a commercial transaction occurs. ' Will they allow you to purchase by check? '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Vehicle",
+        "fe": "Itinerary",
+        "fe_type": "peripheral",
+        "definition": "The frame element tells about the time and route of the service of the transportation device. 'You must take the midnight train to get there by tomorrow noon.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S7",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Money",
+        "fe_type": "peripheral",
+        "definition": "Money is the thing given in exchange for Goods in a transaction. 'Sam bought the car for $12,000.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S8",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Vehicle",
+        "fe": "Possessor",
+        "fe_type": "peripheral",
+        "definition": "This Frame Element denotes the Possessor of the Vehicle. 'His car crashed into a tree'.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S9",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "definition": "Where the event takes place.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S10",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Vehicle",
+        "fe": "Use",
+        "fe_type": "peripheral",
+        "definition": "The task which the Vehicle is put to.  Normally, this includes the transportation of some kind.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S11",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Commerce_buy",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "definition": "The Purpose for which an intentional act is performed.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S12",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Attention",
+        "fe": "Expressor",
+        "fe_type": "core",
+        "definition": "An entity (or event) associated with a Perceiver that gives evidence for a Perceiver's attentiveness.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S13",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Agent",
+        "fe_type": "core",
+        "definition": "The Agent performs the intentional act.  'We have not yet acted .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S14",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Figure",
+        "fe_type": "core",
+        "definition": "The entity that the Perceiver is specifically focussing on within the Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S15",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Perceiver",
+        "fe_type": "core",
+        "definition": "The individual that pays attention to the Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S16",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "definition": "The amount of attention that the Perceiver is paying to the Figure or Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S17",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the intentional act which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). In addition, it may indicate salient characteristics of an Agent that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).  ''Twould be best it were done quietly.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S18",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Ground",
+        "fe_type": "peripheral",
+        "definition": "The sensory field or subset of a sensory field that the Perceiver is attending to.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S19",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the Means by which an Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S20",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the event which is not covered by more specific FEs, including epistemic modification (probably, presumably, mysteriously), force (hard, softly), secondary effects (quietly, loudly), and general descriptions comparing events (the same way). It may also indicate salient characteristics of a Perceiver that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S21",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the place where the intentional act occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S22",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the purpose for which an Agent performs an intentional act. John flattered her to receive a raise.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S23",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the time when the Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S24",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Cognizer",
+        "fe_type": "core",
+        "definition": "The sentient animate being who acquires new knowledge.  'Sue grasped the essentials right away'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S25",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Agent",
+        "fe_type": "core",
+        "definition": "The Agent performs the intentional act.  'We have not yet acted .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S26",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Members",
+        "fe_type": "core",
+        "definition": "A person belonging to an Organization.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S27",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Faculty",
+        "fe_type": "core",
+        "definition": "A part  of a person's cognitive-emotional faculties that is said to acquire knowledge.  'My heart grasped that reality immediately.' 'Man has understood something only when he has grasped it with his heart'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S28",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Organization",
+        "fe_type": "core",
+        "definition": "The entity of which the individuals are Members.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S29",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Phenomenon",
+        "fe_type": "core",
+        "definition": "A state of affairs or dynamic system whose internal make-up and working the Cognizer comes to assimilate into their knowledge structure.  'You must grasp the complex relationship of all these subjects to each other'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S30",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Category",
+        "fe_type": "peripheral",
+        "definition": "This frame element expresses a general type or class of which the Phenomenon is considered an instance by the Cognizer, allowing them to make predictions about the qualities, occurrence, or behavior of the Phenomenon.  'Dooling argued that if an individual sentence is comprehended as part of a larger semantic unit, part of the meaning of the sentence is likely to be redundant'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S31",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the intentional act which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). In addition, it may indicate salient characteristics of an Agent that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).  ''Twould be best it were done quietly.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S32",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "definition": "This FE describes the general location where the Organization operates, but does not indicate the possessor of the Organization.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S33",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Completeness",
+        "fe_type": "peripheral",
+        "definition": "The extent to which the Cognizer has incorporated the workings and significance of a Phenomenon into their knowledge structure.  'To comprehend fully the distinction between task and process it is necessary to appreciate the evolutionary stages that groups go through.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S34",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the Means by which an Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S35",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "definition": "The reason for which an Organization is formed.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S36",
+        "node_id": "N2",
+        "step": 1
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N2": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [
+        "N1",
+        "N2"
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00002"
+      ],
+      "status": "ok",
+      "step": 1
+    },
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [],
+      "rejected": [],
+      "call_ids": [],
+      "status": "already_attempted",
+      "step": 1
+    }
+  ],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Commerce_buy",
+          "trigger": "purchased",
+          "offset": 13
+        },
+        {
+          "frame": "Vehicle",
+          "trigger": "car",
+          "offset": 30
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "seconds": 3.3208242000546306,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Attention",
+          "trigger": "attention",
+          "offset": 7
+        },
+        {
+          "frame": "Intentionally_act",
+          "trigger": "activity",
+          "offset": 62
+        }
+      ],
+      "errors": [],
+      "cached": true,
+      "seconds": 0.0,
+      "node_id": "N1",
+      "slot_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Grasp",
+          "trigger": "understand",
+          "offset": 19
+        },
+        {
+          "frame": "Intentionally_act",
+          "trigger": "activity",
+          "offset": 38
+        },
+        {
+          "frame": "Organization",
+          "trigger": "organized",
+          "offset": 51
+        }
+      ],
+      "errors": [],
+      "cached": true,
+      "seconds": 0.0,
+      "node_id": "N2",
+      "slot_ids": [
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 990,
+    "output_tokens": 177,
+    "total_tokens": 1167,
+    "elapsed_seconds": 0.00032979995012283325,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 1,
+    "local_fgd_seconds": 3.3208242000546306
+  }
+}

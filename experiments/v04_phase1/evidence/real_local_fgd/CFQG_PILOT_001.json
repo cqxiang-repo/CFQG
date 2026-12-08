@@ -1,0 +1,923 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1",
+    "run_id": "f1ed395d634046d3a6b03a3f07197432",
+    "code_revision": "359cfcf9e511be60c9de06a96f605510e15084e8",
+    "started_at": "2026-12-08T12:49:53.132217+00:00",
+    "finished_at": "2026-12-08T12:50:30.986938+00:00",
+    "mode": "mock_archive_replay",
+    "config_hash": "8267b5249e229ce63ceb3fb09a104df0e90c53c991670b809c4f55f6845a79d7",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1",
+    "prompt_hash": "fe8e92f807449b59f43d1972c6bc617a127a8fd7fe4913df2e6a0b1ab5c32424",
+    "seed": 42,
+    "model": "scripted-mock",
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 48.40951650007628,
+      "reason": null
+    }
+  },
+  "claim_id": "CFQG_PILOT_001",
+  "claim": "我是你的小学同学。",
+  "status": "ready",
+  "situation_view_reason": "shared_role_preserved",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B were elementary school classmates.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0
+      },
+      {
+        "id": "N1",
+        "text": "A and B spent time as elementary school classmates.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "contextual_view",
+        "epistemic_status": "interpretation",
+        "step": 0
+      },
+      {
+        "id": "N2",
+        "text": "A paid attention to an unexpected practical detail during the activity.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      },
+      {
+        "id": "N3",
+        "text": "A took a moment to understand how the activity was organized.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "contextual_view",
+        "step": 0
+      },
+      {
+        "id": "E2",
+        "head": "N1",
+        "tail": "N2",
+        "relation": "HasSubEvent",
+        "step": 1
+      },
+      {
+        "id": "E3",
+        "head": "N1",
+        "tail": "N3",
+        "relation": "HasSubEvent",
+        "step": 1
+      }
+    ],
+    "slots": [
+      {
+        "frame": "Aggregate",
+        "fe": "Aggregate",
+        "fe_type": "core",
+        "definition": "This FE identifies the collection of entities that are the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Course",
+        "fe_type": "core",
+        "definition": "FN: a program of lectures or other matter dealing with a subject",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Aggregate",
+        "fe": "Individuals",
+        "fe_type": "core",
+        "definition": "This FE identifies the people or things that form  the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Fact",
+        "fe_type": "core",
+        "definition": "A piece of information that the Student is informed of by the Teacher.  'When I was two she taught me that a quarter was 25 cents and a dime was 10 cents.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Institution",
+        "fe_type": "core",
+        "definition": "An educational establishment, such as a school or college.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Material",
+        "fe_type": "core",
+        "definition": "Educational Material, such as books, tapes, or videos, used by a Teacher or a Student to acquire skills or knowledge.  'All employees have received a booklet INSTRUCTING them on how to report ` anything from unwanted touching and uncalled-for blue jokes to overt demands for sexual favours . \"'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Precept",
+        "fe_type": "core",
+        "definition": "A guideline for correct behavior. In most cases, this concerns morally or socially desirable actions.  'My brother taught me not to be mean to guys when I'm not interested in them.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S7",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Qualification",
+        "fe_type": "core",
+        "definition": "A formal Qualification such as an academic degree or a certificate for which a student is aiming.   'She's Studying for a Master's degree' 'She's an MA Student'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S8",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Role",
+        "fe_type": "core",
+        "definition": "A role, typically professional or vocational,  that the Student is meant to be able to fill as a result of their training.  ' When his father died he went to live with an uncle in Ka'u who trained him as a warrior during his teenage years'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S9",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Skill",
+        "fe_type": "core",
+        "definition": "An action which the Student is able to perform as a result of instruction.   'Taut with worry, Dad taught us how to drive. '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S10",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Student",
+        "fe_type": "core",
+        "definition": "One who is instructed by a Teacher in skills or knowledge.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S11",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Subject",
+        "fe_type": "core",
+        "definition": "The area of knowledge or skill which is taught by a Teacher or to a Student.  'She's a French Teacher'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S12",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "frame": "Timespan",
+        "fe": "Duration",
+        "fe_type": "core",
+        "definition": "A quantity or other characterization of the State's duration.  In this frame, the duration can be inexact.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S13",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Aggregate",
+        "fe": "Aggregate",
+        "fe_type": "core",
+        "definition": "This FE identifies the collection of entities that are the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S14",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Course",
+        "fe_type": "core",
+        "definition": "FN: a program of lectures or other matter dealing with a subject",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S15",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Timespan",
+        "fe": "State",
+        "fe_type": "core",
+        "definition": "An ongoing state whose duration can be measured.  'He was a great actor in his time.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S16",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Aggregate",
+        "fe": "Individuals",
+        "fe_type": "core",
+        "definition": "This FE identifies the people or things that form  the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S17",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Fact",
+        "fe_type": "core",
+        "definition": "A piece of information that the Student is informed of by the Teacher.  'When I was two she taught me that a quarter was 25 cents and a dime was 10 cents.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S18",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Institution",
+        "fe_type": "core",
+        "definition": "An educational establishment, such as a school or college.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S19",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Material",
+        "fe_type": "core",
+        "definition": "Educational Material, such as books, tapes, or videos, used by a Teacher or a Student to acquire skills or knowledge.  'All employees have received a booklet INSTRUCTING them on how to report ` anything from unwanted touching and uncalled-for blue jokes to overt demands for sexual favours . \"'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S20",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Precept",
+        "fe_type": "core",
+        "definition": "A guideline for correct behavior. In most cases, this concerns morally or socially desirable actions.  'My brother taught me not to be mean to guys when I'm not interested in them.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S21",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Qualification",
+        "fe_type": "core",
+        "definition": "A formal Qualification such as an academic degree or a certificate for which a student is aiming.   'She's Studying for a Master's degree' 'She's an MA Student'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S22",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Role",
+        "fe_type": "core",
+        "definition": "A role, typically professional or vocational,  that the Student is meant to be able to fill as a result of their training.  ' When his father died he went to live with an uncle in Ka'u who trained him as a warrior during his teenage years'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S23",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Education_teaching",
+        "fe": "Skill",
+        "fe_type": "core",
+        "definition": "An action which the Student is able to perform as a result of instruction.   'Taut with worry, Dad taught us how to drive. '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S24",
+        "node_id": "N1",
+        "step": 0
+      },
+      {
+        "frame": "Attention",
+        "fe": "Expressor",
+        "fe_type": "core",
+        "definition": "An entity (or event) associated with a Perceiver that gives evidence for a Perceiver's attentiveness.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S25",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Agent",
+        "fe_type": "core",
+        "definition": "The Agent performs the intentional act.  'We have not yet acted .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S26",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Figure",
+        "fe_type": "core",
+        "definition": "The entity that the Perceiver is specifically focussing on within the Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S27",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Perceiver",
+        "fe_type": "core",
+        "definition": "The individual that pays attention to the Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S28",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "definition": "The amount of attention that the Perceiver is paying to the Figure or Ground.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S29",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the intentional act which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). In addition, it may indicate salient characteristics of an Agent that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).  ''Twould be best it were done quietly.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S30",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Ground",
+        "fe_type": "peripheral",
+        "definition": "The sensory field or subset of a sensory field that the Perceiver is attending to.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S31",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the Means by which an Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S32",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Attention",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the event which is not covered by more specific FEs, including epistemic modification (probably, presumably, mysteriously), force (hard, softly), secondary effects (quietly, loudly), and general descriptions comparing events (the same way). It may also indicate salient characteristics of a Perceiver that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S33",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the place where the intentional act occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S34",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the purpose for which an Agent performs an intentional act. John flattered her to receive a raise.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S35",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the time when the Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S36",
+        "node_id": "N2",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Cognizer",
+        "fe_type": "core",
+        "definition": "The sentient animate being who acquires new knowledge.  'Sue grasped the essentials right away'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S37",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Agent",
+        "fe_type": "core",
+        "definition": "The Agent performs the intentional act.  'We have not yet acted .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S38",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Members",
+        "fe_type": "core",
+        "definition": "A person belonging to an Organization.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S39",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Faculty",
+        "fe_type": "core",
+        "definition": "A part  of a person's cognitive-emotional faculties that is said to acquire knowledge.  'My heart grasped that reality immediately.' 'Man has understood something only when he has grasped it with his heart'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S40",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Organization",
+        "fe_type": "core",
+        "definition": "The entity of which the individuals are Members.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S41",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Phenomenon",
+        "fe_type": "core",
+        "definition": "A state of affairs or dynamic system whose internal make-up and working the Cognizer comes to assimilate into their knowledge structure.  'You must grasp the complex relationship of all these subjects to each other'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S42",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Category",
+        "fe_type": "peripheral",
+        "definition": "This frame element expresses a general type or class of which the Phenomenon is considered an instance by the Cognizer, allowing them to make predictions about the qualities, occurrence, or behavior of the Phenomenon.  'Dooling argued that if an individual sentence is comprehended as part of a larger semantic unit, part of the meaning of the sentence is likely to be redundant'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S43",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "definition": "Any description of the intentional act which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). In addition, it may indicate salient characteristics of an Agent that also affect the action (presumptuously, coldly, deliberately, eagerly, carefully).  ''Twould be best it were done quietly.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S44",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "definition": "This FE describes the general location where the Organization operates, but does not indicate the possessor of the Organization.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S45",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Grasp",
+        "fe": "Completeness",
+        "fe_type": "peripheral",
+        "definition": "The extent to which the Cognizer has incorporated the workings and significance of a Phenomenon into their knowledge structure.  'To comprehend fully the distinction between task and process it is necessary to appreciate the evolutionary stages that groups go through.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S46",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Intentionally_act",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "definition": "This FE identifies the Means by which an Agent acts intentionally.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S47",
+        "node_id": "N3",
+        "step": 1
+      },
+      {
+        "frame": "Organization",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "definition": "The reason for which an Organization is formed.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S48",
+        "node_id": "N3",
+        "step": 1
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N2": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N3": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [],
+      "rejected": [],
+      "call_ids": [],
+      "status": "head_kind",
+      "step": 0
+    },
+    {
+      "node_id": "N1",
+      "relation": "HasSubEvent",
+      "added": [
+        "N2",
+        "N3"
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00002"
+      ],
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Aggregate",
+          "trigger": "school",
+          "offset": 24
+        },
+        {
+          "frame": "Education_teaching",
+          "trigger": "classmates",
+          "offset": 31
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "seconds": 25.28729819995351,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Timespan",
+          "trigger": "time",
+          "offset": 14
+        },
+        {
+          "frame": "Aggregate",
+          "trigger": "school",
+          "offset": 33
+        },
+        {
+          "frame": "Education_teaching",
+          "trigger": "classmates",
+          "offset": 40
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "seconds": 3.521072799921967,
+      "node_id": "N1",
+      "slot_ids": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Attention",
+          "trigger": "attention",
+          "offset": 7
+        },
+        {
+          "frame": "Intentionally_act",
+          "trigger": "activity",
+          "offset": 62
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "seconds": 3.5483391999732703,
+      "node_id": "N2",
+      "slot_ids": [
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "frame": "Grasp",
+          "trigger": "understand",
+          "offset": 19
+        },
+        {
+          "frame": "Intentionally_act",
+          "trigger": "activity",
+          "offset": 38
+        },
+        {
+          "frame": "Organization",
+          "trigger": "organized",
+          "offset": 51
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "seconds": 5.384096500114538,
+      "node_id": "N3",
+      "slot_ids": [
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44",
+        "S45",
+        "S46",
+        "S47",
+        "S48"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 1026,
+    "output_tokens": 200,
+    "total_tokens": 1226,
+    "elapsed_seconds": 0.001052900101058185,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 1,
+    "local_fgd_seconds": 37.74080669996329
+  }
+}
