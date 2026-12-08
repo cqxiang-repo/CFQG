@@ -95,16 +95,16 @@ class SemanticStore:
         return node
 
     def insert_edge(self, head, tail, relation, action_id, subjects=()):
-        key = (head, relation, tail)
+        bindings = tuple(sorted(set(subjects)))
+        key = (head, relation, tail, bindings)
         if key not in self.edge_keys:
             edge_id = f"E{len(self.edges) + 1}"
             self.edge_keys[key] = edge_id
             self.edges[edge_id] = dict(id=edge_id, head=head, tail=tail, relation=relation,
-                                       created_step=self.trace.step, source_action_ids=[], relation_subjects=[])
+                                       created_step=self.trace.step, source_action_ids=[], relation_subjects=list(bindings))
             self.by_head[head].append(edge_id)
             self.by_tail[tail].append(edge_id)
         edge = self.edges[self.edge_keys[key]]
-        edge["relation_subjects"] = sorted(set(edge["relation_subjects"]) | set(subjects))
         if action_id not in edge["source_action_ids"]:
             edge["source_action_ids"].append(action_id)
         return edge

@@ -127,7 +127,7 @@ class TargetDraft(Grounded):
 class Decision(Strict):
     path_id: ID
     path_version: int = Field(ge=1)
-    op: Literal["bind", "complete", "revise", "suspend", "no_match"]
+    op: Literal["bind", "complete", "revise", "suspend", "no_match", "defer"]
     matched_refs: Refs
     explanation: Text
     added_conditions: Conditions
@@ -136,13 +136,22 @@ class Decision(Strict):
     retry_action: Action | None = None
 
 
-class ReasoningResult(Strict):
+class FragmentObservation(Strict):
+    refs: Annotated[list[ID], Field(min_length=1, max_length=4)]
+    explanation: Text
+
+
+class FragmentResult(Strict):
+    observations: Annotated[list[FragmentObservation], Field(max_length=4)] = Field(default_factory=list)
+
+
+class ReasoningResult(FragmentResult):
     continuations: Annotated[list[Decision], Field(max_length=30)]
     new_paths: Annotated[list[Child], Field(max_length=24)]
     direct_targets: Annotated[list[TargetDraft], Field(max_length=40)]
 
 
-class DirectResult(Strict):
+class DirectResult(FragmentResult):
     targets: Annotated[list[TargetDraft], Field(max_length=40)]
 
 

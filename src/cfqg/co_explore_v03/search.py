@@ -32,12 +32,19 @@ class Delivery:
     anchor: str = "N0"
     final_fragment: bool = True
     deferred: bool = False
+    logical_id: str | None = None
+    carried_refs: tuple = ()
+
+    @property
+    def evidence_refs(self):
+        return set(self.refs) | set(self.carried_refs)
 
     def export(self):
         return {"delivery_id": self.id, "action_id": self.action_id, "result_id": self.result_id,
                 "delivered_refs": list(self.refs), "request_keys": [list(key) for key in self.requests],
                 "reuse_type": self.reuse_type, "discover": self.discover, "anchor": self.anchor,
-                "final_fragment": self.final_fragment, "deferred": self.deferred}
+                "final_fragment": self.final_fragment, "deferred": self.deferred,
+                "logical_delivery_id": self.logical_id or self.id, "carried_refs": list(self.carried_refs)}
 
 
 def choose_new_action(guided, opened, epsilon, rng):
@@ -53,8 +60,11 @@ def choose_new_action(guided, opened, epsilon, rng):
     return rng.choice(guided), "guided"
 
 
-def problem_signature(missing, expected_result, condition_keys):
-    return digest([normalize(missing), normalize(expected_result), sorted(set(condition_keys))])
+def problem_signature(missing, expected_result, condition_keys, action=None,
+                      knowledge_basis="", alternative_access=""):
+    scopes = action.key[-2:] if action is not None else ((), ())
+    return digest([normalize(missing), normalize(expected_result), sorted(set(condition_keys)),
+                   scopes, normalize(knowledge_basis), normalize(alternative_access)])
 
 
 class ActionPool:
@@ -64,7 +74,7 @@ class ActionPool:
         self.attempts, self.mode_counts = Counter(), Counter()
         self.requests, self.history, self.executions, self.results, self.cache = {}, [], {}, {}, {}
         self.delivered, self.consumed = set(), set()
-        self.deliveries, self.queue = [], deque()
+        self.deliveries, self.delivery_progress, self.queue = [], [], deque()
         self.delivery_count = 0
 
     def request(self, path):
@@ -82,6 +92,10 @@ class ActionPool:
         cap = self.cfg.search.max_fgd_per_node if spec.operator == "fgd" else self.cfg.search.max_base_attempts
         return self.attempts[spec.base_key] < cap
 
+    def can_schedule(self, spec, *, guided_enabled):
+        return (self.can_execute(spec) and (guided_enabled or
+                (not spec.actor_scope and not spec.object_scope and not self.has_unscoped_result(spec))))
+
     def active(self, key):
         return key in self.requests
 
@@ -92,12 +106,11 @@ class ActionPool:
         enabled = self.cfg.search.allow_guided_actions if guided_enabled is None else guided_enabled
         guided = {spec.key: spec for spec in self.requests.values() if enabled and self.can_execute(spec)}
         opened = [spec for node_id in sorted(self.graph.nodes) for spec in self.graph.legal_specs(node_id)
-                  if self.can_execute(spec) and spec.key not in guided
-                  and not self.has_unscoped_result(spec)]
+                  if self.can_schedule(spec, guided_enabled=False) and spec.key not in guided]
         return list(guided.values()), opened
 
     def has_unscoped_result(self, spec):
-        return any(ex.spec.key == spec.key and self.results[ex.id]["status"] == "ok"
+        return any(ex.spec.key == spec.key and self.results.get(ex.id, {}).get("status") == "ok"
                    for ex in self.executions.values())
 
     def begin(self, spec, mode, call, frontier_counts):
@@ -125,7 +138,8 @@ class ActionPool:
         signature = path.get("problem_signature")
         if signature is None:
             signature = problem_signature(path["missing"], path.get("expected_result", ""),
-                                          path.get("condition_ids", ()))
+                                          path.get("condition_ids", ()), path.get("pending_action"),
+                                          path.get("knowledge_basis", ""), path.get("alternative_access", ""))
         return (path["lineage_id"], signature, result_id)
 
     def eligible_requests(self, delivery, paths):
@@ -157,18 +171,22 @@ class ActionPool:
         return compatible
 
     def new_delivery(self, result_id=None, refs=(), requests=(), reuse_type="root",
-                     discover=True, anchor="N0", final_fragment=True, deferred=False):
+                     discover=True, anchor="N0", final_fragment=True, deferred=False, logical_id=None):
         self.delivery_count += 1
         return Delivery(f"D{self.delivery_count}", result_id, result_id, tuple(refs),
-                        tuple(requests), reuse_type, discover, anchor, final_fragment, deferred)
+                        tuple(requests), reuse_type, discover, anchor, final_fragment, deferred, logical_id)
 
-    def consumed_delivery(self, delivery, paths):
-        for key in delivery.requests:
-            if delivery.final_fragment or not self.active(key):
+    def consumed_delivery(self, delivery, problems, incomplete=()):
+        for key, problem in problems.items():
+            if key not in incomplete and (delivery.final_fragment or not self.active(key)):
                 self.delivered.add((delivery.result_id, *key))
-                self.consumed.add(self.problem(paths[key[0]], delivery.result_id))
+                self.consumed.add(problem)
         self.deliveries.append(delivery.export())
         self.trace.event("result_delivered", **delivery.export())
+
+    def record_progress(self, record):
+        self.delivery_progress.append(record)
+        self.trace.event("delivery_progress", **record)
 
     @staticmethod
     def export_execution(ex):
@@ -180,5 +198,6 @@ class ActionPool:
         return {"active_requests": [list(key) for key in sorted(self.requests)],
                 "requests": self.history, "executions": [self.export_execution(e) for e in self.executions.values()],
                 "results": list(self.results.values()), "deliveries": self.deliveries,
+                "delivery_progress": self.delivery_progress,
                 "base_attempts": [{"base_key": k, "attempts": v} for k, v in sorted(self.attempts.items())],
                 "cache": [{"execution_key": k, "result_id": v} for k, v in self.cache.items()]}
