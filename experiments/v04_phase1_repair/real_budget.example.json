@@ -1,0 +1,18 @@
+{
+  "model": "Qwen3.8-27B-1",
+  "seed": 42,
+  "max_depth": 2,
+  "max_candidates": 2,
+  "budget": {
+    "max_model_calls": 3,
+    "max_total_tokens": 6000,
+    "max_expansions": 2,
+    "max_output_tokens": 512,
+    "max_format_retries": 0,
+    "max_transport_attempts_per_action": 1
+  },
+  "fgd": {
+    "mode": "root_only",
+    "remote_fallback": false
+  }
+}

@@ -1,4 +1,5 @@
 """Thin phase-specific JSON and accounting around the shared provider transport."""
+from copy import deepcopy
 from dataclasses import replace
 import json
 import re
@@ -16,7 +17,10 @@ def provider_transport(legacy, config, trace):
     overrides = {"model", "messages", "temperature", "max_tokens", "max_completion_tokens", "stream"}
     if overrides.intersection(legacy["api"]["extra_body"]):
         raise ValueError("Provider extra_body would override the semantic payload or budget.")
-    return ProviderTransport(legacy, config, trace)
+    adapted = deepcopy(legacy)
+    adapted["model"]["grounding"] = config.model or adapted["model"]["generation"]
+    adapted["llm_sampling"]["grounding_temperature"] = config.temperature
+    return ProviderTransport(adapted, config, trace)
 
 
 def distinct_keys(pairs):
@@ -37,18 +41,19 @@ class Calls:
         self.usage = dict(model_calls=0, input_tokens=0, output_tokens=0, total_tokens=0,
                           elapsed_seconds=0.0, succeeded=0, failed=0, retry_calls=0,
                           estimated_calls=0, budget_overrun=False)
+        self.current_ids = []
 
-    def ask(self, stage, system, user, validate):
+    def ask(self, stage, system, user, validate, *, retry_of=None):
         call = Call(stage, system, user, estimate(system) + estimate(user), self.budget.max_output_tokens)
-        ids = []
+        ids = self.current_ids = []
         for attempt in range(self.budget.max_format_retries + 1):
             if (self.usage["model_calls"] >= self.budget.max_model_calls
                     or self.usage["total_tokens"] + call.input_tokens + call.max_output > self.budget.max_total_tokens):
-                self.trace.event("model_budget_blocked", stage=stage, retry=bool(attempt))
-                return None, ids, "format_invalid" if ids else "budget"
+                self.trace.event("model_budget_blocked", stage=stage, retry=bool(attempt or retry_of))
+                return None, ids, "budget"
             call_id = f"L{self.usage['model_calls'] + 1:05}"
             ids.append(call_id)
-            self.trace.event("model_call_started", call_id=call_id, stage=stage, retry=bool(attempt))
+            self.trace.event("model_call_started", call_id=call_id, stage=stage, retry=bool(attempt or retry_of))
             start = perf_counter()
             raw, provider, reason, result = "", {}, None, None
             try:
@@ -57,7 +62,7 @@ class Calls:
                 status = "ok"
             except KeyboardInterrupt:
                 status, reason = "interrupted", "provider completion unknown"
-                self.record(call_id, ids[0], call, getattr(self.transport, "output", raw),
+                self.record(call_id, retry_of or ids[0], call, getattr(self.transport, "output", raw),
                             getattr(self.transport, "usage", provider), start, status, reason)
                 raise
             except ValidationError as exc:
@@ -71,7 +76,7 @@ class Calls:
             except (LLMError, OSError) as exc:
                 status, reason = "transport_error", str(exc)
                 raw, provider = getattr(exc, "output", ""), getattr(exc, "usage", {})
-            self.record(call_id, ids[0], call, raw, provider, start, status, reason)
+            self.record(call_id, retry_of or ids[0], call, raw, provider, start, status, reason)
             if status != "format_invalid":
                 return result, ids, status
             repair = system + "\nFix the response while retaining valid content: " + reason[:240]

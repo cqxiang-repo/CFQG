@@ -1,27 +1,17 @@
-"""Claim content and an optional, premise-preserving shared-role view."""
+"""Check explicit grammatical cues without assuming general entailment."""
 import re
 
-from cfqg.utils import normalize
-from .schema import NodeDraft, names
+from .schema import names
 
 
 SPEECH = re.compile(r"\bA (?:claims?|asserts?|says?|reports?)\b", re.I)
-HEARD = re.compile(r"^(?:我(?:曾经|之前)?听说|I (?:heard|hear|have heard)\b)", re.I)
-ROOT_VIEW = re.compile(r"^A and B (are|were) (.+?)[.!]?$")
+HEARD = re.compile(r"听说|(?:^|\b)(?:heard|hears?|have heard|has heard)\b", re.I)
+NEGATION = re.compile(r"\b(?:not|never|no|cannot)\b|n['’]t\b|不是|并非|没有|没曾|从未|不曾|未曾|不再", re.I)
+UNCERTAINTY = re.compile(r"\b(?:possibly|perhaps|maybe|may|might|uncertain|probably|could have)\b|可能|也许|或许|大概|不确定", re.I)
 
 
-def shared_role_view(text):
-    """Return the canonical event view only for a joint role with a shared-experience cue."""
-    match = ROOT_VIEW.fullmatch(text)
-    if not match:
-        return None
-    tense, role = match.groups()
-    if (not re.fullmatch(r"[A-Za-z -]+", role)
-            or not re.search(r"\b[a-z]+mates$", role, re.I)
-            or re.search(r"\b(?:not|never|former|possible|alleged|or|if|without|no)\b", role, re.I)):
-        return None
-    activity = "spent time as" if tense == "were" else "share the experience of being"
-    return f"A and B {activity} {role}."
+def qualified_state(text):
+    return any(pattern.search(text) for pattern in (HEARD, NEGATION, UNCERTAINTY))
 
 
 def validate_root(claim, draft):
@@ -38,18 +28,9 @@ def validate_root(claim, draft):
     if SPEECH.search(draft.text) and not re.match(r"^(?:我(?:说|声称|主张|报告)|I (?:say|said|claim|assert|report)\b)", claim, re.I):
         raise ValueError("root adds an outer speech act")
     if HEARD.search(claim) and not (draft.kind == "situation"
-                                   and re.match(r"^A (?:heard|hears|has heard|learned)\b", draft.text)):
+            and re.match(r"^A (?:only |just |previously )?(?:heard|hears|has heard|learned)\b", draft.text, re.I)):
         raise ValueError("root must preserve the claimant's hearsay event")
-
-
-def view_of(draft):
-    proposed = draft.situation_view
-    if proposed is None:
-        return None, "not_proposed"
-    if draft.kind != "state":
-        return None, "only_state_can_have_view"
-    expected = shared_role_view(draft.text)
-    if not isinstance(proposed, str) or expected is None or normalize(proposed).rstrip(".!?") != normalize(expected).rstrip(".!?"):
-        return None, "view_not_licensed_by_supported_shared_role_form"
-    view = NodeDraft(text=expected, kind="situation", x=draft.x, others=draft.others)
-    return view, "shared_role_preserved"
+    if NEGATION.search(claim) and not NEGATION.search(draft.text):
+        raise ValueError("root loses explicit claim negation")
+    if UNCERTAINTY.search(claim) and not UNCERTAINTY.search(draft.text):
+        raise ValueError("root loses explicit claim uncertainty")

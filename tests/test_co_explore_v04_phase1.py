@@ -33,7 +33,7 @@ def room():
 
 
 def frame(name, offset=0):
-    return SimpleNamespace(name=name, trigger="led", offset=offset)
+    return SimpleNamespace(name=name, trigger="led", offset=offset, values=())
 
 
 class Scripted:
@@ -64,7 +64,7 @@ class Phase1(unittest.TestCase):
 
     def test_two_demo_roots_are_replays_of_archived_claims(self):
         school, purchase = [json.loads(row) for row in (DEMO / "claims.jsonl").read_text(encoding="utf-8").splitlines()]
-        for row, kind, view_expected in [(school, "state", True), (purchase, "situation", False)]:
+        for row, kind in [(school, "state"), (purchase, "situation")]:
             s = run(row["claim"], transport=MockTransport.from_archive(REPLAY), output_dir=None)
             original, root = s.get_root_and_claim()
             self.assertEqual(original, row["claim"])
@@ -72,11 +72,8 @@ class Phase1(unittest.TestCase):
             self.assertNotIn("claims", root.text)
             self.assertFalse(any(c.isdigit() for c in root.text))
             self.assertEqual(root.x, "A")
-            self.assertEqual(len(s.graph.nodes) == 2, view_expected)
-            if view_expected:
-                view = next(n for n in s.graph.nodes.values() if n.origin == "contextual_view")
-                self.assertEqual(s.expand(root.id, "HasSubEvent")["status"], "head_kind")
-                self.assertEqual(s.expand(view.id, "HasSubEvent")["status"], "ok")
+            self.assertEqual(len(s.graph.nodes), 1)
+            self.assertEqual(s.status, "completed")
 
     def test_hearsay_and_subject_swap(self):
         claim = "我听说你买了车。"
@@ -86,7 +83,7 @@ class Phase1(unittest.TestCase):
         self.assertIn("hearsay", s.transport.calls[1].system)
         bad = self.execute(claim, node("B heard that A bought a car.", x="B", others=["A"]),
                            config=Config(budget=Budget(max_format_retries=0)))
-        self.assertEqual(bad.status, "analysis_format_invalid")
+        self.assertEqual(bad.status, "analysis_failed")
         self.assertFalse(bad.graph.nodes)
 
     def test_strengthened_or_wrapped_root_rejected(self):
@@ -94,42 +91,43 @@ class Phase1(unittest.TestCase):
                                ("I organized a workshop.", "A claims that A organized a workshop.")]:
             with self.subTest(claim=claim):
                 s = self.execute(claim, node(content), config=Config(budget=Budget(max_format_retries=0)))
-                self.assertEqual(s.status, "analysis_format_invalid")
+                self.assertEqual(s.status, "analysis_failed")
 
-    def test_invalid_view_drops_only_view(self):
-        for base, view in [
-            (node("A owns a used car.", "state"), "A bought a used car."),
-            (node("A knows B.", "state", others=["B"]), "A and B went to school together."),
-            (node("A helped edit a paper."), "A edited the entire paper independently."),
-            (node("A and B were teammates.", "state", others=["B"]), "B took part as A."),
-            (node("A and B were teammates.", "state", others=["B"]), {"fake": "view"}),
+    def test_invalid_episode_drops_only_episode(self):
+        for base, episode in [
+            (node("A owns a used car.", "state"), {"text": "A bought a car."}),
+            (node("A knows B.", "state", others=["B"]), {"text": "A and B went to school together."}),
+            (node("A helped edit a paper."), {"text": "A edited the entire paper independently."}),
+            (node("A and B lived nearby.", "state", others=["B"]), "invalid candidate"),
         ]:
-            with self.subTest(view=view):
-                s = self.new_session(dict(base, situation_view=view))
+            with self.subTest(episode=episode):
+                s = self.new_session(dict(base, episodes=[episode]))
                 self.assertEqual(len(s.graph.nodes), 1)
                 self.assertEqual(s.graph.nodes["N0"].text, base["text"])
-                self.assertNotIn(s.view_reason, {"not_proposed", "shared_role_preserved"})
 
-    def test_state_view_depth_and_multi_hop_relation_uses_current_node(self):
+    def test_state_episode_depth_and_multi_hop_relation_uses_current_node(self):
+        basis = "Residences at the site are direct context for the asserted relationship."
         s = self.new_session(
-            dict(node("A and B were teammates.", "state", others=["B"]),
-                 situation_view="A and B spent time as teammates."),
-            {"candidates": [node("A practiced a routine for the team.")]},
-            {"candidates": [node("A rehearsed a difficult movement.")]},
+            dict(node("A and B occupied adjacent apartments.", "state", others=["B"]),
+                 episodes=[dict(text="A and B lived in neighboring homes.", x="A", others=["B"],
+                                grounding="claim_conditioned", basis=basis)]),
+            {"candidates": [node("A brought belongings into the building.")]},
+            {"candidates": [node("A carried a box through the entrance.")]},
         )
         self.assertEqual(s.get_legal_relations("N0"), ["Causes"])
         self.assertEqual(s.expand("N0", "HasSubEvent")["status"], "head_kind")
-        view = next(n for n in s.graph.nodes.values() if n.origin == "contextual_view")
-        self.assertEqual((view.depth, view.epistemic_status, view.x, view.others), (0, "interpretation", "A", ("B",)))
-        self.assertEqual(s.graph.edges["E1"]["relation"], "contextual_view")
-        self.assertIn("HasSubEvent", s.get_legal_relations(view.id))
-        first = s.expand(view.id, "HasSubEvent")["added"][0]
+        episode = next(n for n in s.graph.nodes.values() if n.origin == "contextual_episode")
+        self.assertEqual((episode.depth, episode.epistemic_status, episode.x, episode.others),
+                         (0, "claim_conditioned", "A", ("B",)))
+        self.assertEqual(s.graph.edges["E1"]["relation"], "contextual_episode")
+        self.assertIn("HasSubEvent", s.get_legal_relations(episode.id))
+        first = s.expand(episode.id, "HasSubEvent")["added"][0]
         self.assertIn("HasSubEvent", s.get_legal_relations(first))
         second = s.expand(first, "HasSubEvent")["added"][0]
         self.assertEqual(s.graph.nodes[second].depth, 2)
         self.assertEqual(s.expand(second, "HasSubEvent")["status"], "max_depth")
         self.assertEqual(s.get_legal_relations(second), [])
-        self.assertIn("contextual_view", s.get_local_context(first))
+        self.assertIn("contextual_episode", s.get_local_context(first))
         self.assertIn("Recent path", s.transport.calls[-1].user)
         self.assertNotIn("Frame", s.transport.calls[-1].user)
         self.assertEqual(len(s.get_new_semantic_items(1)["nodes"]), 1)
@@ -172,7 +170,7 @@ class Phase1(unittest.TestCase):
                                              node("A presented a handout.")]})
         result = s.expand("N0", "oWant")
         self.assertEqual([e["reason"] for e in result["rejected"]], [
-            "relation subject is missing from Tail", "duplicate candidate"])
+            "relation subject is missing from Tail", "edge already exists in this context"])
         self.assertEqual(s.graph.edges["E1"]["subject"], "B")
         out = s.expand("N0", "HasSubEvent")
         self.assertEqual(len(out["rejected"]), 2)
@@ -207,17 +205,18 @@ class Phase1(unittest.TestCase):
         self.assertEqual(len(result["added"]), 1)
         self.assertIn("numeric value", result["rejected"][0]["reason"])
 
-    def test_repeat_not_charged_and_failed_actions_are_cached(self):
-        s = self.new_session(room(), {"candidates": []}, LLMError("provider timeout"))
+    def test_repeat_not_charged_and_failed_actions_retry(self):
+        s = self.new_session(room(), {"candidates": []}, LLMError("provider timeout"), {"candidates": []})
         self.assertEqual(s.expand("N0", "Causes")["status"], "empty")
-        self.assertEqual(s.expand("N0", "Causes")["status"], "already_attempted")
-        self.assertEqual(s.expand("N0", "HasSubEvent")["status"], "transport_error")
-        self.assertEqual(s.expand("N0", "HasSubEvent")["status"], "already_attempted")
-        self.assertEqual(s.calls.usage["model_calls"], 3)
+        self.assertEqual(s.expand("N0", "Causes")["status"], "already_completed")
+        self.assertEqual(s.expand("N0", "HasSubEvent")["status"], "empty")
+        self.assertEqual(s.expand("N0", "HasSubEvent")["status"], "already_completed")
+        self.assertEqual(s.calls.usage["model_calls"], 4)
+        self.assertEqual(s.calls.usage["retry_calls"], 1)
 
     def test_budget_refusal_and_provider_overrun(self):
         small = self.execute("A worked.", config=Config(budget=Budget(max_total_tokens=8)))
-        self.assertEqual(small.status, "analysis_budget")
+        self.assertEqual(small.status, "budget_exhausted")
         self.assertEqual(small.calls.usage["model_calls"], 0)
         high = Scripted(room(), usage={"input_tokens": 5000, "output_tokens": 5000, "total_tokens": 10000})
         s = run("A and B worked.", output_dir=None, transport=high, actions=[("N0", "HasSubEvent")])
@@ -241,7 +240,7 @@ class Phase1(unittest.TestCase):
 
     def test_unsupported_input_is_audited_without_retry(self):
         s = self.execute("Various unrelated contents.", {"unsupported": "Multiple independent claims."})
-        self.assertEqual(s.status, "unsupported_claim")
+        self.assertEqual((s.status, s.analysis_status), ("analysis_failed", "unsupported_claim"))
         self.assertEqual(s.calls.usage["model_calls"], 1)
 
     def test_fgd_multiframe_round_robin_and_cached_slots(self):
@@ -251,14 +250,14 @@ class Phase1(unittest.TestCase):
         local = LocalFGD(parser, lookup, version="fake-1")
         config = Config(fgd=FGDConfig(max_slots_per_node=3))
         s = self.new_session(room(), config=config, local=local)
-        s.attach_fgd(s.graph.nodes["N0"])
+        self.assertEqual(s.ensure_fgd("N0"), s.fgd_events[0])
         self.assertEqual(parser.call_count, 1)
         self.assertEqual(lookup.call_count, 2)
         self.assertEqual([(x["frame"], x["fe"]) for x in s.graph.slots.values()],
-                         [("Organizing", "Agent"), ("Event", "Agent"), ("Organizing", "Venue")])
+                         [("Organizing", "Agent"), ("Event", "Agent"), ("Organizing", "Agent")])
+        self.assertEqual([x["detection"] for x in s.graph.slots.values()], [1, 2, 3])
         self.assertEqual(s.fgd_events[0]["frames"][2]["offset"], 5)
-        self.assertTrue(s.fgd_events[1]["cached"])
-        self.assertEqual(s.fgd_events[1]["slot_ids"], [])
+        self.assertEqual(len(s.fgd_events), 1)
         self.assertEqual(s.calls.usage["model_calls"], 1)
         self.assertEqual({x["model_version"] for x in s.graph.slots.values()}, {"fake-1"})
 
@@ -281,7 +280,7 @@ class Phase1(unittest.TestCase):
             self.assertFalse(s.local.describe()["remote_fallback"])
             self.assertEqual(s.calls.usage["model_calls"], 2)
         off = self.new_session(room(), config=Config(fgd=FGDConfig(enabled=False)))
-        self.assertEqual(off.fgd_events[0]["status"], "fgd_disabled")
+        self.assertEqual(off.ensure_fgd("N0")["status"], "fgd_disabled")
         with self.assertRaises(ValidationError):
             FGDConfig(remote_fallback=True)
 

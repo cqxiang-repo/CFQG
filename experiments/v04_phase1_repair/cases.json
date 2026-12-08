@@ -1,0 +1,424 @@
+[
+  {
+    "claim_id": "CFQG_PILOT_001",
+    "claim": "我是你的小学同学。",
+    "analysis": {
+      "text": "A and B were elementary school classmates.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": [
+        {
+          "text": "A and B attended the same elementary school during an overlapping period.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "claim_conditioned",
+          "basis": "The asserted classmate relationship directly supports an overlapping school experience.",
+          "condition": null
+        },
+        {
+          "text": "A and B worked on a shared school assignment.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "conditional_hypothesis",
+          "basis": "School settings can include shared coursework.",
+          "condition": "They were assigned coursework together."
+        }
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "HasSubEvent"
+        ]
+      },
+      {
+        "action": [
+          "@episode",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A attended lessons as a pupil.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            },
+            {
+              "text": "A brought materials that were needed for a lesson.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "CFQG_PILOT_002",
+    "claim": "我之前买过一辆二手车。",
+    "analysis": {
+      "text": "A previously purchased a used car.",
+      "kind": "situation",
+      "x": "A",
+      "others": []
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A discussed the vehicle's condition with an unnamed seller.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            },
+            {
+              "text": "A asked about paperwork associated with the sale.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_NEIGHBOR",
+    "claim": "我们以前是邻居。",
+    "analysis": {
+      "text": "A and B used to be neighbors.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": [
+        {
+          "text": "A and B lived in nearby homes over an overlapping period.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "claim_conditioned",
+          "basis": "Living nearby provides the context of the asserted neighborhood relationship.",
+          "condition": null
+        },
+        {
+          "text": "A and B greeted each other at a shared entrance.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "conditional_hypothesis",
+          "basis": "Nearby households may use the same entrance.",
+          "condition": "Their homes had a shared entrance and they met there."
+        }
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "@episode",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A returned to their home in the neighborhood.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_COLLEAGUE",
+    "claim": "我们曾是同事。",
+    "analysis": {
+      "text": "A and B used to be colleagues.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": [
+        {
+          "text": "A and B carried out work within a shared professional setting.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "claim_conditioned",
+          "basis": "The colleague relationship directly implies a shared professional setting.",
+          "condition": null
+        },
+        {
+          "text": "A and B coordinated shared work responsibilities.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "conditional_hypothesis",
+          "basis": "Colleagues may coordinate on overlapping work.",
+          "condition": "Their assigned responsibilities overlapped."
+        }
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "@episode",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A worked on duties associated with a role in that setting.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_KNOW",
+    "claim": "我认识你。",
+    "analysis": {
+      "text": "A knows B.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": []
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "Causes"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A manufactured a solar panel by hand.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_OWNER",
+    "claim": "我有一辆二手车。",
+    "analysis": {
+      "text": "A owns a used car.",
+      "kind": "state",
+      "x": "A",
+      "others": []
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "contextual_episode"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A arranged routine maintenance for the car.",
+              "x": "A",
+              "others": [],
+              "grounding": "conditional_hypothesis",
+              "basis": "Ownership can be associated with arranging upkeep.",
+              "condition": "A was responsible for the car's maintenance."
+            }
+          ]
+        }
+      },
+      {
+        "action": [
+          "@episode",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A asked a mechanic about service options.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_HEARSAY",
+    "claim": "我只是听说你们以前是同学。",
+    "analysis": {
+      "text": "A only heard that B and other unnamed people used to be classmates.",
+      "kind": "situation",
+      "x": "A",
+      "others": [
+        "B"
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A listened to someone recounting the reported relationship.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_MODAL",
+    "claim": "我可能曾经是你邻居。",
+    "analysis": {
+      "text": "A might previously have been B's neighbor.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": [
+        {
+          "text": "A and B lived on the same street.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "claim_conditioned",
+          "basis": "The claimed possibility concerns living nearby.",
+          "condition": null
+        },
+        {
+          "text": "A and B lived near one another during a past period.",
+          "x": "A",
+          "others": [
+            "B"
+          ],
+          "grounding": "conditional_hypothesis",
+          "basis": "The original claim allows this possibility.",
+          "condition": "A and B actually lived near one another at the same time."
+        }
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "@episode",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": []
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_NEGATION",
+    "claim": "我不是你小学同学。",
+    "analysis": {
+      "text": "A and B were not elementary school classmates.",
+      "kind": "state",
+      "x": "A",
+      "others": [
+        "B"
+      ],
+      "episodes": []
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "Causes"
+        ],
+        "reply": {
+          "candidates": []
+        }
+      }
+    ]
+  },
+  {
+    "claim_id": "REPAIR_TALL",
+    "claim": "我很高。",
+    "analysis": {
+      "text": "A is tall.",
+      "kind": "state",
+      "x": "A",
+      "others": [],
+      "episodes": []
+    },
+    "operations": []
+  },
+  {
+    "claim_id": "REPAIR_ASSIST",
+    "claim": "我帮你改过论文。",
+    "analysis": {
+      "text": "A previously helped B revise a paper.",
+      "kind": "situation",
+      "x": "A",
+      "others": [
+        "B"
+      ]
+    },
+    "operations": [
+      {
+        "action": [
+          "N0",
+          "HasSubEvent"
+        ],
+        "reply": {
+          "candidates": [
+            {
+              "text": "A suggested wording changes for B to consider.",
+              "kind": "situation",
+              "x": "A",
+              "others": [
+                "B"
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

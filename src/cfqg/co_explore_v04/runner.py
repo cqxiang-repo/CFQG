@@ -1,4 +1,5 @@
-"""One claim, local FE attachments and bounded semantic operations."""
+"""One claim, bounded semantic actions and policy-controlled local FE attachment."""
+from collections import Counter
 from random import Random
 from time import perf_counter
 
@@ -7,12 +8,12 @@ from pydantic import ValidationError
 from cfqg.co_explore_v03.semantic import load_registry
 from cfqg.co_explore_v03.trace import Trace, revision
 from cfqg.utils import digest, utc_now
-from .analysis import validate_root, view_of
+from .analysis import validate_root
 from .fgd import configure
 from .model import Calls, provider_transport
-from .prompts import ANALYSIS, EXPANSION, VERSION
-from .schema import ClaimDraft, Config, Expansion
-from .semantic import Graph, NODE_KINDS
+from .prompts import ANALYSIS, EXPANSION, GROUNDING, VERSION
+from .schema import ClaimDraft, Config, EpisodeDraft, Expansion, NodeDraft
+from .semantic import EPISODE, Graph, NODE_KINDS, Rejected
 
 
 class SemanticRun:
@@ -24,11 +25,13 @@ class SemanticRun:
         self.trace = Trace(config, claim_id, output_dir)
         self.registry = registry or load_registry()
         self.graph = Graph(self.registry, config.max_depth)
-        self.local = local if local is not None else configure(config.fgd)
-        self.actions, self.fgd_events, self.attempted = [], [], set()
-        self.status = "started"
+        self.local = local if local is not None and config.fgd.mode != "off" else configure(config.fgd)
+        self.actions, self.fgd_events = [], []
+        self.completed, self.attempts, self.outcomes = set(), Counter(), {}
+        self._fgd_nodes = {}
+        self._invalid_actions = False
+        self.status, self.analysis_status = "started", "pending"
         self.finished_at = None
-        self.view_reason = "analysis_pending"
         self.config_hash = digest(config.model_dump(mode="json"))
         if transport is None and legacy is None:
             raise ValueError("Supply provider config or an explicit mock transport.")
@@ -52,36 +55,53 @@ class SemanticRun:
 
         draft, ids, status = self.calls.ask("analysis", ANALYSIS, self.claim, validate)
         if status != "ok" or isinstance(draft, str):
-            self.status = "unsupported_claim" if isinstance(draft, str) else f"analysis_{status}"
-            self.trace.event("analysis_stopped", status=self.status, call_ids=ids, reason=draft)
+            self.analysis_status = "unsupported_claim" if isinstance(draft, str) else status
+            self.status = "budget_exhausted" if status == "budget" else "analysis_failed"
+            self.trace.event("analysis_stopped", status=self.analysis_status, call_ids=ids, reason=draft)
             self.save()
             return False
-        root = self.graph.add_node(draft, step=0, origin="claim")
-        view, self.view_reason = view_of(draft)
-        self.status = "ready"
-        self.trace.event("claim_initialized", node_id=root.id, role_view=self.view_reason, call_ids=ids)
-        self.attach_fgd(root)
-        if view:
-            node = self.graph.add_node(view, step=0, origin="contextual_view", head=root, relation="contextual_view")
-            self.trace.event("contextual_view_added", head=root.id, node_id=node.id)
-            self.attach_fgd(node)
+        root = self.graph.add_root(draft)
+        self.status, self.analysis_status = "ready", "ok"
+        self.trace.event("claim_initialized", node_id=root.id, call_ids=ids)
+        if self.config.fgd.mode in {"root_only", "eager_all"}:
+            self.ensure_fgd(root.id, advance=False)
+        if draft.episodes is not None and (root.kind == "state" or draft.episodes != []):
+            if root.kind != "state" or not isinstance(draft.episodes, list):
+                self.trace.event("inline_episodes_ignored", node_id=root.id, reason="invalid inline episodes envelope")
+            else:
+                result = self._result(root.id, EPISODE, source="inline_analysis")
+                result["call_ids"] = ids
+                status = self._admit(draft.episodes, root, EPISODE, result)
+                if status != "format_invalid_candidates":
+                    self._complete((root.id, EPISODE))
+                self.record_action(result, status)
         self.save()
         return True
 
-    def attach_fgd(self, node):
+    def ensure_fgd(self, node_id, *, advance=True):
+        if node_id in self._fgd_nodes:
+            return self._fgd_nodes[node_id]
+        node = self.graph.nodes[node_id]
+        if advance:
+            self.trace.step += 1
         started = perf_counter()
-        self.trace.event("local_fgd_started", node_id=node.id, mode=self.local.mode)
+        self.trace.event("local_fgd_started", node_id=node_id, mode=self.local.mode)
         try:
             result = self.local.extract(node.text, self.config.fgd.max_slots_per_node)
         except KeyboardInterrupt:
-            event = dict(node_id=node.id, status="fgd_interrupted", frames=[], slot_ids=[], cached=False,
-                         model_version=self.local.version, errors=[], seconds=perf_counter() - started)
-            self.fgd_events.append(event)
-            self.trace.event("local_fgd", **event)
+            event = dict(node_id=node_id, status="fgd_interrupted", frames=[], slot_ids=[], cached=False,
+                         model_version=self.local.version, errors=[], truncated_count=0, seconds=perf_counter() - started)
+            self._fgd_event(event)
             raise
-        slots = [self.graph.add_slot(node, slot) for slot in result["slots"]]
-        event = dict({key: value for key, value in result.items() if key != "slots"}, node_id=node.id,
-                     slot_ids=[slot for slot in slots if slot], model_version=self.local.version)
+        slot_ids = [self.graph.add_slot(node_id, slot, self.trace.step) for slot in result["slots"]]
+        event = dict({key: value for key, value in result.items() if key != "slots"}, node_id=node_id,
+                     slot_ids=[slot for slot in slot_ids if slot], model_version=self.local.version)
+        self._fgd_nodes[node_id] = event
+        self._fgd_event(event)
+        self.save()
+        return event
+
+    def _fgd_event(self, event):
         self.fgd_events.append(event)
         self.trace.event("local_fgd", **event)
 
@@ -97,71 +117,136 @@ class SemanticRun:
     def get_local_context(self, node_id):
         return self.graph.local_context(node_id)
 
+    def _context_input(self, node):
+        context = self.get_local_context(node.id)
+        return "\n".join(filter(None, (
+            f"Original claim: {self.claim}", f"Current node {node.id} ({node.kind}, {node.epistemic_status}): {node.text}",
+            "Recent path and active assumptions:\n" + context if context else "",
+        )))
+
     def expansion_user(self, head, name):
         relation = self.registry.by_name[name]
-        context = self.get_local_context(head.id)
         subject = self.graph.subject(head, name)
         kinds = sorted(NODE_KINDS.intersection(self.registry.target_kinds(name)))
         return "\n".join(filter(None, (
-            f"Original claim: {self.claim}", f"Current node {head.id} ({head.kind}): {head.text}",
-            "Recent path:\n" + context if context else "",
-            f"Relation: {name} (Head → Tail)",
+            self._context_input(head), f"Relation: {name} (Head → Tail)",
             f"Definition: {relation['atomic_meaning_zh']}", f"Guard: {relation['expansion_guard']}",
             f"Relation subject from Head: {subject}" if subject else "",
             f"Generate up to {self.config.max_candidates} candidates with Tail kind: {', '.join(kinds)}.",
         )))
 
-    def expand(self, node_id, relation):
+    @staticmethod
+    def _result(node_id, relation, **metadata):
+        return dict(node_id=node_id, relation=relation, added=[], edges_added=[], candidates=[], rejected=[],
+                    call_ids=[], **metadata)
+
+    def expand(self, node_id, relation, *, explicit=True):
+        return self._execute(node_id, relation, explicit)
+
+    def ground_state(self, node_id):
+        return self._execute(node_id, EPISODE, True)
+
+    def _execute(self, node_id, relation, explicit):
+        key = node_id, relation
+        result = self._result(*key)
         head = self.graph.nodes.get(node_id)
-        key = (node_id, relation)
-        result = dict(node_id=node_id, relation=relation, added=[], rejected=[], call_ids=[])
+        invalid = None
         if self.status != "ready":
-            return self.record_action(result, "not_initialized")
-        if head is None:
-            return self.record_action(result, "unknown_node")
-        reason = self.graph.eligibility(head, relation)
-        if reason:
-            return self.record_action(result, reason)
-        if key in self.attempted:
-            return self.record_action(result, "already_attempted")
-        if len(self.attempted) >= self.config.budget.max_expansions:
+            invalid = "not_initialized"
+        elif head is None:
+            invalid = "unknown_node"
+        elif relation == EPISODE:
+            if head.kind != "state":
+                invalid = "head_kind"
+        else:
+            invalid = self.graph.eligibility(head, relation)
+        if invalid:
+            self._invalid_actions |= explicit
+            return self.record_action(result, invalid)
+        if key in self.completed:
+            return self.record_action(result, "already_completed")
+        limit = self.config.budget.max_transport_attempts_per_action
+        if self.attempts[key] >= limit:
+            return self.record_action(result, "attempts_exhausted")
+        atomic_attempts = sum(name != EPISODE for _, name in self.attempts)
+        if relation != EPISODE and key not in self.attempts and atomic_attempts >= self.config.budget.max_expansions:
+            self.outcomes[key] = "budget"
             return self.record_action(result, "expansion_budget")
 
-        self.trace.step += 1
-        self.trace.event("action_started", node_id=node_id, relation=relation)
-        try:
-            envelope, ids, status = self.calls.ask("expansion", EXPANSION, self.expansion_user(head, relation),
-                                                   Expansion.model_validate)
-        except KeyboardInterrupt:
-            self.attempted.add(key)
-            result["call_ids"] = [f"L{self.calls.usage['model_calls']:05}"]
-            self.record_action(result, "interrupted")
-            raise
-        result["call_ids"] = ids
-        if ids:
-            self.attempted.add(key)
-        if status != "ok":
-            return self.record_action(result, status)
-        for index, candidate in enumerate(envelope.candidates):
-            if index >= self.config.max_candidates:
-                result["rejected"].append(dict(index=index, reason="candidate_limit"))
-                continue
+        if relation == EPISODE:
+            stage, system, user = "grounding", GROUNDING, self._context_input(head)
+        else:
+            stage, system, user = "expansion", EXPANSION, self.expansion_user(head, relation)
+        retry_of = next((row["call_ids"][0] for row in self.actions if
+                         (row["node_id"], row["relation"]) == key and row["call_ids"]), None)
+        while self.attempts[key] < limit:
+            result = self._result(*key, attempt=self.attempts[key] + 1)
+            self.trace.step += 1
+            self.trace.event("action_started", node_id=node_id, relation=relation, attempt=result["attempt"])
             try:
-                node = self.graph.admit(candidate, head, relation, self.trace.step, self.claim)
-            except ValueError as exc:
-                reason = str(exc)
-                if isinstance(exc, ValidationError):
-                    reason = "; ".join(error["msg"] for error in exc.errors(include_input=False, include_url=False))
-                result["rejected"].append(dict(index=index, reason=reason))
-                continue
-            result["added"].append(node.id)
-            try:
-                self.attach_fgd(node)
+                envelope, ids, status = self.calls.ask(stage, system, user, Expansion.model_validate, retry_of=retry_of)
             except KeyboardInterrupt:
+                result["call_ids"] = list(self.calls.current_ids)
+                self.attempts[key] += bool(result["call_ids"])
                 self.record_action(result, "interrupted")
                 raise
-        status = "ok" if result["added"] else ("rejected_candidates" if result["rejected"] else "empty")
-        return self.record_action(result, status)
+            result["call_ids"] = ids
+            if ids:
+                self.attempts[key] += 1
+                retry_of = retry_of or ids[0]
+            if status == "ok":
+                status = self._admit(envelope.candidates, head, relation, result)
+                if status != "format_invalid_candidates":
+                    self._complete(key)
+                else:
+                    self.outcomes[key] = status
+                return self.record_action(result, status)
+            self.outcomes[key] = status
+            self.record_action(result, status)
+            if status != "transport_error" or self.attempts[key] >= limit:
+                return result
+        return result
+
+    def _complete(self, key):
+        self.completed.add(key)
+        self.outcomes.pop(key, None)
+
+    def _admit(self, candidates, head, relation, result):
+        episode = relation == EPISODE
+        cap = 2 if episode else self.config.max_candidates
+        parsed = 0
+        for index, raw in enumerate(candidates):
+            if index >= cap:
+                result["rejected"].append(dict(index=index, code="candidate_limit", reason="candidate_limit"))
+                continue
+            try:
+                draft = (EpisodeDraft if episode else NodeDraft).model_validate(raw)
+                parsed += 1
+                operation = self.graph.ground if episode else self.graph.admit
+                args = (draft, head) if episode else (draft, head, relation)
+                entry = operation(*args, self.trace.step, self.claim)
+            except (ValidationError, Rejected) as exc:
+                code = exc.code if isinstance(exc, Rejected) else "candidate_schema"
+                reason = str(exc) if isinstance(exc, Rejected) else " | ".join(
+                    error["msg"] for error in exc.errors(include_input=False, include_url=False))
+                result["rejected"].append(dict(index=index, code=code, reason=reason))
+                self.trace.event("candidate_rejected", node_id=head.id, relation=relation, index=index,
+                                 disposition=code, reason=reason)
+                continue
+            result["edges_added"].append(entry["edge_id"])
+            result["candidates"].append(dict(index=index, **entry))
+            self.trace.event(entry["status"], relation=relation, head=head.id, **entry)
+            if entry["created"]:
+                result["added"].append(entry["node_id"])
+                if self.config.fgd.mode == "eager_all":
+                    try:
+                        self.ensure_fgd(entry["node_id"], advance=False)
+                    except KeyboardInterrupt:
+                        self.record_action(result, "interrupted")
+                        raise
+        if candidates and not parsed:
+            return "format_invalid_candidates"
+        return "ok" if result["edges_added"] else ("rejected_candidates" if candidates else "empty")
 
     def record_action(self, result, status):
         result.update(status=status, step=self.trace.step)
@@ -176,27 +261,28 @@ class SemanticRun:
         random = Random(self.config.seed)
         for _ in range(count):
             available = [(node_id, name) for node_id in self.graph.nodes for name in self.get_legal_relations(node_id)
-                         if (node_id, name) not in self.attempted]
+                         if (node_id, name) not in self.completed and (node_id, name) not in self.attempts]
             if not available:
                 break
-            if self.expand(*random.choice(available))["status"] in {"budget", "expansion_budget"}:
+            if self.expand(*random.choice(available), explicit=False)["status"] in {"budget", "expansion_budget"}:
                 break
 
     def manifest(self):
-        return dict(schema_version="0.4-phase1", run_id=self.trace.run_id, code_revision=self.revision,
+        return dict(schema_version="0.4-phase1-repair", run_id=self.trace.run_id, code_revision=self.revision,
                     started_at=self.trace.started_at, finished_at=self.finished_at, mode=self.mode,
                     config_hash=self.config_hash, registry_hash=self.registry.hash, prompt_version=VERSION,
-                    prompt_hash=digest([ANALYSIS, EXPANSION]), seed=self.config.seed,
-                    model=getattr(self.transport, "model", None),
-                    provider=getattr(self.transport, "contract", None), fgd=self.local.describe())
+                    prompt_hash=digest([ANALYSIS, EXPANSION, GROUNDING]), seed=self.config.seed,
+                    model=getattr(self.transport, "model", None), provider=getattr(self.transport, "contract", None),
+                    fgd=dict(self.local.describe(), policy=self.config.fgd.mode))
 
     def snapshot(self):
         graph = self.graph.export()
         graph["eligibility"] = {node.id: {r: self.graph.eligibility(node, r) or "eligible"
                                          for r in sorted(self.registry.by_name)} for node in self.graph.nodes.values()}
         return dict(manifest=self.manifest(), claim_id=self.claim_id, claim=self.claim, status=self.status,
-                    situation_view_reason=self.view_reason, graph=graph, actions=self.actions, fgd=self.fgd_events,
-                    usage=dict(self.calls.usage, expansions=len(self.attempted),
+                    analysis_status=self.analysis_status, graph=graph, actions=self.actions, fgd=self.fgd_events,
+                    usage=dict(self.calls.usage, expansions=sum(name != EPISODE for _, name in self.completed),
+                               attempted_expansions=sum(name != EPISODE for _, name in self.attempts),
                                local_fgd_seconds=sum(item["seconds"] for item in self.fgd_events)))
 
     def save(self):
@@ -205,8 +291,15 @@ class SemanticRun:
     def finish(self, status=None):
         if status:
             self.status = status
+        elif self.status == "ready":
+            if self.calls.usage["budget_overrun"] or "budget" in self.outcomes.values():
+                self.status = "budget_exhausted"
+            elif self.outcomes:
+                self.status = "partial_error"
+            else:
+                self.status = "completed_with_invalid_actions" if self._invalid_actions else "completed"
         self.finished_at = utc_now()
-        self.trace.event("run_finished", status=self.status, usage=self.calls.usage)
+        self.trace.event("run_finished", status=self.status, usage=self.snapshot()["usage"])
         self.save()
 
 
@@ -215,16 +308,21 @@ def run(claim, config=None, *, actions=(), open_steps=0, **kwargs):
     try:
         if session.initialize():
             for node_id, relation in actions:
-                if node_id == "@view":
+                if node_id in {"@episode", "@view"}:
                     node_id = next((node.id for node in session.graph.nodes.values()
-                                    if node.origin == "contextual_view"), "@view")
-                session.expand(node_id, relation)
+                                    if node.origin == EPISODE), node_id)
+                if relation == EPISODE:
+                    session.ground_state(node_id)
+                else:
+                    session.expand(node_id, relation)
             session.smoke(open_steps)
     except KeyboardInterrupt:
+        if session.status == "started":
+            session.analysis_status = "interrupted"
         session.finish("interrupted")
         raise
     except Exception:
-        session.finish("error")
+        session.finish("partial_error")
         raise
     session.finish()
     return session

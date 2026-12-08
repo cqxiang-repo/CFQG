@@ -1,12 +1,16 @@
-"""Small graph and admission against the existing per-node ATOMIC Registry."""
-from dataclasses import asdict, dataclass
+"""DAG admission with conservative identity and weighted provenance paths."""
+from dataclasses import asdict, dataclass, replace
+from heapq import heappop, heappush
 import re
 from types import SimpleNamespace
+from unicodedata import normalize
 
-from .schema import NodeDraft
+from .analysis import qualified_state
+from .schema import names
 
 
 NODE_KINDS = {"situation", "state"}
+EPISODE = "contextual_episode"
 FOCAL_TAIL = {"xAttr", "xReact", "xWant", "xIntent", "oReact", "oWant"}
 EARLIER = {"isAfter", "xNeed", "xReason"}
 LATER = {"isBefore", "Causes", "xEffect", "oEffect"}
@@ -17,9 +21,8 @@ def numeric_values(text):
 
 
 def text_key(text):
-    words = re.findall(r"\w+", text)
-    return " ".join("A" if word == "A" else word.casefold() for word in words
-                    if word == "A" or word.casefold() not in {"a", "the", "possibly", "perhaps"})
+    # Preserve role capitalization, modality, negation, and meaningful punctuation.
+    return " ".join(normalize("NFKC", text).split()).removesuffix(".")
 
 
 @dataclass(frozen=True)
@@ -33,30 +36,39 @@ class Node:
     origin: str
     epistemic_status: str
     step: int
+    context: tuple[tuple[str, str], ...] = ()
+
+
+class Rejected(ValueError):
+    def __init__(self, code, reason):
+        super().__init__(reason)
+        self.code = code
 
 
 class Graph:
     def __init__(self, registry, max_depth):
         self.registry, self.max_depth = registry, max_depth
         self.nodes, self.edges, self.slots = {}, {}, {}
-        self._texts, self._parents, self._slot_keys = set(), {}, set()
+        self._keys, self._forms, self._edge_keys, self._children, self._routes = {}, set(), set(), {}, {}
+        self._slot_keys = set()
 
-    def add_node(self, draft, *, step, origin, head=None, relation=None, subject=None):
-        node = Node(
-            id=f"N{len(self.nodes)}", text=draft.text, kind=draft.kind, x=draft.x,
-            others=tuple(draft.others),
-            depth=0 if origin != "expansion" else head.depth + 1, origin=origin,
-            epistemic_status={"claim": "claim_asserted", "contextual_view": "interpretation",
-                              "expansion": "hypothetical"}[origin], step=step,
-        )
+    @staticmethod
+    def key(draft, status, context):
+        return (text_key(draft.text), draft.kind, draft.x, tuple(sorted(draft.others)), status,
+                tuple((source, text_key(condition)) for source, condition in context))
+
+    def _create(self, draft, step, depth, origin, status, context):
+        node = Node(f"N{len(self.nodes)}", draft.text, draft.kind, draft.x, tuple(draft.others),
+                    depth, origin, status, step, context)
         self.nodes[node.id] = node
-        self._texts.add(text_key(node.text))
-        if head:
-            edge = dict(id=f"E{len(self.edges) + 1}", head=head.id, tail=node.id, relation=relation, step=step)
-            if subject:
-                edge["subject"] = subject
-            self.edges[edge["id"]] = edge
-            self._parents[node.id] = edge
+        self._children[node.id] = []
+        self._keys[self.key(draft, status, context)] = node.id
+        self._forms.add(text_key(draft.text))
+        return node
+
+    def add_root(self, draft):
+        node = self._create(draft, 0, 0, "claim", "claim_asserted", ())
+        self._routes[node.id] = ()
         return node
 
     def eligibility(self, node, name):
@@ -87,53 +99,129 @@ class Graph:
             return node.others[0]
         return node.x if "x" in requires else None
 
-    def admit(self, raw, head, relation, step, claim):
-        draft = NodeDraft.model_validate(raw)
+    def _candidate_checks(self, draft, head, claim):
         if numeric_values(draft.text) - numeric_values(claim + "\n" + head.text):
-            raise ValueError("new numeric value is unsupported by Claim or Head")
+            raise Rejected("unsupported_value", "new numeric value is unsupported by Claim or Head")
+        if not text_key(draft.text) or text_key(draft.text) == text_key(head.text):
+            raise Rejected("self_copy", "self-copy")
+
+    def admit(self, draft, head, relation, step, claim):
+        self._candidate_checks(draft, head, claim)
         if draft.kind not in self.registry.target_kinds(relation):
-            raise ValueError("unsupported tail kind for relation")
-        key = text_key(draft.text)
-        if not key or key == text_key(head.text):
-            raise ValueError("self-copy")
-        if key in self._texts:
-            raise ValueError("duplicate candidate")
+            raise Rejected("tail_kind", "unsupported tail kind for relation")
         subject = self.subject(head, relation)
         if subject and relation != "xNeed" and subject not in draft.roles:
-            raise ValueError("relation subject is missing from Tail")
+            raise Rejected("role_mismatch", "relation subject is missing from Tail")
         if subject and relation in FOCAL_TAIL and draft.x != subject:
-            raise ValueError("Tail focus disagrees with the relation subject")
-        # Screen explicit head-relative markers only; general semantic entailment is not decidable here.
+            raise Rejected("role_mismatch", "Tail focus disagrees with the relation subject")
+        # Screen explicit head-relative surface markers. Semantic correctness remains unaudited.
         prefix = draft.text.lstrip().casefold()
         if ((relation in EARLIER and re.match(r"^(?:afterward|after the (?:head|current) (?:event|situation))\b", prefix))
                 or (relation in LATER and re.match(r"^(?:beforehand|before the (?:head|current) (?:event|situation))\b", prefix))):
-            raise ValueError("explicit temporal marker reverses the relation")
+            raise Rejected("direction_mismatch", "explicit temporal marker reverses the relation")
         if relation == "Causes" and re.match(r"^(?:as part of\b|one (?:step|component) (?:of|is)\b|a subevent\b)", prefix):
-            raise ValueError("Causes requires a consequence, not a constituent")
-        return self.add_node(draft, step=step, origin="expansion", head=head, relation=relation, subject=subject)
+            raise Rejected("direction_mismatch", "Causes requires a consequence, not a constituent")
+        return self._connect(draft, head, relation, step, "hypothetical", head.context, subject=subject)
 
-    def add_slot(self, node, slot):
-        key = node.id, slot["frame"], slot["fe"]
-        if key not in self._slot_keys:
-            self._slot_keys.add(key)
-            slot_id = f"S{len(self.slots) + 1}"
-            self.slots[slot_id] = dict(slot, id=slot_id, node_id=node.id, step=node.step)
-            return slot_id
-        return None
+    def ground(self, draft, head, step, claim):
+        self._candidate_checks(draft, head, claim)
+        if numeric_values(draft.basis + "\n" + (draft.condition or "")) - numeric_values(claim + "\n" + head.text):
+            raise Rejected("unsupported_value", "new numeric value in episode basis or condition")
+        if draft.grounding == "claim_conditioned":
+            if qualified_state(head.text) or (head.origin == "claim" and qualified_state(claim)):
+                raise Rejected("qualified_state", "qualified state requires an explicit episode condition")
+            if names(draft.text) - names(head.text):
+                raise Rejected("role_mismatch", "new A/B participant requires an explicit episode condition")
+        condition = draft.condition
+        if head.origin != "claim":
+            # A model-generated state cannot directly license a fact about the original claim.
+            prerequisite = f"Source state holds: {head.text}"
+            condition = f"{prerequisite} And: {condition}" if condition else prerequisite
+        context = head.context + ((head.id, condition),) if condition else head.context
+        status = "conditional_hypothesis" if condition else "claim_conditioned"
+        return self._connect(draft, head, EPISODE, step, status, context,
+                             basis=draft.basis, condition=condition)
+
+    def _connect(self, draft, head, relation, step, status, context, **evidence):
+        key = self.key(draft, status, context)
+        node_id = self._keys.get(key)
+        conflict = node_id is None and text_key(draft.text) in self._forms
+        # Guard exact ancestor recurrence even if its epistemic label is different.
+        if any(self.key(other, status, other.context) == key and self._reaches(other.id, head.id)
+               for other in self.nodes.values() if text_key(other.text) == text_key(draft.text)):
+            raise Rejected("cycle_rejected", "candidate would return to an ancestor")
+        edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1]
+        if node_id is not None and edge_key in self._edge_keys:
+            raise Rejected("duplicate_edge", "edge already exists in this context")
+        created = node_id is None
+        if created:
+            episode = relation == EPISODE
+            node_id = self._create(draft, step, head.depth + int(not episode),
+                                   EPISODE if episode else "expansion", status, context).id
+            edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1]
+        edge_id = f"E{len(self.edges) + 1}"
+        edge = dict(id=edge_id, head=head.id, tail=node_id, relation=relation, step=step,
+                    **{k: v for k, v in evidence.items() if v is not None})
+        self.edges[edge_id] = edge
+        self._edge_keys.add(edge_key)
+        self._children[head.id].append(edge_id)
+        self._update_routes()
+        status = "conflicting_candidate" if conflict else ("node_created" if created else "node_reused_edge_added")
+        return dict(status=status, node_id=node_id, edge_id=edge_id, created=created, semantic_review="unchecked")
+
+    def _reaches(self, source, target):
+        seen, pending = set(), [source]
+        while pending:
+            node_id = pending.pop()
+            if node_id == target:
+                return True
+            if node_id not in seen:
+                seen.add(node_id)
+                pending.extend(self.edges[e]["tail"] for e in self._children[node_id])
+        return False
+
+    def _update_routes(self):
+        """Choose minimal ATOMIC cost, then hops, then numeric edge insertion order."""
+        queue = [(0, 0, (), "N0")]
+        new_routes = {}
+        while queue:
+            cost, hops, route, node_id = heappop(queue)
+            if node_id in new_routes:
+                continue
+            new_routes[node_id] = tuple(f"E{order}" for order in route)
+            if self.nodes[node_id].depth != cost:
+                self.nodes[node_id] = replace(self.nodes[node_id], depth=cost)
+            for edge_id in self._children[node_id]:
+                edge = self.edges[edge_id]
+                if edge["tail"] not in new_routes:
+                    heappush(queue, (cost + (edge["relation"] != EPISODE), hops + 1,
+                                     (*route, int(edge_id[1:])), edge["tail"]))
+        self._routes = new_routes
+
+    def add_slot(self, node_id, slot, step):
+        key = node_id, slot["detection"], slot["fe"]
+        if key in self._slot_keys:
+            return None
+        self._slot_keys.add(key)
+        slot_id = f"S{len(self.slots) + 1}"
+        self.slots[slot_id] = dict(slot, id=slot_id, node_id=node_id, step=step)
+        return slot_id
 
     def local_context(self, node_id):
-        """Two nearest parent steps with full text, in root-to-leaf order."""
-        context = []
-        while node_id in self._parents and len(context) < 2:
-            edge = self._parents[node_id]
+        """Recent shortest-path edges plus all inherited branch assumptions."""
+        lines = []
+        for edge_id in self._routes.get(node_id, ())[-2:]:
+            edge = self.edges[edge_id]
             parent = self.nodes[edge["head"]]
-            context.append(f"{parent.id}: {parent.text} → {edge['relation']} → {node_id}")
-            node_id = parent.id
-        return "\n".join(reversed(context))
+            lines.append(f"{parent.id}: {parent.text} → {edge['relation']} → {edge['tail']}")
+        lines.extend(f"Branch assumption ({source}): {text}" for source, text in self.nodes[node_id].context)
+        return "\n".join(lines)
 
     def new_items(self, since_step):
-        return {key: [item for item in items if item["step"] > since_step]
-                for key, items in self.export().items() if key in {"nodes", "edges", "slots"}}
+        result = {key: [item for item in items if item["step"] > since_step]
+                  for key, items in self.export().items() if key in {"nodes", "edges", "slots"}}
+        result["slots"] = [{k: v for k, v in item.items() if k != "definition"} for item in result["slots"]]
+        return result
 
     def export(self):
         return dict(root_id="N0" if self.nodes else None, nodes=[asdict(n) for n in self.nodes.values()],

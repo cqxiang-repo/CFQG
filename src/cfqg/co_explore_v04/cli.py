@@ -62,7 +62,7 @@ def main(argv=None):
             print(json.dumps({"claim_id": claim_id, "status": session.status, "mode": session.mode,
                               "nodes": len(session.graph.nodes), "slots": len(session.graph.slots),
                               "usage": session.snapshot()["usage"], "run_dir": str(session.trace.directory)}), flush=True)
-            exit_code = max(exit_code, int(session.status != "ready"))
+            exit_code = max(exit_code, int(session.status != "completed"))
         return exit_code
     except KeyboardInterrupt:
         return 130
