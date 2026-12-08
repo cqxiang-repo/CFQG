@@ -1,0 +1,43 @@
+{
+  "requests": 4,
+  "runs": [
+    {
+      "claim_id": "CFQG_PILOT_001",
+      "claim": "我是你的小学同学。",
+      "outcome": "grounding_empty",
+      "run_status": "completed",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 692,
+        "output_tokens": 39,
+        "total_tokens": 731,
+        "elapsed_seconds": 2.300344900111668,
+        "succeeded": 2,
+        "failed": 0,
+        "retry_calls": 1,
+        "estimated_calls": 0,
+        "budget_overrun": false
+      },
+      "evidence": "co_explore_v04/CFQG_PILOT_001/seed_42/53feb9c2dfdb42f9b1257cd778ca2951"
+    },
+    {
+      "claim_id": "CFQG_PILOT_002",
+      "claim": "我之前买过一辆二手车。",
+      "outcome": "expansion_ok",
+      "run_status": "completed",
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 752,
+        "output_tokens": 159,
+        "total_tokens": 911,
+        "elapsed_seconds": 3.2751319999806583,
+        "succeeded": 2,
+        "failed": 0,
+        "retry_calls": 0,
+        "estimated_calls": 0,
+        "budget_overrun": false
+      },
+      "evidence": "co_explore_v04/CFQG_PILOT_002/seed_42/66419f3b1c114e80b81449bd81307a82"
+    }
+  ]
+}

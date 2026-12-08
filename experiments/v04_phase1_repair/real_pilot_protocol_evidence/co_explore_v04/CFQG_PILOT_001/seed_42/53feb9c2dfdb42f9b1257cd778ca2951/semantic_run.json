@@ -1,0 +1,134 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1-repair",
+    "run_id": "53feb9c2dfdb42f9b1257cd778ca2951",
+    "code_revision": "485ec567716fc68892ff44a01f5eb263c7a1bd54",
+    "started_at": "2026-12-08T13:46:43.718667+00:00",
+    "finished_at": "2026-12-08T13:46:46.151162+00:00",
+    "mode": "real",
+    "config_hash": "7da89ccc892c9f9ce5e2fe3a492ad809ba2b41bea82488008f035557bdcdb0be",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1-analysis-protocol",
+    "prompt_hash": "cf021e1ee2d822ed78384f0f77785f9c6fff7391f0989bfc1090cdabd719e3e3",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "provider": {
+      "model": "Qwen3.8-27B-1",
+      "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+      "temperature": 0.0,
+      "send_temperature": true,
+      "token_limit_field": "max_tokens",
+      "sampling_options": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "fgd": {
+      "mode": "off",
+      "model_version": null,
+      "remote_fallback": false,
+      "setup_seconds": 0.0,
+      "reason": null,
+      "policy": "off"
+    }
+  },
+  "claim_id": "CFQG_PILOT_001",
+  "claim": "我是你的小学同学。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B were classmates in elementary school.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": []
+      }
+    ],
+    "edges": [],
+    "slots": [],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "contextual_episode",
+      "added": [],
+      "edges_added": [],
+      "candidates": [],
+      "rejected": [],
+      "call_ids": [
+        "L00001"
+      ],
+      "source": "inline_analysis",
+      "status": "empty",
+      "step": 0
+    },
+    {
+      "node_id": "N0",
+      "relation": "contextual_episode",
+      "added": [],
+      "edges_added": [],
+      "candidates": [],
+      "rejected": [],
+      "call_ids": [
+        "L00002"
+      ],
+      "attempt": 1,
+      "status": "empty",
+      "step": 1
+    }
+  ],
+  "fgd": [],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 692,
+    "output_tokens": 39,
+    "total_tokens": 731,
+    "elapsed_seconds": 2.300344900111668,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 1,
+    "estimated_calls": 0,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 0
+  }
+}

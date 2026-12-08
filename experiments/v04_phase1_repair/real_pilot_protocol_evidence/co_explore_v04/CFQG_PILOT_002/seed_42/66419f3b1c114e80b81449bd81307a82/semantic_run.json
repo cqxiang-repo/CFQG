@@ -1,0 +1,182 @@
+{
+  "manifest": {
+    "schema_version": "0.4-phase1-repair",
+    "run_id": "66419f3b1c114e80b81449bd81307a82",
+    "code_revision": "485ec567716fc68892ff44a01f5eb263c7a1bd54",
+    "started_at": "2026-12-08T13:46:46.158798+00:00",
+    "finished_at": "2026-12-08T13:46:49.519262+00:00",
+    "mode": "real",
+    "config_hash": "89e11204c1a6d7f67e6b18e8395ded6929d3fbecadfcb80142d964448cf50901",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-space-v0.4-phase1-analysis-protocol",
+    "prompt_hash": "cf021e1ee2d822ed78384f0f77785f9c6fff7391f0989bfc1090cdabd719e3e3",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "provider": {
+      "model": "Qwen3.8-27B-1",
+      "endpoint": "https://aix.dhu.edu.cn/ai/llm/v1",
+      "temperature": 0.0,
+      "send_temperature": true,
+      "token_limit_field": "max_tokens",
+      "sampling_options": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      }
+    },
+    "fgd": {
+      "mode": "off",
+      "model_version": null,
+      "remote_fallback": false,
+      "setup_seconds": 0.0,
+      "reason": null,
+      "policy": "off"
+    }
+  },
+  "claim_id": "CFQG_PILOT_002",
+  "claim": "我之前买过一辆二手车。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A previously bought a used car.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": []
+      },
+      {
+        "id": "N1",
+        "text": "A inspected the condition of the used car before purchasing it.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1,
+        "context": []
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "HasSubEvent",
+        "step": 1
+      }
+    ],
+    "slots": [],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [
+        "N1"
+      ],
+      "edges_added": [
+        "E1"
+      ],
+      "candidates": [
+        {
+          "index": 1,
+          "status": "node_created",
+          "node_id": "N1",
+          "edge_id": "E1",
+          "created": true,
+          "semantic_review": "unchecked"
+        }
+      ],
+      "rejected": [
+        {
+          "index": 0,
+          "code": "candidate_schema",
+          "reason": "Value error, role binding is absent from node text"
+        }
+      ],
+      "call_ids": [
+        "L00002"
+      ],
+      "attempt": 1,
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "fgd": [],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 752,
+    "output_tokens": 159,
+    "total_tokens": 911,
+    "elapsed_seconds": 3.2751319999806583,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 0,
+    "budget_overrun": false,
+    "expansions": 1,
+    "attempted_expansions": 1,
+    "local_fgd_seconds": 0
+  }
+}
