@@ -61,10 +61,10 @@ def choose_new_action(guided, opened, epsilon, rng):
 
 
 def problem_signature(missing, expected_result, condition_keys, action=None,
-                      knowledge_basis="", alternative_access=""):
+                      claimant_access_if_true="", claimant_access_without_experience="", verifier_confirmation=None):
     scopes = action.key[-2:] if action is not None else ((), ())
     return digest([normalize(missing), normalize(expected_result), sorted(set(condition_keys)),
-                   scopes, normalize(knowledge_basis), normalize(alternative_access)])
+                   scopes, normalize(claimant_access_if_true), normalize(claimant_access_without_experience), normalize(verifier_confirmation or '')])
 
 
 class ActionPool:
@@ -139,7 +139,8 @@ class ActionPool:
         if signature is None:
             signature = problem_signature(path["missing"], path.get("expected_result", ""),
                                           path.get("condition_ids", ()), path.get("pending_action"),
-                                          path.get("knowledge_basis", ""), path.get("alternative_access", ""))
+                                          path.get("claimant_access_if_true", ""), path.get("claimant_access_without_experience", ""),
+                                          path.get("verifier_confirmation"))
         return (path["lineage_id"], signature, result_id)
 
     def eligible_requests(self, delivery, paths):

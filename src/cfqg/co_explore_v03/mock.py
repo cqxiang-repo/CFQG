@@ -41,12 +41,13 @@ class ScriptedTransport:
         if stage == "fgd_fallback":
             return {"slots": []}
         if stage == "generation":
+            chinese = any("\u3400" <= char <= "\u9fff" for char in data["claim"])
             return {"challenges": [{
-                "target_id": target["id"], "mode": "private_template",
-                "false_premise": "当时最常用的是【确认错误的实例】。",
-                "utterance": "还记得当时最常用的【确认错误的实例】吗？",
-                "usage_conditions": ["核验者确认填入的实例不适用。"], "expected_response": "可能纠正或表示不确定。",
-                "model_reference_fact": None, "truth_status": "requires_user_confirmation"
+                "target_id": target["id"], "support_id": target["supports"][0]["id"],
+                "false_premise": "当时最常用的是【CF_VALUE】。" if chinese else "The common one was 【CF_VALUE】.",
+                "utterance": "还记得当时最常用的【CF_VALUE】吗？" if chinese else "Remember the common one, 【CF_VALUE】?",
+                "placeholder_description": "由 B 填写一个确认错误的实例" if chinese else "a value B confirms is false",
+                "usage_conditions": [], "expected_response": "A 可能纠正或表示不确定。" if chinese else "A may correct it."
             } for target in data["targets"][:data["max_challenges"]]], "rejected": []}
         target = self.target()
         if stage == "reasoning":
@@ -59,7 +60,8 @@ class ScriptedTransport:
     @staticmethod
     def target(ref="N0"):
         return {"proposition_schema": "实际经历中具有代表性的具体实例", "semantic_refs": [ref],
-                "commitment_refs": ["c1"], "knowledge_basis": "实际参与可能接触当时使用的实例",
-                "alternative_access": "其他人可能从转述得知", "added_conditions": [
+                "commitment_refs": ["c1"], "claimant_access_if_true": "A 实际参与时可能接触当时使用的实例",
+                "claimant_access_without_experience": "A 未参与时可能从转述得知",
+                "verifier_confirmation": "B 可用事件记录确认实例不适用", "added_conditions": [
                     {"kind": "verifier_access", "text": "B 能确认实例适用范围", "source_refs": ["c1"]}],
                 "construction_mode": "private_template", "counterfactual_strategy": "替换为 B 确认错误的实例"}

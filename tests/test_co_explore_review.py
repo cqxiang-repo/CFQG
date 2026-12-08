@@ -105,7 +105,7 @@ class ReasoningReview(TestCase):
 
     def test_node_text_and_request_predicates_survive_packets(self):
         cfg = Config(search=Search(epsilon=0, max_semantic_ops=1, max_replay_steps=3),
-                     budget=Budget(reasoning_max_input=4300))
+                     budget=Budget(reasoning_max_input=3650))
         expansion = {"candidates": [
             {"text": f"第{i}项" + ("本轮交付中的完整节点正文" * 25)[:250], "kind": "situation",
              "participants": {"helper": ["A"]}, "object_refs": ["paper"],

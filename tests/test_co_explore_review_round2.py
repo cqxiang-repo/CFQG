@@ -113,7 +113,7 @@ class FragmentRegressions(TestCase):
 
 
 class SearchRegressions(TestCase):
-    def test_scope_and_knowledge_basis_are_part_of_cache_problem(self):
+    def test_scope_and_claimant_access_if_true_are_part_of_cache_problem(self):
         item = engine(draft=explicit_head())
         original = path()
         original["action"] = {"node_id": "N0", "operator": "expand", "relation": "HasSubEvent"}
@@ -123,14 +123,14 @@ class SearchRegressions(TestCase):
         for patch in ({"actor_scope": ["A"]}, {"object_scope": ["paper"]}, {}):
             proposal = {**original, "action": {**original["action"], **patch}}
             if not patch:
-                proposal["knowledge_basis"] = "执行提交的人知道提交回执。"
+                proposal["claimant_access_if_true"] = "执行提交的人知道提交回执。"
             plan = item.state.plan_child(original_draft(proposal), {"N0"}, [])
             problems.append(item.state.prospective_problem(plan, parent))
         signatures = {item.pool.problem(p, "A1") for p in [parent, *problems]}
         self.assertEqual(len(signatures), 4)
         committed = item.state.commit_child(one)
         self.assertEqual(item.state.paths[committed]["problem_signature"], parent["problem_signature"])
-        distinct_basis = {**original, "knowledge_basis": "执行提交的人知道提交回执。"}
+        distinct_basis = {**original, "claimant_access_if_true": "执行提交的人知道提交回执。"}
         self.assertIsNotNone(item.state.plan_child(original_draft(distinct_basis), {"N0"}, []))
 
     def test_reordered_scope_and_equivalent_basis_do_not_reset_consumption(self):
@@ -138,7 +138,7 @@ class SearchRegressions(TestCase):
         spec = {"node_id": "N0", "operator": "expand", "relation": "HasSubEvent"}
         first = path(action={**spec, "actor_scope": ["A", "B"]})
         second = path(action={**spec, "actor_scope": ["B", "A", "A"]})
-        second["knowledge_basis"] = " " + first["knowledge_basis"] + " "
+        second["claimant_access_if_true"] = " " + first["claimant_access_if_true"] + " "
         plans = [item.state.plan_child(original_draft(draft), {"N0"}, []) for draft in (first, second)]
         version_one = item.state.prospective_problem(plans[0])
         version_two = item.state.prospective_problem(plans[1], version_one)

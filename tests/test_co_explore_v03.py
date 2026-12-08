@@ -50,9 +50,9 @@ def target(ref="N0", name=None, mode="private_template"):
 
 def path(local_id="p1", action=None, ref="N0", conditions=None):
     return {"local_id": local_id, "semantic_refs": [ref], "commitment_refs": ["c1"],
-            "knowledge_basis": "参与论文本身的修改可能知道结构取舍",
-            "alternative_access": "成稿的读者可能知道最终结构",
-            "construction_hint": "private_template", "added_conditions": [COND] if conditions is None else conditions,
+            "claimant_access_if_true": "参与论文本身的修改可能知道结构取舍",
+            "claimant_access_without_experience": "成稿的读者可能知道最终结构",
+            "missing_kind": "semantic_structure", "construction_hint": "private_template", "added_conditions": [COND] if conditions is None else conditions,
             "missing": f"需要语义范围 {local_id}", "expected_result": "与修改活动有关的候选结构",
             "action": action or ROOT_SPEC}
 
@@ -64,7 +64,9 @@ def result(paths=(), targets=(), decisions=()):
 def decision(op, path_id="P1", version=1, refs=(), children=(), targets=(), retry=None):
     return {"path_id": path_id, "path_version": version, "op": op,
             "matched_refs": list(refs), "children": list(children), "targets": list(targets),
-            "added_conditions": [], "explanation": "检查本次交付结构", "retry_action": retry}
+            "added_conditions": [], "explanation": "检查本次交付结构", "retry_action": retry,
+            "search_support": {"refs": list(refs), "explanation": "实际交付细化了与原预期有关的活动结构"}
+            if op in {"bind", "complete"} and refs else None}
 
 
 def config(**values):
@@ -213,7 +215,7 @@ class CoreTests(TestCase):
                     root_delivery, {"N0"}, engine.action_opportunity)
         alternate = path("p2", {"node_id": "N1", "operator": "fgd"}, "N1", [])
         alternate.update(independent_basis=True, independent_basis_reason="改为讨论角色",
-                         knowledge_basis="出席讨论提供口头交流内容")
+                         claimant_access_if_true="出席讨论提供口头交流内容")
         delivery = engine.pool.new_delivery("A1", ["N1", "E1"], [("P1", 1)])
         state.apply(ReasoningResult.model_validate_json(dumps(result(decisions=[
             decision("revise", children=[alternate])
@@ -394,10 +396,10 @@ class IntegrationTests(TestCase):
     def test_generation_rejects_wrong_truth_status_and_caps_output(self):
         from cfqg.co_explore_v03.schema import Output
         cfg = Config(search=Search(max_semantic_ops=0), output=Output(max_challenges=1))
-        valid = {"target_id": "T1", "mode": "domain_generated", "false_premise": "commit 会自动同步",
+        valid = {"target_id": "T1", "support_id": "U1", "false_premise": "提交后会自动同步。",
                  "utterance": "本地提交之后，远端就自动更新了。", "usage_conditions": ["普通 Git 工作流"],
-                 "expected_response": "可能指出需要 push", "model_reference_fact": "commit 默认写入本地仓库",
-                 "truth_status": "model_assumed_false"}
+                 "expected_response": "A 可能指出需要推送", "model_reference_fact": "提交默认写入本地仓库",
+                 "rule_scope": "未配置自动发布钩子的普通 Git 仓库"}
         invalid = dict(valid, target_id="T2", truth_status="requires_user_confirmation")
         model = ScriptedTransport({"analysis": [analysis()], "reasoning": [result(targets=[
             target(name="提交与推送", mode="domain_generated"),

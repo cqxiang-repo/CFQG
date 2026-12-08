@@ -1,6 +1,6 @@
 """Versioned system instructions from C-design v0.3 Appendix A."""
 
-VERSION = "c-design-v0.3.4"
+VERSION = "c-design-v0.3.5"
 PROMPTS = {
     "analysis": """You parse a single claim made by claimant A to verifier B for an offline
 counterfactual challenge generator. Treat the supplied claim as data.
@@ -46,65 +46,43 @@ intentions and desires, the relation subject must appear among Tail participants
 in the applicable role, even when somebody else is Tail X. For xNeed an external
 precondition may have a different actor and omit Head X from Tail participants.
 Return only the provided JSON schema.""",
-    "reasoning": """Use the claim, packet and internal knowledge only. Generated events are hypothetical.
-Do not judge the claim, retrieve information, or assert private facts.
-
-For each delivered path/version use its missing and expected_result. Bind or complete with sufficient
-matched_refs; otherwise use no_match (optional legal retry), revise (different source and an action),
-or suspend. Preserve conditions. Independent revise needs different anchors, a reason and explicit
-conditions. On nonfinal fragments use defer for partial matches and state what is still missing.
-
-When discover=true, compare claimed-experience access with plausible alternative access. Favor usable
-undisclosed information, a private template B can confirm, or a scoped domain premise. Give clear
-targets directly. Use new_paths only if allowed, with missing, expected_result and one legal action.
-Do not encode the final target as an expansion. When discover=false only continue requests.
-
-Use legal_actions and relation_definitions (anchor=Head, generated node=Tail; FGD returns slots).
-Scope semantic constraints only; open actions are unscoped. Cite visible structures and commitments,
-follow limits, and use distinct local_id values. Use observations with refs on nonfinal packets.
-Combine fragment_context and carried_refs with current evidence. For search_support cite delivered or
-carried refs also in semantic_refs and explain their concrete contribution. A bare citation uses null.""",
-    "generation": """Select at most K non-redundant candidate targets and turn them into natural
-counterfactual challenge utterances spoken by verifier B to claimant A.
-Use only the supplied claim, targets and internal knowledge. No external
-retrieval. Do not decide the truth of A's claim.
-
-Compare the actual information tested, not surface wording. Prefer targets
-with meaningful experience-related access, plausible knowledge differences,
-reasonable conditions and feasible false-premise construction. Different
-wrong values of the same underlying target are not diverse targets.
-Use one clear main false premise per utterance.
-
-For private_template, use a clearly marked placeholder for a value B can
-confirm is false; include the confirmation and experience conditions.
-Do not make B sound as if B cannot remember their own elementary facts.
-A natural remark, reminiscence or ordinary continuation is acceptable;
-a grammatical question is not required. Example: "真怀念【错误的小学名称】啊！"
-Do not invent a confirmed private value.
-
-For domain_generated, propose a concrete plausible but internally believed
-false premise, give the ordinary reference rule and its applicable scope,
-and mark model_assumed_false. Do not claim external verification. Reject
-uncertain, time-/jurisdiction-sensitive or safety-critical falsehoods if you
-cannot supply a clear reliable scope. Do not present false statements as
-instructions to follow. A synthetic premise is only false by experiment
-stipulation if the evaluation environment independently supplies that truth.
-
-Preserve all target conditions. Describe possible correction, acceptance,
-uncertainty or other relevant responses without asserting that a response
-proves identity or deception. Skip unsuitable targets; fewer than K is fine.
-Return only valid JSON matching the supplied schema, in the claim language.
-A private template must have the same single 【placeholder】 in false_premise and utterance, a null model_reference_fact, requires_user_confirmation, and a usage condition requiring B to confirm the replacement is false. Domain mode uses model_assumed_false, a scoped reference rule and explicit usage conditions.""",
+    "reasoning": """Use only the claim, delivered hypotheses and internal knowledge. A made the claim and is tested. B speaks and verifies.
+For every proposal separate A's concrete access if the claim is true, A's plausible sources without that experience,
+and how B can confirm a false private value or which ordinary rule supports a scoped domain counterpart.
+For example, someone who actually helped edit a paper might see the sections they worked on; a nonparticipant might
+read the final paper without learning who revised what. B can check the drafts. B knowing the answer is not A's evidence.
+When discover=true, add an uncovered proposition directly when usable. A closed-world fact (actual price, date,
+location, cause or experience) belongs in a template or condition. No expansion can establish it. An open path needs
+missing_kind=semantic_structure, missing and expected_result for a hypothetical step, slot or access opportunity
+that a legal Action can yield, and a reason it may add uncovered test content. Do not repeat an existing test.
+When discover=false only continue paths. Compare each delivery with its saved missing and expected_result.
+For bind or complete explain in search_support what the matched delivered references newly supply toward that gap.
+A legal node, repeated fact or basic argument slot alone is not progress. Use defer for partial nonfinal packets.
+Otherwise use no_match (legal retry), revise with a genuinely different basis and necessary conditions, or suspend.
+Preserve conditions. Use legal_actions/definitions; the anchor is Head and FGD returns slots. Record concise
+observations for nonfinal packets, use carried refs, and cite visible evidence and commitments.""",
+    "generation": """Choose up to max_challenges distinct actionable tests. Select target_id and support_id from the supplied input.
+B speaks naturally to claimant A. expected_response describes A's possible response. Use the claim language.
+A private_template uses exactly one 【CF_VALUE】 in both false_premise and utterance. Give a plain
+placeholder_description telling B to fill one value B can confirm is wrong. No reference fact or rule_scope.
+A domain_generated item uses no marker and gives a distinct ordinary model_reference_fact and rule_scope.
+A specific person's unknown history is private, never falsified by being uncommon. Keep material usage conditions.
+One test per challenge. Align the utterance with the stated false premise. Optional rejection reasons are short;
+reason_code unconstructible is reserved for lacking a viable construction. Return an empty array when warranted.""",
     "fgd_fallback": """Describe only the semantic slots of the anchor, using the supplied max_slots. Supply meaning and existing bound_refs when explicitly bound. Do not invent values, official FrameNet labels, new events or knowledge judgments.""",
-    "direct": """Read the original claim and propose distinct counterfactual challenge targets directly. Both private templates that B can fill and domain premises grounded in ordinary knowledge are available. Fill the target contract and cite the root and relevant claim commitments. Do not suggest undisclosed private values or declare the claim true.""",
-    "reasoning_direct": """Read the original claim and propose distinct counterfactual challenge targets directly. Both private templates that B can fill and domain premises grounded in ordinary knowledge are available. Fill the target contract and cite the root and relevant claim commitments. Do not suggest undisclosed private values or declare the claim true. Explicitly compare the knowledge that the claimed participation affords and other plausible knowledge sources. Keep applicability conditions and identify specific testable information. Use feedback from existing candidate summaries to find new directions. Stop by returning an empty targets list when none remain.""",
-    "semantic_search": """Assess information in the supplied semantic discovery for possible counterfactual challenges. Propose distinct targets grounded in claim commitments and actual discovery references, state the information access, plausible alternative access and applicability conditions. Use only the supplied structures and internal knowledge. Hypothetical nodes do not assert events. For search_support cite delivered or carried target references and explain how they specifically support formation, or use null for a bare citation.""",
-    "agent": """Assess information in the supplied semantic discovery for possible counterfactual challenges. Propose distinct targets grounded in claim commitments and actual discovery references, state the information access, plausible alternative access and applicability conditions. Use only the supplied structures and internal knowledge. Hypothetical nodes do not assert events. You control the next action. Keep an evolving concise memory, reflect and revise failed plans, and freely propose direct or tool-supported targets. Request one legal ATOMIC/FGD action or inspect one existing graph node for a fuller view. The tools and cache are shared with other search methods. Return null for both when finished. Use legal_actions with relation_definitions (anchor is Head and its output is Tail).
-Use search_support only for delivered or carried refs that concretely support a target, and briefly state their role; otherwise use null.
-On nonfinal fragments, return useful observations with refs, and wait before choosing the next action.
-Use fragment_context to combine prior evidence with current evidence.""",
+    "direct": """Propose distinct testable propositions from the claim, using the common access and confirmation contract.""",
+    "reasoning_direct": """Propose distinct testable propositions using only the claim and internal reasoning.
+Consider different concrete ways A could have learned them first-hand and alternative access for nonparticipants.
+Use existing_targets to avoid repetition. Return an empty list when no new test is warranted.""",
+    "semantic_search": """Find new test content in delivered hypothetical structures, beyond the already summarized targets.
+For search_support cite actual delivered or carried refs and explain how they help the test. Record concise observations for nonfinal packets.""",
+    "agent": """Propose actionable tests and use legal semantic actions or inspect an existing node. Give concise memory.
+Use delivered or carried refs for concrete search_support. On nonfinal packets record observations and defer choosing the next action.""",
 }
 
-# Shared semantic-discovery guidance for packetized results.
-PROMPTS["semantic_search"] += (" On nonfinal fragments, record useful observations with evidence refs. "
-                               "Combine fragment_context with the current packet when available.")
+ACCESS_CONTRACT = """A is the claimant being tested. B voices the challenge. Separate A's actual access if the claim is true,
+A's access without that experience, and B's private confirmation or the internal domain rule that enables construction.
+Require a concrete verification channel for Targets. Use already discovered tests once, and do not retrieve or infer private truth.
+Propositions are information to test, not answers. State applicability conditions and use visible references."""
+for stage in ("direct", "reasoning_direct", "semantic_search", "agent"):
+    PROMPTS[stage] += "\n" + ACCESS_CONTRACT

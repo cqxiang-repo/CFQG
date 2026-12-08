@@ -100,7 +100,7 @@ class Engine:
             path = self.state.paths[key[0]]
             conditions = [self.state.conditions[c] for c in path["condition_ids"]]
             paths.append({**{k: path[k] for k in ("id", "version", "semantic_refs", "commitment_refs",
-                         "knowledge_basis", "alternative_access", "missing", "expected_result",
+                         "claimant_access_if_true", "claimant_access_without_experience", "verifier_confirmation", "missing", "expected_result",
                          "construction_hint", "redirect_count")}, "conditions": conditions,
                           "pending_action": path["pending_action"].model_dump(mode="json")})
             anchors.add(path["pending_action"].node_id)
@@ -137,7 +137,7 @@ class Engine:
                            "new_targets": cfg.search.max_new_targets_per_step,
                            "path_proposals": path_proposals,
                            "guided_actions": self.guided_enabled, "cache_feedback": self.feedback_enabled},
-                "existing_targets": [], "other_requests": []}
+                "existing_targets": []}
         data["legal_actions"], data["relation_definitions"] = action_catalog(required)
         if delivery.result_id:
             data["result_status"] = self.pool.results[delivery.result_id]["status"]
@@ -174,11 +174,10 @@ class Engine:
             call = self.pack_fragment_context(call, data, delivery, stage, schema, fragment, structure, cap)
 
         if call.input_tokens <= cap:
-            summaries = [{"id": item["id"], "proposition": item["proposition_schema"]}
+            summaries = [{"id": item["id"], "proposition": item["proposition_schema"], "scope": item["verification_scope"]}
                          for item in self.state.targets.values()]
             add("existing_targets", summaries[::-1])
-            add("other_requests", [spec.model_dump(mode="json")
-                for key, spec in sorted(self.pool.requests.items()) if key not in delivery.requests][:12])
+
             optional = set()
             for ref in sorted(anchors):
                 local = graph.local_context(ref, include_slots=ref == inspect)
@@ -339,7 +338,8 @@ class Engine:
             processed += 1
             draft, ids, status = None, [], "input_budget"
             if not over_cap:
-                self.trace.event("reasoning_started", **packet.export(), stage=stage)
+                self.trace.event("reasoning_started", **packet.export(), stage=stage,
+                                 estimated_input=call.input_tokens)
                 draft, ids, status = self.ledger.ask(call, schema, **self.ledger.reserve())
             problems = {key: self.pool.problem(self.state.paths[key[0]], packet.result_id)
                         for key in packet.requests}
@@ -366,6 +366,7 @@ class Engine:
                 if draft and self.trace.rejected_count > rejected:
                     self.reasoning_failures["reasoning_invalid"] += 1
             elif draft:
+                self.state.proposal_count += len(draft.targets)
                 rejected = self.trace.rejected_count
                 for target in draft.targets[:self.cfg.search.max_new_targets_per_step]:
                     self.state.add_discovered_target(target, visible, packet)
@@ -474,13 +475,39 @@ class Engine:
                 return "semantic_budget_exhausted"
             guided, opened = self.executable_frontiers()
             if not guided and not opened:
+                self.record_frontier([], [], [0, 0])
                 return "no_legal_action"
             choice, call, counts = self.select(guided, opened, c.epsilon)
+            self.record_frontier(guided, opened, counts)
             if choice is None:
                 return "budget_exhausted"
             spec, mode = choice
             self.process_reasoning(self.execute(spec, mode, call, counts))
         return "budget_exhausted"
+
+    def record_frontier(self, guided, opened, counts):
+        if counts[0]:
+            reason = None
+        elif not self.guided_enabled:
+            reason = "guided_disabled"
+        elif not self.pool.requests:
+            reason = "no_active_requests"
+        elif not guided:
+            reason = "active_requests_have_no_eligible_operator_or_attempt"
+        else:
+            reason = "guided_actions_do_not_fit_budget"
+        blocked = []
+        if not counts[0]:
+            for key, spec in sorted(self.pool.requests.items()):
+                cause = ("guided_disabled" if not self.guided_enabled else
+                         "operator_unavailable" if not self.operators.available(spec) else
+                         "base_attempts_exhausted" if not self.pool.can_execute(spec) else
+                         "action_does_not_fit_budget")
+                blocked.append({"path_id": key[0], "path_version": key[1],
+                                "action": spec.model_dump(mode="json"), "reason": cause})
+        self.trace.event("frontier_evaluated", eligible=[len(guided), len(opened)], affordable=counts,
+                         active_requests=len(self.pool.requests), no_guided_reason=reason,
+                         blocked_requests=blocked)
 
     def executable_frontiers(self, *, guided_enabled=None):
         guided, opened = self.pool.frontiers(guided_enabled=guided_enabled)
@@ -618,6 +645,7 @@ class Engine:
         metrics = {"status": status, "stop_reason": stop, "usage": usage,
                    "failure_reason": failure, "reasoning_failures": dict(self.reasoning_failures),
                    "generation_status": self.generation_status,
+                   "target_pool": self.state.target_stats() if self.state else {"proposed": 0, "unique": 0, "merged": 0, "rejected_or_capped": 0},
                    "elapsed_seconds": perf_counter() - self.started,
                    "node_count": len(self.graph.nodes), "edge_count": len(self.graph.edges),
                    "slot_count": len(self.graph.slots), "path_count": len(self.state.paths) if self.state else 0,
@@ -634,7 +662,7 @@ class Engine:
         for name, value in data.items():
             trace.snapshot(name, value)
         files = sorted(p.name for p in trace.directory.iterdir()) if trace.directory else []
-        trace.snapshot("manifest.json", {"schema_version": "0.3", "run_id": trace.run_id,
+        trace.snapshot("manifest.json", {"schema_version": "0.3.5", "run_id": trace.run_id,
                        "method": self.cfg.method, "claim_id": self.claim_id, "seed": self.cfg.seed,
                        "model": getattr(self.ledger.transport, "model", self.cfg.model),
                        "provider": getattr(self.ledger.transport, "contract", {}),

@@ -1,6 +1,6 @@
 """Strict model drafts and public run configuration."""
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
@@ -97,12 +97,14 @@ Conditions = Annotated[list[ConditionDraft], Field(max_length=12)]
 class Grounded(Strict):
     semantic_refs: Refs
     commitment_refs: Refs
-    knowledge_basis: Text
-    alternative_access: Text
+    claimant_access_if_true: Text
+    claimant_access_without_experience: Text
     added_conditions: Conditions
 
 
 class Child(Grounded):
+    verifier_confirmation: Text | None = None
+    missing_kind: Literal["semantic_structure", "world_fact"]
     local_id: ID
     construction_hint: Literal["private_template", "domain_generated", "undetermined"]
     missing: Text
@@ -117,7 +119,14 @@ class SearchSupport(Strict):
     explanation: Text
 
 
+class VerificationScope(Strict):
+    actor_ids: Refs
+    object_ids: Refs
+
+
 class TargetDraft(Grounded):
+    verifier_confirmation: Text
+    verification_scope: VerificationScope | None = None
     proposition_schema: Text
     construction_mode: Mode
     counterfactual_strategy: Text
@@ -130,6 +139,7 @@ class Decision(Strict):
     op: Literal["bind", "complete", "revise", "suspend", "no_match", "defer"]
     matched_refs: Refs
     explanation: Text
+    search_support: SearchSupport | None = None
     added_conditions: Conditions
     children: Annotated[list[Child], Field(max_length=16)]
     targets: Annotated[list[TargetDraft], Field(max_length=20)]
@@ -163,23 +173,26 @@ class AgentResult(DirectResult):
 
 class ChallengeDraft(Strict):
     target_id: ID
-    mode: Mode
+    support_id: ID
     false_premise: Text
     utterance: Text
-    usage_conditions: Annotated[list[Text], Field(max_length=12)]
+    placeholder_description: Text | None = None
+    usage_conditions: Annotated[list[Text], Field(max_length=12)] = Field(default_factory=list)
     expected_response: Text
-    model_reference_fact: Text | None
-    truth_status: Literal["requires_user_confirmation", "model_assumed_false"]
+    model_reference_fact: Text | None = None
+    rule_scope: Text | None = None
 
 
 class Rejection(Strict):
     target_id: ID
-    reason: Text
+    reason: str = ""
+    reason_code: Literal["unconstructible", "redundant", "other"] = "other"
 
 
 class Generation(Strict):
-    challenges: Annotated[list[ChallengeDraft], Field(max_length=40)]
-    rejected: Annotated[list[Rejection], Field(max_length=80)]
+    # Individual items are validated against ChallengeDraft or Rejection after transport.
+    challenges: Annotated[list[Any], Field(max_length=40)]
+    rejected: Annotated[list[Any], Field(max_length=80)]
 
 
 Positive = Annotated[int, Field(gt=0)]

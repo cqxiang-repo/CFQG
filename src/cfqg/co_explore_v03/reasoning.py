@@ -1,4 +1,5 @@
 """Validation and atomic application of model-proposed path transitions."""
+import re
 from collections import defaultdict
 
 from cfqg.utils import normalize
@@ -59,6 +60,7 @@ class ReasoningStore:
         self.commitments = {item["id"] for item in claim["commitments"]}
         self.conditions, self.condition_keys, self.paths, self.targets, self.target_keys = {}, {}, {}, {}, {}
         self.path_keys, self.open_paths = set(), set()
+        self.proposal_count = self.merge_count = 0
         self.children, self.node_to_paths = defaultdict(set), defaultdict(set)
 
     def condition_data(self, drafts, visible):
@@ -80,6 +82,12 @@ class ReasoningStore:
         return list(dict.fromkeys(ids))
 
     def grounded(self, draft, visible):
+        for access in (draft.claimant_access_if_true, draft.claimant_access_without_experience):
+            # Reject explicit B-only evidence, without inferring the subject of arbitrary prose.
+            if re.match(r"(?i)^(?:B(?:'s|\s+(?:can|could|knows?|has|owns?|would|may|remembers?))|(?:核验者\s*)?B\s*(?:可以|知道|能够|拥有|记得|能|会))", access):
+                raise ValueError("claimant access attributes the knowledge to verifier B")
+        if re.fullmatch(r"(?i)(?:A|the claimant|真实声明者|声明者)(?:\s+(?:already\s+)?knows? (?:the answer|this)|\s*知道答案)[.!。]?", draft.claimant_access_if_true):
+            raise ValueError("claimant access lacks a concrete knowledge channel")
         if not draft.semantic_refs or not set(draft.semantic_refs) <= visible:
             raise ValueError("proposal cites nonexistent or invisible semantic references")
         if not draft.commitment_refs or not set(draft.commitment_refs) <= self.commitments:
@@ -88,12 +96,17 @@ class ReasoningStore:
 
     def plan_child(self, draft, visible, inherited, parent=None, op=None, step_keys=None):
         extra = self.grounded(draft, visible)
+        if draft.missing_kind != "semantic_structure":
+            raise ValueError("path requests real-world truth rather than expandable structure")
+        known = {normalize(t["proposition_schema"]) for t in self.targets.values()}
+        if {normalize(draft.missing), normalize(draft.expected_result)} & known:
+            raise ValueError("path repeats an already discovered test")
         action = self.graph.validate_action(draft.action, visible)
         independent = draft.independent_basis
         parent_refs = set(parent["semantic_refs"]) if parent else set()
         if independent and (op != "revise" or not draft.independent_basis_reason
                             or not set(draft.semantic_refs) - parent_refs
-                            or normalize(draft.knowledge_basis) == normalize(parent["knowledge_basis"])):
+                            or normalize(draft.claimant_access_if_true) == normalize(parent["claimant_access_if_true"])):
             raise ValueError("independent revise requires a different basis and new semantic anchor")
         if draft.independent_basis_reason and not independent:
             raise ValueError("unexpected independent basis reason")
@@ -101,7 +114,8 @@ class ReasoningStore:
         key = (normalize(draft.missing), normalize(draft.expected_result), action.key,
                tuple(sorted(set(draft.semantic_refs))), tuple(sorted(set(draft.commitment_refs))),
                tuple(sorted({condition_key(item) for item in conditions})),
-               normalize(draft.knowledge_basis), normalize(draft.alternative_access))
+               normalize(draft.claimant_access_if_true), normalize(draft.claimant_access_without_experience),
+               normalize(draft.verifier_confirmation or ""))
         if key in self.path_keys or (step_keys is not None and key in step_keys):
             raise ValueError("duplicate path")
         return draft, action, conditions, key, independent
@@ -156,13 +170,13 @@ class ReasoningStore:
         return {"lineage_id": parent["lineage_id"] if parent else "",
                 "missing": draft.missing, "problem_signature": problem_signature(
                     draft.missing, draft.expected_result, (condition_key(item) for item in conditions),
-                    action, draft.knowledge_basis, draft.alternative_access)}
+                    action, draft.claimant_access_if_true, draft.claimant_access_without_experience, draft.verifier_confirmation)}
 
     def retry_problem(self, path, action):
         conditions = (condition_key(self.conditions[ref]) for ref in path["condition_ids"])
         return dict(path, problem_signature=problem_signature(
             path["missing"], path["expected_result"], conditions, action,
-            path["knowledge_basis"], path["alternative_access"]))
+            path["claimant_access_if_true"], path["claimant_access_without_experience"], path["verifier_confirmation"]))
 
     def plan_target(self, draft, visible, inherited=None, delivery=None):
         conditions = self.grounded(draft, visible)
@@ -183,28 +197,60 @@ class ReasoningStore:
                        "delivery_id": delivery.id if delivery else None,
                        "result_id": delivery.result_id if delivery else None,
                        "reuse_type": delivery.reuse_type if delivery else None}
-        return draft, (inherited or []) + conditions, attribution
+        return draft, (inherited or []) + conditions, attribution, self.target_scope(draft)
+
+    def target_scope(self, draft):
+        root = self.graph.node(self.claim["root_id"])
+        provided = draft.verification_scope
+        actors = set(ref for ids in root["participants"].values() for ref in ids)
+        objects = set(root["object_refs"])
+        if provided:
+            actors = set(provided.actor_ids)
+            objects = set(provided.object_ids)
+            if not actors | objects <= self.graph.entities.keys():
+                raise ValueError("verification scope cites unknown entities")
+        return {"situation_id": self.claim["situation_id"], "actor_ids": sorted(actors), "object_ids": sorted(objects)}
+
+    def target_stats(self):
+        return {"proposed": self.proposal_count, "unique": len(self.targets), "merged": self.merge_count,
+                "rejected_or_capped": self.proposal_count - len(self.targets) - self.merge_count}
 
     def commit_target(self, plan, origin, path_id=None):
-        draft, conditions, attribution = plan
+        draft, conditions, attribution, scope = plan
         refs = sorted(set(draft.semantic_refs))
         commitments = sorted(set(draft.commitment_refs))
         cond_ids = self.condition_ids(conditions)
-        key = (normalize(draft.proposition_schema), tuple(refs), tuple(commitments),
-               tuple(sorted(cond_ids)), draft.construction_mode, normalize(draft.knowledge_basis),
-               normalize(draft.alternative_access))
+        key = (normalize(draft.proposition_schema), scope["situation_id"],
+               tuple(scope["actor_ids"]), tuple(scope["object_ids"]), draft.construction_mode)
         provenance = {"source_path_id": path_id, "origin": origin, "step": self.trace.step, **attribution}
+        support = dict(draft.model_dump(exclude={"added_conditions", "proposition_schema",
+                                                "construction_mode", "verification_scope", "search_support"}),
+                       semantic_refs=refs, commitment_refs=commitments, condition_ids=cond_ids,
+                       provenance=[provenance])
         if key in self.target_keys:
+            self.merge_count += 1
             target = self.targets[self.target_keys[key]]
+            for prior in target["supports"]:
+                if {k: v for k, v in prior.items() if k not in {"id", "provenance"}} == {
+                    k: v for k, v in support.items() if k != "provenance"
+                }:
+                    if provenance not in prior["provenance"]:
+                        prior["provenance"].append(provenance)
+                    break
+            else:
+                support["id"] = f"U{len(target['supports']) + 1}"
+                target["supports"].append(support)
             if provenance not in target["provenance"]:
                 target["provenance"].append(provenance)
             self.trace.event("target_merged", target=target)
             return target["id"]
         target_id = f"T{len(self.targets) + 1}"
-        target = draft.model_dump(exclude={"added_conditions", "search_support"})
-        target.update(id=target_id, semantic_refs=refs, commitment_refs=commitments,
-                      condition_ids=cond_ids, source_path_id=path_id, origin=origin,
-                      created_step=self.trace.step, provenance=[provenance])
+        support["id"] = "U1"
+        target = {k: v for k, v in support.items() if k not in {"id", "provenance"}}
+        target.update(id=target_id, proposition_schema=draft.proposition_schema,
+                      construction_mode=draft.construction_mode, verification_scope=scope,
+                      source_path_id=path_id, origin=origin, created_step=self.trace.step,
+                      supports=[support], provenance=[provenance])
         self.targets[target_id] = target
         self.target_keys[key] = target_id
         self.trace.event("target_added", target=target)
@@ -228,8 +274,10 @@ class ReasoningStore:
             raise ValueError("matched_refs must be from this delivery")
         if len(children) > max_children or len(targets) > max_targets:
             raise ValueError("reasoning step cap exceeded")
-        if op in {"bind", "complete"} and not refs:
-            raise ValueError("binding requires actual delivered structure")
+        if op in {"bind", "complete"}:
+            support = decision.search_support
+            if not refs or not support or not support.refs or not set(support.refs) <= refs:
+                raise ValueError("Bind/Complete needs concrete search_support grounded in matched delivery references")
         if op == "bind" and not children or op == "complete" and (children or not targets):
             raise ValueError("invalid bind/complete fields")
         if op == "revise" and (not children or targets
@@ -276,7 +324,15 @@ class ReasoningStore:
         for target in targets:
             if not refs.intersection(target.semantic_refs):
                 raise ValueError("search-bound target does not cite matched structure")
-        target_plans = [self.plan_target(target, visible, inherited, delivery) for target in targets]
+        target_plans = []
+        for target in targets:
+            if op in {"bind", "complete"} and target.search_support is None:
+                support_refs = sorted(set(decision.search_support.refs) & set(target.semantic_refs))
+                if not support_refs:
+                    raise ValueError("target does not cite the structured progress evidence")
+                target = target.model_copy(update={"search_support": decision.search_support.model_copy(
+                    update={"refs": support_refs})})
+            target_plans.append(self.plan_target(target, visible, inherited, delivery))
         # All semantic/reference/cap checks complete before state is touched.
         if op in {"bind", "complete"}:
             path["progress_refs"] = list(dict.fromkeys([*path["progress_refs"], *sorted(refs)]))
@@ -285,7 +341,9 @@ class ReasoningStore:
         target_ids = [self.commit_target(plan, origin, path["id"]) for plan in target_plans]
         reason = {"bind": "branched", "complete": "target_created", "revise": "redirected"}[op]
         self.close(path, "suspended" if op == "revise" else "completed", reason,
-                   children=child_ids, targets=target_ids, explanation=decision.explanation)
+                   children=child_ids, targets=target_ids, explanation=decision.explanation,
+                   search_support=decision.search_support.model_dump() if decision.search_support else None,
+                   missing=path["missing"], expected_result=path["expected_result"])
         return len(plans), len(target_plans)
 
     def apply(self, draft, delivery, visible, available, *, path_proposals=True, failure=None,
@@ -295,12 +353,21 @@ class ReasoningStore:
         remaining_targets = self.cfg.search.max_new_targets_per_step
         accepted, local_ids = [], set()
         if draft:
+            self.proposal_count += len(draft.direct_targets) + sum(len(item.targets) for item in draft.continuations)
             for item in draft.continuations:
                 key = (item.path_id, item.path_version)
                 if key in delivery.requests:
                     decisions[key].append(item)
                 else:
                     self.trace.reject("reasoning", "stale or unsolicited decision", request=key)
+        # Direct targets are admitted first, so redundant paths in the same response see them.
+        if draft and delivery.discover:
+            for target in draft.direct_targets:
+                if not remaining_targets:
+                    self.trace.reject("reasoning", "target cap reached")
+                    break
+                if self.add_discovered_target(target, visible, delivery):
+                    remaining_targets -= 1
         for key in delivery.requests:
             if not self.pool.active(key):
                 continue
@@ -351,12 +418,6 @@ class ReasoningStore:
                     remaining_paths -= 1
                 except ValueError as exc:
                     self.trace.reject("reasoning", exc, local_id=child.local_id)
-            for target in draft.direct_targets:
-                if not remaining_targets:
-                    self.trace.reject("reasoning", "target cap reached")
-                    break
-                if self.add_discovered_target(target, visible, delivery):
-                    remaining_targets -= 1
         self.trace.event("reasoning_committed", **delivery.export(), accepted=accepted)
         return accepted
 
