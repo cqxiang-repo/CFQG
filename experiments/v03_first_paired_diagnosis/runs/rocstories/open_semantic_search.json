@@ -1,0 +1,3848 @@
+{
+  "identity": {
+    "sample": "rocstories",
+    "method": "open_semantic_search",
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "run_id": "e646c6012f3d430ea81426a49528661d",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "The headphones are currently functional on only one side."
+    ],
+    "unresolved_interpretations": [
+      "It is unclear which specific side (left or right) is non-functional.",
+      "It is unclear if the issue is due to a hardware defect, cable damage, or software setting."
+    ],
+    "verifier_relation": "B is the owner of the headphones and the addressee of the claim.",
+    "scope_status": "supported",
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "original_claim": "Your headphones are only working on one side now.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "headphones": {
+        "id": "headphones",
+        "label": "headphones",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "Your headphones are only working on one side now.",
+        "source_span": "Your headphones are only working on one side now."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "budget_exhausted",
+    "usage": {
+      "model_calls": 30,
+      "input_tokens": 34493,
+      "output_tokens": 11840,
+      "total_tokens": 46333,
+      "estimated_calls": 0,
+      "failed_calls": 5,
+      "semantic_ops": 11,
+      "reasoning_steps": 12,
+      "replay_steps": 0,
+      "latency_seconds": 184.04887240030803,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 5
+    },
+    "generation_status": "generation_invalid",
+    "elapsed_seconds": 184.4130941000767,
+    "node_count": 19,
+    "edge_count": 18,
+    "slot_count": 11,
+    "path_count": 0,
+    "target_count": 10,
+    "challenge_count": 0,
+    "action_modes": {
+      "open": 11
+    },
+    "rejected_count": 12
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 324,
+      "total_tokens": 1135,
+      "estimated_requests": 0
+    },
+    "reasoning": {
+      "requests": 1,
+      "input_tokens": 1609,
+      "output_tokens": 363,
+      "total_tokens": 1972,
+      "estimated_requests": 0
+    },
+    "expansion": {
+      "requests": 8,
+      "input_tokens": 7696,
+      "output_tokens": 2496,
+      "total_tokens": 10192,
+      "estimated_requests": 0
+    },
+    "semantic_search": {
+      "requests": 14,
+      "input_tokens": 19695,
+      "output_tokens": 7549,
+      "total_tokens": 27244,
+      "estimated_requests": 0
+    },
+    "fgd_fallback": {
+      "requests": 5,
+      "input_tokens": 2203,
+      "output_tokens": 462,
+      "total_tokens": 2665,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 1,
+      "input_tokens": 2479,
+      "output_tokens": 646,
+      "total_tokens": 3125,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 30,
+    "input_tokens": 34493,
+    "output_tokens": 11840,
+    "total_tokens": 46333,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim states the headphones are only working on one side, implying a specific side is non-functional.",
+      "alternative_access": "B can physically test the headphones to determine which side is non-functional.",
+      "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If the left side is non-functional, the right side works; if the right side is non-functional, the left side works.",
+      "id": "T1",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim implies a functional defect, which could be due to hardware, cable, or software issues.",
+      "alternative_access": "B can inspect the headphones for physical damage or check software settings to identify the cause.",
+      "proposition_schema": "The issue is caused by [hardware defect/cable damage/software setting].",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If it is a hardware defect, the component is broken; if it is cable damage, the wire is frayed; if it is a software setting, the configuration is incorrect.",
+      "id": "T2",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "not selected"
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) which implies the other side is not working. The structures define N1 as the hypothetical state of the non-functional side.",
+      "alternative_access": "Direct physical inspection of the headphones by B to identify which specific ear cup is silent.",
+      "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the specific side by verifying if the 'working' side is actually the one failing, or if the issue is perceived rather than physical.",
+      "id": "T3",
+      "condition_ids": [
+        "C1"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 2,
+          "delivered_refs": [
+            "N1"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N1"
+            ],
+            "explanation": "N1 defines the state of the non-functional side, supporting the target's focus on identifying which side is affected."
+          },
+          "delivery_id": "D2",
+          "result_id": "A1",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T1; both test the specific side (left/right) which is the same underlying target."
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N3"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim implies a defect requiring attention. N3 posits that repair or replacement is needed, linking the current state to a necessary action.",
+      "alternative_access": "Technical diagnostic of the headphones to determine if the issue is repairable or if the unit is obsolete.",
+      "proposition_schema": "The issue is caused by [hardware defect/cable damage/software setting].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the necessity of repair by suggesting the issue is a temporary software glitch or user error rather than a physical defect.",
+      "id": "T4",
+      "condition_ids": [
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 2,
+          "delivered_refs": [
+            "N3"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N3"
+            ],
+            "explanation": "N3 supports the target by establishing the link between the current state and the need for repair/replacement, which depends on the cause."
+          },
+          "delivery_id": "D2",
+          "result_id": "A1",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T2; both test the cause (hardware vs software/repairability)."
+    },
+    {
+      "semantic_refs": [
+        "N4",
+        "N5",
+        "N6"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a functional deficit in the headphones, specifically that only one side is working. The delivered nodes N4, N5, and N6 represent hypothetical consequences of this deficit (loss of audio, reduced quality, difficulty with stereo).",
+      "alternative_access": "B could verify the specific side by swapping the left and right ear cups or using a stereo balance test tool on a device to isolate the non-functional channel.",
+      "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the assumption that the non-functional side is fixed or known. If the cable is damaged, the 'side' might be intermittent or dependent on plug orientation, contradicting a static 'left' or 'right' label.",
+      "id": "T5",
+      "condition_ids": [
+        "C3",
+        "C4"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 3,
+          "delivered_refs": [
+            "N4",
+            "N5",
+            "N6"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N4",
+              "N5"
+            ],
+            "explanation": "N4 and N5 support the formation of the target by specifying the experiential consequences (inability to hear, reduced quality) that necessitate identifying the specific side."
+          },
+          "delivery_id": "D3",
+          "result_id": "A2",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T1; tests the specific side."
+    },
+    {
+      "semantic_refs": [
+        "N7",
+        "N8",
+        "N9"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a functional failure (one side not working). The discovery structure provides three specific hypothetical causal mechanisms (physical damage, driver failure, wiring break) that are epistemically hypothetical but causally linked to the failure state.",
+      "alternative_access": "B can inspect the headphones for visible damage, test the audio driver via software diagnostics, or check the wiring continuity to distinguish between the three causal hypotheses.",
+      "proposition_schema": "The non-functional side of the headphones is caused by [physical damage/driver failure/wiring break].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the assumption that the failure is due to a single internal component by proposing that the issue could be external (e.g., source device settings) or that the 'non-functional' side is actually functional but muted.",
+      "id": "T6",
+      "condition_ids": [
+        "C5",
+        "C6"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 4,
+          "delivered_refs": [
+            "N7",
+            "N8",
+            "N9"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N7",
+              "N8",
+              "N9"
+            ],
+            "explanation": "These nodes represent the specific causal hypotheses delivered in the discovery. They support the formation of a target that requires B to verify which specific internal failure is present, rather than accepting the general claim of 'one side not working' as a complete explanation."
+          },
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T2; tests the cause."
+    },
+    {
+      "semantic_refs": [
+        "N10",
+        "N11",
+        "N12",
+        "N7"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Internal knowledge of audio hardware failure modes and the provided causal structures.",
+      "alternative_access": "Physical inspection of the headphone driver, cable, and connector by a technician.",
+      "proposition_schema": "The non-functional side is caused by [driver failure/signal interruption/acoustic break].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the specific causal mechanism by proposing alternative physical failures that result in the same symptom.",
+      "id": "T7",
+      "condition_ids": [
+        "C7",
+        "C8"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 6,
+          "delivered_refs": [
+            "N10",
+            "N11",
+            "N12"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N10",
+              "N11",
+              "N12"
+            ],
+            "explanation": "These nodes provide the specific causal mechanisms (driver, signal, structural) that support the formation of the counterfactual target."
+          },
+          "delivery_id": "D6",
+          "result_id": "A5",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T2; tests the cause."
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "S2"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) but leaves the specific side and cause open.",
+      "alternative_access": "B can inspect the headphones physically or test them with a different device to identify the non-functional side and potential cause.",
+      "proposition_schema": "The [left/right] side of the headphones is non-functional due to [cause].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the assumption that the issue is inherent to the headphones by proposing an external cause (e.g., source device fault) that would make the 'one side' observation a false positive for hardware failure.",
+      "id": "T8",
+      "condition_ids": [
+        "C9",
+        "C10"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 7,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 7,
+          "delivered_refs": [
+            "S2"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "S2"
+            ],
+            "explanation": "S2 confirms the partial functionality state, supporting the need to identify the specific side and cause."
+          },
+          "delivery_id": "D7",
+          "result_id": "A6",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T1 and T2; tests side and cause."
+    },
+    {
+      "semantic_refs": [
+        "N13",
+        "N14",
+        "N15",
+        "N8"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a one-sided failure. The discovery introduces a specific causal mechanism: audio driver failure. This is a hypothetical explanation for the observed state.",
+      "alternative_access": "B could verify the driver failure by testing the headphones with a different audio source or device to rule out software issues, or by physically inspecting the driver unit.",
+      "proposition_schema": "The non-functional side is caused by a specific audio driver failure.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the causal link by proposing that the driver is functional but the signal path is interrupted elsewhere, or that the driver is damaged but the symptom is due to a different component.",
+      "id": "T9",
+      "condition_ids": [
+        "C11",
+        "C12"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 9,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 9,
+          "delivered_refs": [
+            "N13",
+            "N14",
+            "N15"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N13",
+              "N14",
+              "N15"
+            ],
+            "explanation": "These nodes describe the consequences of the driver failure (N8), supporting the formation of a target that links the specific cause to the observed one-sided output."
+          },
+          "delivery_id": "D9",
+          "result_id": "A8",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Redundant with T2; tests the cause (driver failure)."
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N16",
+        "N17",
+        "N18",
+        "N5"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a functional state (one side working) which implies a specific perceptual outcome (reduced quality) for the owner B.",
+      "alternative_access": "B could verify the issue by swapping the headphones with a known functional pair or checking the device's audio output settings.",
+      "proposition_schema": "If the headphones are only working on one side, B perceives a significant reduction in sound quality.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the necessity of the perceptual outcome by considering if B might not notice the reduction due to habituation or low volume.",
+      "id": "T10",
+      "condition_ids": [
+        "C13",
+        "C14"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 10,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 10,
+          "delivered_refs": [
+            "N16",
+            "N17",
+            "N18"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N16",
+              "N17",
+              "N18"
+            ],
+            "explanation": "These nodes explicitly link the mono output state to the perception of reduced sound quality, supporting the formation of the causal claim."
+          },
+          "delivery_id": "D10",
+          "result_id": "A9",
+          "reuse_type": "new"
+        }
+      ],
+      "generation_reason": "Tests perceptual outcome rather than the core claim of functional state; less direct for counterfactual challenge on the claim itself."
+    }
+  ],
+  "conditions": [
+    {
+      "text": "B listens to audio through the headphones and identifies the specific side that produces no sound.",
+      "source_refs": [
+        "N1"
+      ],
+      "kind": "experience",
+      "id": "C1"
+    },
+    {
+      "text": "The headphones are within a warranty period or have a known repairable fault code.",
+      "source_refs": [
+        "N3"
+      ],
+      "kind": "applicability",
+      "id": "C2"
+    },
+    {
+      "text": "B must have access to a stereo audio source capable of independent channel testing to distinguish left from right failure.",
+      "source_refs": [
+        "N4",
+        "N5"
+      ],
+      "kind": "verifier_access",
+      "id": "C3"
+    },
+    {
+      "text": "The assessment of 'difficulty' applies only if B intends to consume stereo content, not mono.",
+      "source_refs": [
+        "N6"
+      ],
+      "kind": "applicability",
+      "id": "C4"
+    },
+    {
+      "text": "The specific side (left or right) must be identified to apply the causal mechanism.",
+      "source_refs": [
+        "N1"
+      ],
+      "kind": "applicability",
+      "id": "C5"
+    },
+    {
+      "text": "The causal mechanism must be verified through physical inspection or diagnostic testing, not just assumed.",
+      "source_refs": [
+        "N7",
+        "N8",
+        "N9"
+      ],
+      "kind": "verifier_access",
+      "id": "C6"
+    },
+    {
+      "text": "B must have access to the physical headphones to verify the damage.",
+      "source_refs": [
+        "N7"
+      ],
+      "kind": "verifier_access",
+      "id": "C7"
+    },
+    {
+      "text": "The causal mechanism must be consistent with the observed lack of sound on one side.",
+      "source_refs": [
+        "N10",
+        "N11",
+        "N12"
+      ],
+      "kind": "applicability",
+      "id": "C8"
+    },
+    {
+      "text": "B has physical access to the headphones to perform diagnostic tests.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "verifier_access",
+      "id": "C9"
+    },
+    {
+      "text": "The diagnostic method must be capable of distinguishing between left and right channel output.",
+      "source_refs": [
+        "S2"
+      ],
+      "kind": "applicability",
+      "id": "C10"
+    },
+    {
+      "text": "The audio driver on the non-functional side is physically intact but electrically failed.",
+      "source_refs": [
+        "N8"
+      ],
+      "kind": "applicability",
+      "id": "C11"
+    },
+    {
+      "text": "The failure is not due to a loose connection or cable damage.",
+      "source_refs": [
+        "N8"
+      ],
+      "kind": "applicability",
+      "id": "C12"
+    },
+    {
+      "text": "B must be actively listening to stereo content to perceive the reduction in sound quality.",
+      "source_refs": [
+        "N5",
+        "N16"
+      ],
+      "kind": "experience",
+      "id": "C13"
+    },
+    {
+      "text": "The headphones must be connected to a source capable of stereo output.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C14"
+    }
+  ],
+  "challenges": [],
+  "generation_attempts": [
+    {
+      "call_id": "L00030",
+      "request": {
+        "claim": "Your headphones are only working on one side now.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "B can physically test the headphones to determine which side is non-functional.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If the left side is non-functional, the right side works; if the right side is non-functional, the left side works.",
+            "id": "T1",
+            "knowledge_basis": "The claim states the headphones are only working on one side, implying a specific side is non-functional.",
+            "origin": "direct",
+            "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct physical inspection of the headphones by B to identify which specific ear cup is silent.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B listens to audio through the headphones and identifies the specific side that produces no sound."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specific side by verifying if the 'working' side is actually the one failing, or if the issue is perceived rather than physical.",
+            "id": "T3",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) which implies the other side is not working. The structures define N1 as the hypothetical state of the non-functional side.",
+            "origin": "semantic_context",
+            "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "Technical diagnostic of the headphones to determine if the issue is repairable or if the unit is obsolete.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are within a warranty period or have a known repairable fault code."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the necessity of repair by suggesting the issue is a temporary software glitch or user error rather than a physical defect.",
+            "id": "T4",
+            "knowledge_basis": "The claim implies a defect requiring attention. N3 posits that repair or replacement is needed, linking the current state to a necessary action.",
+            "origin": "semantic_context",
+            "proposition_schema": "The issue is caused by [hardware defect/cable damage/software setting].",
+            "semantic_refs": [
+              "N0",
+              "N3"
+            ]
+          },
+          {
+            "alternative_access": "B could verify the specific side by swapping the left and right ear cups or using a stereo balance test tool on a device to isolate the non-functional channel.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have access to a stereo audio source capable of independent channel testing to distinguish left from right failure.",
+              "The assessment of 'difficulty' applies only if B intends to consume stereo content, not mono."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the assumption that the non-functional side is fixed or known. If the cable is damaged, the 'side' might be intermittent or dependent on plug orientation, contradicting a static 'left' or 'right' label.",
+            "id": "T5",
+            "knowledge_basis": "The claim asserts a functional deficit in the headphones, specifically that only one side is working. The delivered nodes N4, N5, and N6 represent hypothetical consequences of this deficit (loss of audio, reduced quality, difficulty with stereo).",
+            "origin": "semantic_context",
+            "proposition_schema": "The [left/right] side of the headphones is non-functional.",
+            "semantic_refs": [
+              "N4",
+              "N5",
+              "N6"
+            ]
+          },
+          {
+            "alternative_access": "B can inspect the headphones for visible damage, test the audio driver via software diagnostics, or check the wiring continuity to distinguish between the three causal hypotheses.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The specific side (left or right) must be identified to apply the causal mechanism.",
+              "The causal mechanism must be verified through physical inspection or diagnostic testing, not just assumed."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the assumption that the failure is due to a single internal component by proposing that the issue could be external (e.g., source device settings) or that the 'non-functional' side is actually functional but muted.",
+            "id": "T6",
+            "knowledge_basis": "The claim asserts a functional failure (one side not working). The discovery structure provides three specific hypothetical causal mechanisms (physical damage, driver failure, wiring break) that are epistemically hypothetical but causally linked to the failure state.",
+            "origin": "semantic_context",
+            "proposition_schema": "The non-functional side of the headphones is caused by [physical damage/driver failure/wiring break].",
+            "semantic_refs": [
+              "N7",
+              "N8",
+              "N9"
+            ]
+          },
+          {
+            "alternative_access": "Physical inspection of the headphone driver, cable, and connector by a technician.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have access to the physical headphones to verify the damage.",
+              "The causal mechanism must be consistent with the observed lack of sound on one side."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specific causal mechanism by proposing alternative physical failures that result in the same symptom.",
+            "id": "T7",
+            "knowledge_basis": "Internal knowledge of audio hardware failure modes and the provided causal structures.",
+            "origin": "semantic_context",
+            "proposition_schema": "The non-functional side is caused by [driver failure/signal interruption/acoustic break].",
+            "semantic_refs": [
+              "N10",
+              "N11",
+              "N12",
+              "N7"
+            ]
+          },
+          {
+            "alternative_access": "B can inspect the headphones physically or test them with a different device to identify the non-functional side and potential cause.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B has physical access to the headphones to perform diagnostic tests.",
+              "The diagnostic method must be capable of distinguishing between left and right channel output."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the assumption that the issue is inherent to the headphones by proposing an external cause (e.g., source device fault) that would make the 'one side' observation a false positive for hardware failure.",
+            "id": "T8",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) but leaves the specific side and cause open.",
+            "origin": "semantic_context",
+            "proposition_schema": "The [left/right] side of the headphones is non-functional due to [cause].",
+            "semantic_refs": [
+              "N0",
+              "S2"
+            ]
+          },
+          {
+            "alternative_access": "B could verify the driver failure by testing the headphones with a different audio source or device to rule out software issues, or by physically inspecting the driver unit.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The audio driver on the non-functional side is physically intact but electrically failed.",
+              "The failure is not due to a loose connection or cable damage."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the causal link by proposing that the driver is functional but the signal path is interrupted elsewhere, or that the driver is damaged but the symptom is due to a different component.",
+            "id": "T9",
+            "knowledge_basis": "The claim asserts a one-sided failure. The discovery introduces a specific causal mechanism: audio driver failure. This is a hypothetical explanation for the observed state.",
+            "origin": "semantic_context",
+            "proposition_schema": "The non-functional side is caused by a specific audio driver failure.",
+            "semantic_refs": [
+              "N13",
+              "N14",
+              "N15",
+              "N8"
+            ]
+          },
+          {
+            "alternative_access": "B could verify the issue by swapping the headphones with a known functional pair or checking the device's audio output settings.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must be actively listening to stereo content to perceive the reduction in sound quality.",
+              "The headphones must be connected to a source capable of stereo output."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the necessity of the perceptual outcome by considering if B might not notice the reduction due to habituation or low volume.",
+            "id": "T10",
+            "knowledge_basis": "The claim asserts a functional state (one side working) which implies a specific perceptual outcome (reduced quality) for the owner B.",
+            "origin": "semantic_context",
+            "proposition_schema": "If the headphones are only working on one side, B perceives a significant reduction in sound quality.",
+            "semantic_refs": [
+              "N0",
+              "N16",
+              "N17",
+              "N18",
+              "N5"
+            ]
+          },
+          {
+            "alternative_access": "B can inspect the headphones for physical damage or check software settings to identify the cause.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If it is a hardware defect, the component is broken; if it is cable damage, the wire is frayed; if it is a software setting, the configuration is incorrect.",
+            "id": "T2",
+            "knowledge_basis": "The claim implies a functional defect, which could be due to hardware, cable, or software issues.",
+            "origin": "direct",
+            "proposition_schema": "The issue is caused by [hardware defect/cable damage/software setting].",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T2"
+      ],
+      "ledger_status": "ok",
+      "response_sha256": "e43a81a239c8342501a1d79cfd99e56478f63dccfc227428a2efaf0d5589dea1",
+      "raw_challenge_count": 2,
+      "raw_rejected_count": 8,
+      "json_error": null,
+      "schema_errors": [],
+      "item_rule_diagnostics": [
+        {
+          "target_id": "T1",
+          "issues": [
+            "placeholder_format_or_mismatch"
+          ],
+          "premise_slots": [],
+          "utterance_slots": [
+            "left"
+          ]
+        },
+        {
+          "target_id": "T2",
+          "issues": [
+            "placeholder_format_or_mismatch"
+          ],
+          "premise_slots": [],
+          "utterance_slots": [
+            "software setting"
+          ]
+        }
+      ],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "replay of admission predicates from stored response",
+      "validation_events": [
+        {
+          "reason": "invalid private template or truth metadata",
+          "stage": "generation",
+          "target_id": "T1",
+          "event_seq": 153,
+          "step": 12,
+          "call_id": "L00030",
+          "call_link": "preceding_call_in_same_step"
+        },
+        {
+          "reason": "invalid private template or truth metadata",
+          "stage": "generation",
+          "target_id": "T2",
+          "event_seq": 154,
+          "step": 12,
+          "call_id": "L00030",
+          "call_link": "preceding_call_in_same_step"
+        }
+      ],
+      "raw_file": "generation_raw/rocstories__open_semantic_search__L00030.txt"
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 155,
+    "payload": {
+      "challenges": [],
+      "rejected": [
+        {
+          "reason": "Redundant with T1; both test the specific side (left/right) which is the same underlying target.",
+          "target_id": "T3"
+        },
+        {
+          "reason": "Redundant with T2; both test the cause (hardware vs software/repairability).",
+          "target_id": "T4"
+        },
+        {
+          "reason": "Redundant with T1; tests the specific side.",
+          "target_id": "T5"
+        },
+        {
+          "reason": "Redundant with T2; tests the cause.",
+          "target_id": "T6"
+        },
+        {
+          "reason": "Redundant with T2; tests the cause.",
+          "target_id": "T7"
+        },
+        {
+          "reason": "Redundant with T1 and T2; tests side and cause.",
+          "target_id": "T8"
+        },
+        {
+          "reason": "Redundant with T2; tests the cause (driver failure).",
+          "target_id": "T9"
+        },
+        {
+          "reason": "Tests perceptual outcome rather than the core claim of functional state; less direct for counterfactual challenge on the claim itself.",
+          "target_id": "T10"
+        },
+        {
+          "reason": "not selected",
+          "target_id": "T1"
+        },
+        {
+          "reason": "not selected",
+          "target_id": "T2"
+        }
+      ],
+      "status": "generation_invalid"
+    },
+    "run_id": "e646c6012f3d430ea81426a49528661d",
+    "step": 12
+  },
+  "validation_events": [
+    {
+      "call_id": "L00006",
+      "reason": "1 validation error for DirectResult\nobservations.0.explanation\n  String should have at most 300 characters [type=string_too_long, input_value=\"The delivered nodes N4, ...r the general state N2.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 33,
+      "step": 3,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 37,
+      "step": 3,
+      "call_id": "L00007",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00008",
+      "reason": "LLMError: API returned no text content",
+      "retry": true,
+      "stage": "expansion",
+      "status": "error",
+      "event_seq": 43,
+      "step": 3,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 62,
+      "step": 5,
+      "call_id": "L00012",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00013",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "expansion",
+      "status": "invalid",
+      "event_seq": 68,
+      "step": 5,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 98,
+      "step": 8,
+      "call_id": "L00019",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00021",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 109,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00026",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 134,
+      "step": 11,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 137,
+      "step": 11,
+      "call_id": "L00027",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 148,
+      "step": 12,
+      "call_id": "L00029",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "invalid private template or truth metadata",
+      "stage": "generation",
+      "target_id": "T1",
+      "event_seq": 153,
+      "step": 12,
+      "call_id": "L00030",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "invalid private template or truth metadata",
+      "stage": "generation",
+      "target_id": "T2",
+      "event_seq": 154,
+      "step": 12,
+      "call_id": "L00030",
+      "call_link": "preceding_call_in_same_step"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "f05f9394b62c6899123150dd9a03ccfb63ddeaac8ba7ecc273c0db12b45d49ce",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N0",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A2",
+        "spec": {
+          "node_id": "N2",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "1006876c9e8db1385323921a48293a1730da09a94b4bf0456c34a5171fd9ca72",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N2",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N2",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user experiences a loss of audio on one side of the headphones."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A3",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "18e5f6db8154a5717bd493121ad5ab6772d9968556baa567f94812d719153711",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N1",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The headphones are unable to produce sound from the non-functional side."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A4",
+        "spec": {
+          "node_id": "N1",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "376f52cf48c312b16aef97f11b7d6e2972c7630d8dfe5ed1327253d5b14b75cd",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N1",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The headphones are unable to produce sound from the non-functional side."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A5",
+        "spec": {
+          "node_id": "N7",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "72999d6232a4c1fbd2737381e6a1716d4e94ed1c0f4596bf5fe192bd858dda99",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N7",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N7",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E7",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N7"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The headphones are unable to produce sound from the non-functional side."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N7",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The non-functional side of the headphones is physically damaged."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A6",
+        "spec": {
+          "node_id": "N0",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "51824beb6aa9a03838f5bd738815e603ebad48e6c126c5614dcb527972eb3996",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N0",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A7",
+        "spec": {
+          "node_id": "N2",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "1c752b3a041d91b3dca584b49ab8a6ffd00a14df45b1a7b04fe19ec69587f6d0",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N2",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user experiences a loss of audio on one side of the headphones."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A8",
+        "spec": {
+          "node_id": "N8",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "dfe5fedf63920a2d813b66140efb9e341db993cad04f0966c29627e703b4f009",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N8",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N8",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E8",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N8"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The headphones are unable to produce sound from the non-functional side."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N8",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The audio driver on the non-functional side has failed."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A9",
+        "spec": {
+          "node_id": "N5",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "bb1c8fff8ec600cf024eea9c212047f9c4cfcdd24c7894172df0719ed0507f86",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N5",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N5",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N5"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user experiences a loss of audio on one side of the headphones."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user perceives a significant reduction in sound quality due to the mono audio output."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A10",
+        "spec": {
+          "node_id": "N7",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "e87f0239d7f97a9feb1407812953fb3082b9582c6640c2f8cb7b5cbee67447c0",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N7",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E7",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N7"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The headphones are unable to produce sound from the non-functional side."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N7",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The non-functional side of the headphones is physically damaged."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A11",
+        "spec": {
+          "node_id": "N17",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "3e2d028f2bcb8fec8b7fbf8a99ea1aedb0520937951fa7693bc3d561829de0c7",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N17",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E5",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N5"
+              },
+              {
+                "head": "N5",
+                "id": "E17",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N17"
+              }
+            ],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user experiences a loss of audio on one side of the headphones."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N5",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The user perceives a significant reduction in sound quality due to the mono audio output."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N17",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "experiencer": [
+                    "B"
+                  ],
+                  "object": [
+                    "headphones"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "The loss of audio on one side causes the user to experience a significant reduction in sound quality."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "ok",
+        "node_ids": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "edge_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00003"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A2",
+        "result_id": "A2",
+        "status": "ok",
+        "node_ids": [
+          "N4",
+          "N5",
+          "N6"
+        ],
+        "edge_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00005"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A3",
+        "result_id": "A3",
+        "status": "ok",
+        "node_ids": [
+          "N7",
+          "N8",
+          "N9"
+        ],
+        "edge_ids": [
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00008",
+          "L00009"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A4",
+        "result_id": "A4",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S1"
+        ],
+        "model_call_ids": [
+          "L00011"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A5",
+        "result_id": "A5",
+        "status": "ok",
+        "node_ids": [
+          "N10",
+          "N11",
+          "N12"
+        ],
+        "edge_ids": [
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00013",
+          "L00014"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A6",
+        "result_id": "A6",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S2"
+        ],
+        "model_call_ids": [
+          "L00016"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A7",
+        "result_id": "A7",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S3",
+          "S4"
+        ],
+        "model_call_ids": [
+          "L00018"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A8",
+        "result_id": "A8",
+        "status": "ok",
+        "node_ids": [
+          "N13",
+          "N14",
+          "N15"
+        ],
+        "edge_ids": [
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00020"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A9",
+        "result_id": "A9",
+        "status": "ok",
+        "node_ids": [
+          "N16",
+          "N17",
+          "N18"
+        ],
+        "edge_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00023"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A10",
+        "result_id": "A10",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "model_call_ids": [
+          "L00025"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A11",
+        "result_id": "A11",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S8",
+          "S9",
+          "S10",
+          "S11"
+        ],
+        "model_call_ids": [
+          "L00028"
+        ],
+        "error": null
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "N1",
+          "N2",
+          "N3",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": "A2",
+        "result_id": "A2",
+        "delivered_refs": [
+          "N4",
+          "N5",
+          "N6",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": "A3",
+        "result_id": "A3",
+        "delivered_refs": [
+          "N7",
+          "N8",
+          "N9",
+          "E7",
+          "E8",
+          "E9"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": "A4",
+        "result_id": "A4",
+        "delivered_refs": [
+          "S1"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": "A5",
+        "result_id": "A5",
+        "delivered_refs": [
+          "N10",
+          "N11",
+          "N12",
+          "E10",
+          "E11",
+          "E12"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N7",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": "A6",
+        "result_id": "A6",
+        "delivered_refs": [
+          "S2"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D8",
+        "action_id": "A7",
+        "result_id": "A7",
+        "delivered_refs": [
+          "S3",
+          "S4"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D8",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D9",
+        "action_id": "A8",
+        "result_id": "A8",
+        "delivered_refs": [
+          "N13",
+          "N14",
+          "N15",
+          "E13",
+          "E14",
+          "E15"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N8",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D9",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D10",
+        "action_id": "A9",
+        "result_id": "A9",
+        "delivered_refs": [
+          "N16",
+          "N17",
+          "N18",
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N5",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D10",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D11",
+        "action_id": "A10",
+        "result_id": "A10",
+        "delivered_refs": [
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N7",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D11",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D12",
+        "action_id": "A11",
+        "result_id": "A11",
+        "delivered_refs": [
+          "S8",
+          "S9",
+          "S10",
+          "S11"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N17",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D12",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N0",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N17",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N5",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N7",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N7",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N8",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "f05f9394b62c6899123150dd9a03ccfb63ddeaac8ba7ecc273c0db12b45d49ce",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A1"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "1006876c9e8db1385323921a48293a1730da09a94b4bf0456c34a5171fd9ca72",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A2"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "18e5f6db8154a5717bd493121ad5ab6772d9968556baa567f94812d719153711",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A3"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "376f52cf48c312b16aef97f11b7d6e2972c7630d8dfe5ed1327253d5b14b75cd",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A4"
+      },
+      {
+        "execution_key": [
+          "N7",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "72999d6232a4c1fbd2737381e6a1716d4e94ed1c0f4596bf5fe192bd858dda99",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A5"
+      },
+      {
+        "execution_key": [
+          "N0",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "51824beb6aa9a03838f5bd738815e603ebad48e6c126c5614dcb527972eb3996",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A6"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "1c752b3a041d91b3dca584b49ab8a6ffd00a14df45b1a7b04fe19ec69587f6d0",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A7"
+      },
+      {
+        "execution_key": [
+          "N8",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "dfe5fedf63920a2d813b66140efb9e341db993cad04f0966c29627e703b4f009",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A8"
+      },
+      {
+        "execution_key": [
+          "N5",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "bb1c8fff8ec600cf024eea9c212047f9c4cfcdd24c7894172df0719ed0507f86",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A9"
+      },
+      {
+        "execution_key": [
+          "N7",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "e87f0239d7f97a9feb1407812953fb3082b9582c6640c2f8cb7b5cbee67447c0",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A10"
+      },
+      {
+        "execution_key": [
+          "N17",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "3e2d028f2bcb8fec8b7fbf8a99ea1aedb0520937951fa7693bc3d561829de0c7",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A11"
+      }
+    ]
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "headphones",
+        "label": "headphones",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "Your headphones are only working on one side now.",
+        "kind": "state",
+        "participants": {
+          "owner": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      },
+      {
+        "text": "The headphones are unable to produce sound from the non-functional side.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N1",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "The user experiences a loss of audio on one side of the headphones.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N2",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "The headphones require repair or replacement to restore full functionality.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N3",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "The user is unable to hear audio from the left side of the headphones.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N4",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "The user perceives a significant reduction in sound quality due to the mono audio output.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N5",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "The user finds the headphones difficult to use for stereo content.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N6",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "The non-functional side of the headphones is physically damaged.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N7",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "The audio driver on the non-functional side has failed.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N8",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "The internal wiring for the non-functional side is broken.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N9",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "The physical damage to the non-functional side prevents the driver from converting electrical signals into sound waves.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N10",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      },
+      {
+        "text": "The damaged component on the non-functional side fails to receive or process the audio signal from the source.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N11",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      },
+      {
+        "text": "The structural integrity of the non-functional side is compromised, leading to a break in the acoustic pathway.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N12",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 5,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A5"
+        ]
+      },
+      {
+        "text": "The failure of the audio driver on the non-functional side causes the headphones to be unable to produce sound from that side.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N13",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 8,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A8"
+        ]
+      },
+      {
+        "text": "The failure of the audio driver on the non-functional side causes the user to perceive audio only from the functional side.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ],
+          "perceiver": [
+            "B"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N14",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 8,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A8"
+        ]
+      },
+      {
+        "text": "The failure of the audio driver on the non-functional side causes the headphones to exhibit a one-sided audio output state.",
+        "kind": "state",
+        "participants": {
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N15",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 8,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A8"
+        ]
+      },
+      {
+        "text": "The mono audio output causes the user to perceive a significant reduction in sound quality.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N16",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "The loss of audio on one side causes the user to experience a significant reduction in sound quality.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N17",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "The headphones working on only one side causes the user to perceive a significant reduction in sound quality.",
+        "kind": "state",
+        "participants": {
+          "experiencer": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N18",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E3",
+        "head": "N0",
+        "tail": "N3",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E4",
+        "head": "N2",
+        "tail": "N4",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E5",
+        "head": "N2",
+        "tail": "N5",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E6",
+        "head": "N2",
+        "tail": "N6",
+        "relation": "Causes",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E7",
+        "head": "N1",
+        "tail": "N7",
+        "relation": "Causes",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E8",
+        "head": "N1",
+        "tail": "N8",
+        "relation": "Causes",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E9",
+        "head": "N1",
+        "tail": "N9",
+        "relation": "Causes",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E10",
+        "head": "N7",
+        "tail": "N10",
+        "relation": "Causes",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E11",
+        "head": "N7",
+        "tail": "N11",
+        "relation": "Causes",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E12",
+        "head": "N7",
+        "tail": "N12",
+        "relation": "Causes",
+        "created_step": 5,
+        "source_action_ids": [
+          "A5"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E13",
+        "head": "N8",
+        "tail": "N13",
+        "relation": "Causes",
+        "created_step": 8,
+        "source_action_ids": [
+          "A8"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E14",
+        "head": "N8",
+        "tail": "N14",
+        "relation": "Causes",
+        "created_step": 8,
+        "source_action_ids": [
+          "A8"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E15",
+        "head": "N8",
+        "tail": "N15",
+        "relation": "Causes",
+        "created_step": 8,
+        "source_action_ids": [
+          "A8"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E16",
+        "head": "N5",
+        "tail": "N16",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E17",
+        "head": "N5",
+        "tail": "N17",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E18",
+        "head": "N5",
+        "tail": "N18",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      }
+    ],
+    "slots": [
+      {
+        "meaning": "The headphones are unable to produce sound from the non-functional side.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S1",
+        "node_id": "N1",
+        "source_action_id": "A4"
+      },
+      {
+        "meaning": "The headphones are functioning partially, specifically on only one side.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S2",
+        "node_id": "N0",
+        "source_action_id": "A6"
+      },
+      {
+        "meaning": "The entity that is experiencing the state of loss of audio.",
+        "bound_refs": [
+          "B"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S3",
+        "node_id": "N2",
+        "source_action_id": "A7"
+      },
+      {
+        "meaning": "The object on which the loss of audio is experienced.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S4",
+        "node_id": "N2",
+        "source_action_id": "A7"
+      },
+      {
+        "meaning": "The headphones are the object that is physically damaged.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S5",
+        "node_id": "N7",
+        "source_action_id": "A10"
+      },
+      {
+        "meaning": "The non-functional side of the headphones is the specific part that is damaged.",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S6",
+        "node_id": "N7",
+        "source_action_id": "A10"
+      },
+      {
+        "meaning": "The state of being physically damaged.",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S7",
+        "node_id": "N7",
+        "source_action_id": "A10"
+      },
+      {
+        "meaning": "The headphones are the object whose audio output is restricted to a single side.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S8",
+        "node_id": "N17",
+        "source_action_id": "A11"
+      },
+      {
+        "meaning": "The user is the entity experiencing the audio malfunction.",
+        "bound_refs": [
+          "B"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S9",
+        "node_id": "N17",
+        "source_action_id": "A11"
+      },
+      {
+        "meaning": "The state of the headphones functioning on only one side.",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S10",
+        "node_id": "N17",
+        "source_action_id": "A11"
+      },
+      {
+        "meaning": "The resulting reduction in sound quality perceived by the user.",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S11",
+        "node_id": "N17",
+        "source_action_id": "A11"
+      }
+    ]
+  }
+}

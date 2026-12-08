@@ -1,0 +1,1395 @@
+{
+  "identity": {
+    "sample": "rocstories",
+    "method": "strong_search_agent",
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "run_id": "2b7090c3f2404c4a82d4421b68e5f7b7",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "The headphones are currently functional on only one side."
+    ],
+    "unresolved_interpretations": [
+      "It is unclear which specific side (left or right) is non-functional.",
+      "It is unclear if the issue is due to a hardware defect, cable damage, or software setting."
+    ],
+    "verifier_relation": "B is the owner of the headphones and the addressee of the claim.",
+    "scope_status": "supported",
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "original_claim": "Your headphones are only working on one side now.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "headphones": {
+        "id": "headphones",
+        "label": "headphones",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "Your headphones are only working on one side now.",
+        "source_span": "Your headphones are only working on one side now."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "agent_no_decision",
+    "usage": {
+      "model_calls": 16,
+      "input_tokens": 21532,
+      "output_tokens": 6452,
+      "total_tokens": 27984,
+      "estimated_calls": 0,
+      "failed_calls": 6,
+      "semantic_ops": 1,
+      "reasoning_steps": 9,
+      "replay_steps": 0,
+      "latency_seconds": 99.40597759967204,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 1
+    },
+    "generation_status": "generation_invalid",
+    "elapsed_seconds": 99.56824419996701,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 1,
+    "path_count": 0,
+    "target_count": 8,
+    "challenge_count": 0,
+    "action_modes": {
+      "guided": 1
+    },
+    "rejected_count": 14
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 324,
+      "total_tokens": 1135,
+      "estimated_requests": 0
+    },
+    "agent": {
+      "requests": 12,
+      "input_tokens": 16680,
+      "output_tokens": 4498,
+      "total_tokens": 21178,
+      "estimated_requests": 0
+    },
+    "fgd_fallback": {
+      "requests": 1,
+      "input_tokens": 307,
+      "output_tokens": 53,
+      "total_tokens": 360,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 2,
+      "input_tokens": 3734,
+      "output_tokens": 1577,
+      "total_tokens": 5311,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 16,
+    "input_tokens": 21532,
+    "output_tokens": 6452,
+    "total_tokens": 27984,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state of the headphones (one side working). A counterfactual target would explore the alternative state where both sides are functional or neither is, to test the robustness of the 'only one side' constraint.",
+      "alternative_access": "The verifier B could check the headphones by plugging them into a different device to rule out software issues, or by inspecting the cable for physical damage.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the specific functional limitation to create a baseline of full functionality, then assess what evidence would distinguish the claimed state from the counterfactual.",
+      "id": "T1",
+      "condition_ids": [
+        "C1",
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "S1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) and implies the other is not. The counterfactual requires evaluating the negation of this state.",
+      "alternative_access": "Direct inspection of the headphones' audio output on both sides by the owner B.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's validity.",
+      "id": "T2",
+      "condition_ids": [
+        "C3",
+        "C4"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 2,
+          "delivered_refs": [
+            "S1"
+          ],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": "A1",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+      "alternative_access": "B could inspect the headphones physically or test them with a different device to verify the functional state.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+      "id": "T3",
+      "condition_ids": [
+        "C5"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 3,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D3",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+      "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's falsity.",
+      "id": "T4",
+      "condition_ids": [
+        "C3"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+      "alternative_access": "If the headphones were working on both sides, the claim would be false.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+      "id": "T5",
+      "condition_ids": [
+        "C6"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+      "alternative_access": "Inspecting the specific side (left/right) or the cause (hardware/software) to verify the 'one side' constraint.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the functional state to test the claim's falsity.",
+      "id": "T6",
+      "condition_ids": [
+        "C7"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one side working) of the headphones.",
+      "alternative_access": "If the headphones were fully functional (both sides working), the claim would be false.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the claim's falsity.",
+      "id": "T7",
+      "condition_ids": [
+        "C8"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 7,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 7,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D7",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific functional state (one-side only) of the headphones.",
+      "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+      "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Negate the functional state to test the truth conditions of the claim.",
+      "id": "T8",
+      "condition_ids": [
+        "C3"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 8,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 8,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D8",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "The headphones are connected to a functioning audio source.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C1"
+    },
+    {
+      "text": "The user has checked the volume settings for both channels.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C2"
+    },
+    {
+      "text": "The headphones are connected to a functional audio source.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C3"
+    },
+    {
+      "text": "The volume is set to a level where audio is audible.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C4"
+    },
+    {
+      "text": "The headphones are tested with a functional audio source.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C5"
+    },
+    {
+      "text": "The headphones are functional on both the left and right sides.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C6"
+    },
+    {
+      "text": "The headphones are currently functional on only one side.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C7"
+    },
+    {
+      "text": "The headphones are currently functional on both sides.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C8"
+    }
+  ],
+  "challenges": [],
+  "generation_attempts": [
+    {
+      "call_id": "L00015",
+      "request": {
+        "claim": "Your headphones are only working on one side now.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "The verifier B could check the headphones by plugging them into a different device to rule out software issues, or by inspecting the cable for physical damage.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functioning audio source.",
+              "The user has checked the volume settings for both channels."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation to create a baseline of full functionality, then assess what evidence would distinguish the claimed state from the counterfactual.",
+            "id": "T1",
+            "knowledge_basis": "The claim asserts a specific functional state of the headphones (one side working). A counterfactual target would explore the alternative state where both sides are functional or neither is, to test the robustness of the 'only one side' constraint.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct inspection of the headphones' audio output on both sides by the owner B.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source.",
+              "The volume is set to a level where audio is audible."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's validity.",
+            "id": "T2",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) and implies the other is not. The counterfactual requires evaluating the negation of this state.",
+            "origin": "semantic_context",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0",
+              "S1"
+            ]
+          },
+          {
+            "alternative_access": "B could inspect the headphones physically or test them with a different device to verify the functional state.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are tested with a functional audio source."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+            "id": "T3",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's falsity.",
+            "id": "T4",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "If the headphones were working on both sides, the claim would be false.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are functional on both the left and right sides."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+            "id": "T5",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Inspecting the specific side (left/right) or the cause (hardware/software) to verify the 'one side' constraint.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are currently functional on only one side."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state to test the claim's falsity.",
+            "id": "T6",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "If the headphones were fully functional (both sides working), the claim would be false.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are currently functional on both sides."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the claim's falsity.",
+            "id": "T7",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) of the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state to test the truth conditions of the claim.",
+            "id": "T8",
+            "knowledge_basis": "The claim asserts a specific functional state (one-side only) of the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "94d4e3ae79a4047029ab68953e27cd08140b0515d123bf3afb995d4a14d9202d",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 8,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 680
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 429
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 398
+        },
+        {
+          "location": "rejected.3.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 725
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00015",
+          "reason": "4 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires a pr...-existing private fact.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Similar to T1, this targ...for this type of claim.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is redundant...lenge moot or circular.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.3.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target uses 'domain...B would plausibly hold.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": true,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 83,
+          "step": 9,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/rocstories__strong_search_agent__L00015.txt"
+    },
+    {
+      "call_id": "L00016",
+      "request": {
+        "claim": "Your headphones are only working on one side now.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "The verifier B could check the headphones by plugging them into a different device to rule out software issues, or by inspecting the cable for physical damage.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functioning audio source.",
+              "The user has checked the volume settings for both channels."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation to create a baseline of full functionality, then assess what evidence would distinguish the claimed state from the counterfactual.",
+            "id": "T1",
+            "knowledge_basis": "The claim asserts a specific functional state of the headphones (one side working). A counterfactual target would explore the alternative state where both sides are functional or neither is, to test the robustness of the 'only one side' constraint.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct inspection of the headphones' audio output on both sides by the owner B.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source.",
+              "The volume is set to a level where audio is audible."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's validity.",
+            "id": "T2",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) and implies the other is not. The counterfactual requires evaluating the negation of this state.",
+            "origin": "semantic_context",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0",
+              "S1"
+            ]
+          },
+          {
+            "alternative_access": "B could inspect the headphones physically or test them with a different device to verify the functional state.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are tested with a functional audio source."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+            "id": "T3",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the functional state of the non-working side to test the claim's falsity.",
+            "id": "T4",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "If the headphones were working on both sides, the claim would be false.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are functional on both the left and right sides."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the truth conditions of the claim.",
+            "id": "T5",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Inspecting the specific side (left/right) or the cause (hardware/software) to verify the 'one side' constraint.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are currently functional on only one side."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state to test the claim's falsity.",
+            "id": "T6",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) for the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "If the headphones were fully functional (both sides working), the claim would be false.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are currently functional on both sides."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the specific functional limitation (one side) to test the claim's falsity.",
+            "id": "T7",
+            "knowledge_basis": "The claim asserts a specific functional state (one side working) of the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Direct physical inspection of the headphones by B to verify audio output on both sides.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The headphones are connected to a functional audio source."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Negate the functional state to test the truth conditions of the claim.",
+            "id": "T8",
+            "knowledge_basis": "The claim asserts a specific functional state (one-side only) of the headphones.",
+            "origin": "direct",
+            "proposition_schema": "If the headphones were working on both sides, the claim 'only working on one side' would be false.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "77afe6d76b7d85f7ef32207a6b18a6ae1ac8d8c164cdfe380fb71b85ce8c2ff2",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 8,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 508
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 424
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 335
+        },
+        {
+          "location": "rejected.3.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 571
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00016",
+          "reason": "4 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires a pr...ependently of the test.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Similar to T1, this targ...like a guess or a test.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is redundant...a current device state.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.3.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is marked as...using a reference rule.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": false,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 86,
+          "step": 9,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/rocstories__strong_search_agent__L00016.txt"
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 87,
+    "payload": {
+      "challenges": [],
+      "rejected": [],
+      "status": "invalid"
+    },
+    "run_id": "2b7090c3f2404c4a82d4421b68e5f7b7",
+    "step": 9
+  },
+  "validation_events": [
+    {
+      "reason": "FGD does not accept relation or scope",
+      "stage": "agent",
+      "event_seq": 22,
+      "step": 2,
+      "call_id": "L00004",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 29,
+      "step": 3,
+      "call_id": "L00005",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00006",
+      "reason": "1 validation error for AgentResult\nmemory\n  String should have at most 300 characters [type=string_too_long, input_value='Claim: Headphones only w...further actions needed.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "agent",
+      "status": "invalid",
+      "event_seq": 33,
+      "step": 4,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 39,
+      "step": 4,
+      "call_id": "L00007",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 46,
+      "step": 5,
+      "call_id": "L00008",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 53,
+      "step": 6,
+      "call_id": "L00009",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00010",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "agent",
+      "status": "invalid",
+      "event_seq": 57,
+      "step": 7,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 63,
+      "step": 7,
+      "call_id": "L00011",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "action exhausted",
+      "spec": {
+        "actor_scope": [],
+        "node_id": "N0",
+        "object_scope": [],
+        "operator": "fgd",
+        "relation": null
+      },
+      "stage": "agent",
+      "event_seq": 70,
+      "step": 8,
+      "call_id": "L00012",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00013",
+      "reason": "1 validation error for AgentResult\nmemory\n  String should have at most 300 characters [type=string_too_long, input_value='Claim: Headphones only w...r deeper decomposition.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "agent",
+      "status": "invalid",
+      "event_seq": 74,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00014",
+      "reason": "1 validation error for AgentResult\nmemory\n  String should have at most 300 characters [type=string_too_long, input_value='Claim: Headphones only w...his simple state claim.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "agent",
+      "status": "invalid",
+      "event_seq": 77,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "delivery": "D9",
+      "reason": "reasoning_invalid",
+      "stage": "agent",
+      "event_seq": 78,
+      "step": 9,
+      "call_id": "L00014",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00015",
+      "reason": "4 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires a pr...-existing private fact.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Similar to T1, this targ...for this type of claim.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is redundant...lenge moot or circular.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.3.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target uses 'domain...B would plausibly hold.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 83,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00016",
+      "reason": "4 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires a pr...ependently of the test.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Similar to T1, this targ...like a guess or a test.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is redundant...a current device state.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.3.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"This target is marked as...using a reference rule.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 86,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "guided",
+        "input_hash": "51824beb6aa9a03838f5bd738815e603ebad48e6c126c5614dcb527972eb3996",
+        "config_hash": "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826",
+        "context_snapshot": {
+          "anchor_id": "N0",
+          "claim": "Your headphones are only working on one side now.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "headphones",
+                "kind": "object",
+                "label": "headphones"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": null
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "state",
+                "object_refs": [
+                  "headphones"
+                ],
+                "participants": {
+                  "object": [
+                    "headphones"
+                  ],
+                  "owner": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "Your headphones are only working on one side now."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S1"
+        ],
+        "model_call_ids": [
+          "L00003"
+        ],
+        "error": null
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "S1"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D8",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D8",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D9",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D9",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "51824beb6aa9a03838f5bd738815e603ebad48e6c126c5614dcb527972eb3996",
+          "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826"
+        ],
+        "result_id": "A1"
+      }
+    ]
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "headphones",
+        "label": "headphones",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "Your headphones are only working on one side now.",
+        "kind": "state",
+        "participants": {
+          "owner": [
+            "B"
+          ],
+          "object": [
+            "headphones"
+          ]
+        },
+        "object_refs": [
+          "headphones"
+        ],
+        "atomic_roles": {
+          "x": null,
+          "others": []
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": [
+      {
+        "meaning": "The headphones are functioning partially, specifically on only one side.",
+        "bound_refs": [
+          "headphones"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S1",
+        "node_id": "N0",
+        "source_action_id": "A1"
+      }
+    ]
+  }
+}

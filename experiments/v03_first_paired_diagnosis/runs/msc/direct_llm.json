@@ -1,0 +1,585 @@
+{
+  "identity": {
+    "sample": "msc",
+    "method": "direct_llm",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "run_id": "d47975cc97a249f782fa5be325af5de4",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "4b47c7c686890c166fc99353d369d33947bd3c1687db0df2f90aed756d565fe8"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "A claims B issued an invitation.",
+      "The invitation includes a visit.",
+      "The invitation includes meeting animals owned by B."
+    ],
+    "unresolved_interpretations": [
+      "The specific animals are not identified.",
+      "The location of the visit is not specified.",
+      "The timing of the invitation is not specified."
+    ],
+    "verifier_relation": "B is the alleged inviter and owner of the animals.",
+    "scope_status": "supported",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "original_claim": "You invited me to visit and meet your animals.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "E1": {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "You invited me to visit and meet your animals.",
+        "source_span": "You invited me to visit and meet your animals."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "direct_complete",
+    "usage": {
+      "model_calls": 4,
+      "input_tokens": 3790,
+      "output_tokens": 1699,
+      "total_tokens": 5489,
+      "estimated_calls": 0,
+      "failed_calls": 2,
+      "semantic_ops": 0,
+      "reasoning_steps": 1,
+      "replay_steps": 0,
+      "latency_seconds": 27.388866599998437,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {},
+    "generation_status": "generation_invalid",
+    "elapsed_seconds": 27.40607829997316,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 3,
+    "challenge_count": 0,
+    "action_modes": {},
+    "rejected_count": 2
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 342,
+      "total_tokens": 1153,
+      "estimated_requests": 0
+    },
+    "direct": {
+      "requests": 1,
+      "input_tokens": 873,
+      "output_tokens": 575,
+      "total_tokens": 1448,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 2,
+      "input_tokens": 2106,
+      "output_tokens": 782,
+      "total_tokens": 2888,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 4,
+    "input_tokens": 3790,
+    "output_tokens": 1699,
+    "total_tokens": 5489,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Ordinary social norms regarding invitations and property ownership.",
+      "alternative_access": "B's digital communication logs or witness testimony.",
+      "proposition_schema": "B did not invite A to visit or meet animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Negate the core act of invitation to test the claim's dependency on B's action.",
+      "id": "T1",
+      "condition_ids": [
+        "C1"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Legal and social definitions of property ownership.",
+      "alternative_access": "Records of animal registration or veterinary records.",
+      "proposition_schema": "B invited A to meet animals that B does not own.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the ownership premise to see if the invitation remains coherent or valid.",
+      "id": "T2",
+      "condition_ids": [
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Standard interpretation of 'visit' implies a physical location.",
+      "alternative_access": "GPS data or location history of A and B.",
+      "proposition_schema": "B invited A to a virtual interaction, not a physical visit.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Alter the mode of interaction to test if 'visit' is strictly physical in this context.",
+      "id": "T3",
+      "condition_ids": [
+        "C3"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "B did not send any message or speak to A regarding a visit.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C1"
+    },
+    {
+      "text": "B does not own any animals at the time of the alleged invitation.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C2"
+    },
+    {
+      "text": "The invitation was for a virtual meeting, not a physical visit.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C3"
+    }
+  ],
+  "challenges": [],
+  "generation_attempts": [
+    {
+      "call_id": "L00003",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "B's digital communication logs or witness testimony.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B did not send any message or speak to A regarding a visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the core act of invitation to test the claim's dependency on B's action.",
+            "id": "T1",
+            "knowledge_basis": "Ordinary social norms regarding invitations and property ownership.",
+            "origin": "direct",
+            "proposition_schema": "B did not invite A to visit or meet animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Records of animal registration or veterinary records.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B does not own any animals at the time of the alleged invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the ownership premise to see if the invitation remains coherent or valid.",
+            "id": "T2",
+            "knowledge_basis": "Legal and social definitions of property ownership.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to meet animals that B does not own.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "GPS data or location history of A and B.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was for a virtual meeting, not a physical visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Alter the mode of interaction to test if 'visit' is strictly physical in this context.",
+            "id": "T3",
+            "knowledge_basis": "Standard interpretation of 'visit' implies a physical location.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to a virtual interaction, not a physical visit.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "ac16871d00c7617e4911283be4631dd9a2da39db465f1b31de446218f95037e0",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 3,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 614
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 523
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 622
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00003",
+          "reason": "3 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...h wall of the roleplay.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target relies on B n...r alternative scenario.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target suggests the ...e to the claim's truth.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": true,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 15,
+          "step": 1,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__direct_llm__L00003.txt"
+    },
+    {
+      "call_id": "L00004",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "B's digital communication logs or witness testimony.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B did not send any message or speak to A regarding a visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the core act of invitation to test the claim's dependency on B's action.",
+            "id": "T1",
+            "knowledge_basis": "Ordinary social norms regarding invitations and property ownership.",
+            "origin": "direct",
+            "proposition_schema": "B did not invite A to visit or meet animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Records of animal registration or veterinary records.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B does not own any animals at the time of the alleged invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the ownership premise to see if the invitation remains coherent or valid.",
+            "id": "T2",
+            "knowledge_basis": "Legal and social definitions of property ownership.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to meet animals that B does not own.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "GPS data or location history of A and B.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was for a virtual meeting, not a physical visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Alter the mode of interaction to test if 'visit' is strictly physical in this context.",
+            "id": "T3",
+            "knowledge_basis": "Standard interpretation of 'visit' implies a physical location.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to a virtual interaction, not a physical visit.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "eaf962e422e7fad153ca2b8a50ff0ff73e67e621abd50c4e7222d8cf250373ab",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 3,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 546
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 397
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 328
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00004",
+          "reason": "3 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...onfirmed private value.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target assumes B doe...-assumed false premise.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value='The target assumes the i...-assumed false premise.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": false,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 18,
+          "step": 1,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__direct_llm__L00004.txt"
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 19,
+    "payload": {
+      "challenges": [],
+      "rejected": [],
+      "status": "invalid"
+    },
+    "run_id": "d47975cc97a249f782fa5be325af5de4",
+    "step": 1
+  },
+  "validation_events": [
+    {
+      "call_id": "L00003",
+      "reason": "3 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...h wall of the roleplay.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target relies on B n...r alternative scenario.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target suggests the ...e to the claim's truth.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 15,
+      "step": 1,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00004",
+      "reason": "3 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...onfirmed private value.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target assumes B doe...-assumed false premise.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value='The target assumes the i...-assumed false premise.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 18,
+      "step": 1,
+      "call_link": "recorded_call_id"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [],
+    "results": [],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [],
+    "cache": []
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "You invited me to visit and meet your animals.",
+        "kind": "situation",
+        "participants": {
+          "inviter": [
+            "B"
+          ],
+          "invitee": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": []
+  }
+}

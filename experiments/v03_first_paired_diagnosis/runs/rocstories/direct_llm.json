@@ -1,0 +1,115 @@
+{
+  "identity": {
+    "sample": "rocstories",
+    "method": "direct_llm",
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "run_id": "83362c21a50f4582ad385f17e5f9b856",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "4b47c7c686890c166fc99353d369d33947bd3c1687db0df2f90aed756d565fe8"
+  },
+  "initialization": {
+    "state": "rejected",
+    "event_seq": null,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": [
+      {
+        "reason": "supported claim lacks a commitment",
+        "stage": "analysis",
+        "event_seq": 3,
+        "step": 0,
+        "call_id": "L00001",
+        "call_link": "preceding_call_in_same_step"
+      }
+    ]
+  },
+  "claim": {
+    "claim_id": "ROCStories-5303b605df8dd205e3ae",
+    "original_claim": "Your headphones are only working on one side now."
+  },
+  "metrics": {
+    "status": "error",
+    "stop_reason": "analysis_invalid",
+    "usage": {
+      "model_calls": 1,
+      "input_tokens": 811,
+      "output_tokens": 249,
+      "total_tokens": 1060,
+      "estimated_calls": 0,
+      "failed_calls": 0,
+      "semantic_ops": 0,
+      "reasoning_steps": 0,
+      "replay_steps": 0,
+      "latency_seconds": 3.8961770000169054,
+      "budget_overrun": false
+    },
+    "failure_reason": "analysis_invalid",
+    "reasoning_failures": {},
+    "generation_status": null,
+    "elapsed_seconds": 3.9008038999745622,
+    "node_count": 0,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 0,
+    "challenge_count": 0,
+    "action_modes": {},
+    "rejected_count": 1
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 249,
+      "total_tokens": 1060,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 1,
+    "input_tokens": 811,
+    "output_tokens": 249,
+    "total_tokens": 1060,
+    "estimated_requests": 0
+  },
+  "targets": [],
+  "conditions": [],
+  "challenges": [],
+  "generation_attempts": [],
+  "generation_commit": null,
+  "validation_events": [
+    {
+      "reason": "supported claim lacks a commitment",
+      "stage": "analysis",
+      "event_seq": 3,
+      "step": 0,
+      "call_id": "L00001",
+      "call_link": "preceding_call_in_same_step"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [],
+    "results": [],
+    "deliveries": [],
+    "delivery_progress": [],
+    "base_attempts": [],
+    "cache": []
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": null,
+    "entities": [],
+    "nodes": [],
+    "edges": [],
+    "slots": []
+  }
+}

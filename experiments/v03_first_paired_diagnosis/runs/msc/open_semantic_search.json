@@ -1,0 +1,4589 @@
+{
+  "identity": {
+    "sample": "msc",
+    "method": "open_semantic_search",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "run_id": "1c425b5fc39a4d81b96021132db42a6f",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "A claims B issued an invitation.",
+      "The invitation includes a visit.",
+      "The invitation includes meeting animals owned by B."
+    ],
+    "unresolved_interpretations": [
+      "The specific animals are not identified.",
+      "The location of the visit is not specified.",
+      "The timing of the invitation is not specified."
+    ],
+    "verifier_relation": "B is the alleged inviter and owner of the animals.",
+    "scope_status": "supported",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "original_claim": "You invited me to visit and meet your animals.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "E1": {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "You invited me to visit and meet your animals.",
+        "source_span": "You invited me to visit and meet your animals."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "budget_exhausted",
+    "usage": {
+      "model_calls": 26,
+      "input_tokens": 35743,
+      "output_tokens": 18017,
+      "total_tokens": 53760,
+      "estimated_calls": 0,
+      "failed_calls": 5,
+      "semantic_ops": 10,
+      "reasoning_steps": 11,
+      "replay_steps": 0,
+      "latency_seconds": 255.6827211001655,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {
+      "reasoning_invalid": 6
+    },
+    "generation_status": "generation_invalid",
+    "elapsed_seconds": 256.9220598000102,
+    "node_count": 15,
+    "edge_count": 14,
+    "slot_count": 2,
+    "path_count": 0,
+    "target_count": 19,
+    "challenge_count": 0,
+    "action_modes": {
+      "open": 10
+    },
+    "rejected_count": 29
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 342,
+      "total_tokens": 1153,
+      "estimated_requests": 0
+    },
+    "reasoning": {
+      "requests": 1,
+      "input_tokens": 1858,
+      "output_tokens": 765,
+      "total_tokens": 2623,
+      "estimated_requests": 0
+    },
+    "expansion": {
+      "requests": 9,
+      "input_tokens": 8757,
+      "output_tokens": 3238,
+      "total_tokens": 11995,
+      "estimated_requests": 0
+    },
+    "semantic_search": {
+      "requests": 12,
+      "input_tokens": 17319,
+      "output_tokens": 10476,
+      "total_tokens": 27795,
+      "estimated_requests": 0
+    },
+    "fgd_fallback": {
+      "requests": 1,
+      "input_tokens": 598,
+      "output_tokens": 78,
+      "total_tokens": 676,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 2,
+      "input_tokens": 6400,
+      "output_tokens": 3118,
+      "total_tokens": 9518,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 26,
+    "input_tokens": 35743,
+    "output_tokens": 18017,
+    "total_tokens": 53760,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's private communication records or memory of the specific invitation details.",
+      "alternative_access": "B can confirm the specific animals, location, and timing from their own records or memory.",
+      "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If B did not issue the invitation, the specific details (animals, location, time) would not exist in B's records.",
+      "id": "T1",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of their own property and animal ownership.",
+      "alternative_access": "B can verify the existence and identity of the animals they own.",
+      "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If B did not own these animals, the invitation to meet them would be factually impossible.",
+      "id": "T2",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the interaction with A.",
+      "alternative_access": "B can recall the context and timing of the invitation.",
+      "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If the invitation was not made by B, A's claim of being invited would lack a source.",
+      "id": "T3",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's intent in issuing the invitation.",
+      "alternative_access": "B can articulate their motivation for inviting A.",
+      "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If B had no intent to invite, the action of inviting would not have occurred.",
+      "id": "T4",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the location of the animals.",
+      "alternative_access": "B can specify where the animals are kept.",
+      "proposition_schema": "The animals are located at [specific address/farm/petting zoo].",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "If the location is not specified or accessible, the visit cannot be fulfilled as described.",
+      "id": "T5",
+      "condition_ids": [],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "E1",
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts an invitation to meet animals, but the specific identity of the animals is unresolved.",
+      "alternative_access": "B can provide a list of animals or a photo album showing the specific animals available for meeting.",
+      "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "If the animals were not available, the invitation to meet them would be invalid or require rescheduling.",
+      "id": "T6",
+      "condition_ids": [
+        "C1"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim implies a specific location for the visit, but the location is not specified in the original claim.",
+      "alternative_access": "B can provide the address or name of the location where the animals are kept.",
+      "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "If the location was not accessible, the visit could not have occurred as described.",
+      "id": "T7",
+      "condition_ids": [
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The timing of the invitation and visit is not specified, which is a key detail for verification.",
+      "alternative_access": "B can provide the date and time of the invitation and the planned visit.",
+      "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "If the timing was not agreed upon, the invitation would lack a concrete plan.",
+      "id": "T8",
+      "condition_ids": [
+        "C3"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The purpose of the invitation is not explicitly stated, though it is implied to be meeting the animals.",
+      "alternative_access": "B can clarify the specific purpose or context of the invitation.",
+      "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "If the purpose was different (e.g., business), the nature of the visit would change.",
+      "id": "T9",
+      "condition_ids": [
+        "C4"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1",
+        "N6",
+        "N7",
+        "N8"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The sequence of events (arrival, entry, greeting) is hypothetical and depends on the visit actually taking place.",
+      "alternative_access": "B can confirm if the visit occurred and describe the sequence of events.",
+      "proposition_schema": "A visited B's location to meet E1, involving arrival, entry, and greeting.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "If the visit did not occur, the hypothetical nodes N6-N8 would not be realized.",
+      "id": "T10",
+      "condition_ids": [
+        "C5"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 4,
+          "delivered_refs": [
+            "N6",
+            "N7",
+            "N8"
+          ],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": "A3",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts an invitation to visit and meet animals. The structure N1 describes the hypothetical visit event. The counterfactual targets the specific location and animals, which are unresolved in the claim.",
+      "alternative_access": "B provides a specific address and list of animals to A, or A observes B's property and animals directly.",
+      "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Specify the location and animals to test if the invitation's scope is verifiable against a concrete event.",
+      "id": "T11",
+      "condition_ids": [
+        "C6",
+        "C7"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": "A5",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts an invitation was issued. The timing and channel are unresolved. The counterfactual targets the specific time and method of the invitation.",
+      "alternative_access": "A recalls the specific date and medium (e.g., phone, email) of the invitation, or B provides a record of the communication.",
+      "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Pin down the temporal and communicative details to verify the act of inviting.",
+      "id": "T12",
+      "condition_ids": [
+        "C8",
+        "C9"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": "A5",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N1"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim implies B owns the animals. The structure N1 involves A visiting to meet E1. The counterfactual targets the ownership and availability of the animals.",
+      "alternative_access": "B demonstrates ownership (e.g., registration, care) and allows A to interact with the animals.",
+      "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Verify the ownership and accessibility of the animals to support the invitation's premise.",
+      "id": "T13",
+      "condition_ids": [
+        "C10",
+        "C11"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": "A5",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific social interaction (invitation) and property relationship (ownership of animals) between A and B.",
+      "alternative_access": "B can verify the invitation by checking communication logs or providing a witness to the interaction. Ownership can be verified via registration or visual confirmation.",
+      "proposition_schema": "B issued an invitation to A to visit a location to meet animals owned by B.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the existence of the invitation or the ownership of the animals by B.",
+      "id": "T14",
+      "condition_ids": [
+        "C12",
+        "C13"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 8,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 8,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D8",
+          "result_id": "A7",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N13"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "N13 describes A interacting with E1. The claim 'meet your animals' implies interaction. The counterfactual challenges the actual interaction.",
+      "alternative_access": "A could have observed the animals without interacting, or the animals could have been too aggressive or shy to interact.",
+      "proposition_schema": "A did not interact with E1.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Negate the interaction component of 'meeting' the animals.",
+      "id": "T15",
+      "condition_ids": [
+        "C14"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 10,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 10,
+          "delivered_refs": [
+            "N13"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N13"
+            ],
+            "explanation": "N13 explicitly states A interacts with E1. Negating this creates a scenario where the visit occurred but the meeting (interaction) did not."
+          },
+          "delivery_id": "D10",
+          "result_id": "A9",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N14"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "N14 describes A gaining knowledge about E1. The counterfactual challenges the informational outcome of the visit.",
+      "alternative_access": "A could have visited but failed to learn anything new about the animals, or the animals could have been unremarkable.",
+      "proposition_schema": "A did not gain knowledge about E1.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Negate the epistemic outcome of the visit.",
+      "id": "T16",
+      "condition_ids": [
+        "C15"
+      ],
+      "source_path_id": null,
+      "origin": "semantic_context",
+      "created_step": 10,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "semantic_context",
+          "step": 10,
+          "delivered_refs": [
+            "N14"
+          ],
+          "carried_refs": [],
+          "search_support": {
+            "refs": [
+              "N14"
+            ],
+            "explanation": "N14 represents the state of A knowing about E1. Negating this challenges the value or result of the visit."
+          },
+          "delivery_id": "D10",
+          "result_id": "A9",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0",
+        "N2"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Claim asserts B invited A to meet animals; N2 is hypothetical meeting.",
+      "alternative_access": "B's communication logs or A's diary entries.",
+      "proposition_schema": "A did not receive an invitation from B to meet E1.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Negate the epistemic basis of the meeting by denying the invitation.",
+      "id": "T17",
+      "condition_ids": [
+        "C16"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 11,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 11,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D11",
+          "result_id": "A10",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N2",
+        "N4"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "N4 is hypothetical preparation; N2 is hypothetical meeting.",
+      "alternative_access": "Video footage of B's property or animal care records.",
+      "proposition_schema": "B did not prepare E1 for A's visit.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the preparatory action implied by the invitation.",
+      "id": "T18",
+      "condition_ids": [
+        "C17"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 11,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 11,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D11",
+          "result_id": "A10",
+          "reuse_type": "new"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Claim states B invited A; unresolved timing and location.",
+      "alternative_access": "Calendar entries or message timestamps.",
+      "proposition_schema": "B did not specify a time or location for the visit.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Highlight ambiguity in the invitation's details.",
+      "id": "T19",
+      "condition_ids": [
+        "C18"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 11,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 11,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D11",
+          "result_id": "A10",
+          "reuse_type": "new"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "The animals must be present and accessible at the time of the visit.",
+      "source_refs": [
+        "N1",
+        "E1"
+      ],
+      "kind": "applicability",
+      "id": "C1"
+    },
+    {
+      "text": "The location must be a place where B keeps the animals.",
+      "source_refs": [
+        "N1",
+        "N6"
+      ],
+      "kind": "applicability",
+      "id": "C2"
+    },
+    {
+      "text": "The visit must occur at a time when B is available to host A.",
+      "source_refs": [
+        "N1",
+        "N8"
+      ],
+      "kind": "applicability",
+      "id": "C3"
+    },
+    {
+      "text": "The purpose must align with the activity of meeting the animals.",
+      "source_refs": [
+        "N1",
+        "E1"
+      ],
+      "kind": "applicability",
+      "id": "C4"
+    },
+    {
+      "text": "The visit must have actually taken place for the sequence to be verified.",
+      "source_refs": [
+        "N6",
+        "N7",
+        "N8"
+      ],
+      "kind": "experience",
+      "id": "C5"
+    },
+    {
+      "text": "The visit occurs at a specific, identifiable location owned by B.",
+      "source_refs": [
+        "N1"
+      ],
+      "kind": "applicability",
+      "id": "C6"
+    },
+    {
+      "text": "The animals are specific, identifiable species or individuals.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C7"
+    },
+    {
+      "text": "The invitation was communicated via a specific channel (e.g., phone, email, in-person).",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C8"
+    },
+    {
+      "text": "The invitation occurred on a specific date or time.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C9"
+    },
+    {
+      "text": "B has legal or de facto ownership of the animals.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C10"
+    },
+    {
+      "text": "The animals are available for visitors to meet under B's supervision.",
+      "source_refs": [
+        "N1"
+      ],
+      "kind": "applicability",
+      "id": "C11"
+    },
+    {
+      "text": "B must have access to the communication channel where the invitation was sent or be present to confirm the verbal invitation.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "verifier_access",
+      "id": "C12"
+    },
+    {
+      "text": "The verification applies only if B actually owns the animals referenced as 'your animals' in the claim.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C13"
+    },
+    {
+      "text": "Interaction requires physical proximity and willingness of both parties.",
+      "source_refs": [
+        "N13"
+      ],
+      "kind": "applicability",
+      "id": "C14"
+    },
+    {
+      "text": "Knowledge gain requires successful observation or interaction.",
+      "source_refs": [
+        "N14"
+      ],
+      "kind": "experience",
+      "id": "C15"
+    },
+    {
+      "text": "A must have received the invitation before the meeting.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C16"
+    },
+    {
+      "text": "B must have prepared the animals for the visit.",
+      "source_refs": [
+        "N4"
+      ],
+      "kind": "experience",
+      "id": "C17"
+    },
+    {
+      "text": "The invitation must have a specific time and location.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C18"
+    }
+  ],
+  "challenges": [],
+  "generation_attempts": [
+    {
+      "call_id": "L00025",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "B can confirm the specific animals, location, and timing from their own records or memory.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B did not issue the invitation, the specific details (animals, location, time) would not exist in B's records.",
+            "id": "T1",
+            "knowledge_basis": "B's private communication records or memory of the specific invitation details.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can provide a list of animals or a photo album showing the specific animals available for meeting.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The animals must be present and accessible at the time of the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the animals were not available, the invitation to meet them would be invalid or require rescheduling.",
+            "id": "T6",
+            "knowledge_basis": "The claim asserts an invitation to meet animals, but the specific identity of the animals is unresolved.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "E1",
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can provide the address or name of the location where the animals are kept.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The location must be a place where B keeps the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the location was not accessible, the visit could not have occurred as described.",
+            "id": "T7",
+            "knowledge_basis": "The claim implies a specific location for the visit, but the location is not specified in the original claim.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can confirm if the visit occurred and describe the sequence of events.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit must have actually taken place for the sequence to be verified."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the visit did not occur, the hypothetical nodes N6-N8 would not be realized.",
+            "id": "T10",
+            "knowledge_basis": "The sequence of events (arrival, entry, greeting) is hypothetical and depends on the visit actually taking place.",
+            "origin": "semantic_context",
+            "proposition_schema": "A visited B's location to meet E1, involving arrival, entry, and greeting.",
+            "semantic_refs": [
+              "N0",
+              "N1",
+              "N6",
+              "N7",
+              "N8"
+            ]
+          },
+          {
+            "alternative_access": "A could have observed the animals without interacting, or the animals could have been too aggressive or shy to interact.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "Interaction requires physical proximity and willingness of both parties."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the interaction component of 'meeting' the animals.",
+            "id": "T15",
+            "knowledge_basis": "N13 describes A interacting with E1. The claim 'meet your animals' implies interaction. The counterfactual challenges the actual interaction.",
+            "origin": "semantic_context",
+            "proposition_schema": "A did not interact with E1.",
+            "semantic_refs": [
+              "N13"
+            ]
+          },
+          {
+            "alternative_access": "A could have visited but failed to learn anything new about the animals, or the animals could have been unremarkable.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "Knowledge gain requires successful observation or interaction."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the epistemic outcome of the visit.",
+            "id": "T16",
+            "knowledge_basis": "N14 describes A gaining knowledge about E1. The counterfactual challenges the informational outcome of the visit.",
+            "origin": "semantic_context",
+            "proposition_schema": "A did not gain knowledge about E1.",
+            "semantic_refs": [
+              "N14"
+            ]
+          },
+          {
+            "alternative_access": "B's communication logs or A's diary entries.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "A must have received the invitation before the meeting."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the epistemic basis of the meeting by denying the invitation.",
+            "id": "T17",
+            "knowledge_basis": "Claim asserts B invited A to meet animals; N2 is hypothetical meeting.",
+            "origin": "direct",
+            "proposition_schema": "A did not receive an invitation from B to meet E1.",
+            "semantic_refs": [
+              "N0",
+              "N2"
+            ]
+          },
+          {
+            "alternative_access": "Video footage of B's property or animal care records.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have prepared the animals for the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the preparatory action implied by the invitation.",
+            "id": "T18",
+            "knowledge_basis": "N4 is hypothetical preparation; N2 is hypothetical meeting.",
+            "origin": "direct",
+            "proposition_schema": "B did not prepare E1 for A's visit.",
+            "semantic_refs": [
+              "N2",
+              "N4"
+            ]
+          },
+          {
+            "alternative_access": "B can verify the existence and identity of the animals they own.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B did not own these animals, the invitation to meet them would be factually impossible.",
+            "id": "T2",
+            "knowledge_basis": "B's knowledge of their own property and animal ownership.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can provide the date and time of the invitation and the planned visit.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit must occur at a time when B is available to host A."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the timing was not agreed upon, the invitation would lack a concrete plan.",
+            "id": "T8",
+            "knowledge_basis": "The timing of the invitation and visit is not specified, which is a key detail for verification.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can recall the context and timing of the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If the invitation was not made by B, A's claim of being invited would lack a source.",
+            "id": "T3",
+            "knowledge_basis": "B's memory of the interaction with A.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can clarify the specific purpose or context of the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The purpose must align with the activity of meeting the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the purpose was different (e.g., business), the nature of the visit would change.",
+            "id": "T9",
+            "knowledge_basis": "The purpose of the invitation is not explicitly stated, though it is implied to be meeting the animals.",
+            "origin": "direct",
+            "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can articulate their motivation for inviting A.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B had no intent to invite, the action of inviting would not have occurred.",
+            "id": "T4",
+            "knowledge_basis": "B's intent in issuing the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B provides a specific address and list of animals to A, or A observes B's property and animals directly.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit occurs at a specific, identifiable location owned by B.",
+              "The animals are specific, identifiable species or individuals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Specify the location and animals to test if the invitation's scope is verifiable against a concrete event.",
+            "id": "T11",
+            "knowledge_basis": "The claim asserts an invitation to visit and meet animals. The structure N1 describes the hypothetical visit event. The counterfactual targets the specific location and animals, which are unresolved in the claim.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can specify where the animals are kept.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If the location is not specified or accessible, the visit cannot be fulfilled as described.",
+            "id": "T5",
+            "knowledge_basis": "B's knowledge of the location of the animals.",
+            "origin": "direct",
+            "proposition_schema": "The animals are located at [specific address/farm/petting zoo].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B demonstrates ownership (e.g., registration, care) and allows A to interact with the animals.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B has legal or de facto ownership of the animals.",
+              "The animals are available for visitors to meet under B's supervision."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Verify the ownership and accessibility of the animals to support the invitation's premise.",
+            "id": "T13",
+            "knowledge_basis": "The claim implies B owns the animals. The structure N1 involves A visiting to meet E1. The counterfactual targets the ownership and availability of the animals.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "A recalls the specific date and medium (e.g., phone, email) of the invitation, or B provides a record of the communication.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was communicated via a specific channel (e.g., phone, email, in-person).",
+              "The invitation occurred on a specific date or time."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Pin down the temporal and communicative details to verify the act of inviting.",
+            "id": "T12",
+            "knowledge_basis": "The claim asserts an invitation was issued. The timing and channel are unresolved. The counterfactual targets the specific time and method of the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can verify the invitation by checking communication logs or providing a witness to the interaction. Ownership can be verified via registration or visual confirmation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have access to the communication channel where the invitation was sent or be present to confirm the verbal invitation.",
+              "The verification applies only if B actually owns the animals referenced as 'your animals' in the claim."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the existence of the invitation or the ownership of the animals by B.",
+            "id": "T14",
+            "knowledge_basis": "The claim asserts a specific social interaction (invitation) and property relationship (ownership of animals) between A and B.",
+            "origin": "direct",
+            "proposition_schema": "B issued an invitation to A to visit a location to meet animals owned by B.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Calendar entries or message timestamps.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation must have a specific time and location."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Highlight ambiguity in the invitation's details.",
+            "id": "T19",
+            "knowledge_basis": "Claim states B invited A; unresolved timing and location.",
+            "origin": "direct",
+            "proposition_schema": "B did not specify a time or location for the visit.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T6",
+        "T7",
+        "T10",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T2",
+        "T8",
+        "T3",
+        "T9",
+        "T4",
+        "T11",
+        "T5",
+        "T13",
+        "T12",
+        "T14",
+        "T19"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "6ca8aab518b9e6ccf7fe87be1db0d092815295375fd372e7ef69cc59bab70505",
+      "raw_challenge_count": 3,
+      "raw_rejected_count": 16,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 307
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 333
+        }
+      ],
+      "item_rule_diagnostics": [
+        {
+          "target_id": "T1",
+          "issues": [
+            "placeholder_format_or_mismatch"
+          ],
+          "premise_slots": [
+            "错误的具体地点",
+            "错误的动物种类",
+            "错误的时间"
+          ],
+          "utterance_slots": [
+            "错误的具体地点",
+            "错误的动物种类",
+            "错误的时间"
+          ]
+        }
+      ],
+      "mechanically_eligible_draft_ids": [
+        "T2",
+        "T5"
+      ],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00025",
+          "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Domain-generated mode re... B's current inventory.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target concerns the ...the details (T1) first.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": true,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 163,
+          "step": 11,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__open_semantic_search__L00025.txt"
+    },
+    {
+      "call_id": "L00026",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "B can confirm the specific animals, location, and timing from their own records or memory.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B did not issue the invitation, the specific details (animals, location, time) would not exist in B's records.",
+            "id": "T1",
+            "knowledge_basis": "B's private communication records or memory of the specific invitation details.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can provide a list of animals or a photo album showing the specific animals available for meeting.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The animals must be present and accessible at the time of the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the animals were not available, the invitation to meet them would be invalid or require rescheduling.",
+            "id": "T6",
+            "knowledge_basis": "The claim asserts an invitation to meet animals, but the specific identity of the animals is unresolved.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "E1",
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can provide the address or name of the location where the animals are kept.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The location must be a place where B keeps the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the location was not accessible, the visit could not have occurred as described.",
+            "id": "T7",
+            "knowledge_basis": "The claim implies a specific location for the visit, but the location is not specified in the original claim.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can confirm if the visit occurred and describe the sequence of events.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit must have actually taken place for the sequence to be verified."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the visit did not occur, the hypothetical nodes N6-N8 would not be realized.",
+            "id": "T10",
+            "knowledge_basis": "The sequence of events (arrival, entry, greeting) is hypothetical and depends on the visit actually taking place.",
+            "origin": "semantic_context",
+            "proposition_schema": "A visited B's location to meet E1, involving arrival, entry, and greeting.",
+            "semantic_refs": [
+              "N0",
+              "N1",
+              "N6",
+              "N7",
+              "N8"
+            ]
+          },
+          {
+            "alternative_access": "A could have observed the animals without interacting, or the animals could have been too aggressive or shy to interact.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "Interaction requires physical proximity and willingness of both parties."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the interaction component of 'meeting' the animals.",
+            "id": "T15",
+            "knowledge_basis": "N13 describes A interacting with E1. The claim 'meet your animals' implies interaction. The counterfactual challenges the actual interaction.",
+            "origin": "semantic_context",
+            "proposition_schema": "A did not interact with E1.",
+            "semantic_refs": [
+              "N13"
+            ]
+          },
+          {
+            "alternative_access": "A could have visited but failed to learn anything new about the animals, or the animals could have been unremarkable.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "Knowledge gain requires successful observation or interaction."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the epistemic outcome of the visit.",
+            "id": "T16",
+            "knowledge_basis": "N14 describes A gaining knowledge about E1. The counterfactual challenges the informational outcome of the visit.",
+            "origin": "semantic_context",
+            "proposition_schema": "A did not gain knowledge about E1.",
+            "semantic_refs": [
+              "N14"
+            ]
+          },
+          {
+            "alternative_access": "B's communication logs or A's diary entries.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "A must have received the invitation before the meeting."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Negate the epistemic basis of the meeting by denying the invitation.",
+            "id": "T17",
+            "knowledge_basis": "Claim asserts B invited A to meet animals; N2 is hypothetical meeting.",
+            "origin": "direct",
+            "proposition_schema": "A did not receive an invitation from B to meet E1.",
+            "semantic_refs": [
+              "N0",
+              "N2"
+            ]
+          },
+          {
+            "alternative_access": "Video footage of B's property or animal care records.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have prepared the animals for the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the preparatory action implied by the invitation.",
+            "id": "T18",
+            "knowledge_basis": "N4 is hypothetical preparation; N2 is hypothetical meeting.",
+            "origin": "direct",
+            "proposition_schema": "B did not prepare E1 for A's visit.",
+            "semantic_refs": [
+              "N2",
+              "N4"
+            ]
+          },
+          {
+            "alternative_access": "B can verify the existence and identity of the animals they own.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B did not own these animals, the invitation to meet them would be factually impossible.",
+            "id": "T2",
+            "knowledge_basis": "B's knowledge of their own property and animal ownership.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can provide the date and time of the invitation and the planned visit.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit must occur at a time when B is available to host A."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the timing was not agreed upon, the invitation would lack a concrete plan.",
+            "id": "T8",
+            "knowledge_basis": "The timing of the invitation and visit is not specified, which is a key detail for verification.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can recall the context and timing of the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If the invitation was not made by B, A's claim of being invited would lack a source.",
+            "id": "T3",
+            "knowledge_basis": "B's memory of the interaction with A.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can clarify the specific purpose or context of the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The purpose must align with the activity of meeting the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "If the purpose was different (e.g., business), the nature of the visit would change.",
+            "id": "T9",
+            "knowledge_basis": "The purpose of the invitation is not explicitly stated, though it is implied to be meeting the animals.",
+            "origin": "direct",
+            "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can articulate their motivation for inviting A.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If B had no intent to invite, the action of inviting would not have occurred.",
+            "id": "T4",
+            "knowledge_basis": "B's intent in issuing the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B intended to invite A to meet the animals to [specific purpose, e.g., share joy, educate].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B provides a specific address and list of animals to A, or A observes B's property and animals directly.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit occurs at a specific, identifiable location owned by B.",
+              "The animals are specific, identifiable species or individuals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Specify the location and animals to test if the invitation's scope is verifiable against a concrete event.",
+            "id": "T11",
+            "knowledge_basis": "The claim asserts an invitation to visit and meet animals. The structure N1 describes the hypothetical visit event. The counterfactual targets the specific location and animals, which are unresolved in the claim.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit [specific location] to meet [specific animals] at [specific time].",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "B can specify where the animals are kept.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "If the location is not specified or accessible, the visit cannot be fulfilled as described.",
+            "id": "T5",
+            "knowledge_basis": "B's knowledge of the location of the animals.",
+            "origin": "direct",
+            "proposition_schema": "The animals are located at [specific address/farm/petting zoo].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B demonstrates ownership (e.g., registration, care) and allows A to interact with the animals.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B has legal or de facto ownership of the animals.",
+              "The animals are available for visitors to meet under B's supervision."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Verify the ownership and accessibility of the animals to support the invitation's premise.",
+            "id": "T13",
+            "knowledge_basis": "The claim implies B owns the animals. The structure N1 involves A visiting to meet E1. The counterfactual targets the ownership and availability of the animals.",
+            "origin": "direct",
+            "proposition_schema": "B owns [specific animals] which are available for visitors to meet.",
+            "semantic_refs": [
+              "N0",
+              "N1"
+            ]
+          },
+          {
+            "alternative_access": "A recalls the specific date and medium (e.g., phone, email) of the invitation, or B provides a record of the communication.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was communicated via a specific channel (e.g., phone, email, in-person).",
+              "The invitation occurred on a specific date or time."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Pin down the temporal and communicative details to verify the act of inviting.",
+            "id": "T12",
+            "knowledge_basis": "The claim asserts an invitation was issued. The timing and channel are unresolved. The counterfactual targets the specific time and method of the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B made the invitation to A on [specific date/time] via [specific channel].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B can verify the invitation by checking communication logs or providing a witness to the interaction. Ownership can be verified via registration or visual confirmation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have access to the communication channel where the invitation was sent or be present to confirm the verbal invitation.",
+              "The verification applies only if B actually owns the animals referenced as 'your animals' in the claim."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the existence of the invitation or the ownership of the animals by B.",
+            "id": "T14",
+            "knowledge_basis": "The claim asserts a specific social interaction (invitation) and property relationship (ownership of animals) between A and B.",
+            "origin": "direct",
+            "proposition_schema": "B issued an invitation to A to visit a location to meet animals owned by B.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Calendar entries or message timestamps.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation must have a specific time and location."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Highlight ambiguity in the invitation's details.",
+            "id": "T19",
+            "knowledge_basis": "Claim states B invited A; unresolved timing and location.",
+            "origin": "direct",
+            "proposition_schema": "B did not specify a time or location for the visit.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T6",
+        "T7",
+        "T10",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T2",
+        "T8",
+        "T3",
+        "T9",
+        "T4",
+        "T11",
+        "T5",
+        "T13",
+        "T12",
+        "T14",
+        "T19"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "6ca8aab518b9e6ccf7fe87be1db0d092815295375fd372e7ef69cc59bab70505",
+      "raw_challenge_count": 3,
+      "raw_rejected_count": 16,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 307
+        },
+        {
+          "location": "rejected.2.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 333
+        }
+      ],
+      "item_rule_diagnostics": [
+        {
+          "target_id": "T1",
+          "issues": [
+            "placeholder_format_or_mismatch"
+          ],
+          "premise_slots": [
+            "错误的具体地点",
+            "错误的动物种类",
+            "错误的时间"
+          ],
+          "utterance_slots": [
+            "错误的具体地点",
+            "错误的动物种类",
+            "错误的时间"
+          ]
+        }
+      ],
+      "mechanically_eligible_draft_ids": [
+        "T2",
+        "T5"
+      ],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00026",
+          "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Domain-generated mode re... B's current inventory.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target concerns the ...the details (T1) first.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": false,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 166,
+          "step": 11,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__open_semantic_search__L00026.txt"
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 167,
+    "payload": {
+      "challenges": [],
+      "rejected": [],
+      "status": "invalid"
+    },
+    "run_id": "1c425b5fc39a4d81b96021132db42a6f",
+    "step": 11
+  },
+  "validation_events": [
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 24,
+      "step": 2,
+      "call_id": "L00004",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A2",
+      "reason": "unknown entity binding",
+      "stage": "expand",
+      "event_seq": 30,
+      "step": 2,
+      "call_id": "L00005",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00006",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 36,
+      "step": 3,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00007",
+      "reason": "1 validation error for DirectResult\nobservations.0.explanation\n  String should have at most 300 characters [type=string_too_long, input_value='N4 and N5 are marked as ...l or planning scenario.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 39,
+      "step": 3,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "delivery": "D3",
+      "reason": "reasoning_invalid",
+      "stage": "semantic_search",
+      "event_seq": 40,
+      "step": 3,
+      "call_id": "L00007",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A4",
+      "reason": "relation subject must be Head X",
+      "stage": "expand",
+      "event_seq": 61,
+      "step": 4,
+      "call_id": "L00010",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A4",
+      "reason": "relation subject must be Head X",
+      "stage": "expand",
+      "event_seq": 62,
+      "step": 4,
+      "call_id": "L00010",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A4",
+      "reason": "relation subject must be Head X",
+      "stage": "expand",
+      "event_seq": 63,
+      "step": 4,
+      "call_id": "L00010",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 69,
+      "step": 5,
+      "call_id": "L00011",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 70,
+      "step": 5,
+      "call_id": "L00011",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A5",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 76,
+      "step": 5,
+      "call_id": "L00012",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A5",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 77,
+      "step": 5,
+      "call_id": "L00012",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A5",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 78,
+      "step": 5,
+      "call_id": "L00012",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 97,
+      "step": 7,
+      "call_id": "L00015",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 98,
+      "step": 7,
+      "call_id": "L00015",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 99,
+      "step": 7,
+      "call_id": "L00015",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A7",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 105,
+      "step": 7,
+      "call_id": "L00016",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A7",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 106,
+      "step": 7,
+      "call_id": "L00016",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A7",
+      "reason": "relation has no distinguished subject",
+      "stage": "expand",
+      "event_seq": 107,
+      "step": 7,
+      "call_id": "L00016",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00019",
+      "reason": "1 validation error for DirectResult\nobservations.0.explanation\n  String should have at most 300 characters [type=string_too_long, input_value=\"N11 is marked as 'hypoth...hysical access modeled.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "semantic_search",
+      "status": "invalid",
+      "event_seq": 124,
+      "step": 9,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 127,
+      "step": 9,
+      "call_id": "L00020",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 138,
+      "step": 10,
+      "call_id": "L00022",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 139,
+      "step": 10,
+      "call_id": "L00022",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "search support must cite actual delivered evidence also referenced by the target",
+      "stage": "target",
+      "event_seq": 142,
+      "step": 10,
+      "call_id": "L00022",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A10",
+      "reason": "ATOMIC roles must reference declared participants of this node",
+      "stage": "expand",
+      "event_seq": 148,
+      "step": 10,
+      "call_id": "L00023",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A10",
+      "reason": "relation subject must be a Head Other",
+      "stage": "expand",
+      "event_seq": 149,
+      "step": 10,
+      "call_id": "L00023",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A10",
+      "reason": "ATOMIC roles must reference declared participants of this node",
+      "stage": "expand",
+      "event_seq": 150,
+      "step": 10,
+      "call_id": "L00023",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00025",
+      "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Domain-generated mode re... B's current inventory.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target concerns the ...the details (T1) first.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 163,
+      "step": 11,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00026",
+      "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"Domain-generated mode re... B's current inventory.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.2.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target concerns the ...the details (T1) first.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 166,
+      "step": 11,
+      "call_link": "recorded_call_id"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "f67fb17f976d789dd66dc7727e1fe530de0f9b26e6aaad0a4ea0e4a58958d4fc",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N0",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A2",
+        "spec": {
+          "node_id": "N2",
+          "operator": "expand",
+          "relation": "isAfter",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "5d72ec2e7005268764c8dc38f3abb68b24c08580a080b043f28b0885b4e0d944",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N2",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "isAfter"
+          },
+          "anchor_id": "N2",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "meeter": [
+                    "A"
+                  ],
+                  "met": [
+                    "E1"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A meets E1."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头事件在尾事件之后；尾项是较早发生的事件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "露营 → isAfter → 出发前整理装备",
+            "expansion_guard": "必须是可能先于当前情境、且能定位到该次经历的事件；不得声称真实发生。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "isAfter",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "earlier_event"
+          }
+        }
+      },
+      {
+        "action_id": "A3",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "isBefore",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "85a5991c521e5828c288777f2ffa879310811339923c61177f95973879527034",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "isBefore"
+          },
+          "anchor_id": "N1",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头事件在尾事件之前；尾项是较晚发生的事件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "一起露营 → isBefore → 离开露营地后整理物品",
+            "expansion_guard": "不得把时间相邻偷换为因果；不得把已终止事件改写为必然有某后续活动。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "isBefore",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "later_event"
+          }
+        }
+      },
+      {
+        "action_id": "A4",
+        "spec": {
+          "node_id": "N1",
+          "operator": "expand",
+          "relation": "xNeed",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "c3124ae1d180e71906cd647073d809d2ac2bef41408c9846c6f5d79d6ee3d1db",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N1",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "xNeed"
+          },
+          "anchor_id": "N1",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "X 完成头事件之前可能需要的行动/前提",
+            "category": "social",
+            "entity_subkinds": null,
+            "example": "A 帮 B 修改论文 → xNeed → A 获得论文稿件",
+            "expansion_guard": "前提可能是准备活动；不能把推测的必要条件直接视为原 Claim 已发生的动作。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "xNeed",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [
+              "x"
+            ],
+            "tail_semantics": "precondition_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A5",
+        "spec": {
+          "node_id": "N8",
+          "operator": "expand",
+          "relation": "HinderedBy",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "82d39c53601cad3ad4b21d4b2f019a2b9b40745811632315debb284b0fda9109",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N8",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HinderedBy"
+          },
+          "anchor_id": "N8",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E8",
+                "relation": "isBefore",
+                "relation_subjects": [],
+                "tail": "N8"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N8",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A greets B upon arrival."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项是可能阻碍实现头事件或目标的事件/条件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "尝试拜访对方 → HinderedBy → 对方不在家",
+            "expansion_guard": "候选是潜在阻碍，不意味着原 Claim 中的尝试失败，也不意味着已完成行为事实上没有完成。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HinderedBy",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "hindrance_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A6",
+        "spec": {
+          "node_id": "N6",
+          "operator": "expand",
+          "relation": "HasSubEvent",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "ee6b7e2f227fca414b56b75c746e389c1d5245c979fa9b0a75ac34809e7d07dd",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N6",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HasSubEvent"
+          },
+          "anchor_id": "N6",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E6",
+                "relation": "isBefore",
+                "relation_subjects": [],
+                "tail": "N6"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N6",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A arrives at B's location."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项描述头事件的可能组成活动",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "共同就学 → HasSubEvent → 参加学校组织的某次活动",
+            "expansion_guard": "要构成当前活动/持续性经历的可能内部活动，而非纯一般常识或值的细化；纯静态关系可能没有合格结果。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HasSubEvent",
+            "notes": "这里将经历性关系作为情境头项，属于 CFQG 对 ATOMIC 事件输入的显式适配，不等于 ATOMIC 原文证明所有关系均可分解。",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "component_event"
+          }
+        }
+      },
+      {
+        "action_id": "A7",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "HinderedBy",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "f8fd6e2582d440ad1017433a35b0f3fe6a7475f81729eaa2fceaccaa9c47408d",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "HinderedBy"
+          },
+          "anchor_id": "N0",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "尾项是可能阻碍实现头事件或目标的事件/条件",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "尝试拜访对方 → HinderedBy → 对方不在家",
+            "expansion_guard": "候选是潜在阻碍，不意味着原 Claim 中的尝试失败，也不意味着已完成行为事实上没有完成。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "HinderedBy",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "hindrance_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A8",
+        "spec": {
+          "node_id": "N11",
+          "operator": "fgd",
+          "relation": null,
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "0e83e62e466de3ee3477768f2f638134847527b25c939e5dcc9e8a60a19637ca",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "anchor_id": "N11",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E6",
+                "relation": "isBefore",
+                "relation_subjects": [],
+                "tail": "N6"
+              },
+              {
+                "head": "N6",
+                "id": "E11",
+                "relation": "HasSubEvent",
+                "relation_subjects": [],
+                "tail": "N11"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N6",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A arrives at B's location."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N11",
+                "kind": "situation",
+                "object_refs": [],
+                "participants": {
+                  "actor": [
+                    "A"
+                  ],
+                  "location": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A enters the room where the animals are kept."
+              }
+            ],
+            "slots": []
+          },
+          "max_slots": 16
+        }
+      },
+      {
+        "action_id": "A9",
+        "spec": {
+          "node_id": "N7",
+          "operator": "expand",
+          "relation": "Causes",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "dc4b6d6bf6ed796f8145e172094ddadbf62fd1b41dfa7cf895e7dccee3e3c372",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N7",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "Causes"
+          },
+          "anchor_id": "N7",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E1",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N1"
+              },
+              {
+                "head": "N1",
+                "id": "E7",
+                "relation": "isBefore",
+                "relation_subjects": [],
+                "tail": "N7"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N1",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A visits B's location to meet E1."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "B"
+                  ],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N7",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "host": [
+                    "B"
+                  ],
+                  "visitor": [
+                    "A"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A enters the room where E1 are kept."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "头项可能引起尾项的结果；不限于社会交互",
+            "category": "event",
+            "entity_subkinds": null,
+            "example": "汽车在沙漠中故障 → Causes → 车无法继续行驶",
+            "expansion_guard": "必须是可能的因果关系，而不是同义复述或仅时间相邻。",
+            "input_kinds": [
+              "situation",
+              "state"
+            ],
+            "name": "Causes",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [],
+            "tail_semantics": "effect_event_or_state"
+          }
+        }
+      },
+      {
+        "action_id": "A10",
+        "spec": {
+          "node_id": "N4",
+          "operator": "expand",
+          "relation": "oReact",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "open",
+        "input_hash": "9dceeb39ab9ac7faf8abeacfaf24ecc0635f1983f816a52853ebdce01238aa4b",
+        "config_hash": "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N4",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "oReact"
+          },
+          "anchor_id": "N4",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [
+              {
+                "head": "N0",
+                "id": "E2",
+                "relation": "Causes",
+                "relation_subjects": [],
+                "tail": "N2"
+              },
+              {
+                "head": "N2",
+                "id": "E4",
+                "relation": "isAfter",
+                "relation_subjects": [],
+                "tail": "N4"
+              }
+            ],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "your animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              },
+              {
+                "atomic_roles": {
+                  "others": [],
+                  "x": "A"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N2",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "meeter": [
+                    "A"
+                  ],
+                  "met": [
+                    "E1"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "A meets E1."
+              },
+              {
+                "atomic_roles": {
+                  "others": [
+                    "E1"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "hypothetical",
+                "id": "N4",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "prepared": [
+                    "E1"
+                  ],
+                  "preparer": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "B prepares the animals for the visit."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "情境中其他参与者可能产生的情绪反应",
+            "category": "social",
+            "entity_subkinds": null,
+            "example": "A 向 B 道歉 → oReact → B 感到释然",
+            "expansion_guard": "保留情绪状态；不保证 A 能观察到，也不自动作为可用挑战。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "oReact",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [
+              "x",
+              "other"
+            ],
+            "tail_semantics": "other_emotion_state"
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "ok",
+        "node_ids": [
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "edge_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00003"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A2",
+        "result_id": "A2",
+        "status": "ok",
+        "node_ids": [
+          "N4",
+          "N5"
+        ],
+        "edge_ids": [
+          "E4",
+          "E5"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00005"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A3",
+        "result_id": "A3",
+        "status": "ok",
+        "node_ids": [
+          "N6",
+          "N7",
+          "N8"
+        ],
+        "edge_ids": [
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00008"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A4",
+        "result_id": "A4",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00010"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A5",
+        "result_id": "A5",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00012"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A6",
+        "result_id": "A6",
+        "status": "ok",
+        "node_ids": [
+          "N9",
+          "N10",
+          "N11"
+        ],
+        "edge_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00014"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A7",
+        "result_id": "A7",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00016"
+        ],
+        "error": "all semantic candidates failed admission"
+      },
+      {
+        "action_id": "A8",
+        "result_id": "A8",
+        "status": "ok",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [
+          "S1",
+          "S2"
+        ],
+        "model_call_ids": [
+          "L00018"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A9",
+        "result_id": "A9",
+        "status": "ok",
+        "node_ids": [
+          "N12",
+          "N13",
+          "N14"
+        ],
+        "edge_ids": [
+          "E12",
+          "E13",
+          "E14"
+        ],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00021"
+        ],
+        "error": null
+      },
+      {
+        "action_id": "A10",
+        "result_id": "A10",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00023"
+        ],
+        "error": "all semantic candidates failed admission"
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [
+          "N1",
+          "N2",
+          "N3",
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": "A2",
+        "result_id": "A2",
+        "delivered_refs": [
+          "N4",
+          "N5",
+          "E4",
+          "E5"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N2",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": "A3",
+        "result_id": "A3",
+        "delivered_refs": [
+          "N6",
+          "N7",
+          "N8",
+          "E6",
+          "E7",
+          "E8"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": "A4",
+        "result_id": "A4",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N1",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": "A5",
+        "result_id": "A5",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N8",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": "A6",
+        "result_id": "A6",
+        "delivered_refs": [
+          "N9",
+          "N10",
+          "N11",
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N6",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D8",
+        "action_id": "A7",
+        "result_id": "A7",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D8",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D9",
+        "action_id": "A8",
+        "result_id": "A8",
+        "delivered_refs": [
+          "S1",
+          "S2"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N11",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D9",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D10",
+        "action_id": "A9",
+        "result_id": "A9",
+        "delivered_refs": [
+          "N12",
+          "N13",
+          "N14",
+          "E12",
+          "E13",
+          "E14"
+        ],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": true,
+        "anchor": "N7",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D10",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D11",
+        "action_id": "A10",
+        "result_id": "A10",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N4",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D11",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "HinderedBy"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "isBefore"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N1",
+          "expand",
+          "xNeed"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N11",
+          "fgd",
+          ""
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N2",
+          "expand",
+          "isAfter"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N4",
+          "expand",
+          "oReact"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N6",
+          "expand",
+          "HasSubEvent"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N7",
+          "expand",
+          "Causes"
+        ],
+        "attempts": 1
+      },
+      {
+        "base_key": [
+          "N8",
+          "expand",
+          "HinderedBy"
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "f67fb17f976d789dd66dc7727e1fe530de0f9b26e6aaad0a4ea0e4a58958d4fc",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A1"
+      },
+      {
+        "execution_key": [
+          "N2",
+          "expand",
+          "isAfter",
+          [],
+          [],
+          1,
+          "5d72ec2e7005268764c8dc38f3abb68b24c08580a080b043f28b0885b4e0d944",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A2"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "isBefore",
+          [],
+          [],
+          1,
+          "85a5991c521e5828c288777f2ffa879310811339923c61177f95973879527034",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A3"
+      },
+      {
+        "execution_key": [
+          "N1",
+          "expand",
+          "xNeed",
+          [],
+          [],
+          1,
+          "c3124ae1d180e71906cd647073d809d2ac2bef41408c9846c6f5d79d6ee3d1db",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A4"
+      },
+      {
+        "execution_key": [
+          "N8",
+          "expand",
+          "HinderedBy",
+          [],
+          [],
+          1,
+          "82d39c53601cad3ad4b21d4b2f019a2b9b40745811632315debb284b0fda9109",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A5"
+      },
+      {
+        "execution_key": [
+          "N6",
+          "expand",
+          "HasSubEvent",
+          [],
+          [],
+          1,
+          "ee6b7e2f227fca414b56b75c746e389c1d5245c979fa9b0a75ac34809e7d07dd",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A6"
+      },
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "HinderedBy",
+          [],
+          [],
+          1,
+          "f8fd6e2582d440ad1017433a35b0f3fe6a7475f81729eaa2fceaccaa9c47408d",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A7"
+      },
+      {
+        "execution_key": [
+          "N11",
+          "fgd",
+          "",
+          [],
+          [],
+          1,
+          "0e83e62e466de3ee3477768f2f638134847527b25c939e5dcc9e8a60a19637ca",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A8"
+      },
+      {
+        "execution_key": [
+          "N7",
+          "expand",
+          "Causes",
+          [],
+          [],
+          1,
+          "dc4b6d6bf6ed796f8145e172094ddadbf62fd1b41dfa7cf895e7dccee3e3c372",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A9"
+      },
+      {
+        "execution_key": [
+          "N4",
+          "expand",
+          "oReact",
+          [],
+          [],
+          1,
+          "9dceeb39ab9ac7faf8abeacfaf24ecc0635f1983f816a52853ebdce01238aa4b",
+          "9715b41ad22b5191379e077860340d98f7cea8c5c826e4a30c13bf961f4cd7d8"
+        ],
+        "result_id": "A10"
+      }
+    ]
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "You invited me to visit and meet your animals.",
+        "kind": "situation",
+        "participants": {
+          "inviter": [
+            "B"
+          ],
+          "invitee": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      },
+      {
+        "text": "A visits B's location to meet E1.",
+        "kind": "situation",
+        "participants": {
+          "visitor": [
+            "A"
+          ],
+          "host": [
+            "B"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N1",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A meets E1.",
+        "kind": "situation",
+        "participants": {
+          "meeter": [
+            "A"
+          ],
+          "met": [
+            "E1"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": []
+        },
+        "id": "N2",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "A is at B's location.",
+        "kind": "state",
+        "participants": {
+          "located_person": [
+            "A"
+          ],
+          "location_owner": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N3",
+        "situation_id": "s0",
+        "depth": 1,
+        "created_step": 1,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A1"
+        ]
+      },
+      {
+        "text": "B prepares the animals for the visit.",
+        "kind": "situation",
+        "participants": {
+          "preparer": [
+            "B"
+          ],
+          "prepared": [
+            "E1"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "E1"
+          ]
+        },
+        "id": "N4",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "B sends the invitation to A.",
+        "kind": "situation",
+        "participants": {
+          "sender": [
+            "B"
+          ],
+          "recipient": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N5",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 2,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A2"
+        ]
+      },
+      {
+        "text": "A arrives at B's location.",
+        "kind": "situation",
+        "participants": {
+          "visitor": [
+            "A"
+          ],
+          "host": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N6",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "A enters the room where E1 are kept.",
+        "kind": "situation",
+        "participants": {
+          "visitor": [
+            "A"
+          ],
+          "host": [
+            "B"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N7",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "A greets B upon arrival.",
+        "kind": "situation",
+        "participants": {
+          "visitor": [
+            "A"
+          ],
+          "host": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N8",
+        "situation_id": "s0",
+        "depth": 2,
+        "created_step": 3,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A3"
+        ]
+      },
+      {
+        "text": "A walks up to B's door and knocks.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "A"
+          ],
+          "target": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N9",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "B opens the door to let A in.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "B"
+          ],
+          "recipient": [
+            "A"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N10",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "A enters the room where the animals are kept.",
+        "kind": "situation",
+        "participants": {
+          "actor": [
+            "A"
+          ],
+          "location": [
+            "B"
+          ]
+        },
+        "object_refs": [],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        },
+        "id": "N11",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 6,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A6"
+        ]
+      },
+      {
+        "text": "A observes E1 during the visit.",
+        "kind": "situation",
+        "participants": {
+          "observer": [
+            "A"
+          ],
+          "observed": [
+            "E1"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "E1"
+          ]
+        },
+        "id": "N12",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "A interacts with E1.",
+        "kind": "situation",
+        "participants": {
+          "interactor": [
+            "A"
+          ],
+          "interacted": [
+            "E1"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "E1"
+          ]
+        },
+        "id": "N13",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      },
+      {
+        "text": "A gains knowledge about E1.",
+        "kind": "state",
+        "participants": {
+          "knower": [
+            "A"
+          ],
+          "known": [
+            "E1"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "A",
+          "others": [
+            "E1"
+          ]
+        },
+        "id": "N14",
+        "situation_id": "s0",
+        "depth": 3,
+        "created_step": 9,
+        "epistemic_status": "hypothetical",
+        "source_action_ids": [
+          "A9"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E2",
+        "head": "N0",
+        "tail": "N2",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E3",
+        "head": "N0",
+        "tail": "N3",
+        "relation": "Causes",
+        "created_step": 1,
+        "source_action_ids": [
+          "A1"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E4",
+        "head": "N2",
+        "tail": "N4",
+        "relation": "isAfter",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E5",
+        "head": "N2",
+        "tail": "N5",
+        "relation": "isAfter",
+        "created_step": 2,
+        "source_action_ids": [
+          "A2"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E6",
+        "head": "N1",
+        "tail": "N6",
+        "relation": "isBefore",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E7",
+        "head": "N1",
+        "tail": "N7",
+        "relation": "isBefore",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E8",
+        "head": "N1",
+        "tail": "N8",
+        "relation": "isBefore",
+        "created_step": 3,
+        "source_action_ids": [
+          "A3"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E9",
+        "head": "N6",
+        "tail": "N9",
+        "relation": "HasSubEvent",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E10",
+        "head": "N6",
+        "tail": "N10",
+        "relation": "HasSubEvent",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E11",
+        "head": "N6",
+        "tail": "N11",
+        "relation": "HasSubEvent",
+        "created_step": 6,
+        "source_action_ids": [
+          "A6"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E12",
+        "head": "N7",
+        "tail": "N12",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E13",
+        "head": "N7",
+        "tail": "N13",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      },
+      {
+        "id": "E14",
+        "head": "N7",
+        "tail": "N14",
+        "relation": "Causes",
+        "created_step": 9,
+        "source_action_ids": [
+          "A9"
+        ],
+        "relation_subjects": []
+      }
+    ],
+    "slots": [
+      {
+        "meaning": "The person performing the action of entering.",
+        "bound_refs": [
+          "A"
+        ],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S1",
+        "node_id": "N11",
+        "source_action_id": "A8"
+      },
+      {
+        "meaning": "The specific room or area where the animals are located.",
+        "bound_refs": [],
+        "frame_id": null,
+        "fe_name": null,
+        "source": "llm_fallback",
+        "id": "S2",
+        "node_id": "N11",
+        "source_action_id": "A8"
+      }
+    ]
+  }
+}

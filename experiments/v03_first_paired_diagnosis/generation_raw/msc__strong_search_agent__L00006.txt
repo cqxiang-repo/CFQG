@@ -1,0 +1,13 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The target requires B to assert a specific internal intent (showcasing behavior) that is not verifiable via a clear, scoped reference rule. It relies on private mental states without a reliable external anchor for the 'false' premise, making it unsuitable for domain_generated mode which requires a concrete, scoped reference rule."
+    },
+    {
+      "target_id": "T2",
+      "reason": "The target proposes an alternative purpose (social visit) but lacks a clear, reliable scope or reference rule to define why this alternative is the 'correct' or 'assumed false' premise in a verifiable way. It is a subjective interpretation of intent rather than a fact with a defined domain rule, making it difficult to construct a robust counterfactual challenge without inventing unverified private facts."
+    }
+  ]
+}

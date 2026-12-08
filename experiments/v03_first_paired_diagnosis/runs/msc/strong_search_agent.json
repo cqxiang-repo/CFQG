@@ -1,0 +1,670 @@
+{
+  "identity": {
+    "sample": "msc",
+    "method": "strong_search_agent",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "run_id": "e7e4662d9344457096ddf8c518b5426c",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "B is the owner of the animals.",
+      "The invitation includes visiting and meeting the animals."
+    ],
+    "unresolved_interpretations": [
+      "The specific type or number of animals is not specified.",
+      "The timing or location of the visit is not specified."
+    ],
+    "verifier_relation": "B is the alleged inviter and owner of the animals.",
+    "scope_status": "supported",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "original_claim": "You invited me to visit and meet your animals.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "E1": {
+        "id": "E1",
+        "label": "animals",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "You invited me to visit and meet your animals.",
+        "source_span": "You invited me to visit and meet your animals."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "no_challenges",
+    "stop_reason": "agent_finished",
+    "usage": {
+      "model_calls": 7,
+      "input_tokens": 8065,
+      "output_tokens": 2253,
+      "total_tokens": 10318,
+      "estimated_calls": 0,
+      "failed_calls": 3,
+      "semantic_ops": 1,
+      "reasoning_steps": 2,
+      "replay_steps": 0,
+      "latency_seconds": 34.00157630001195,
+      "budget_overrun": false
+    },
+    "failure_reason": "generation_invalid",
+    "reasoning_failures": {},
+    "generation_status": "generation_invalid",
+    "elapsed_seconds": 34.060800299979746,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 2,
+    "challenge_count": 0,
+    "action_modes": {
+      "guided": 1
+    },
+    "rejected_count": 5
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 327,
+      "total_tokens": 1138,
+      "estimated_requests": 0
+    },
+    "agent": {
+      "requests": 3,
+      "input_tokens": 4336,
+      "output_tokens": 1144,
+      "total_tokens": 5480,
+      "estimated_requests": 0
+    },
+    "expansion": {
+      "requests": 1,
+      "input_tokens": 868,
+      "output_tokens": 273,
+      "total_tokens": 1141,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 2,
+      "input_tokens": 2050,
+      "output_tokens": 509,
+      "total_tokens": 2559,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 7,
+    "input_tokens": 8065,
+    "output_tokens": 2253,
+    "total_tokens": 10318,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts B's intent to invite A to meet animals. A counterfactual target can explore the specific purpose behind this invitation.",
+      "alternative_access": "Accessing B's internal state or prior communications regarding the invitation's purpose.",
+      "proposition_schema": "B invited A to meet the animals for the purpose of [specific purpose].",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Explore the specific intent (xIntent) behind the invitation to identify potential discrepancies or specific commitments regarding the nature of the visit.",
+      "id": "T1",
+      "condition_ids": [
+        "C1"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "The claim asserts a specific invitation to meet animals. The counterfactual challenges the existence of this specific intent by proposing an alternative purpose for the visit.",
+      "alternative_access": "B's internal intent regarding the specific purpose of the invitation (e.g., socializing vs. work).",
+      "proposition_schema": "B invited A to visit for [alternative purpose] rather than to meet the animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the specific 'meet animals' intent by proposing a different primary purpose for the invitation.",
+      "id": "T2",
+      "condition_ids": [
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": "A1",
+          "reuse_type": "new"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "B's intent was specifically to showcase the animals' behavior.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C1"
+    },
+    {
+      "text": "B's intent was to invite A for a general social visit, not specifically to meet the animals.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C2"
+    }
+  ],
+  "challenges": [],
+  "generation_attempts": [
+    {
+      "call_id": "L00006",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "Accessing B's internal state or prior communications regarding the invitation's purpose.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B's intent was specifically to showcase the animals' behavior."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Explore the specific intent (xIntent) behind the invitation to identify potential discrepancies or specific commitments regarding the nature of the visit.",
+            "id": "T1",
+            "knowledge_basis": "The claim asserts B's intent to invite A to meet animals. A counterfactual target can explore the specific purpose behind this invitation.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to meet the animals for the purpose of [specific purpose].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's internal intent regarding the specific purpose of the invitation (e.g., socializing vs. work).",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B's intent was to invite A for a general social visit, not specifically to meet the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specific 'meet animals' intent by proposing a different primary purpose for the invitation.",
+            "id": "T2",
+            "knowledge_basis": "The claim asserts a specific invitation to meet animals. The counterfactual challenges the existence of this specific intent by proposing an alternative purpose for the visit.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit for [alternative purpose] rather than to meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "bb03d0f98762ebae41ccbfaab79fb94b1f2012b7561514fbcac8271bd8ee5c2f",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 2,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 331
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 407
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00006",
+          "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to... scoped reference rule.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target proposes an a...verified private facts.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": true,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 29,
+          "step": 2,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__strong_search_agent__L00006.txt"
+    },
+    {
+      "call_id": "L00007",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "Accessing B's internal state or prior communications regarding the invitation's purpose.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B's intent was specifically to showcase the animals' behavior."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Explore the specific intent (xIntent) behind the invitation to identify potential discrepancies or specific commitments regarding the nature of the visit.",
+            "id": "T1",
+            "knowledge_basis": "The claim asserts B's intent to invite A to meet animals. A counterfactual target can explore the specific purpose behind this invitation.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to meet the animals for the purpose of [specific purpose].",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's internal intent regarding the specific purpose of the invitation (e.g., socializing vs. work).",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B's intent was to invite A for a general social visit, not specifically to meet the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specific 'meet animals' intent by proposing a different primary purpose for the invitation.",
+            "id": "T2",
+            "knowledge_basis": "The claim asserts a specific invitation to meet animals. The counterfactual challenges the existence of this specific intent by proposing an alternative purpose for the visit.",
+            "origin": "direct",
+            "proposition_schema": "B invited A to visit for [alternative purpose] rather than to meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2"
+      ],
+      "ledger_status": "invalid",
+      "response_sha256": "5b3cd3834719c8698c0b0694f59d4fdd69cc105f1b7b3ba92c254c62b8cfa1fb",
+      "raw_challenge_count": 0,
+      "raw_rejected_count": 2,
+      "json_error": null,
+      "schema_errors": [
+        {
+          "location": "rejected.0.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 420
+        },
+        {
+          "location": "rejected.1.reason",
+          "type": "string_too_long",
+          "message": "String should have at most 300 characters",
+          "actual_chars_after_strip": 735
+        }
+      ],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [],
+      "item_rule_diagnostics_scope": "hypothetical because whole response failed schema",
+      "validation_events": [
+        {
+          "call_id": "L00007",
+          "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...rification of B's mind.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target proposes an a...onfirmable false value.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+          "retry": false,
+          "stage": "generation",
+          "status": "invalid",
+          "event_seq": 32,
+          "step": 2,
+          "call_link": "recorded_call_id"
+        }
+      ],
+      "raw_file": "generation_raw/msc__strong_search_agent__L00007.txt"
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 33,
+    "payload": {
+      "challenges": [],
+      "rejected": [],
+      "status": "invalid"
+    },
+    "run_id": "e7e4662d9344457096ddf8c518b5426c",
+    "step": 2
+  },
+  "validation_events": [
+    {
+      "call_id": "L00002",
+      "reason": "Expecting value: line 1 column 1 (char 0)",
+      "retry": true,
+      "stage": "agent",
+      "status": "invalid",
+      "event_seq": 8,
+      "step": 1,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "action_id": "A1",
+      "reason": "unknown entity binding",
+      "stage": "expand",
+      "event_seq": 17,
+      "step": 1,
+      "call_id": "L00004",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "action_id": "A1",
+      "reason": "unknown entity binding",
+      "stage": "expand",
+      "event_seq": 18,
+      "step": 1,
+      "call_id": "L00004",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00006",
+      "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to... scoped reference rule.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target proposes an a...verified private facts.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": true,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 29,
+      "step": 2,
+      "call_link": "recorded_call_id"
+    },
+    {
+      "call_id": "L00007",
+      "reason": "2 validation errors for Generation\nrejected.0.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target requires B to...rification of B's mind.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long\nrejected.1.reason\n  String should have at most 300 characters [type=string_too_long, input_value=\"The target proposes an a...onfirmable false value.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_too_long",
+      "retry": false,
+      "stage": "generation",
+      "status": "invalid",
+      "event_seq": 32,
+      "step": 2,
+      "call_link": "recorded_call_id"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [
+      {
+        "action_id": "A1",
+        "spec": {
+          "node_id": "N0",
+          "operator": "expand",
+          "relation": "xIntent",
+          "actor_scope": [],
+          "object_scope": []
+        },
+        "attempt": 1,
+        "mode": "guided",
+        "input_hash": "426f2858764f32dd8d0019eb038a7683b42ed6abf5aa6937d28371756e100cba",
+        "config_hash": "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826",
+        "context_snapshot": {
+          "action": {
+            "actor_scope": [],
+            "node_id": "N0",
+            "object_scope": [],
+            "operator": "expand",
+            "relation": "xIntent"
+          },
+          "anchor_id": "N0",
+          "claim": "You invited me to visit and meet your animals.",
+          "context": {
+            "edges": [],
+            "entities": [
+              {
+                "id": "A",
+                "kind": "person",
+                "label": "claimant A"
+              },
+              {
+                "id": "B",
+                "kind": "person",
+                "label": "verifier B"
+              },
+              {
+                "id": "E1",
+                "kind": "object",
+                "label": "animals"
+              }
+            ],
+            "nodes": [
+              {
+                "atomic_roles": {
+                  "others": [
+                    "A"
+                  ],
+                  "x": "B"
+                },
+                "epistemic_status": "claim_asserted",
+                "id": "N0",
+                "kind": "situation",
+                "object_refs": [
+                  "E1"
+                ],
+                "participants": {
+                  "invitee": [
+                    "A"
+                  ],
+                  "inviter": [
+                    "B"
+                  ]
+                },
+                "situation_id": "s0",
+                "text": "You invited me to visit and meet your animals."
+              }
+            ],
+            "slots": []
+          },
+          "max_candidates": 3,
+          "relation": {
+            "atomic_meaning_zh": "X 进行某行为或参与情境时可能具有的目的/意图",
+            "category": "social",
+            "entity_subkinds": null,
+            "example": "A 给 B 发消息 → xIntent → A 想通知 B",
+            "expansion_guard": "只保留可能的意图；纯偶发情境可能无合适候选，返回 NONE，不借注册表凭空证明行为自愿。",
+            "input_kinds": [
+              "situation"
+            ],
+            "name": "xIntent",
+            "notes": "",
+            "output_mode": "proposition",
+            "requires": [
+              "x"
+            ],
+            "tail_semantics": "x_intention_state"
+          }
+        }
+      }
+    ],
+    "results": [
+      {
+        "action_id": "A1",
+        "result_id": "A1",
+        "status": "invalid",
+        "node_ids": [],
+        "edge_ids": [],
+        "slot_ids": [],
+        "model_call_ids": [
+          "L00004"
+        ],
+        "error": "all semantic candidates failed admission"
+      }
+    ],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": "A1",
+        "result_id": "A1",
+        "delivered_refs": [],
+        "request_keys": [],
+        "reuse_type": "new",
+        "discover": false,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [
+      {
+        "base_key": [
+          "N0",
+          "expand",
+          "xIntent"
+        ],
+        "attempts": 1
+      }
+    ],
+    "cache": [
+      {
+        "execution_key": [
+          "N0",
+          "expand",
+          "xIntent",
+          [],
+          [],
+          1,
+          "426f2858764f32dd8d0019eb038a7683b42ed6abf5aa6937d28371756e100cba",
+          "8dff9a7ab33da7753c0114a808f622ec7c14aebf4a3b91d4dc2eae0e1540b826"
+        ],
+        "result_id": "A1"
+      }
+    ]
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "E1",
+        "label": "animals",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "You invited me to visit and meet your animals.",
+        "kind": "situation",
+        "participants": {
+          "inviter": [
+            "B"
+          ],
+          "invitee": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": []
+  }
+}

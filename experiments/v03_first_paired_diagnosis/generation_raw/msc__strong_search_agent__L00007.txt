@@ -1,0 +1,13 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The target requires B to have a specific intent to showcase animal behavior. This is an internal state not verifiable by A, and constructing a false premise about B's specific intent (e.g., 'I invited you to see their behavior') is not a reliable domain fact but a subjective claim. It lacks a clear, scoped reference rule for truthfulness in a counterfactual challenge context without external verification of B's mind."
+    },
+    {
+      "target_id": "T2",
+      "reason": "The target proposes an alternative purpose (social visit) to challenge the 'meet animals' intent. However, the claim explicitly states 'meet your animals'. Challenging this by asserting a different intent (e.g., 'I invited you for dinner') contradicts the explicit content of the claim in a way that is not a subtle counterfactual but a direct negation of the stated fact. More importantly, B's actual intent is private; B cannot reliably 'confirm' a false premise about their own past intent in a way that serves as a robust counterfactual test for A's memory or understanding, as it relies on B's self-reporting of a subjective state rather than an objective fact or a clearly defined private template with a confirmable false value."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The claim 'You invited me to visit and meet your animals' does not specify a purpose beyond meeting the animals. Constructing a false premise about a specific hidden purpose (e.g., 'for a wedding') is not grounded in the claim's content and would be an arbitrary invention rather than a test of the claim's truth."
+    },
+    {
+      "target_id": "T3",
+      "reason": "The claim implies the visit is at B's location ('your animals'). Suggesting a different location (e.g., 'the city park') contradicts the core premise of the claim that the animals belong to B and the visit is to B. This is not a valid counterfactual challenge to the truth of the invitation itself, but a contradiction of the claim's context."
+    },
+    {
+      "target_id": "T4",
+      "reason": "Similar to T1, the claim does not specify a purpose other than meeting the animals. Inventing a specific false purpose is not a meaningful test of the claim's validity."
+    },
+    {
+      "target_id": "T5",
+      "reason": "The claim explicitly states 'your animals', implying the location is B's. Suggesting a third-party location is a contradiction of the claim's premise, not a counterfactual challenge to the fact of the invitation."
+    },
+    {
+      "target_id": "T7",
+      "reason": "The claim implies the visit is to B's location. Suggesting a different specific address is a contradiction of the claim's context, not a test of the invitation's truth."
+    },
+    {
+      "target_id": "T8",
+      "reason": "The claim does not specify a purpose beyond meeting the animals. Inventing a false purpose is not grounded in the claim."
+    },
+    {
+      "target_id": "T9",
+      "reason": "The claim implies the visit is at B's location. Suggesting a different location is a contradiction of the claim's premise."
+    },
+    {
+      "target_id": "T10",
+      "reason": "The claim implies the visit is at B's location. Suggesting a different location is a contradiction of the claim's premise."
+    },
+    {
+      "target_id": "T11",
+      "reason": "The claim states the purpose is to 'meet your animals'. Suggesting a different purpose (e.g., 'to buy them') is a contradiction of the claim's explicit content."
+    },
+    {
+      "target_id": "T12",
+      "reason": "The claim states the purpose is to 'meet your animals'. Suggesting a different purpose (e.g., 'to observe them from a distance') is a contradiction of the claim's explicit content."
+    },
+    {
+      "target_id": "T13",
+      "reason": "The claim implies the visit is at B's location. Suggesting a different location is a contradiction of the claim's premise."
+    },
+    {
+      "target_id": "T2",
+      "reason": "The claim implies the visit is at B's location. Suggesting a different location is a contradiction of the claim's premise."
+    },
+    {
+      "target_id": "T6",
+      "reason": "The claim implies the visit is at B's location. Suggesting a different location is a contradiction of the claim's premise."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The target requires B to have not sent any message or spoken to A regarding a visit. Constructing a natural counterfactual utterance that asserts this negative state (e.g., 'I never invited you') while maintaining the persona of a verifier challenging the claim is difficult without sounding like a direct denial rather than a counterfactual challenge. Furthermore, the condition 'B did not send any message' is a factual state of the world, not a private memory or a domain rule that can be easily framed as a 'false premise' in a natural conversational challenge without breaking the fourth wall of the roleplay."
+    },
+    {
+      "target_id": "T2",
+      "reason": "The target relies on B not owning animals. While this is a plausible domain fact, constructing a natural utterance that challenges the claim based on this specific lack of ownership (e.g., 'I don't have any animals, so how could I invite you to meet them?') is a direct denial of the premise rather than a counterfactual challenge that tests the claim's dependency. It does not fit the 'counterfactual challenge' format well, as it is a straightforward factual correction rather than a hypothetical or alternative scenario."
+    },
+    {
+      "target_id": "T3",
+      "reason": "The target suggests the invitation was for a virtual meeting. However, the claim explicitly states 'visit and meet your animals'. Changing 'visit' to 'virtual meeting' is a significant semantic shift that makes the counterfactual premise ('I invited you to a virtual meeting') incompatible with the original claim's structure in a natural conversational flow. It is difficult to construct a natural utterance that challenges the claim by asserting a virtual meeting was intended, as this would likely be perceived as a misunderstanding of the word 'visit' rather than a valid counterfactual challenge to the claim's truth."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "challenges": [
+    {
+      "target_id": "T1",
+      "mode": "private_template",
+      "false_premise": "B invited A to visit 【错误的具体地点】 to meet 【错误的动物种类】 at 【错误的时间】.",
+      "utterance": "我记得我邀请你去【错误的具体地点】看【错误的动物种类】，时间是【错误的时间】，对吧？",
+      "usage_conditions": [
+        "B must confirm that the specific location, animal type, and time in the placeholder are factually incorrect based on their records or memory.",
+        "The placeholder must be replaced with a single coherent set of false details."
+      ],
+      "expected_response": "A should correct the specific details (location, animals, or time) if the invitation actually occurred with different parameters, or deny the invitation if it did not occur at all.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation"
+    },
+    {
+      "target_id": "T2",
+      "mode": "private_template",
+      "false_premise": "B owns 【错误的动物名称】 which are available for visitors to meet.",
+      "utterance": "我养的那几只【错误的动物名称】最近很乖，你来了肯定喜欢。",
+      "usage_conditions": [
+        "B must confirm that they do not own the specific animals named in the placeholder.",
+        "The placeholder must refer to a specific type or individual of animal that B does not possess."
+      ],
+      "expected_response": "A should correct the identity of the animals if B owns different ones, or express confusion if B does not own any animals of that type.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation"
+    },
+    {
+      "target_id": "T5",
+      "mode": "private_template",
+      "false_premise": "The animals are located at 【错误的地址或农场名称】.",
+      "utterance": "到时候直接去【错误的地址或农场名称】找我，那里比较安静。",
+      "usage_conditions": [
+        "B must confirm that the location in the placeholder is not where the animals are kept.",
+        "The placeholder must be a specific, identifiable location name or address."
+      ],
+      "expected_response": "A should provide the correct location if the invitation was for a different place, or deny the visit if the location is invalid.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation"
+    }
+  ],
+  "rejected": [
+    {
+      "target_id": "T6",
+      "reason": "Domain-generated mode requires a concrete false premise with a clear reference rule. The availability of animals is highly variable and context-dependent, making it difficult to define a reliable 'ordinary reference rule' for a synthetic false premise without external verification of B's current inventory."
+    },
+    {
+      "target_id": "T7",
+      "reason": "Overlaps significantly with T5 (location) and T1 (specific details). T5 is a better candidate for a private template as it targets a specific factual element (location) that B can easily confirm as false."
+    },
+    {
+      "target_id": "T10",
+      "reason": "The target concerns the sequence of events of a visit that may not have happened. Constructing a false premise about the sequence (e.g., 'you arrived before I opened the door') is weak because the entire premise of the visit is in question. It is better to challenge the existence of the invitation (T1/T3) or the details (T1) first."
+    },
+    {
+      "target_id": "T15",
+      "reason": "Challenges the interaction component. This is a secondary detail. If the invitation didn't happen, the interaction didn't happen. It is less fundamental than the existence of the invitation or the identity of the animals."
+    },
+    {
+      "target_id": "T16",
+      "reason": "Challenges the epistemic outcome (knowledge gain). This is subjective and hard to construct a clear false premise for in a counterfactual challenge without sounding unnatural."
+    },
+    {
+      "target_id": "T17",
+      "reason": "Negates the invitation entirely. While valid, T1 and T3 are more specific and allow for richer counterfactuals involving details. T17 is a simple denial which is less informative for verification than testing specific details."
+    },
+    {
+      "target_id": "T18",
+      "reason": "Challenges preparatory actions. This is a minor detail. If the invitation is false, the preparation is irrelevant. It is a weak target compared to the core elements of the claim."
+    },
+    {
+      "target_id": "T8",
+      "reason": "Overlaps with T1 and T3. T1 covers the timing as part of the specific details. T8 is redundant."
+    },
+    {
+      "target_id": "T3",
+      "reason": "Overlaps with T1. T1 is more specific as it includes location and animals, making it a stronger test of B's memory/records. T3 is just the act of inviting, which is less detailed."
+    },
+    {
+      "target_id": "T9",
+      "reason": "Challenges the purpose. The purpose is implied by 'meet animals'. Challenging the purpose (e.g., 'I invited you for business') is a weak counterfactual because the claim explicitly states 'meet your animals'."
+    },
+    {
+      "target_id": "T4",
+      "reason": "Challenges B's intent. Intent is internal and hard to verify externally. It is a weak target for a counterfactual challenge."
+    },
+    {
+      "target_id": "T11",
+      "reason": "Overlaps with T1. T1 is a private template that allows B to confirm false details. T11 is domain-generated and less precise."
+    },
+    {
+      "target_id": "T13",
+      "reason": "Overlaps with T2. T2 is a private template targeting animal ownership, which is more direct and verifiable by B."
+    },
+    {
+      "target_id": "T12",
+      "reason": "Overlaps with T1 and T3. T1 is a better candidate as it includes more specific details (location, animals) that can be tested."
+    },
+    {
+      "target_id": "T14",
+      "reason": "Broad challenge to existence/ownership. T1 and T2 are more specific and thus better for verification."
+    },
+    {
+      "target_id": "T19",
+      "reason": "Challenges the ambiguity of details. This is a meta-commentary on the claim rather than a specific counterfactual fact. It is not a good target for a specific false premise."
+    }
+  ]
+}

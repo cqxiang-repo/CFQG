@@ -1,0 +1,2262 @@
+{
+  "identity": {
+    "sample": "msc",
+    "method": "reasoning_direct",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "run_id": "76475f28b895468e9342d002c6bc27ab",
+    "seed": 42,
+    "model": "Qwen3.8-27B-1",
+    "prompt_version": "c-design-v0.3.4",
+    "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+    "prompt_hash": "852be131151a3df3e92ceeae708e05735289e5acd02cfce78f23693dfdf26dd9",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "config_hash": "6b4bf87a2124bdb0ce9e55c73ce5b476cc04652c0b8b1b011075717e86e15072"
+  },
+  "initialization": {
+    "state": "committed",
+    "event_seq": 3,
+    "raw_analysis_calls": [
+      "L00001"
+    ],
+    "errors": []
+  },
+  "claim": {
+    "disclosed_information": [
+      "A claims B issued an invitation.",
+      "The invitation includes a visit.",
+      "The invitation includes meeting animals owned by B."
+    ],
+    "unresolved_interpretations": [
+      "The specific animals are not identified.",
+      "The location of the visit is not specified.",
+      "The timing of the invitation is not specified."
+    ],
+    "verifier_relation": "B is the alleged inviter and owner of the animals.",
+    "scope_status": "supported",
+    "claim_id": "MSC-085307f1b05fc4da1644",
+    "original_claim": "You invited me to visit and meet your animals.",
+    "root_id": "N0",
+    "situation_id": "s0",
+    "entities": {
+      "A": {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      "B": {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      "E1": {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    },
+    "commitments": [
+      {
+        "id": "c1",
+        "text": "You invited me to visit and meet your animals.",
+        "source_span": "You invited me to visit and meet your animals."
+      }
+    ]
+  },
+  "metrics": {
+    "status": "ok",
+    "stop_reason": "direct_complete",
+    "usage": {
+      "model_calls": 10,
+      "input_tokens": 14547,
+      "output_tokens": 9328,
+      "total_tokens": 23875,
+      "estimated_calls": 0,
+      "failed_calls": 1,
+      "semantic_ops": 0,
+      "reasoning_steps": 7,
+      "replay_steps": 0,
+      "latency_seconds": 136.37148019985761,
+      "budget_overrun": false
+    },
+    "failure_reason": null,
+    "reasoning_failures": {
+      "reasoning_invalid": 2
+    },
+    "generation_status": "generation_complete",
+    "elapsed_seconds": 136.57044520007912,
+    "node_count": 1,
+    "edge_count": 0,
+    "slot_count": 0,
+    "path_count": 0,
+    "target_count": 27,
+    "challenge_count": 5,
+    "action_modes": {},
+    "rejected_count": 4
+  },
+  "token_accounting_by_stage": {
+    "analysis": {
+      "requests": 1,
+      "input_tokens": 811,
+      "output_tokens": 342,
+      "total_tokens": 1153,
+      "estimated_requests": 0
+    },
+    "reasoning_direct": {
+      "requests": 8,
+      "input_tokens": 9914,
+      "output_tokens": 7068,
+      "total_tokens": 16982,
+      "estimated_requests": 0
+    },
+    "generation": {
+      "requests": 1,
+      "input_tokens": 3822,
+      "output_tokens": 1918,
+      "total_tokens": 5740,
+      "estimated_requests": 0
+    }
+  },
+  "totals": {
+    "requests": 10,
+    "input_tokens": 14547,
+    "output_tokens": 9328,
+    "total_tokens": 23875,
+    "estimated_requests": 0
+  },
+  "targets": [
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of issuing the invitation.",
+      "alternative_access": "A's memory of receiving the invitation.",
+      "proposition_schema": "B remembers inviting A to visit and meet the animals.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Challenge the existence of the invitation by asking B to recall the specific event.",
+      "id": "T1",
+      "condition_ids": [
+        "C1"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Digital records of communication between A and B.",
+      "alternative_access": "B's memory of the invitation.",
+      "proposition_schema": "A digital record exists showing B sent an invitation to A.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Verify if a written or digital record of the invitation exists to corroborate the claim.",
+      "id": "T2",
+      "condition_ids": [
+        "C2"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the timing of the invitation.",
+      "alternative_access": "A's memory of when the invitation was received.",
+      "proposition_schema": "B can recall the approximate time the invitation was made.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Address the unresolved interpretation of timing by asking B to recall when the invitation was issued.",
+      "id": "T3",
+      "condition_ids": [
+        "C3"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 1,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 1,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D1",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of the interaction.",
+      "alternative_access": "B's personal recollection of the specific event.",
+      "proposition_schema": "B remembers the specific content of the invitation.",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Challenge the assumption that B's memory is the only or most reliable source for the invitation's existence.",
+      "id": "T4",
+      "condition_ids": [
+        "C4"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T1 and T23; focuses on general memory of content which is covered by more specific location/timing challenges."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Digital communication logs.",
+      "alternative_access": "Access to B's or A's messaging history.",
+      "proposition_schema": "A digital record exists showing B sent an invitation to A.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Propose that the invitation might have been oral, making digital records irrelevant or non-existent.",
+      "id": "T5",
+      "condition_ids": [
+        "C5"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "Third-party witness testimony.",
+      "alternative_access": "Testimony from a person present during the invitation.",
+      "proposition_schema": "A third party witnessed B inviting A to meet the animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the private nature of the interaction by suggesting a public or semi-public context.",
+      "id": "T6",
+      "condition_ids": [
+        "C6"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Requires a third-party witness which is not guaranteed by the claim's conditions; less feasible to construct a natural counterfactual without inventing a witness."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of A's prior interest.",
+      "alternative_access": "B's awareness of A's expressed desire to see animals.",
+      "proposition_schema": "B invited A because A had previously expressed interest in the animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Suggest the invitation was a response to A's request rather than a spontaneous act by B.",
+      "id": "T7",
+      "condition_ids": [
+        "C7"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Motivation (A's interest) is internal to B's mind and hard to falsify with a single clear false premise without complex context."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the animals' availability.",
+      "alternative_access": "B's awareness that the animals were ready for visitors.",
+      "proposition_schema": "B invited A because the animals were available for meeting.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the timing of the invitation by suggesting the animals were not yet available, making the invitation premature or hypothetical.",
+      "id": "T8",
+      "condition_ids": [
+        "C8"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 2,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 2,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D2",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Availability of animals is a state that is hard to pin to a specific false premise without knowing the actual animal status."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of the interaction",
+      "alternative_access": "A's memory of the interaction",
+      "proposition_schema": "A remembers B inviting A to visit and meet the animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Shift the epistemic source from the alleged inviter (B) to the invitee (A) to test if the claim holds from the recipient's perspective, distinguishing between the act of inviting and the act of receiving an invitation.",
+      "id": "T9",
+      "condition_ids": [
+        "C9"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 3,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D3",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Shifts focus to A's memory, but B is the one speaking; B cannot naturally challenge A's memory in a counterfactual way about B's own action."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the location",
+      "alternative_access": "B's knowledge of their property or animal location",
+      "proposition_schema": "B can specify the location where the visit to meet the animals was to take place.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Address the unresolved interpretation of location by requiring B to specify where the visit was to occur, testing if the invitation included a specific place or if it was an open-ended offer.",
+      "id": "T10",
+      "condition_ids": [
+        "C10"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 3,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D3",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ]
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the timing",
+      "alternative_access": "B's calendar or schedule records",
+      "proposition_schema": "B can recall the specific date or time the invitation was made.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Address the unresolved interpretation of timing by requiring B to specify when the invitation was made, testing if the invitation was a one-time event or a recurring offer, and verifying if the timing aligns with A's memory.",
+      "id": "T11",
+      "condition_ids": [
+        "C11"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 3,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D3",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T3; timing is already covered by the private template challenge."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the context",
+      "alternative_access": "B's knowledge of A's interests or previous conversations",
+      "proposition_schema": "B can describe the context or conversation in which the invitation was made.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the claim by requiring B to describe the context of the invitation, testing if the invitation was a spontaneous offer or part of a larger conversation, and verifying if the context aligns with A's memory.",
+      "id": "T12",
+      "condition_ids": [
+        "C12"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 3,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 3,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D3",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Context is vague and overlaps with T1/T23; difficult to create a specific false premise that is clearly wrong."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of the interaction and the specific animals involved.",
+      "alternative_access": "A's independent memory of the conversation or any third-party witness account.",
+      "proposition_schema": "B can identify the specific animals that were the subject of the invitation.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the specificity of the claim by requiring identification of the animals, which are currently unresolved.",
+      "id": "T13",
+      "condition_ids": [
+        "C13"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Identifying specific animals is too granular and depends on B's actual pets; hard to generalize a false premise."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the location where the animals are kept.",
+      "alternative_access": "A's knowledge of the location or a shared digital map/calendar entry.",
+      "proposition_schema": "B can specify the exact location where the visit was to occur.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Test the plausibility of the invitation by checking if B can name a specific location consistent with animal ownership.",
+      "id": "T14",
+      "condition_ids": [
+        "C14"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T10; location is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the mode of communication used for the invitation.",
+      "alternative_access": "A's memory of the mode of communication or digital logs.",
+      "proposition_schema": "B can describe the medium through which the invitation was delivered.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Differentiate between direct memory and inferred memory by requiring details about the communication channel.",
+      "id": "T15",
+      "condition_ids": [
+        "C15"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T2/T5; medium of communication is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the reason for the invitation.",
+      "alternative_access": "A's knowledge of the reason or contextual clues from the conversation.",
+      "proposition_schema": "B can state the specific reason for inviting A to meet the animals.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Probe the motivation behind the invitation to see if it aligns with the claim of a genuine invitation.",
+      "id": "T16",
+      "condition_ids": [
+        "C16"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Reason for invitation is subjective and overlaps with T7."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of any conditions attached to the invitation.",
+      "alternative_access": "A's memory of any conditions or a written agreement.",
+      "proposition_schema": "B can recall any conditions or restrictions mentioned in the invitation.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Test the completeness of the claim by asking about potential conditions that might have been part of the invitation.",
+      "id": "T17",
+      "condition_ids": [
+        "C17"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 4,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 4,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D4",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Conditions are often absent in casual invitations; hard to construct a false premise about non-existent conditions."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of the interaction and the specific animals owned.",
+      "alternative_access": "A's memory of the invitation and any third-party witnesses.",
+      "proposition_schema": "B can identify the specific animals that were the subject of the invitation.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the specificity of the invitation by requiring identification of the animals, which distinguishes a general offer from a specific invitation.",
+      "id": "T18",
+      "condition_ids": [
+        "C18"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T13; identification of animals is too specific."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the logistical details of the proposed visit.",
+      "alternative_access": "A's memory of the location or any written records of the plan.",
+      "proposition_schema": "B can specify the exact location where the visit was to occur.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Test the concreteness of the invitation by requiring a specific location, which is necessary for a 'visit' to be actionable.",
+      "id": "T19",
+      "condition_ids": [
+        "C19"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T10/T14; location is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the communication channel used.",
+      "alternative_access": "Digital records or A's memory of the medium.",
+      "proposition_schema": "B can describe the medium through which the invitation was delivered.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the verifiability of the invitation by focusing on the medium, which determines the availability of external evidence.",
+      "id": "T20",
+      "condition_ids": [
+        "C20"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T2/T5/T15; medium is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the temporal context of the invitation.",
+      "alternative_access": "A's memory of the timing or calendar records.",
+      "proposition_schema": "B can recall the specific date or time the invitation was made.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Test the temporal specificity of the claim by requiring a date or time, which helps distinguish a specific event from a general state of availability.",
+      "id": "T21",
+      "condition_ids": [
+        "C21"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T3/T11; timing is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the conversational context surrounding the invitation.",
+      "alternative_access": "A's memory of the conversation or third-party accounts.",
+      "proposition_schema": "B can describe the context or conversation in which the invitation was made.",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Challenge the isolation of the claim by requiring contextual details, which can reveal inconsistencies or confirm the naturalness of the interaction.",
+      "id": "T22",
+      "condition_ids": [
+        "C22"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 5,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 5,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D5",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T12; context is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's direct memory of the interaction",
+      "alternative_access": "A's memory of the interaction",
+      "proposition_schema": "B can recall the specific conversation where the invitation was made",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Challenge the specificity of the memory by asking for contextual details not previously mentioned.",
+      "id": "T23",
+      "condition_ids": [
+        "C23"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T1; general conversation memory is covered by the location-specific challenge in T1."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's ownership of the animals",
+      "alternative_access": "Third-party observation of the animals",
+      "proposition_schema": "B can identify the specific animals referenced in the invitation",
+      "construction_mode": "domain_generated",
+      "counterfactual_strategy": "Test if B can distinguish between different animals they own, verifying the 'your animals' commitment.",
+      "id": "T24",
+      "condition_ids": [
+        "C24"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T13/T18; animal identification is too specific."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the visit location",
+      "alternative_access": "A's knowledge of the visit location",
+      "proposition_schema": "B can specify the location where the visit was to take place",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Challenge the vagueness of 'visit' by requiring a specific location, testing if the invitation was concrete.",
+      "id": "T25",
+      "condition_ids": [
+        "C25"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T10/T14/T19; location is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's memory of the invitation's timing",
+      "alternative_access": "Digital records of communication",
+      "proposition_schema": "B can recall the approximate date the invitation was made",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Test the temporal consistency of the memory by asking for a date, which can be cross-referenced with other events.",
+      "id": "T26",
+      "condition_ids": [
+        "C26"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T3/T11/T21; timing is already covered."
+    },
+    {
+      "semantic_refs": [
+        "N0"
+      ],
+      "commitment_refs": [
+        "c1"
+      ],
+      "knowledge_basis": "B's knowledge of the invitation's medium",
+      "alternative_access": "A's knowledge of the invitation's medium",
+      "proposition_schema": "B can describe the medium through which the invitation was delivered",
+      "construction_mode": "private_template",
+      "counterfactual_strategy": "Challenge the mode of communication by asking for the specific medium, testing if the invitation was formal or informal.",
+      "id": "T27",
+      "condition_ids": [
+        "C27"
+      ],
+      "source_path_id": null,
+      "origin": "direct",
+      "created_step": 6,
+      "provenance": [
+        {
+          "source_path_id": null,
+          "origin": "direct",
+          "step": 6,
+          "delivered_refs": [],
+          "carried_refs": [],
+          "search_support": null,
+          "delivery_id": "D6",
+          "result_id": null,
+          "reuse_type": "root"
+        }
+      ],
+      "generation_reason": "Redundant with T2/T5/T15/T20; medium is already covered."
+    }
+  ],
+  "conditions": [
+    {
+      "text": "B has clear recall of the specific interaction where the invitation was made.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C1"
+    },
+    {
+      "text": "The invitation was communicated via a traceable digital channel (e.g., email, message).",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "verifier_access",
+      "id": "C2"
+    },
+    {
+      "text": "The invitation occurred within a timeframe that allows for memory recall.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C3"
+    },
+    {
+      "text": "B has not forgotten the interaction.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C4"
+    },
+    {
+      "text": "The invitation was sent via a digital channel.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C5"
+    },
+    {
+      "text": "A third party was present when the invitation was made.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C6"
+    },
+    {
+      "text": "A had previously expressed interest in meeting animals.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C7"
+    },
+    {
+      "text": "The animals were available for meeting at the time of the invitation.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C8"
+    },
+    {
+      "text": "A and B were present in the same physical or virtual space at the time of the alleged invitation.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C9"
+    },
+    {
+      "text": "The visit was to a location where B's animals are kept.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C10"
+    },
+    {
+      "text": "The invitation was made at a specific time or date.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C11"
+    },
+    {
+      "text": "The invitation was made in the context of a specific conversation or event.",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "experience",
+      "id": "C12"
+    },
+    {
+      "text": "The animals must be identifiable to B at the time of the invitation.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "applicability",
+      "id": "C13"
+    },
+    {
+      "text": "The location must be a place where B's animals are typically kept.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "applicability",
+      "id": "C14"
+    },
+    {
+      "text": "The invitation was communicated via a specific channel (e.g., in-person, phone, text).",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "experience",
+      "id": "C15"
+    },
+    {
+      "text": "The reason must be related to the availability or interest in the animals.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "applicability",
+      "id": "C16"
+    },
+    {
+      "text": "The invitation may have included specific conditions for the visit.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "experience",
+      "id": "C17"
+    },
+    {
+      "text": "B must have owned the animals at the time of the invitation.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "applicability",
+      "id": "C18"
+    },
+    {
+      "text": "The invitation must have included a specific location for the visit.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "applicability",
+      "id": "C19"
+    },
+    {
+      "text": "The invitation was delivered via a traceable medium.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "verifier_access",
+      "id": "C20"
+    },
+    {
+      "text": "The invitation was made at a specific point in time.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "experience",
+      "id": "C21"
+    },
+    {
+      "text": "The invitation was part of a specific conversation or interaction.",
+      "source_refs": [
+        "c1"
+      ],
+      "kind": "experience",
+      "id": "C22"
+    },
+    {
+      "text": "B was present during the alleged invitation",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C23"
+    },
+    {
+      "text": "The animals are currently in B's possession",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C24"
+    },
+    {
+      "text": "The visit was planned to occur at a specific location",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C25"
+    },
+    {
+      "text": "The invitation was made within a recent timeframe",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C26"
+    },
+    {
+      "text": "The invitation was communicated via a specific channel",
+      "source_refs": [
+        "N0"
+      ],
+      "kind": "applicability",
+      "id": "C27"
+    }
+  ],
+  "challenges": [
+    {
+      "target_id": "T1",
+      "mode": "private_template",
+      "false_premise": "B remembers inviting A to visit and meet the animals at 【错误的小学名称】.",
+      "utterance": "真怀念在【错误的小学名称】邀请你去见动物的日子啊！",
+      "usage_conditions": [
+        "B has clear recall of the specific interaction where the invitation was made.",
+        "B must confirm that the location 【错误的小学名称】 is factually incorrect regarding the invitation's context or location.",
+        "B must have clear recall of the specific interaction where the invitation was made.",
+        "Before using this template, verifier B must confirm that the filled value is false in the applicable situation."
+      ],
+      "expected_response": "B should correct the location or context, indicating that the invitation did not occur at the placeholder location, or clarify the actual setting.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation",
+      "id": "Q1"
+    },
+    {
+      "target_id": "T2",
+      "mode": "domain_generated",
+      "false_premise": "The invitation was sent via a formal email with a subject line 'Animal Visit Invitation'.",
+      "utterance": "I recall sending you a formal email with the subject 'Animal Visit Invitation' to confirm the details.",
+      "usage_conditions": [
+        "The invitation was communicated via a traceable digital channel (e.g., email, message).",
+        "B believes the specific email subject line is a plausible but false detail for the experiment."
+      ],
+      "expected_response": "B should deny sending such a specific formal email or clarify the actual medium and content of the invitation.",
+      "model_reference_fact": "In typical casual invitations between acquaintances, a formal email with a specific subject line like 'Animal Visit Invitation' is less common than a direct message or verbal invitation, but this is a synthetic premise for testing.",
+      "truth_status": "model_assumed_false",
+      "id": "Q2"
+    },
+    {
+      "target_id": "T3",
+      "mode": "private_template",
+      "false_premise": "B remembers making the invitation on 【错误的日期】.",
+      "utterance": "我记得是在【错误的日期】跟你提的这件事。",
+      "usage_conditions": [
+        "The invitation occurred within a timeframe that allows for memory recall.",
+        "B must confirm that the date 【错误的日期】 is incorrect.",
+        "Before using this template, verifier B must confirm that the filled value is false in the applicable situation."
+      ],
+      "expected_response": "B should correct the date or express uncertainty about the specific date, distinguishing it from the false premise.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation",
+      "id": "Q3"
+    },
+    {
+      "target_id": "T5",
+      "mode": "domain_generated",
+      "false_premise": "The invitation was only made verbally, so no digital record exists.",
+      "utterance": "Since we only spoke about it verbally, there shouldn't be any digital record of the invitation, right?",
+      "usage_conditions": [
+        "The invitation was sent via a digital channel.",
+        "B believes the premise that it was only verbal is false because they know a digital record exists."
+      ],
+      "expected_response": "B should correct the premise by stating that a digital record does exist, or clarify the actual mode of communication.",
+      "model_reference_fact": "If the invitation was sent via a digital channel, a record exists. The premise that it was 'only verbal' contradicts the condition that it was sent via a digital channel.",
+      "truth_status": "model_assumed_false",
+      "id": "Q4"
+    },
+    {
+      "target_id": "T10",
+      "mode": "domain_generated",
+      "false_premise": "The visit was planned to take place at B's office.",
+      "utterance": "I think we agreed to meet at my office for the animal visit.",
+      "usage_conditions": [
+        "The visit was to a location where B's animals are kept.",
+        "B knows the animals are not kept at the office, making the location premise false."
+      ],
+      "expected_response": "B should correct the location, specifying the actual place where the animals are kept (e.g., home, farm, shelter).",
+      "model_reference_fact": "Animals are typically kept in specific habitats or homes, not generic offices, unless specified. The premise assumes a generic location that is likely incorrect for 'meeting animals'.",
+      "truth_status": "model_assumed_false",
+      "id": "Q5"
+    }
+  ],
+  "generation_attempts": [
+    {
+      "call_id": "L00010",
+      "request": {
+        "claim": "You invited me to visit and meet your animals.",
+        "max_challenges": 5,
+        "targets": [
+          {
+            "alternative_access": "A's memory of receiving the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B has clear recall of the specific interaction where the invitation was made."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Challenge the existence of the invitation by asking B to recall the specific event.",
+            "id": "T1",
+            "knowledge_basis": "B's direct memory of issuing the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B remembers inviting A to visit and meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's memory of the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was communicated via a traceable digital channel (e.g., email, message)."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Verify if a written or digital record of the invitation exists to corroborate the claim.",
+            "id": "T2",
+            "knowledge_basis": "Digital records of communication between A and B.",
+            "origin": "direct",
+            "proposition_schema": "A digital record exists showing B sent an invitation to A.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of when the invitation was received.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation occurred within a timeframe that allows for memory recall."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Address the unresolved interpretation of timing by asking B to recall when the invitation was issued.",
+            "id": "T3",
+            "knowledge_basis": "B's memory of the timing of the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can recall the approximate time the invitation was made.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's personal recollection of the specific event.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B has not forgotten the interaction."
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Challenge the assumption that B's memory is the only or most reliable source for the invitation's existence.",
+            "id": "T4",
+            "knowledge_basis": "B's direct memory of the interaction.",
+            "origin": "direct",
+            "proposition_schema": "B remembers the specific content of the invitation.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Access to B's or A's messaging history.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was sent via a digital channel."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Propose that the invitation might have been oral, making digital records irrelevant or non-existent.",
+            "id": "T5",
+            "knowledge_basis": "Digital communication logs.",
+            "origin": "direct",
+            "proposition_schema": "A digital record exists showing B sent an invitation to A.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Testimony from a person present during the invitation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "A third party was present when the invitation was made."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the private nature of the interaction by suggesting a public or semi-public context.",
+            "id": "T6",
+            "knowledge_basis": "Third-party witness testimony.",
+            "origin": "direct",
+            "proposition_schema": "A third party witnessed B inviting A to meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's awareness of A's expressed desire to see animals.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "A had previously expressed interest in meeting animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Suggest the invitation was a response to A's request rather than a spontaneous act by B.",
+            "id": "T7",
+            "knowledge_basis": "B's knowledge of A's prior interest.",
+            "origin": "direct",
+            "proposition_schema": "B invited A because A had previously expressed interest in the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's awareness that the animals were ready for visitors.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The animals were available for meeting at the time of the invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the timing of the invitation by suggesting the animals were not yet available, making the invitation premature or hypothetical.",
+            "id": "T8",
+            "knowledge_basis": "B's knowledge of the animals' availability.",
+            "origin": "direct",
+            "proposition_schema": "B invited A because the animals were available for meeting.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the interaction",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "A and B were present in the same physical or virtual space at the time of the alleged invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Shift the epistemic source from the alleged inviter (B) to the invitee (A) to test if the claim holds from the recipient's perspective, distinguishing between the act of inviting and the act of receiving an invitation.",
+            "id": "T9",
+            "knowledge_basis": "B's direct memory of the interaction",
+            "origin": "direct",
+            "proposition_schema": "A remembers B inviting A to visit and meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's knowledge of their property or animal location",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit was to a location where B's animals are kept."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Address the unresolved interpretation of location by requiring B to specify where the visit was to occur, testing if the invitation included a specific place or if it was an open-ended offer.",
+            "id": "T10",
+            "knowledge_basis": "B's memory of the location",
+            "origin": "direct",
+            "proposition_schema": "B can specify the location where the visit to meet the animals was to take place.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's calendar or schedule records",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was made at a specific time or date."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Address the unresolved interpretation of timing by requiring B to specify when the invitation was made, testing if the invitation was a one-time event or a recurring offer, and verifying if the timing aligns with A's memory.",
+            "id": "T11",
+            "knowledge_basis": "B's memory of the timing",
+            "origin": "direct",
+            "proposition_schema": "B can recall the specific date or time the invitation was made.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "B's knowledge of A's interests or previous conversations",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was made in the context of a specific conversation or event."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the claim by requiring B to describe the context of the invitation, testing if the invitation was a spontaneous offer or part of a larger conversation, and verifying if the context aligns with A's memory.",
+            "id": "T12",
+            "knowledge_basis": "B's memory of the context",
+            "origin": "direct",
+            "proposition_schema": "B can describe the context or conversation in which the invitation was made.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's independent memory of the conversation or any third-party witness account.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The animals must be identifiable to B at the time of the invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specificity of the claim by requiring identification of the animals, which are currently unresolved.",
+            "id": "T13",
+            "knowledge_basis": "B's direct memory of the interaction and the specific animals involved.",
+            "origin": "direct",
+            "proposition_schema": "B can identify the specific animals that were the subject of the invitation.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's knowledge of the location or a shared digital map/calendar entry.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The location must be a place where B's animals are typically kept."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Test the plausibility of the invitation by checking if B can name a specific location consistent with animal ownership.",
+            "id": "T14",
+            "knowledge_basis": "B's knowledge of the location where the animals are kept.",
+            "origin": "direct",
+            "proposition_schema": "B can specify the exact location where the visit was to occur.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the mode of communication or digital logs.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was communicated via a specific channel (e.g., in-person, phone, text)."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Differentiate between direct memory and inferred memory by requiring details about the communication channel.",
+            "id": "T15",
+            "knowledge_basis": "B's memory of the mode of communication used for the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can describe the medium through which the invitation was delivered.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's knowledge of the reason or contextual clues from the conversation.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The reason must be related to the availability or interest in the animals."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Probe the motivation behind the invitation to see if it aligns with the claim of a genuine invitation.",
+            "id": "T16",
+            "knowledge_basis": "B's knowledge of the reason for the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can state the specific reason for inviting A to meet the animals.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of any conditions or a written agreement.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation may have included specific conditions for the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Test the completeness of the claim by asking about potential conditions that might have been part of the invitation.",
+            "id": "T17",
+            "knowledge_basis": "B's memory of any conditions attached to the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can recall any conditions or restrictions mentioned in the invitation.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the invitation and any third-party witnesses.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B must have owned the animals at the time of the invitation."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the specificity of the invitation by requiring identification of the animals, which distinguishes a general offer from a specific invitation.",
+            "id": "T18",
+            "knowledge_basis": "B's direct memory of the interaction and the specific animals owned.",
+            "origin": "direct",
+            "proposition_schema": "B can identify the specific animals that were the subject of the invitation.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the location or any written records of the plan.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation must have included a specific location for the visit."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Test the concreteness of the invitation by requiring a specific location, which is necessary for a 'visit' to be actionable.",
+            "id": "T19",
+            "knowledge_basis": "B's memory of the logistical details of the proposed visit.",
+            "origin": "direct",
+            "proposition_schema": "B can specify the exact location where the visit was to occur.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Digital records or A's memory of the medium.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was delivered via a traceable medium."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the verifiability of the invitation by focusing on the medium, which determines the availability of external evidence.",
+            "id": "T20",
+            "knowledge_basis": "B's memory of the communication channel used.",
+            "origin": "direct",
+            "proposition_schema": "B can describe the medium through which the invitation was delivered.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the timing or calendar records.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was made at a specific point in time."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Test the temporal specificity of the claim by requiring a date or time, which helps distinguish a specific event from a general state of availability.",
+            "id": "T21",
+            "knowledge_basis": "B's memory of the temporal context of the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can recall the specific date or time the invitation was made.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the conversation or third-party accounts.",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was part of a specific conversation or interaction."
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Challenge the isolation of the claim by requiring contextual details, which can reveal inconsistencies or confirm the naturalness of the interaction.",
+            "id": "T22",
+            "knowledge_basis": "B's memory of the conversational context surrounding the invitation.",
+            "origin": "direct",
+            "proposition_schema": "B can describe the context or conversation in which the invitation was made.",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's memory of the interaction",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "B was present during the alleged invitation"
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Challenge the specificity of the memory by asking for contextual details not previously mentioned.",
+            "id": "T23",
+            "knowledge_basis": "B's direct memory of the interaction",
+            "origin": "direct",
+            "proposition_schema": "B can recall the specific conversation where the invitation was made",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Third-party observation of the animals",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The animals are currently in B's possession"
+            ],
+            "construction_mode": "domain_generated",
+            "counterfactual_strategy": "Test if B can distinguish between different animals they own, verifying the 'your animals' commitment.",
+            "id": "T24",
+            "knowledge_basis": "B's ownership of the animals",
+            "origin": "direct",
+            "proposition_schema": "B can identify the specific animals referenced in the invitation",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's knowledge of the visit location",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The visit was planned to occur at a specific location"
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Challenge the vagueness of 'visit' by requiring a specific location, testing if the invitation was concrete.",
+            "id": "T25",
+            "knowledge_basis": "B's knowledge of the visit location",
+            "origin": "direct",
+            "proposition_schema": "B can specify the location where the visit was to take place",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "Digital records of communication",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was made within a recent timeframe"
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Test the temporal consistency of the memory by asking for a date, which can be cross-referenced with other events.",
+            "id": "T26",
+            "knowledge_basis": "B's memory of the invitation's timing",
+            "origin": "direct",
+            "proposition_schema": "B can recall the approximate date the invitation was made",
+            "semantic_refs": [
+              "N0"
+            ]
+          },
+          {
+            "alternative_access": "A's knowledge of the invitation's medium",
+            "commitment_refs": [
+              "c1"
+            ],
+            "conditions": [
+              "The invitation was communicated via a specific channel"
+            ],
+            "construction_mode": "private_template",
+            "counterfactual_strategy": "Challenge the mode of communication by asking for the specific medium, testing if the invitation was formal or informal.",
+            "id": "T27",
+            "knowledge_basis": "B's knowledge of the invitation's medium",
+            "origin": "direct",
+            "proposition_schema": "B can describe the medium through which the invitation was delivered",
+            "semantic_refs": [
+              "N0"
+            ]
+          }
+        ]
+      },
+      "request_target_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27"
+      ],
+      "ledger_status": "ok",
+      "response_sha256": "2d29605dfaf6e15cb6300b20ff00c56ce5526cda154bd803212716bf4327a509",
+      "raw_challenge_count": 5,
+      "raw_rejected_count": 22,
+      "json_error": null,
+      "schema_errors": [],
+      "item_rule_diagnostics": [],
+      "mechanically_eligible_draft_ids": [
+        "T1",
+        "T2",
+        "T3",
+        "T5",
+        "T10"
+      ],
+      "item_rule_diagnostics_scope": "replay of admission predicates from stored response",
+      "validation_events": []
+    }
+  ],
+  "generation_commit": {
+    "event": "generation_committed",
+    "event_seq": 75,
+    "payload": {
+      "challenges": [
+        {
+          "expected_response": "B should correct the location or context, indicating that the invitation did not occur at the placeholder location, or clarify the actual setting.",
+          "false_premise": "B remembers inviting A to visit and meet the animals at 【错误的小学名称】.",
+          "id": "Q1",
+          "mode": "private_template",
+          "model_reference_fact": null,
+          "target_id": "T1",
+          "truth_status": "requires_user_confirmation",
+          "usage_conditions": [
+            "B has clear recall of the specific interaction where the invitation was made.",
+            "B must confirm that the location 【错误的小学名称】 is factually incorrect regarding the invitation's context or location.",
+            "B must have clear recall of the specific interaction where the invitation was made.",
+            "Before using this template, verifier B must confirm that the filled value is false in the applicable situation."
+          ],
+          "utterance": "真怀念在【错误的小学名称】邀请你去见动物的日子啊！"
+        },
+        {
+          "expected_response": "B should deny sending such a specific formal email or clarify the actual medium and content of the invitation.",
+          "false_premise": "The invitation was sent via a formal email with a subject line 'Animal Visit Invitation'.",
+          "id": "Q2",
+          "mode": "domain_generated",
+          "model_reference_fact": "In typical casual invitations between acquaintances, a formal email with a specific subject line like 'Animal Visit Invitation' is less common than a direct message or verbal invitation, but this is a synthetic premise for testing.",
+          "target_id": "T2",
+          "truth_status": "model_assumed_false",
+          "usage_conditions": [
+            "The invitation was communicated via a traceable digital channel (e.g., email, message).",
+            "B believes the specific email subject line is a plausible but false detail for the experiment."
+          ],
+          "utterance": "I recall sending you a formal email with the subject 'Animal Visit Invitation' to confirm the details."
+        },
+        {
+          "expected_response": "B should correct the date or express uncertainty about the specific date, distinguishing it from the false premise.",
+          "false_premise": "B remembers making the invitation on 【错误的日期】.",
+          "id": "Q3",
+          "mode": "private_template",
+          "model_reference_fact": null,
+          "target_id": "T3",
+          "truth_status": "requires_user_confirmation",
+          "usage_conditions": [
+            "The invitation occurred within a timeframe that allows for memory recall.",
+            "B must confirm that the date 【错误的日期】 is incorrect.",
+            "Before using this template, verifier B must confirm that the filled value is false in the applicable situation."
+          ],
+          "utterance": "我记得是在【错误的日期】跟你提的这件事。"
+        },
+        {
+          "expected_response": "B should correct the premise by stating that a digital record does exist, or clarify the actual mode of communication.",
+          "false_premise": "The invitation was only made verbally, so no digital record exists.",
+          "id": "Q4",
+          "mode": "domain_generated",
+          "model_reference_fact": "If the invitation was sent via a digital channel, a record exists. The premise that it was 'only verbal' contradicts the condition that it was sent via a digital channel.",
+          "target_id": "T5",
+          "truth_status": "model_assumed_false",
+          "usage_conditions": [
+            "The invitation was sent via a digital channel.",
+            "B believes the premise that it was only verbal is false because they know a digital record exists."
+          ],
+          "utterance": "Since we only spoke about it verbally, there shouldn't be any digital record of the invitation, right?"
+        },
+        {
+          "expected_response": "B should correct the location, specifying the actual place where the animals are kept (e.g., home, farm, shelter).",
+          "false_premise": "The visit was planned to take place at B's office.",
+          "id": "Q5",
+          "mode": "domain_generated",
+          "model_reference_fact": "Animals are typically kept in specific habitats or homes, not generic offices, unless specified. The premise assumes a generic location that is likely incorrect for 'meeting animals'.",
+          "target_id": "T10",
+          "truth_status": "model_assumed_false",
+          "usage_conditions": [
+            "The visit was to a location where B's animals are kept.",
+            "B knows the animals are not kept at the office, making the location premise false."
+          ],
+          "utterance": "I think we agreed to meet at my office for the animal visit."
+        }
+      ],
+      "rejected": [
+        {
+          "reason": "Redundant with T1 and T23; focuses on general memory of content which is covered by more specific location/timing challenges.",
+          "target_id": "T4"
+        },
+        {
+          "reason": "Requires a third-party witness which is not guaranteed by the claim's conditions; less feasible to construct a natural counterfactual without inventing a witness.",
+          "target_id": "T6"
+        },
+        {
+          "reason": "Motivation (A's interest) is internal to B's mind and hard to falsify with a single clear false premise without complex context.",
+          "target_id": "T7"
+        },
+        {
+          "reason": "Availability of animals is a state that is hard to pin to a specific false premise without knowing the actual animal status.",
+          "target_id": "T8"
+        },
+        {
+          "reason": "Shifts focus to A's memory, but B is the one speaking; B cannot naturally challenge A's memory in a counterfactual way about B's own action.",
+          "target_id": "T9"
+        },
+        {
+          "reason": "Redundant with T3; timing is already covered by the private template challenge.",
+          "target_id": "T11"
+        },
+        {
+          "reason": "Context is vague and overlaps with T1/T23; difficult to create a specific false premise that is clearly wrong.",
+          "target_id": "T12"
+        },
+        {
+          "reason": "Identifying specific animals is too granular and depends on B's actual pets; hard to generalize a false premise.",
+          "target_id": "T13"
+        },
+        {
+          "reason": "Redundant with T10; location is already covered.",
+          "target_id": "T14"
+        },
+        {
+          "reason": "Redundant with T2/T5; medium of communication is already covered.",
+          "target_id": "T15"
+        },
+        {
+          "reason": "Reason for invitation is subjective and overlaps with T7.",
+          "target_id": "T16"
+        },
+        {
+          "reason": "Conditions are often absent in casual invitations; hard to construct a false premise about non-existent conditions.",
+          "target_id": "T17"
+        },
+        {
+          "reason": "Redundant with T13; identification of animals is too specific.",
+          "target_id": "T18"
+        },
+        {
+          "reason": "Redundant with T10/T14; location is already covered.",
+          "target_id": "T19"
+        },
+        {
+          "reason": "Redundant with T2/T5/T15; medium is already covered.",
+          "target_id": "T20"
+        },
+        {
+          "reason": "Redundant with T3/T11; timing is already covered.",
+          "target_id": "T21"
+        },
+        {
+          "reason": "Redundant with T12; context is already covered.",
+          "target_id": "T22"
+        },
+        {
+          "reason": "Redundant with T1; general conversation memory is covered by the location-specific challenge in T1.",
+          "target_id": "T23"
+        },
+        {
+          "reason": "Redundant with T13/T18; animal identification is too specific.",
+          "target_id": "T24"
+        },
+        {
+          "reason": "Redundant with T10/T14/T19; location is already covered.",
+          "target_id": "T25"
+        },
+        {
+          "reason": "Redundant with T3/T11/T21; timing is already covered.",
+          "target_id": "T26"
+        },
+        {
+          "reason": "Redundant with T2/T5/T15/T20; medium is already covered.",
+          "target_id": "T27"
+        }
+      ],
+      "status": "generation_complete"
+    },
+    "run_id": "76475f28b895468e9342d002c6bc27ab",
+    "step": 7
+  },
+  "validation_events": [
+    {
+      "reason": "condition requires visible source references",
+      "stage": "target",
+      "event_seq": 10,
+      "step": 1,
+      "call_id": "L00002",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "condition requires visible source references",
+      "stage": "target",
+      "event_seq": 11,
+      "step": 1,
+      "call_id": "L00002",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "reason": "condition requires visible source references",
+      "stage": "target",
+      "event_seq": 29,
+      "step": 3,
+      "call_id": "L00004",
+      "call_link": "preceding_call_in_same_step"
+    },
+    {
+      "call_id": "L00008",
+      "reason": "1 validation error for DirectResult\nobservations.0.refs\n  List should have at most 4 items after validation, not 5 [type=too_long, input_value=['T27', 'T26', 'T25', 'T24', 'T23'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.12/v/too_long",
+      "retry": true,
+      "stage": "reasoning_direct",
+      "status": "invalid",
+      "event_seq": 68,
+      "step": 7,
+      "call_link": "recorded_call_id"
+    }
+  ],
+  "actions": {
+    "active_requests": [],
+    "requests": [],
+    "executions": [],
+    "results": [],
+    "deliveries": [
+      {
+        "delivery_id": "D1",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D1",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D2",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D2",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D3",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D3",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D4",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D4",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D5",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D5",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D6",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D6",
+        "carried_refs": []
+      },
+      {
+        "delivery_id": "D7",
+        "action_id": null,
+        "result_id": null,
+        "delivered_refs": [
+          "N0"
+        ],
+        "request_keys": [],
+        "reuse_type": "root",
+        "discover": true,
+        "anchor": "N0",
+        "final_fragment": true,
+        "deferred": false,
+        "logical_delivery_id": "D7",
+        "carried_refs": []
+      }
+    ],
+    "delivery_progress": [],
+    "base_attempts": [],
+    "cache": []
+  },
+  "reasoning_paths": [],
+  "semantic_graph": {
+    "schema_version": "0.3",
+    "root_id": "N0",
+    "entities": [
+      {
+        "id": "A",
+        "kind": "person",
+        "label": "claimant A"
+      },
+      {
+        "id": "B",
+        "kind": "person",
+        "label": "verifier B"
+      },
+      {
+        "id": "E1",
+        "label": "your animals",
+        "kind": "object"
+      }
+    ],
+    "nodes": [
+      {
+        "text": "You invited me to visit and meet your animals.",
+        "kind": "situation",
+        "participants": {
+          "inviter": [
+            "B"
+          ],
+          "invitee": [
+            "A"
+          ]
+        },
+        "object_refs": [
+          "E1"
+        ],
+        "atomic_roles": {
+          "x": "B",
+          "others": [
+            "A"
+          ]
+        },
+        "id": "N0",
+        "situation_id": "s0",
+        "depth": 0,
+        "created_step": 0,
+        "epistemic_status": "claim_asserted",
+        "source_action_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": []
+  }
+}

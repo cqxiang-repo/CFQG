@@ -1,0 +1,288 @@
+{
+  "report_base_commit": "b6e336f5d800661ebe612a8db0194d0c7cadce89",
+  "code_revision": "bcf7af3b44ab634c89222352ab2ed90ff8fb7a5a",
+  "model": "Qwen3.8-27B-1",
+  "protocol": "two historical claims, five paired methods",
+  "status_counts": {
+    "generation_invalid": 6,
+    "ok": 3,
+    "analysis_invalid": 1
+  },
+  "totals": {
+    "model_calls": 151,
+    "total_tokens": 272288,
+    "estimated_calls": 0,
+    "failed_calls": 29,
+    "replay_steps": 0,
+    "outputs": 9,
+    "budget_overrun": 0
+  },
+  "runs": [
+    {
+      "run_id": "fd1f1764276f4870a04a17d91be66bb6",
+      "status": "no_challenges",
+      "stop_reason": "budget_exhausted",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 24,
+        "input_tokens": 39616,
+        "output_tokens": 10038,
+        "total_tokens": 49654,
+        "estimated_calls": 0,
+        "failed_calls": 5,
+        "semantic_ops": 9,
+        "reasoning_steps": 10,
+        "replay_steps": 0,
+        "latency_seconds": 155.89566190016922,
+        "budget_overrun": false
+      },
+      "method": "co_explore_v03",
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "challenges": 0,
+      "target_count": 13,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {
+        "reasoning_invalid": 4
+      }
+    },
+    {
+      "run_id": "d47975cc97a249f782fa5be325af5de4",
+      "status": "no_challenges",
+      "stop_reason": "direct_complete",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3790,
+        "output_tokens": 1699,
+        "total_tokens": 5489,
+        "estimated_calls": 0,
+        "failed_calls": 2,
+        "semantic_ops": 0,
+        "reasoning_steps": 1,
+        "replay_steps": 0,
+        "latency_seconds": 27.388866599998437,
+        "budget_overrun": false
+      },
+      "method": "direct_llm",
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "challenges": 0,
+      "target_count": 3,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {}
+    },
+    {
+      "run_id": "76475f28b895468e9342d002c6bc27ab",
+      "status": "ok",
+      "stop_reason": "direct_complete",
+      "failure_reason": null,
+      "usage": {
+        "model_calls": 10,
+        "input_tokens": 14547,
+        "output_tokens": 9328,
+        "total_tokens": 23875,
+        "estimated_calls": 0,
+        "failed_calls": 1,
+        "semantic_ops": 0,
+        "reasoning_steps": 7,
+        "replay_steps": 0,
+        "latency_seconds": 136.37148019985761,
+        "budget_overrun": false
+      },
+      "method": "reasoning_direct",
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "challenges": 5,
+      "target_count": 27,
+      "generation_status": "generation_complete",
+      "reasoning_failures": {
+        "reasoning_invalid": 2
+      }
+    },
+    {
+      "run_id": "1c425b5fc39a4d81b96021132db42a6f",
+      "status": "no_challenges",
+      "stop_reason": "budget_exhausted",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 26,
+        "input_tokens": 35743,
+        "output_tokens": 18017,
+        "total_tokens": 53760,
+        "estimated_calls": 0,
+        "failed_calls": 5,
+        "semantic_ops": 10,
+        "reasoning_steps": 11,
+        "replay_steps": 0,
+        "latency_seconds": 255.6827211001655,
+        "budget_overrun": false
+      },
+      "method": "open_semantic_search",
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "challenges": 0,
+      "target_count": 19,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {
+        "reasoning_invalid": 6
+      }
+    },
+    {
+      "run_id": "e7e4662d9344457096ddf8c518b5426c",
+      "status": "no_challenges",
+      "stop_reason": "agent_finished",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 8065,
+        "output_tokens": 2253,
+        "total_tokens": 10318,
+        "estimated_calls": 0,
+        "failed_calls": 3,
+        "semantic_ops": 1,
+        "reasoning_steps": 2,
+        "replay_steps": 0,
+        "latency_seconds": 34.00157630001195,
+        "budget_overrun": false
+      },
+      "method": "strong_search_agent",
+      "claim_id": "MSC-085307f1b05fc4da1644",
+      "challenges": 0,
+      "target_count": 2,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {}
+    },
+    {
+      "run_id": "2c907414f894441186f94ff06f4fba9e",
+      "status": "ok",
+      "stop_reason": "semantic_budget_exhausted",
+      "failure_reason": null,
+      "usage": {
+        "model_calls": 29,
+        "input_tokens": 40132,
+        "output_tokens": 8055,
+        "total_tokens": 48187,
+        "estimated_calls": 0,
+        "failed_calls": 2,
+        "semantic_ops": 12,
+        "reasoning_steps": 13,
+        "replay_steps": 0,
+        "latency_seconds": 130.24219560006168,
+        "budget_overrun": false
+      },
+      "method": "co_explore_v03",
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "challenges": 2,
+      "target_count": 10,
+      "generation_status": "generation_complete",
+      "reasoning_failures": {
+        "incomplete_reasoning": 1,
+        "reasoning_invalid": 3
+      }
+    },
+    {
+      "run_id": "83362c21a50f4582ad385f17e5f9b856",
+      "status": "error",
+      "stop_reason": "analysis_invalid",
+      "failure_reason": "analysis_invalid",
+      "usage": {
+        "model_calls": 1,
+        "input_tokens": 811,
+        "output_tokens": 249,
+        "total_tokens": 1060,
+        "estimated_calls": 0,
+        "failed_calls": 0,
+        "semantic_ops": 0,
+        "reasoning_steps": 0,
+        "replay_steps": 0,
+        "latency_seconds": 3.8961770000169054,
+        "budget_overrun": false
+      },
+      "method": "direct_llm",
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "challenges": 0,
+      "target_count": 0,
+      "generation_status": null,
+      "reasoning_failures": {}
+    },
+    {
+      "run_id": "940a0d5b2b0242fdac3d7a5bde0c777f",
+      "status": "ok",
+      "stop_reason": "direct_complete",
+      "failure_reason": null,
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 3854,
+        "output_tokens": 1774,
+        "total_tokens": 5628,
+        "estimated_calls": 0,
+        "failed_calls": 0,
+        "semantic_ops": 0,
+        "reasoning_steps": 2,
+        "replay_steps": 0,
+        "latency_seconds": 28.393469699891284,
+        "budget_overrun": false
+      },
+      "method": "reasoning_direct",
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "challenges": 2,
+      "target_count": 3,
+      "generation_status": "generation_complete",
+      "reasoning_failures": {}
+    },
+    {
+      "run_id": "e646c6012f3d430ea81426a49528661d",
+      "status": "no_challenges",
+      "stop_reason": "budget_exhausted",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 30,
+        "input_tokens": 34493,
+        "output_tokens": 11840,
+        "total_tokens": 46333,
+        "estimated_calls": 0,
+        "failed_calls": 5,
+        "semantic_ops": 11,
+        "reasoning_steps": 12,
+        "replay_steps": 0,
+        "latency_seconds": 184.04887240030803,
+        "budget_overrun": false
+      },
+      "method": "open_semantic_search",
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "challenges": 0,
+      "target_count": 10,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {
+        "reasoning_invalid": 5
+      }
+    },
+    {
+      "run_id": "2b7090c3f2404c4a82d4421b68e5f7b7",
+      "status": "no_challenges",
+      "stop_reason": "agent_no_decision",
+      "failure_reason": "generation_invalid",
+      "usage": {
+        "model_calls": 16,
+        "input_tokens": 21532,
+        "output_tokens": 6452,
+        "total_tokens": 27984,
+        "estimated_calls": 0,
+        "failed_calls": 6,
+        "semantic_ops": 1,
+        "reasoning_steps": 9,
+        "replay_steps": 0,
+        "latency_seconds": 99.40597759967204,
+        "budget_overrun": false
+      },
+      "method": "strong_search_agent",
+      "claim_id": "ROCStories-5303b605df8dd205e3ae",
+      "challenges": 0,
+      "target_count": 8,
+      "generation_status": "generation_invalid",
+      "reasoning_failures": {
+        "reasoning_invalid": 1
+      }
+    }
+  ],
+  "input_basis": "runs/v03-round2-overall-retry/combined-comparison.json",
+  "raw_calls": 151,
+  "credentials_redacted_from_model_responses": 0
+}

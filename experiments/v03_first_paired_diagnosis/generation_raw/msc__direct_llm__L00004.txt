@@ -1,0 +1,17 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The target requires B to have not sent any message or spoken to A regarding a visit. This is a private fact about B's past actions that cannot be verified by the model or assumed as false without user confirmation. It does not fit the 'domain_generated' mode which requires a model-assumed false premise based on general knowledge, nor can it be a 'private_template' because the condition is a negation of an action rather than a specific value B can confirm is false in a natural reminiscence context without inventing a confirmed private value."
+    },
+    {
+      "target_id": "T2",
+      "reason": "The target assumes B does not own any animals. This is a private fact about B's property status. The model cannot assume this is false (i.e., that B *does* own animals) without user confirmation, as it is not a general domain fact. It requires user confirmation to establish the baseline truth, which is not supported by the 'domain_generated' mode's requirement for a model-assumed false premise."
+    },
+    {
+      "target_id": "T3",
+      "reason": "The target assumes the invitation was for a virtual meeting. This is a specific detail of the interaction that is private to B and A. The model cannot assume this is false (i.e., that it was a physical visit) without user confirmation. It is not a general domain fact that can be used to construct a model-assumed false premise."
+    }
+  ]
+}

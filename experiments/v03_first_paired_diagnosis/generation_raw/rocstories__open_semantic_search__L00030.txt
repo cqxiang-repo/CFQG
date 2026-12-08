@@ -1,0 +1,64 @@
+{
+  "challenges": [
+    {
+      "target_id": "T1",
+      "mode": "private_template",
+      "false_premise": "The left side of the headphones is non-functional.",
+      "utterance": "I just checked, and it's actually the 【left】 side that's silent, not the other one.",
+      "usage_conditions": [
+        "B must physically test the headphones to confirm which side is non-functional.",
+        "B must confirm that the side specified in the placeholder is indeed the non-functional one."
+      ],
+      "expected_response": "A should acknowledge the specific side or correct B if the premise is wrong.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation"
+    },
+    {
+      "target_id": "T2",
+      "mode": "private_template",
+      "false_premise": "The issue is caused by a software setting.",
+      "utterance": "I think it's just a 【software setting】 issue, not a hardware problem.",
+      "usage_conditions": [
+        "B must inspect the headphones or check settings to confirm the cause.",
+        "B must confirm that the cause is not a software setting if the placeholder is 'software setting'."
+      ],
+      "expected_response": "A should clarify the actual cause or accept the correction.",
+      "model_reference_fact": null,
+      "truth_status": "requires_user_confirmation"
+    }
+  ],
+  "rejected": [
+    {
+      "target_id": "T3",
+      "reason": "Redundant with T1; both test the specific side (left/right) which is the same underlying target."
+    },
+    {
+      "target_id": "T4",
+      "reason": "Redundant with T2; both test the cause (hardware vs software/repairability)."
+    },
+    {
+      "target_id": "T5",
+      "reason": "Redundant with T1; tests the specific side."
+    },
+    {
+      "target_id": "T6",
+      "reason": "Redundant with T2; tests the cause."
+    },
+    {
+      "target_id": "T7",
+      "reason": "Redundant with T2; tests the cause."
+    },
+    {
+      "target_id": "T8",
+      "reason": "Redundant with T1 and T2; tests side and cause."
+    },
+    {
+      "target_id": "T9",
+      "reason": "Redundant with T2; tests the cause (driver failure)."
+    },
+    {
+      "target_id": "T10",
+      "reason": "Tests perceptual outcome rather than the core claim of functional state; less direct for counterfactual challenge on the claim itself."
+    }
+  ]
+}

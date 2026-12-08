@@ -1,0 +1,37 @@
+{
+  "challenges": [],
+  "rejected": [
+    {
+      "target_id": "T1",
+      "reason": "The target requires a private template with a placeholder for a value B can confirm is false. However, the claim is about a current functional state ('only working on one side'). B cannot confirm a specific 'false' value (e.g., 'both sides working') as a private fact without testing, which contradicts the requirement for a pre-confirmed false private value. Additionally, the counterfactual 'both sides working' is the direct negation, not a distinct private fact B would possess independently of the test."
+    },
+    {
+      "target_id": "T2",
+      "reason": "Similar to T1, this target relies on a private template for a functional state. B cannot hold a 'confirmed false' private value regarding the current state of the headphones without performing the test. The premise 'both sides working' is the direct negation of the claim, not a separate private fact B would know to be false in a way that allows for a natural reminiscence or remark without sounding like a guess or a test."
+    },
+    {
+      "target_id": "T3",
+      "reason": "This target is redundant with T1 and T2. It also fails the private template requirement because the 'false' state (both sides working) is not a private fact B can confirm as false without testing; it is the alternative hypothesis. B cannot naturally utter a remark based on a 'confirmed false' private value for a current device state."
+    },
+    {
+      "target_id": "T4",
+      "reason": "This target is marked as domain_generated but proposes a false premise that 'both sides are working'. This is not a domain rule or a model-assumed false fact with a clear scope; it is simply the negation of the claim. Domain generated targets require a plausible but internally believed false premise based on a reference rule (e.g., 'Headphones with a broken cable usually have no sound on either side'). The premise 'both sides working' is not a domain rule violation but a direct state negation. It does not fit the domain_generated criteria of using a reference rule."
+    },
+    {
+      "target_id": "T5",
+      "reason": "Redundant with T1, T2, T3. Fails private template criteria as the 'false' value (both sides working) is not a private fact B can confirm as false without testing. It is the direct counterfactual state."
+    },
+    {
+      "target_id": "T6",
+      "reason": "Redundant with previous targets. Fails private template criteria. The condition 'The headphones are currently functional on only one side' is the claim itself. B cannot confirm a 'false' value (e.g., 'both sides working') as a private fact without testing."
+    },
+    {
+      "target_id": "T7",
+      "reason": "Redundant with previous targets. Fails private template criteria. The 'false' value is the direct negation of the claim, not a private fact B can confirm as false independently."
+    },
+    {
+      "target_id": "T8",
+      "reason": "Redundant with previous targets. Fails private template criteria. The 'false' value is the direct negation of the claim, not a private fact B can confirm as false independently."
+    }
+  ]
+}
