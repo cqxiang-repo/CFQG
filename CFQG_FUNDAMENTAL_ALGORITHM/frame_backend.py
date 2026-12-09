@@ -68,7 +68,8 @@ class FrameNetLookup:
         self.reader = reader
 
     def __call__(self, name):
-        if not re.fullmatch(r"[A-Za-z0-9_]+", name):
+        # FrameNet contains names such as Co-association. Keep the lookup literal.
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise LookupError(f"Invalid FrameNet name: {name}")
         frame = self.reader.frame_by_name(name)
         return {role: (fe.coreType, fe.definition) for role, fe in frame.FE.items()}

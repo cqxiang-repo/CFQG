@@ -2,7 +2,9 @@
 import json
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock
 
+from CFQG_FUNDAMENTAL_ALGORITHM.frame_backend import FrameNetLookup
 from cfqg.co_explore_v04.coexplore import CoExploreConfig, CoExploreRun
 from cfqg.co_explore_v04.fgd import LocalFGD
 from cfqg.co_explore_v04.ideas import Lookup
@@ -26,6 +28,43 @@ def semantic_session(claim, *answers, **kwargs):
 
 
 class CoExplorationTests(unittest.TestCase):
+    def test_local_framenet_lookup_accepts_corpus_hyphens_but_not_paths(self):
+        reader = Mock()
+        reader.frame_by_name.return_value = SimpleNamespace(
+            FE={"First_member": SimpleNamespace(coreType="Core", definition="One member of the association.")}
+        )
+        lookup = FrameNetLookup(reader)
+        self.assertEqual(lookup("Co-association"), {"First_member": ("Core", "One member of the association.")})
+        with self.assertRaises(LookupError):
+            lookup("../Co-association")
+        reader.frame_by_name.assert_called_once_with("Co-association")
+
+    def test_candidate_limit_is_five_and_applies_to_the_sent_action_and_admission(self):
+        root = "A ran a workshop."
+        answers = [node(text) for text in (
+            "A organized the table.", "A prepared a handout.", "A set aside supplies.",
+            "A gave a short demonstration.", "A received questions.", "A stored the tools afterward.",
+        )]
+        s = semantic_session(root, node(root), {"candidates": answers})
+        self.assertTrue(s.initialize())
+        delta = s.expand("N0", "HasSubEvent")
+        self.assertEqual(len(delta["new_nodes"]), 5)
+        self.assertEqual(delta["rejected_summary"], {"candidate_limit": 1})
+        self.assertIn("Generate up to 5 candidates", s.transport.calls[-1].user)
+
+    def test_exact_idea_duplicates_merge_and_keep_new_references(self):
+        root = "A helped organize a workshop."
+        hypothesis = "A might know how the materials were prepared."
+        reply = {"updates": [
+            {"op": "add", "hypothesis": hypothesis, "need": "Find access.", "source_refs": ["N0"]},
+            {"op": "add", "hypothesis": hypothesis, "need": "Find access.", "source_refs": ["S1"]},
+        ]}
+        s = semantic_session(root, node(root), reply, local=fixture_fgd())
+        self.assertTrue(s.initialize())
+        result = s.reason_once(s.initial_delta())
+        self.assertEqual([x["status"] for x in result["updates"]], ["applied", "merged"])
+        self.assertEqual(s.ideas.items["H1"]["source_refs"], ["N0", "S1"])
+
     def test_main_loop_alternates_and_can_choose_an_old_node_after_new_evidence(self):
         claim = "A organized an event."
         first = {"updates": [{"op": "add", "hypothesis": "A may know the equipment they handled.",
