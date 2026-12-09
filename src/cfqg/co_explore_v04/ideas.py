@@ -2,7 +2,7 @@
 from copy import deepcopy
 from typing import Annotated, Any, Literal
 
-from pydantic import Field, TypeAdapter, ValidationError
+from pydantic import AliasChoices, Field, TypeAdapter, ValidationError
 
 from .schema import Note, Strict, Text
 from .semantic import text_key
@@ -50,10 +50,18 @@ UPDATE = TypeAdapter(Annotated[NewIdea | Refine | Ready | Disposition, Field(dis
 
 
 class Suggestion(Strict):
-    node_id: Note
+    anchor_ref: Note = Field(validation_alias=AliasChoices("anchor_ref", "node_id"))
     relation: Note
     idea_id: Note | None = None
     purpose: Note
+    focus_text: Note | None = None
+    assumptions: Conditions = Field(default_factory=list)
+
+
+class Mention(Strict):
+    source_ref: Note
+    mention_text: Note
+    entity_subkind: Note | None = None
 
 
 class Lookup(Strict):
@@ -63,6 +71,7 @@ class Lookup(Strict):
 
 class ReasoningReply(Strict):
     updates: Annotated[list[Any], Field(max_length=8)] = Field(default_factory=list)
+    mentions: Annotated[list[Any], Field(max_length=4)] = Field(default_factory=list)
     next_action: Any = None
     lookup: Annotated[list[Any], Field(max_length=2)] = Field(default_factory=list)
     stop_reason: Note | None = None

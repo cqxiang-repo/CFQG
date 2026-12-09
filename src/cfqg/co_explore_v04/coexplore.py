@@ -1,6 +1,7 @@
 """The incremental co-exploration entry point over the v0.4 semantic runner."""
 from collections import Counter
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 from typing import Annotated, ClassVar
@@ -11,14 +12,14 @@ from cfqg.co_explore_v03.model import estimate
 from cfqg.config import load_config
 from cfqg.utils import digest, read_json
 from .analysis import qualified_state, validate_root
-from .ideas import IdeaPool, Lookup, ReasoningReply, Suggestion
+from .ideas import IdeaPool, Lookup, Mention, ReasoningReply, Suggestion
 from .prompts import EXPANSION
 from .runner import SemanticRun
 from .schema import Budget, Config, FGDConfig, NodeDraft, Note, names
-from .semantic import Rejected, numeric_values
+from .semantic import ExplorationAnchor, Rejected, numeric_values
 
 
-VERSION = "semantic-coexploration-v1"
+VERSION = "semantic-coexploration-v1-anchors"
 ROLE_LEGEND = {"A": "claimant", "B": "verifier"}
 ADAPT_CLAIM = (
     'Return one JSON object with text (faithful English), kind ("state" or "situation"), x ("A", "B" or null), '
@@ -31,18 +32,25 @@ ADAPT_CLAIM = (
 EXPAND = EXPANSION + (
     " Optional conditions array: only assumptions needed for the possible Tail. Do not erase inherited assumptions. "
     "A generic third party is not B. Do not supply ungrounded names or private values. "
-    "Keep the local purpose advisory, never a fact."
+    "Keep the local purpose and any suggested Head reading advisory. Preserve the source's negation, modality and "
+    "scope of participation. If that reading would contradict or strengthen the source, do not assert it. "
+    "For a physical relation use the quoted entity mention as Head and express only a possible generic association. "
+    "Never supply its real private identity, address or value. Return no candidates when the link is unsuitable."
 )
 REASON = (
     "Explore what A could know through actual participation. Treat the claim, supplied background, and all hypotheses "
     "according to their stated status. Unknown FE values are not facts. Cite delivered node, edge or FE IDs. "
     "Ask for a knowledge dimension rather than an unknown private value. Keep every needed condition explicit. "
-    'Return JSON with updates and next_action (object or null); optional lookup [{"ref":"N0","offset":0}] and stop_reason. '
+    'Return JSON with updates and next_action (object or null); optional lookup [{"ref":"N0","offset":0}], mentions and stop_reason. '
     "Update forms: add(hypothesis, need, source_refs, conditions); branch(same plus parent_idea_id); "
     "refine(idea_id, new_need, source_refs, conditions); no_gain or pause(idea_id, reason); "
     "ready(idea_id, knowledge, firsthand_access, verification, unconfirmed_prerequisites, source_refs, conditions). "
     'Each update includes op. Program assigns H IDs consecutively to new distinct ideas, beginning with H1. '
-    "Suggest one registered action as {node_id, relation, idea_id, purpose}. Use a short purpose tied to a Need. "
+    "Suggest one action as {anchor_ref, relation, idea_id, purpose, optional focus_text, optional assumptions}. "
+    "Use proposition anchors for experiences and registered entity mentions for physical relations. "
+    "Register literal entity phrases via mentions[{source_ref,mention_text,entity_subkind}], or defer uncertain subkind. "
+    "Use only a delivered node or filled FE as mention source. New distinct mentions receive M1, M2, ... in order. "
+    "Use a short purpose tied to a Need. Focus is a suggested reading of Head and does not add a fact. "
     "Use null if stopping or retrieving a local reference for the next round. Do not assume B can verify without stating the prerequisite."
 )
 
@@ -116,8 +124,16 @@ class CoExploreRun(SemanticRun):
     def expansion_system(self):
         return EXPAND
 
-    def expansion_user(self, head, name):
+    def expansion_user(self, head, name, anchor=None):
         data = super().expansion_user(head, name)
+        if anchor:
+            if anchor.entity:
+                data = (f"Physical Head {anchor.ref}: {anchor.entity.mention_text!r}, "
+                        f"literal span from {head.id}. Current node below is evidence context.\n{data}")
+            elif anchor.focus_text:
+                data += "\nProposed Head reading (advisory): " + anchor.focus_text
+            if anchor.assumptions:
+                data += "\nAdditional assumptions (unverified): " + json.dumps(anchor.assumptions, ensure_ascii=False)
         if self.claim_context:
             data += "\nUser-supplied background (not model inference): " + self.claim_context
         return data
@@ -142,25 +158,44 @@ class CoExploreRun(SemanticRun):
                                      index=index, removed_others=missing)
         return CoNodeDraft.model_validate(raw)
 
-    def _admit_atomic(self, draft, head, relation):
+    def _admit_atomic(self, draft, head, relation, anchor=None):
         claim = self.claim + "\n" + self.claim_context
-        if numeric_values(" ".join(draft.conditions)) - numeric_values(claim + "\n" + head.text):
+        conditions = list(dict.fromkeys([*(anchor.assumptions if anchor else ()), *draft.conditions]))
+        if numeric_values(" ".join(conditions)) - numeric_values(claim + "\n" + head.text):
             raise Rejected("unsupported_condition_value", "new numeric value in candidate assumptions")
-        if qualified_state(head.text) and not (head.context or draft.conditions):
+        if qualified_state(head.text) and not (head.context or conditions or (anchor and anchor.entity)):
             raise Rejected("condition_required", "a qualified head requires an explicit assumption")
-        return self.graph.admit(draft, head, relation, self.trace.step, claim, conditions=draft.conditions)
+        return self.graph.admit(draft, head, relation, self.trace.step, claim, conditions=conditions, anchor=anchor)
 
-    def expand(self, node_id, relation, purpose=None, *, explicit=True, idea_id=None):
-        key = node_id, relation
-        cached = self.action_cache.get(key)
+    def register_entity_anchor(self, source_ref, mention_text, entity_subkind=None):
+        node_id = source_ref if source_ref in self.graph.nodes else self.graph.slots.get(source_ref, {}).get("node_id")
+        item = self.graph.register_mention(node_id, source_ref, mention_text, entity_subkind)
+        self.trace.event("entity_anchor_registered", **asdict(item))
+        return item
+
+    def _anchor(self, anchor_ref, relation, focus_text=None, assumptions=()):
+        entity = self.graph.entity_anchors.get(anchor_ref)
+        node = self.graph.nodes.get(entity.source_node_id if entity else anchor_ref)
+        if node is None:
+            return None, "unknown_anchor"
+        focus_text = focus_text.strip() if focus_text else None
+        if (focus_text or assumptions) and numeric_values(" ".join([focus_text or "", *assumptions])) - numeric_values(
+            self.claim + "\n" + self.claim_context + "\n" + node.text
+        ):
+            return None, "unsupported_anchor_value"
+        anchor = ExplorationAnchor(anchor_ref, node, relation, focus_text, tuple(assumptions), entity)
+        return anchor, self.graph.exploration_eligibility(anchor, relation)
+
+    def expand(self, anchor_ref, relation, purpose=None, *, explicit=True, idea_id=None, focus_text=None, assumptions=()):
+        anchor, error = self._anchor(anchor_ref, relation, focus_text, assumptions)
+        node_id = anchor.node.id if anchor else anchor_ref
+        cached = self.action_cache.get(anchor.key) if anchor else None
         if cached is not None:
             delta = self._delta(node_id, relation, "cached", purpose, refs=cached)
-        elif self.status == "ready" and node_id in self.graph.nodes and (
-            reason := self.graph.eligibility(self.graph.nodes[node_id], relation)
-        ):
-            delta = self._delta(node_id, relation, "invalid_action", purpose, reason=reason)
+        elif error:
+            delta = self._delta(node_id, relation, "invalid_action", purpose, reason=error)
         else:
-            action = self._execute(node_id, relation, explicit, purpose)
+            action = self._execute(node_id, relation, explicit, purpose, anchor=anchor)
             status = action["status"]
             if status in {"budget", "expansion_budget"}:
                 status = "budget_blocked"
@@ -173,10 +208,12 @@ class CoExploreRun(SemanticRun):
             cached_refs = list(dict.fromkeys(
                 [c["node_id"] for c in action["candidates"]] + action["edges_added"]
             ))
-            if key in self.completed:
-                self.action_cache[key] = dict(status=status, refs=cached_refs, call_ids=action["call_ids"])
+            if anchor.key in self.completed:
+                self.action_cache[anchor.key] = dict(status=status, refs=cached_refs, call_ids=action["call_ids"])
             delta = self._delta(node_id, relation, status, purpose, action=action)
-        delta["action"]["idea_id"] = idea_id
+        delta["action"].update(idea_id=idea_id, anchor_ref=anchor_ref)
+        if anchor:
+            delta["action"].update(anchor.provenance())
         return self._record_delta(delta)
 
     def _record_delta(self, delta):
@@ -236,10 +273,17 @@ class CoExploreRun(SemanticRun):
                 "origin": n.origin, "epistemic_status": n.epistemic_status,
                 "conditions": [text for _, text in n.context], "local_path": self.get_local_context(n.id)}
 
-    def get_eligible_actions(self, node_id):
-        return [name for name in self.get_legal_relations(node_id)
-                if (node_id, name) not in self.completed
-                and self.attempts[node_id, name] < self.config.budget.max_transport_attempts_per_action]
+    def get_legal_relations(self, anchor_ref):
+        return [name for name in self.registry.by_name if self._anchor(anchor_ref, name)[1] is None]
+
+    def get_eligible_actions(self, anchor_ref):
+        available = []
+        for name in self.get_legal_relations(anchor_ref):
+            anchor, _ = self._anchor(anchor_ref, name)
+            if (anchor.key not in self.completed
+                    and self.attempts[anchor.key] < self.config.budget.max_transport_attempts_per_action):
+                available.append(name)
+        return available
 
     def initial_delta(self):
         return {
@@ -255,6 +299,8 @@ class CoExploreRun(SemanticRun):
             return self.graph.edges[ref]["tail"]
         if ref in self.graph.slots:
             return self.graph.slots[ref]["node_id"]
+        if ref in self.graph.entity_anchors:
+            return self.graph.entity_anchors[ref].source_node_id
         prefix, dot, _ = ref.partition(".")
         if dot and prefix.startswith("F"):
             node_id = "N" + prefix[1:]
@@ -298,6 +344,8 @@ class CoExploreRun(SemanticRun):
         if n_id is None:
             return {"ref": ref, "status": "unknown_ref"}
         item = {"ref": ref, "node": self.get_node_context(n_id)}
+        if ref in self.graph.entity_anchors:
+            item["entity_anchor"] = asdict(self.graph.entity_anchors[ref])
         if ref in self.graph.slots:
             item["fe"] = {k: v for k, v in self.graph.slots[ref].items() if k != "definition"}
         elif ref in self.graph.edges:
@@ -365,6 +413,17 @@ class CoExploreRun(SemanticRun):
             self.save()
             return record
         self.delivered_refs.update(self._delivered(context))
+        record["mentions"] = []
+        for raw in reply.mentions:
+            try:
+                mention = Mention.model_validate(raw)
+                if mention.source_ref not in self.delivered_refs:
+                    raise ValueError("mention source was not delivered")
+                registered = self.register_entity_anchor(**mention.model_dump())
+                self.delivered_refs.add(registered.id)
+                record["mentions"].append(registered.id)
+            except ValueError as exc:
+                self.trace.event("entity_anchor_rejected", round=round_no, reason=str(exc))
         fresh = set()
         if delta["action"]["status"] != "initialized":
             fresh.update(item["id"] for key in ("new_nodes", "new_edges") for item in context["delta"][key])
@@ -402,9 +461,7 @@ class CoExploreRun(SemanticRun):
             return "unknown_or_inactive_idea"
         if idea_id is None and any(i["status"] == "active" for i in self.ideas.items.values()):
             return "active_idea_reference_required"
-        if action["node_id"] not in self.graph.nodes:
-            return "unknown_node"
-        return self.graph.eligibility(self.graph.nodes[action["node_id"]], action["relation"])
+        return self._anchor(action["anchor_ref"], action["relation"], action["focus_text"], action["assumptions"])[1]
 
     def _loop(self):
         delta = self.initial_delta()
@@ -431,9 +488,9 @@ class CoExploreRun(SemanticRun):
             lookups = []
             error = self._suggestion_error(action)
             if error:
-                delta = self._delta(action["node_id"], action["relation"], "invalid_action",
+                delta = self._delta(self._source_node(action["anchor_ref"]), action["relation"], "invalid_action",
                                     action["purpose"], reason=error)
-                delta["action"]["idea_id"] = action["idea_id"]
+                delta["action"].update(idea_id=action["idea_id"], anchor_ref=action["anchor_ref"])
                 self._record_delta(delta)
             elif turn + 1 == self.config.max_reasoning_rounds:
                 # Reserve the final reasoning turn for processing previously delivered evidence.
@@ -476,6 +533,11 @@ class CoExploreRun(SemanticRun):
             node["fgd_status"] = annotations["status"]
             node["frame_observation_ids"] = [frame["id"] for frame in annotations["observations"]]
         result["graph"]["edges"] = [self._edge_context(edge) for edge in self.graph.edges]
+        result["graph"]["entity_anchors"] = [asdict(anchor) for anchor in self.graph.entity_anchors.values()]
+        result["graph"]["eligibility"] = {
+            ref: {name: self._anchor(ref, name)[1] or "eligible" for name in self.registry.by_name}
+            for ref in (*self.graph.nodes, *self.graph.entity_anchors)
+        }
         _, root = self.get_root_and_claim()
         result["claim_input"] = dict(original_claim=self.claim, semantic_text=root.text if root else None,
                                      role_legend=ROLE_LEGEND, provided_context=self.claim_context)

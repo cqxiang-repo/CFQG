@@ -39,6 +39,38 @@ class Node:
     context: tuple[tuple[str, str], ...] = ()
 
 
+@dataclass(frozen=True)
+class EntityAnchor:
+    id: str
+    source_node_id: str
+    mention_text: str
+    span: tuple[int, int]
+    source_ref: str
+    epistemic_status: str
+    entity_subkind: str | None = None
+
+
+@dataclass(frozen=True)
+class ExplorationAnchor:
+    ref: str
+    node: Node
+    relation: str
+    focus_text: str | None = None
+    assumptions: tuple[str, ...] = ()
+    entity: EntityAnchor | None = None
+
+    @property
+    def key(self):
+        context = {text_key(text) for _, text in self.node.context}
+        context.update(text_key(text) for text in self.assumptions)
+        return self.ref, text_key(self.focus_text or ""), self.relation, tuple(sorted(context))
+
+    def provenance(self):
+        return dict(anchor_ref=self.ref, focus_text=self.focus_text, assumptions=list(self.assumptions),
+                    source_kind=self.node.kind,
+                    reading_status="proposed_reading" if self.focus_text else "source_text")
+
+
 class Rejected(ValueError):
     def __init__(self, code, reason):
         super().__init__(reason)
@@ -49,6 +81,7 @@ class Graph:
     def __init__(self, registry, max_depth):
         self.registry, self.max_depth = registry, max_depth
         self.nodes, self.edges, self.slots = {}, {}, {}
+        self.entity_anchors, self._mention_spans = {}, {}
         self._keys, self._forms, self._edge_keys, self._children, self._routes = {}, set(), set(), {}, {}
         self._slot_keys = set()
 
@@ -93,6 +126,65 @@ class Graph:
     def legal_relations(self, node_id):
         return [name for name in sorted(self.registry.by_name) if self.eligibility(self.nodes[node_id], name) is None]
 
+    def register_mention(self, node_id, source_ref, mention_text, subkind=None):
+        node = self.nodes.get(node_id)
+        if node is None:
+            raise ValueError("unknown mention source node")
+        if source_ref != node_id:
+            slot = self.slots.get(source_ref)
+            if (not slot or slot["node_id"] != node_id or slot["fill_status"] != "filled"
+                    or text_key(slot["value"] or "") != text_key(mention_text)):
+                raise ValueError("mention FE must be filled with the cited text")
+        mention_text = mention_text.strip()
+        if not mention_text:
+            raise ValueError("mention must have literal source text")
+        left = r"(?<!\w)" if mention_text[0].isalnum() else ""
+        right = r"(?!\w)" if mention_text[-1].isalnum() else ""
+        match = re.search(left + re.escape(mention_text) + right, node.text, re.I)
+        if not match:
+            raise ValueError("mention is absent from the source node text")
+        kinds = {kind for r in self.registry.by_name.values() for kind in r.get("entity_subkinds") or []}
+        if subkind is not None and subkind not in kinds:
+            raise ValueError("unknown entity subkind")
+        key = node_id, match.span()
+        anchor_id = self._mention_spans.get(key)
+        if anchor_id:
+            previous = self.entity_anchors[anchor_id]
+            if subkind and previous.entity_subkind is None:
+                self.entity_anchors[anchor_id] = replace(previous, entity_subkind=subkind)
+            elif subkind is not None and previous.entity_subkind != subkind:
+                raise ValueError("mention already has a different entity subkind")
+            return self.entity_anchors[anchor_id]
+        anchor_id = f"M{len(self.entity_anchors) + 1}"
+        anchor = EntityAnchor(anchor_id, node_id, match[0], match.span(), source_ref, node.epistemic_status, subkind)
+        self.entity_anchors[anchor_id] = anchor
+        self._mention_spans[key] = anchor_id
+        return anchor
+
+    def exploration_eligibility(self, anchor, name):
+        relation = self.registry.by_name.get(name)
+        if relation is None:
+            return "unknown_relation"
+        if relation["output_mode"] != "proposition":
+            return "filler_only"
+        if anchor.node.depth >= self.max_depth:
+            return "max_depth"
+        if relation["category"] == "physical":
+            if anchor.entity is None:
+                return "entity_anchor_required"
+            if relation.get("entity_subkinds") and anchor.entity.entity_subkind not in relation["entity_subkinds"]:
+                return "entity_subkind_required"
+            return None
+        if anchor.entity is not None:
+            return "proposition_anchor_required"
+        if "x" in relation["requires"] and not anchor.node.x:
+            return "head_roles_or_scope"
+        if "other" in relation["requires"] and not anchor.node.others:
+            return "head_roles_or_scope"
+        if not NODE_KINDS.intersection(self.registry.target_kinds(name)):
+            return "tail_kind"
+        return None
+
     def subject(self, node, relation):
         requires = self.registry.by_name[relation]["requires"]
         if "other" in requires:
@@ -105,7 +197,7 @@ class Graph:
         if not text_key(draft.text) or text_key(draft.text) == text_key(head.text):
             raise Rejected("self_copy", "self-copy")
 
-    def admit(self, draft, head, relation, step, claim, *, conditions=()):
+    def admit(self, draft, head, relation, step, claim, *, conditions=(), anchor=None):
         self._candidate_checks(draft, head, claim)
         if draft.kind not in self.registry.target_kinds(relation):
             raise Rejected("tail_kind", "unsupported tail kind for relation")
@@ -124,7 +216,12 @@ class Graph:
         inherited = {text_key(text) for _, text in head.context}
         added = {text_key(text): text for text in conditions if text_key(text) not in inherited}
         context = head.context + tuple((head.id, added[key]) for key in sorted(added))
-        return self._connect(draft, head, relation, step, "hypothetical", context, subject=subject)
+        provenance = anchor.provenance() if anchor else {}
+        if anchor:
+            provenance["extra_conditions"] = list(added.values())
+            if anchor.entity:
+                provenance["mention_text"] = anchor.entity.mention_text
+        return self._connect(draft, head, relation, step, "hypothetical", context, subject=subject, **provenance)
 
     def ground(self, draft, head, step, claim):
         self._candidate_checks(draft, head, claim)
@@ -153,7 +250,9 @@ class Graph:
         if any(self.key(other, status, other.context) == key and self._reaches(other.id, head.id)
                for other in self.nodes.values() if text_key(other.text) == text_key(draft.text)):
             raise Rejected("cycle_rejected", "candidate would return to an ancestor")
-        edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1]
+        reading = (evidence.get("anchor_ref"), text_key(evidence.get("focus_text") or ""),
+                   tuple(sorted({text_key(x) for x in evidence.get("assumptions", [])})))
+        edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1], reading
         if node_id is not None and edge_key in self._edge_keys:
             raise Rejected("duplicate_edge", "edge already exists in this context")
         created = node_id is None
@@ -161,7 +260,7 @@ class Graph:
             episode = relation == EPISODE
             node_id = self._create(draft, step, head.depth + int(not episode),
                                    EPISODE if episode else "expansion", status, context).id
-            edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1]
+            edge_key = head.id, relation, node_id, evidence.get("subject"), key[-1], reading
         edge_id = f"E{len(self.edges) + 1}"
         edge = dict(id=edge_id, head=head.id, tail=node_id, relation=relation, step=step,
                     **{k: v for k, v in evidence.items() if v is not None})

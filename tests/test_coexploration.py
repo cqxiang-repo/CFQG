@@ -142,13 +142,13 @@ class CoExplorationTests(unittest.TestCase):
     def test_invalid_action_is_feedback_and_does_not_trigger_a_model_expansion(self):
         claim = "A owns a workshop."
         s = semantic_session(claim, node(claim, "state"), {
-            "updates": [], "next_action": {"node_id": "N0", "relation": "HasSubEvent", "purpose": "Explore"}},
+            "updates": [], "next_action": {"node_id": "N0", "relation": "AtLocation", "purpose": "Explore"}},
             {"updates": [], "next_action": None})
         s.explore()
         self.assertEqual(s.deltas[0]["action"]["status"], "invalid_action")
         self.assertEqual(len(s.graph.nodes), 1)
         self.assertEqual([c.stage for c in s.transport.calls], ["analysis", "reasoning", "reasoning"])
-        self.assertEqual(json.loads(s.transport.calls[-1].user)["delta"]["action"]["reason"], "head_kind")
+        self.assertEqual(json.loads(s.transport.calls[-1].user)["delta"]["action"]["reason"], "entity_anchor_required")
         self.assertFalse(s.snapshot()["outcome"]["discovery_found"])
 
     def test_reasoning_context_is_bounded_on_a_120_node_graph_and_can_lookup_an_old_node(self):
@@ -170,7 +170,7 @@ class CoExplorationTests(unittest.TestCase):
         self.assertEqual(note["requested"][0]["node"]["id"], "N105")
         self.assertIn("Causes", note["available_actions"]["N105"])
         record = s.reason_once(delta)
-        self.assertEqual(record["next_action"]["node_id"], "N105")
+        self.assertEqual(record["next_action"]["anchor_ref"], "N105")
         self.assertEqual(record["updates"][0]["status"], "applied")
         self.assertGreater(record["omitted_fes"], 0)
         self.assertNotIn("fixture operation", s.transport.calls[-1].user)
@@ -219,7 +219,8 @@ class CoExplorationTests(unittest.TestCase):
         s = semantic_session("我不是你的同事。", node("A was not B's colleague.", "state", others=["B"]))
         self.assertTrue(s.initialize())
         self.assertEqual(s.get_fgd("N0")["status"], "fgd_unavailable")
-        self.assertNotIn("HasSubEvent", s.get_eligible_actions("N0"))
+        self.assertIn("HasSubEvent", s.get_eligible_actions("N0"))
+        self.assertEqual(s.graph.eligibility(s.graph.nodes["N0"], "HasSubEvent"), "head_kind")
         self.assertEqual(set(s.graph.nodes), {"N0"})
         self.assertEqual(len(s.transport.calls), 1)
 
@@ -269,18 +270,64 @@ class CoExplorationTests(unittest.TestCase):
         self.assertEqual(delta["newly_supported_old_nodes_or_edges"], [{"node_id": "N3", "edge_id": "E4"}])
         self.assertEqual(len(s.fgd_events), 4)
 
-    def test_qualified_state_needs_conditions_and_cannot_use_event_only_relation(self):
+    def test_qualified_state_needs_conditions_and_physical_requires_an_entity(self):
         root = node("A may have been B's neighbor.", "state", others=["B"])
         proposal = node("A used facilities near B's home.", others=["B"])
         s = semantic_session("我可能是你以前的邻居。", root, {"candidates": [
             proposal, dict(proposal, conditions=["If A actually lived in that neighborhood."]),
         ]})
         self.assertTrue(s.initialize())
-        invalid = s.expand("N0", "HasSubEvent")
-        self.assertEqual(invalid["action"]["reason"], "head_kind")
+        invalid = s.expand("N0", "ObjectUse")
+        self.assertEqual(invalid["action"]["reason"], "entity_anchor_required")
         self.assertEqual(len(s.transport.calls), 1)
         delta = s.expand("N0", "Causes")
         self.assertEqual(delta["rejected_summary"], {"condition_required": 1})
         tail, = delta["new_nodes"]
         self.assertEqual(tail["conditions"], ["If A actually lived in that neighborhood."])
         self.assertEqual(tail["epistemic_status"], "hypothetical")
+
+    def test_state_school_experience_and_literal_school_entity_are_distinct_anchors(self):
+        root = "A and B were elementary school classmates."
+        s = semantic_session("我是你的小学同学。", node(root, "state", others=["B"]),
+                             {"candidates": [node("A and B attended a lesson together.", others=["B"])]},
+                             {"candidates": [dict(text="An elementary school can be in a residential area.",
+                                                  kind="state", x=None, others=[])]})
+        self.assertTrue(s.initialize())
+        school = s.register_entity_anchor("N0", "elementary school")
+        self.assertEqual((school.mention_text, root[slice(*school.span)]), ("elementary school", "elementary school"))
+        self.assertEqual(s.expand(school.id, "HasSubEvent")["action"]["reason"], "proposition_anchor_required")
+        experience = s.expand("N0", "HasSubEvent", focus_text="Shared attendance in elementary school")
+        physical = s.expand(school.id, "AtLocation")
+        self.assertEqual(s.graph.nodes["N0"].kind, "state")
+        self.assertEqual(experience["new_nodes"][0]["epistemic_status"], "hypothetical")
+        self.assertEqual(physical["new_edges"][0]["anchor_ref"], school.id)
+        self.assertEqual(physical["new_edges"][0]["head"], "N0")
+        self.assertIn("Physical Head", s.transport.calls[-1].user)
+        self.assertEqual(len(s.transport.calls), 3)
+
+    def test_object_use_requires_an_explicit_object_mention_even_on_a_hypothetical_node(self):
+        root = "A has access to a library."
+        s = semantic_session(root, node(root, "state"),
+            {"candidates": [node("A used a library card at a counter.")]},
+            {"candidates": [dict(text="A library card can identify a borrower.", kind="state", x=None, others=[])]})
+        self.assertTrue(s.initialize())
+        with self.assertRaisesRegex(ValueError, "absent"):
+            s.register_entity_anchor("N0", "library card", "artifact")
+        s.expand("N0", "HasSubEvent")
+        card = s.register_entity_anchor("N1", "library card")
+        self.assertEqual(card.epistemic_status, "hypothetical")
+        self.assertEqual(s.expand(card.id, "ObjectUse")["action"]["reason"], "entity_subkind_required")
+        self.assertEqual(s.register_entity_anchor("N1", "library card", "artifact").id, card.id)
+        self.assertEqual(s.expand(card.id, "ObjectUse")["action"]["status"], "ok")
+
+    def test_action_cache_keeps_focus_and_assumptions_separate(self):
+        root = "A shared a room with B."
+        s = semantic_session(root, node(root, "state", others=["B"]), *({"candidates": []},)*3,
+                             config=CoExploreConfig(budget={"max_expansions": 3, "max_total_tokens": 12000}))
+        self.assertTrue(s.initialize())
+        for text, assumptions in (("Shared work", []), ("Shared work", ["They were on the same shift."]),
+                                  ("Shared cleanup", [])):
+            self.assertEqual(s.expand("N0", "HasSubEvent", focus_text=text, assumptions=assumptions)["action"]["status"], "empty")
+        hit = s.expand("N0", "HasSubEvent", focus_text=" Shared  work. ")
+        self.assertEqual(hit["action"]["status"], "cached")
+        self.assertEqual(len(s.transport.calls), 4)

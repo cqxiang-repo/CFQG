@@ -158,9 +158,9 @@ class SemanticRun:
     def ground_state(self, node_id):
         return self._execute(node_id, EPISODE, True)
 
-    def _execute(self, node_id, relation, explicit, purpose=None):
-        key = node_id, relation
-        result = self._result(*key)
+    def _execute(self, node_id, relation, explicit, purpose=None, *, anchor=None):
+        key = anchor.key if anchor else (node_id, relation)
+        result = self._result(node_id, relation, **(anchor.provenance() if anchor else {}))
         head = self.graph.nodes.get(node_id)
         invalid = None
         if self.status != "ready":
@@ -171,7 +171,8 @@ class SemanticRun:
             if head.kind != "state":
                 invalid = "head_kind"
         else:
-            invalid = self.graph.eligibility(head, relation)
+            invalid = (self.graph.exploration_eligibility(anchor, relation) if anchor
+                       else self.graph.eligibility(head, relation))
         if invalid:
             self._invalid_actions |= explicit
             return self.record_action(result, invalid)
@@ -180,7 +181,7 @@ class SemanticRun:
         limit = self.config.budget.max_transport_attempts_per_action
         if self.attempts[key] >= limit:
             return self.record_action(result, "attempts_exhausted")
-        atomic_attempts = sum(name != EPISODE for _, name in self.attempts)
+        atomic_attempts = self.atomic_action_count(self.attempts)
         if relation != EPISODE and key not in self.attempts and atomic_attempts >= self.config.budget.max_expansions:
             self.outcomes[key] = "budget"
             return self.record_action(result, "expansion_budget")
@@ -188,14 +189,17 @@ class SemanticRun:
         if relation == EPISODE:
             stage, system, user = "grounding", GROUNDING, self._context_input(head)
         else:
-            stage, system, user = "expansion", self.expansion_system(), self.expansion_user(head, relation)
+            stage, system = "expansion", self.expansion_system()
+            user = self.expansion_user(head, relation, anchor) if anchor else self.expansion_user(head, relation)
             if purpose:
                 user += "\nLocal exploration purpose (not evidence): " + purpose
         retry_of = next((row["call_ids"][0] for row in self.actions if
-                         (row["node_id"], row["relation"]) == key and row["call_ids"]
+                         row.get("action_key", (row["node_id"], row["relation"])) == key and row["call_ids"]
                          and row.get("source") != "inline_analysis"), None)
         while self.attempts[key] < limit:
-            result = self._result(*key, attempt=self.attempts[key] + 1)
+            result = self._result(node_id, relation, attempt=self.attempts[key] + 1)
+            if anchor:
+                result.update(action_key=key, **anchor.provenance())
             self.trace.step += 1
             self.trace.event("action_started", node_id=node_id, relation=relation, attempt=result["attempt"])
             try:
@@ -210,7 +214,7 @@ class SemanticRun:
                 self.attempts[key] += 1
                 retry_of = retry_of or ids[0]
             if status == "ok":
-                status = self._admit(envelope.candidates, head, relation, result)
+                status = self._admit(envelope.candidates, head, relation, result, anchor=anchor)
                 if status != "format_invalid_candidates":
                     self._complete(key)
                 else:
@@ -226,19 +230,23 @@ class SemanticRun:
         self.completed.add(key)
         self.outcomes.pop(key, None)
 
+    @staticmethod
+    def atomic_action_count(keys):
+        return sum(len(key) != 2 or key[1] != EPISODE for key in keys)
+
     def expansion_system(self):
         return EXPANSION
 
     def _atomic_draft(self, raw, head, relation, index):
         return NodeDraft.model_validate(raw)
 
-    def _admit_atomic(self, draft, head, relation):
+    def _admit_atomic(self, draft, head, relation, anchor=None):
         return self.graph.admit(draft, head, relation, self.trace.step, self.claim)
 
     def _auto_fgd(self):
         return self.config.fgd.mode == "eager_all"
 
-    def _admit(self, candidates, head, relation, result):
+    def _admit(self, candidates, head, relation, result, *, anchor=None):
         episode = relation == EPISODE
         cap = 2 if episode else self.config.max_candidates
         parsed = 0
@@ -251,7 +259,7 @@ class SemanticRun:
                          else self._atomic_draft(raw, head, relation, index))
                 parsed += 1
                 entry = (self.graph.ground(draft, head, self.trace.step, self.claim) if episode
-                         else self._admit_atomic(draft, head, relation))
+                         else self._admit_atomic(draft, head, relation, anchor))
             except (ValidationError, Rejected) as exc:
                 code = exc.code if isinstance(exc, Rejected) else "candidate_schema"
                 reason = str(exc) if isinstance(exc, Rejected) else " | ".join(
@@ -308,8 +316,8 @@ class SemanticRun:
                                          for r in sorted(self.registry.by_name)} for node in self.graph.nodes.values()}
         return dict(manifest=self.manifest(), claim_id=self.claim_id, claim=self.claim, status=self.status,
                     analysis_status=self.analysis_status, graph=graph, actions=self.actions, fgd=self.fgd_events,
-                    usage=dict(self.calls.usage, expansions=sum(name != EPISODE for _, name in self.completed),
-                               attempted_expansions=sum(name != EPISODE for _, name in self.attempts),
+                    usage=dict(self.calls.usage, expansions=self.atomic_action_count(self.completed),
+                               attempted_expansions=self.atomic_action_count(self.attempts),
                                local_fgd_seconds=sum(item["seconds"] for item in self.fgd_events)))
 
     def save(self):
