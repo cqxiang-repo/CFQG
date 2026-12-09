@@ -13,14 +13,14 @@ from cfqg.config import load_config
 from cfqg.utils import digest, read_json
 from .analysis import qualified_state, validate_root
 from .frontier import Frontier
-from .ideas import IdeaPool, Lookup, Mention, ReasoningReply, Suggestion
+from .ideas import Evidence, IdeaPool, Lookup, Mention, ReasoningReply, Suggestion
 from .prompts import EXPANSION
 from .runner import SemanticRun
 from .schema import Budget, Config, FGDConfig, NodeDraft, Note, names
 from .semantic import ExplorationAnchor, Rejected, numeric_values
 
 
-VERSION = "semantic-coexploration-v1-frontier"
+VERSION = "semantic-coexploration-v1-targeted"
 ROLE_LEGEND = {"A": "claimant", "B": "verifier"}
 ADAPT_CLAIM = (
     'Return one JSON object with text (faithful English), kind ("state" or "situation"), x ("A", "B" or null), '
@@ -43,9 +43,12 @@ REASON = (
     "according to their stated status. Unknown FE values are not facts. Cite delivered node, edge or FE IDs. "
     "Ask for a knowledge dimension rather than an unknown private value. Keep every needed condition explicit. "
     'Return JSON with updates and next_action (object or null); optional lookup [{"ref":"N0","offset":0}], mentions and stop_reason. '
-    "Update forms: add(hypothesis, need, source_refs, conditions); branch(same plus parent_idea_id); "
-    "refine(idea_id, new_need, source_refs, conditions); no_gain or pause(idea_id, reason); "
-    "ready(idea_id, knowledge, firsthand_access, verification, unconfirmed_prerequisites, source_refs, conditions). "
+    "Update forms: add(hypothesis, need, source_refs); branch(same plus parent_idea_id); "
+    "refine(idea_id, new_need, source_refs); no_gain or pause(idea_id, reason); "
+    "ready(idea_id, knowledge, firsthand_access, verification, unconfirmed_prerequisites, source_refs). "
+    "Use optional extra_conditions for assumptions beyond the cited graph. Hypothetical nodes are evidence of possible "
+    "experiences. Do not restate their text as a condition or treat it as fact. Use supporting_path_refs "
+    "(arrays of consecutive edge IDs from N0) to disambiguate selected evidence in a multi-parent graph. "
     'Each update includes op. Program assigns H IDs consecutively to new distinct ideas, beginning with H1. '
     "Suggest one action as {anchor_ref, relation, idea_id, purpose, optional focus_text, optional assumptions}. "
     "Use proposition anchors for experiences and registered entity mentions for physical relations. "
@@ -316,20 +319,34 @@ class CoExploreRun(SemanticRun):
                 return node_id
         return None
 
-    def _source_conditions(self, refs):
-        conditions = {}
+    def _source_evidence(self, refs, paths):
+        targets = tuple(dict.fromkeys(node for ref in refs if (node := self._source_node(ref))))
+        routes = {}
+        for path in paths:
+            nodes = self.graph.path_nodes(path)
+            if nodes[-1] not in targets:
+                raise ValueError("support path must end at a cited node")
+            routes[tuple(path)] = nodes
         for ref in refs:
-            node_id = self._source_node(ref)
-            if node_id is None:
-                continue
-            n = self.graph.nodes[node_id]
-            for _, condition in n.context:
-                conditions[condition] = None
-            if n.epistemic_status == "hypothetical":
-                conditions[f"If this possible event or state occurred: {n.text}"] = None
-            elif n.origin == "claim" and qualified_state(n.text):
-                conditions[f"Under the original qualification: {n.text}"] = None
-        return list(conditions)
+            edge = self.graph.edges.get(ref)
+            if edge and not any(ref in path for path in routes):
+                path = (*self.graph.route_to(edge["head"]), ref)
+                routes[path] = self.graph.path_nodes(path)
+        covered = {node for nodes in routes.values() for node in nodes}
+        for node_id in targets:
+            if node_id not in covered:
+                path = self.graph.route_to(node_id)
+                routes[path] = self.graph.path_nodes(path)
+        maximal = tuple(path for path in routes if path and not any(
+            len(other) > len(path) and other[:len(path)] == path for other in routes
+        ))
+        nodes = [self.graph.nodes[ref] for ref in dict.fromkeys([*targets, *(n for v in routes.values() for n in v)])]
+        return Evidence(
+            paths=maximal,
+            hypothetical_refs=tuple(n.id for n in nodes if n.epistemic_status == "hypothetical"),
+            conditions=tuple(dict.fromkeys(text for n in nodes for _, text in n.context)),
+            statements=tuple(n.text for n in nodes),
+        )
 
     def _fgd_view(self, node_id, limit, offset=0):
         data = self.get_fgd(node_id)
@@ -352,6 +369,7 @@ class CoExploreRun(SemanticRun):
         if n_id is None:
             return {"ref": ref, "status": "unknown_ref"}
         item = {"ref": ref, "node": self.get_node_context(n_id)}
+        item["supporting_path_refs"] = [list(path) for path in self._source_evidence([ref], []).paths]
         if ref in self.graph.entity_anchors:
             item["entity_anchor"] = asdict(self.graph.entity_anchors[ref])
         if ref in self.graph.slots:
@@ -445,7 +463,7 @@ class CoExploreRun(SemanticRun):
                     fresh.add(frame["id"])
                     fresh.update(item["id"] for item in frame["elements"])
         for raw in reply.updates:
-            update = self.ideas.update(raw, visible=self.delivered_refs, assumptions=self._source_conditions,
+            update = self.ideas.update(raw, visible=self.delivered_refs, evidence=self._source_evidence,
                                        round_no=round_no)
             update["new_evidence"] = sorted(fresh.intersection(update.get("cited", [])))
             self.trace.event("idea_update", round=round_no, action=delta["action"], **update)

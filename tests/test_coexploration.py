@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from cfqg.co_explore_v04.coexplore import CoExploreConfig, CoExploreRun
 from cfqg.co_explore_v04.fgd import LocalFGD
-from cfqg.co_explore_v04.ideas import Lookup
+from cfqg.co_explore_v04.ideas import Evidence, Lookup
 from cfqg.co_explore_v04.schema import NodeDraft
 from test_co_explore_v04_phase1 import Scripted, node
 
@@ -137,7 +137,8 @@ class CoExplorationTests(unittest.TestCase):
                               discovery_found=True, target_ready=True))
         ready, = s.ideas.knowledge_candidates()
         self.assertEqual(ready["source_refs"], ["S1", "N1", "N2"])
-        self.assertEqual(len(ready["conditions"]), 2)
+        self.assertEqual(ready["extra_conditions"], [])
+        self.assertEqual(set(ready["hypothetical_refs"]), {"N1", "N2"})
         self.assertIn("B has independent access to the checklist.", ready["unconfirmed_prerequisites"])
 
     def test_invalid_action_is_feedback_and_does_not_trigger_a_model_expansion(self):
@@ -166,7 +167,7 @@ class CoExplorationTests(unittest.TestCase):
         self.assertEqual(len(s.graph.nodes), 120)
         s.ideas.update({"op": "add", "hypothesis": "A may know the equipment's condition.",
                         "need": "Find the exact fixture operation ea.",
-                        "source_refs": ["N105"]}, visible={"N105"}, assumptions=lambda refs: [], round_no=1)
+                        "source_refs": ["N105"]}, visible={"N105"}, evidence=lambda refs, paths: Evidence(), round_no=1)
         available = s.reasoning_context(delta)["shortlist"]
         self.assertLessEqual(len(available), 8)
         self.assertLess(len(json.dumps(s.reasoning_context(delta))), 6500)
@@ -195,7 +196,7 @@ class CoExplorationTests(unittest.TestCase):
         for number in range(1, 5):
             s.ideas.update({"op": "add", "hypothesis": f"Idea {number} hypothesis.",
                             "need": "Inspect the latest task.", "source_refs": ["N3"]},
-                           visible={"N3"}, assumptions=lambda refs: [], round_no=number)
+                           visible={"N3"}, evidence=lambda refs, paths: Evidence(), round_no=number)
         visited = set()
         visible_ideas = set()
         for turn in range(1, 10):
@@ -228,7 +229,9 @@ class CoExplorationTests(unittest.TestCase):
         delta = s.expand("N0", "HasSubEvent")
         turn = s.reason_once(delta)
         self.assertEqual(turn["updates"][0]["new_evidence"], ["N1"])
-        self.assertIn("If this possible event or state occurred: " + proposal["text"], s.ideas.items["H2"]["conditions"])
+        self.assertEqual(s.ideas.items["H2"]["extra_conditions"], [])
+        self.assertEqual(s.ideas.items["H2"]["hypothetical_refs"], ["N1"])
+        self.assertEqual(s.ideas.items["H2"]["supporting_path_refs"], [["E1"]])
         self.assertEqual(turn["updates"][1]["status"], "logged")
         self.assertIn("N1", s.graph.nodes)
 
@@ -364,3 +367,53 @@ class CoExplorationTests(unittest.TestCase):
         hit = s.expand("N0", "HasSubEvent", focus_text=" Shared  work. ")
         self.assertEqual(hit["action"]["status"], "cached")
         self.assertEqual(len(s.transport.calls), 4)
+
+    def test_multiparent_idea_records_selected_path_and_only_extra_conditions(self):
+        root = "A bought a used car."
+        s = semantic_session(root, node(root))
+        self.assertTrue(s.initialize())
+
+        def add(head, text):
+            return s.graph.admit(NodeDraft.model_validate(node(text)), s.graph.nodes[head], "HasSubEvent", 1, root)
+
+        add("N0", "A inspected the car.")
+        add("N0", "A reviewed the seller's inspection paperwork.")
+        tail = "A compared the reported tire wear."
+        first = add("N1", tail)
+        alternate = add("N2", tail)
+        self.assertEqual(first["node_id"], alternate["node_id"])
+        visible = {"N3", "E1", "E2", "E3", "E4"}
+        for number, prefix in enumerate((["E1", "E3"], ["E2", "E4"]), 1):
+            status = s.ideas.update(
+                {"op": "add", "hypothesis": f"Path {number} evidence about tires.",
+                 "need": "Identify what could be independently checked.", "source_refs": ["N3"],
+                 "supporting_path_refs": [prefix],
+                 "extra_conditions": ["If A compared the reported tire wear.", "B has an independent record."]},
+                visible=visible, evidence=s._source_evidence, round_no=number,
+            )
+            self.assertEqual(status["status"], "applied")
+            self.assertEqual(status["supporting_path_refs"], [prefix])
+            self.assertEqual(status["extra_conditions"], ["B has an independent record."])
+            self.assertEqual(set(status["hypothetical_refs"]), {f"N{number}", "N3"})
+        self.assertEqual(s.graph.nodes["N3"].epistemic_status, "hypothetical")
+        invalid = s.ideas.update(
+            {"op": "refine", "idea_id": "H1", "new_need": "Mix two unrelated steps.",
+             "supporting_path_refs": [["E1", "E4"]]}, visible=visible, evidence=s._source_evidence, round_no=3,
+        )
+        self.assertEqual(invalid["status"], "rejected")
+        self.assertEqual(s.ideas.items["H1"]["supporting_path_refs"], [["E1", "E3"]])
+
+    def test_no_gain_is_scoped_and_another_idea_can_reuse_or_refocus(self):
+        root = "A ran a workshop."
+        s = semantic_session(root, node(root), {"candidates": []}, {"candidates": []})
+        self.assertTrue(s.initialize())
+        for i in (1, 2):
+            s.ideas.update({"op": "add", "hypothesis": f"Case {i}.", "need": "Find direct experience.",
+                            "source_refs": ["N0"]}, visible={"N0"}, evidence=s._source_evidence, round_no=1)
+        s.expand("N0", "HasSubEvent", idea_id="H1")
+        result = s.ideas.update({"op": "no_gain", "idea_id": "H1", "reason": "No examples."},
+                                visible={"N0"}, evidence=s._source_evidence, round_no=2)
+        self.assertEqual(result["status"], "logged")
+        self.assertEqual(s.expand("N0", "HasSubEvent", idea_id="H2")["action"]["status"], "cached")
+        self.assertEqual(s.expand("N0", "HasSubEvent", idea_id="H2", focus_text="Handling equipment")["action"]["status"], "empty")
+        self.assertEqual(len(s.transport.calls), 3)

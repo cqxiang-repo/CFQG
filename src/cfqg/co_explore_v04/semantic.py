@@ -319,6 +319,20 @@ class Graph:
         lines.extend(f"Branch assumption ({source}): {text}" for source, text in self.nodes[node_id].context)
         return "\n".join(lines)
 
+    def route_to(self, node_id):
+        return self._routes[node_id]
+
+    def path_nodes(self, edges):
+        current = "N0"
+        nodes = [current]
+        for ref in edges:
+            edge = self.edges.get(ref)
+            if edge is None or edge["head"] != current:
+                raise ValueError("support path must follow consecutive graph edges from N0")
+            current = edge["tail"]
+            nodes.append(current)
+        return nodes
+
     def new_items(self, since_step):
         result = {key: [item for item in items if item["step"] > since_step]
                   for key, items in self.export().items() if key in {"nodes", "edges", "slots"}}
