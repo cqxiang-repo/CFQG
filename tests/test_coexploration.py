@@ -29,6 +29,42 @@ def semantic_session(claim, *answers, **kwargs):
 
 
 class CoExplorationTests(unittest.TestCase):
+    def test_fgd_failures_still_deliver_root_and_expansion_to_reasoning(self):
+        def broken_parser(text):
+            raise RuntimeError("fixture FST failure")
+
+        cases = [
+            ("fgd_ok", fixture_fgd()),
+            ("fgd_empty", LocalFGD(lambda text: [], lambda frame: {}, version="empty")),
+            ("fgd_unavailable", LocalFGD(mode="unavailable", reason="no assets")),
+            ("fgd_error", LocalFGD(broken_parser, lambda frame: {}, version="broken")),
+        ]
+        for expected, local in cases:
+            with self.subTest(status=expected):
+                root = "A ran a workshop."
+                run = semantic_session(root, node(root),
+                    {"updates": [], "next_action": {"node_id": "N0", "relation": "HasSubEvent", "purpose": "Find a step."}},
+                    {"candidates": [node("A handed out workshop materials.")]},
+                    {"updates": [], "next_action": None}, local=local).explore()
+                stages = [c.stage for c in run.transport.calls]
+                self.assertEqual(stages, ["analysis", "reasoning", "expansion", "reasoning"])
+                for call in (run.transport.calls[1], run.transport.calls[3]):
+                    annotation, = json.loads(call.user)["delta"]["new_fgd"]
+                    self.assertEqual(annotation["status"], expected)
+                    if expected != "fgd_ok":
+                        self.assertFalse(annotation["frames"])
+                self.assertEqual(run.stop_reason, "reasoning_stop")
+
+    def test_fgd_keyboard_interrupt_is_not_a_semantic_failure(self):
+        parser = Mock(side_effect=KeyboardInterrupt)
+        local = LocalFGD(parser, Mock(), version="interrupted")
+        run = semantic_session("A ran a workshop.", node("A ran a workshop."), local=local)
+        with self.assertRaises(KeyboardInterrupt):
+            run.explore()
+        self.assertEqual(run.fgd_events[-1]["status"], "fgd_interrupted")
+        self.assertEqual(run.status, "interrupted")
+        self.assertEqual(len(run.transport.calls), 1)
+
     def test_local_framenet_lookup_accepts_corpus_hyphens_but_not_paths(self):
         # The shared backend lives at repository root, outside the installed src package.
         repo = Path(__file__).resolve().parents[1]
