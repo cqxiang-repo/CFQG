@@ -12,6 +12,7 @@ from cfqg.co_explore_v03.model import estimate
 from cfqg.config import load_config
 from cfqg.utils import digest, read_json
 from .analysis import qualified_state, validate_root
+from .frontier import Frontier
 from .ideas import IdeaPool, Lookup, Mention, ReasoningReply, Suggestion
 from .prompts import EXPANSION
 from .runner import SemanticRun
@@ -19,7 +20,7 @@ from .schema import Budget, Config, FGDConfig, NodeDraft, Note, names
 from .semantic import ExplorationAnchor, Rejected, numeric_values
 
 
-VERSION = "semantic-coexploration-v1-anchors"
+VERSION = "semantic-coexploration-v1-frontier"
 ROLE_LEGEND = {"A": "claimant", "B": "verifier"}
 ADAPT_CLAIM = (
     'Return one JSON object with text (faithful English), kind ("state" or "situation"), x ("A", "B" or null), '
@@ -50,7 +51,8 @@ REASON = (
     "Use proposition anchors for experiences and registered entity mentions for physical relations. "
     "Register literal entity phrases via mentions[{source_ref,mention_text,entity_subkind}], or defer uncertain subkind. "
     "Use only a delivered node or filled FE as mention source. New distinct mentions receive M1, M2, ... in order. "
-    "Use a short purpose tied to a Need. Focus is a suggested reading of Head and does not add a fact. "
+    "Select from the action shortlist or actions surfaced by a lookup. Use a short purpose tied to a Need. "
+    "Focus is a suggested reading of Head and does not add a fact. "
     "Use null if stopping or retrieving a local reference for the next round. Do not assume B can verify without stating the prerequisite."
 )
 
@@ -68,6 +70,11 @@ class CoExploreConfig(Config):
     idea_window: Annotated[int, Field(ge=1, le=8)] = 4
     fgd_window: Annotated[int, Field(ge=1, le=24)] = 10
     reasoning_context_bytes: Annotated[int, Field(ge=1024, le=50000)] = 14000
+    shortlist_width: Annotated[int, Field(ge=1, le=16)] = 8
+    shortlist_new: Annotated[int, Field(ge=0, le=8)] = 3
+    shortlist_ideas: Annotated[int, Field(ge=0, le=8)] = 3
+    shortlist_history: Annotated[int, Field(ge=0, le=8)] = 2
+    fair_revisit: bool = True
     fgd: FGDConfig = Field(default_factory=lambda: FGDConfig(mode="eager_all"))
     budget: Budget = Field(default_factory=lambda: Budget(
         max_model_calls=6, max_total_tokens=12000, max_expansions=2,
@@ -81,6 +88,7 @@ class CoExploreRun(SemanticRun):
         self.claim_context = context
         self.action_cache = {}
         self.deltas = []
+        self.frontier = Frontier()
         self.ideas = IdeaPool(config.max_ideas)
         self.reasoning = []
         self.delivered_refs = set()
@@ -352,6 +360,9 @@ class CoExploreRun(SemanticRun):
             item["edge"] = self.graph.edges[ref]
         else:
             item["fgd"] = self._fgd_view(n_id, limit, offset)
+        action_ref = ref if ref in self.graph.entity_anchors else n_id
+        item["action_anchor"] = action_ref
+        item["eligible_relations"] = self.get_eligible_actions(action_ref)
         return item
 
     @staticmethod
@@ -364,12 +375,10 @@ class CoExploreRun(SemanticRun):
         action = delta["action"]
         heads = [action.get("node_id"), *(edge["head"] for edge in delta["new_edges"])]
         heads += [item["node_id"] for item in delta["newly_supported_old_nodes_or_edges"]]
-        available = ["N0", *heads]
-        available += [self._source_node(ref) for i in ideas for ref in i["source_refs"]]
-        available += [n["id"] for n in delta["new_nodes"]]
         requested = [self.lookup_by_ref(item.ref, item.offset, fe_limit) for item in lookups]
-        available += [item["node"]["id"] for item in requested if "node" in item]
-        available = [n for n in dict.fromkeys(available) if n in self.graph.nodes][:8]
+        new_refs = {n["id"] for n in delta["new_nodes"]}
+        if self.reasoning:
+            new_refs.update(self.reasoning[-1].get("mentions", []))
         return {
             "claim": {"original": self.claim, "roles": ROLE_LEGEND, "provided_context": self.claim_context},
             "ideas": ideas,
@@ -377,7 +386,7 @@ class CoExploreRun(SemanticRun):
                           new_fgd=[self._fgd_view(f["node_id"], fe_limit) for f in delta["new_fgd"]]),
             "local_support": [self._compact_node(self.get_node_context(n)) for n in dict.fromkeys(heads)
                               if n in self.graph.nodes and n not in {x["id"] for x in delta["new_nodes"]}],
-            "available_actions": {n: self.get_eligible_actions(n) for n in available},
+            "shortlist": self.frontier.shortlist(self, new_refs),
             "requested": requested,
         }
 
@@ -404,11 +413,15 @@ class CoExploreRun(SemanticRun):
         omitted = sum(x["omitted"] for x in context["delta"]["new_fgd"])
         omitted += sum(x["fgd"]["omitted"] for x in context["requested"] if "fgd" in x)
         self.trace.event("reasoning_context", round=round_no, bytes=size,
-                         estimated_tokens=estimate(REASON) + estimate(user), truncated=omitted)
+                         estimated_tokens=estimate(REASON) + estimate(user), truncated=omitted,
+                         shortlist=context["shortlist"])
         reply, ids, status = self.calls.ask("reasoning", REASON, user, ReasoningReply.model_validate)
         record = dict(round=round_no, status=status, call_ids=ids, updates=[], next_action=None, lookup=[],
-                      input_bytes=size, omitted_fes=omitted)
+                      input_bytes=size, omitted_fes=omitted, shortlist=context["shortlist"])
         self.reasoning.append(record)
+        if ids:
+            self.frontier.mark_exposed(self, context["shortlist"], round_no)
+            self.ideas.mark_exposed(context["ideas"], round_no)
         if status != "ok":
             self.save()
             return record
@@ -440,6 +453,12 @@ class CoExploreRun(SemanticRun):
         if reply.next_action is not None:
             try:
                 record["next_action"] = Suggestion.model_validate(reply.next_action).model_dump()
+                pairs = {(i["anchor_ref"], i["relation"]) for i in context["shortlist"]}
+                for item in context["requested"]:
+                    pairs.update((item["action_anchor"], name) for name in item.get("eligible_relations", []))
+                for ref in record["mentions"]:
+                    pairs.update((ref, name) for name in self.get_eligible_actions(ref))
+                record["action_visibility"] = self._action_visibility(record["next_action"], pairs)
             except ValidationError:
                 record["invalid_action"] = "invalid_action_shape"
         else:
@@ -453,7 +472,22 @@ class CoExploreRun(SemanticRun):
         self.save()
         return record
 
-    def _suggestion_error(self, action):
+    def _action_visibility(self, action, visible):
+        ref, name = action["anchor_ref"], action["relation"]
+        anchor, error = self._anchor(ref, name, action["focus_text"], action["assumptions"])
+        if error:
+            return error
+        if (ref, name) in visible:
+            return "offered"
+        if anchor.key in self.action_cache and ref in self.delivered_refs:
+            return "cached"
+        if (anchor.focus_text or anchor.assumptions) and any(
+            key[0] == ref and key[2] == name for key in self.frontier.exposed
+        ):
+            return "refocused"
+        return "action_not_shortlisted"
+
+    def _suggestion_error(self, action, visibility):
         idea_id = action["idea_id"]
         if idea_id is not None and (
             idea_id not in self.ideas.items or self.ideas.items[idea_id]["status"] != "active"
@@ -461,7 +495,9 @@ class CoExploreRun(SemanticRun):
             return "unknown_or_inactive_idea"
         if idea_id is None and any(i["status"] == "active" for i in self.ideas.items.values()):
             return "active_idea_reference_required"
-        return self._anchor(action["anchor_ref"], action["relation"], action["focus_text"], action["assumptions"])[1]
+        if visibility in {"offered", "cached", "refocused"}:
+            return None
+        return visibility
 
     def _loop(self):
         delta = self.initial_delta()
@@ -486,7 +522,7 @@ class CoExploreRun(SemanticRun):
                 delta = self._delta(None, None, "lookup", None)
                 continue
             lookups = []
-            error = self._suggestion_error(action)
+            error = self._suggestion_error(action, record["action_visibility"])
             if error:
                 delta = self._delta(self._source_node(action["anchor_ref"]), action["relation"], "invalid_action",
                                     action["purpose"], reason=error)
@@ -544,6 +580,8 @@ class CoExploreRun(SemanticRun):
         result["frame_annotations"] = fgd
         result["semantic_deltas"] = self.deltas
         result["reasoning"] = self.reasoning
+        result["frontier"] = dict(indexed_items=len(self.frontier.items), exposed_items=len(self.frontier.exposed),
+                                  idea_sources=self.frontier.by_idea)
         result["ideas"] = list(self.ideas.items.values())
         result["knowledge_candidates"] = self.ideas.knowledge_candidates()
         result["outcome"] = dict(

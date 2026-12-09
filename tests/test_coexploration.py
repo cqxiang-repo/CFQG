@@ -114,14 +114,15 @@ class CoExplorationTests(unittest.TestCase):
                  "next_action": {"node_id": "N0", "relation": "HasSubEvent", "idea_id": "H1", "purpose": "Find participation"}}
         second = {"updates": [{"op": "branch", "parent_idea_id": "H1", "hypothesis": "A may know the supplies used.",
                                "need": "Look for preparations.", "source_refs": ["N1"]}],
-                  "next_action": {"node_id": "N0", "relation": "isAfter", "idea_id": "H2", "purpose": "Look for earlier preparations"}}
+                  "next_action": {"node_id": "N0", "relation": "xEffect", "idea_id": "H2", "purpose": "Look for an effect on the organizer"}}
         final = {"updates": [{"op": "ready", "idea_id": "H2", "knowledge": "Types of supplies collected.",
                               "firsthand_access": "A may have handled them during setup.",
                               "verification": "Compare answers against a preparation checklist.",
                               "unconfirmed_prerequisites": ["A participated in setup.", "B has independent access to the checklist."],
                               "source_refs": ["N2"]}], "next_action": None}
         s = semantic_session(claim, node(claim), first, {"candidates": [node("A set up chairs.")]},
-                             second, {"candidates": [node("A collected supplies.")]}, final, local=fixture_fgd())
+                             second, {"candidates": [node("A gained experience coordinating volunteers.", "state")]},
+                             final, local=fixture_fgd())
         s.explore()
         self.assertEqual([c.stage for c in s.transport.calls],
                          ["analysis", "reasoning", "expansion", "reasoning", "expansion", "reasoning"])
@@ -151,12 +152,10 @@ class CoExplorationTests(unittest.TestCase):
         self.assertEqual(json.loads(s.transport.calls[-1].user)["delta"]["action"]["reason"], "entity_anchor_required")
         self.assertFalse(s.snapshot()["outcome"]["discovery_found"])
 
-    def test_reasoning_context_is_bounded_on_a_120_node_graph_and_can_lookup_an_old_node(self):
+    def test_frontier_can_surface_and_execute_an_old_node_on_a_120_node_graph(self):
         root = "A repaired shared equipment."
-        reply = {"updates": [{"op": "add", "hypothesis": "A may know the equipment's condition.",
-                              "need": "Find an opportunity to handle the equipment.", "source_refs": ["S1"]}],
-                 "next_action": {"node_id": "N105", "relation": "Causes", "idea_id": "H1", "purpose": "Find consequences"}}
-        s = semantic_session(root, node(root), reply, local=fixture_fgd())
+        reply = {"updates": []}
+        s = semantic_session(root, node(root), reply, {"candidates": []}, local=fixture_fgd())
         self.assertTrue(s.initialize())
         delta = s.initial_delta()
         small = s.reasoning_context(delta)
@@ -165,15 +164,49 @@ class CoExplorationTests(unittest.TestCase):
             draft = NodeDraft.model_validate(node("A performed fixture operation " + label + "."))
             s.graph.admit(draft, s.graph.nodes["N0"], "HasSubEvent", 1, root)
         self.assertEqual(len(s.graph.nodes), 120)
-        self.assertEqual(s.reasoning_context(delta), small)
+        s.ideas.update({"op": "add", "hypothesis": "A may know the equipment's condition.",
+                        "need": "Find the exact fixture operation ea.",
+                        "source_refs": ["N105"]}, visible={"N105"}, assumptions=lambda refs: [], round_no=1)
+        available = s.reasoning_context(delta)["shortlist"]
+        self.assertLessEqual(len(available), 8)
+        self.assertLess(len(json.dumps(s.reasoning_context(delta))), 6500)
+        self.assertEqual(len(available), len(small["shortlist"]))
+        relevant = next(item for item in available if item["anchor_ref"] == "N105")
+        self.assertEqual(relevant["selection_reason"], "active_idea")
         note = s.reasoning_context(delta, [Lookup(ref="N105")])
         self.assertEqual(note["requested"][0]["node"]["id"], "N105")
-        self.assertIn("Causes", note["available_actions"]["N105"])
+        self.assertIn("Causes", note["requested"][0]["eligible_relations"])
+        reply["next_action"] = {"anchor_ref": "N105", "relation": relevant["relation"], "idea_id": "H1",
+                                "purpose": "Follow the older evidence."}
         record = s.reason_once(delta)
         self.assertEqual(record["next_action"]["anchor_ref"], "N105")
-        self.assertEqual(record["updates"][0]["status"], "applied")
+        self.assertEqual(record["action_visibility"], "offered")
+        self.assertEqual(s.expand(**record["next_action"])["action"]["status"], "empty")
         self.assertGreater(record["omitted_fes"], 0)
-        self.assertNotIn("fixture operation", s.transport.calls[-1].user)
+        self.assertNotIn("fixture operation eo.", s.transport.calls[-2].user)
+
+    def test_historical_action_and_early_active_idea_can_rotate_into_view(self):
+        root = "A worked on a project."
+        s = semantic_session(root, node(root), config=CoExploreConfig(idea_window=2))
+        self.assertTrue(s.initialize())
+        for tag in ("archival task", "unrelated older operation", "recent task"):
+            draft = NodeDraft.model_validate(node("A performed an " + tag + "."))
+            s.graph.admit(draft, s.graph.nodes["N0"], "Causes", 1, root)
+        for number in range(1, 5):
+            s.ideas.update({"op": "add", "hypothesis": f"Idea {number} hypothesis.",
+                            "need": "Inspect the latest task.", "source_refs": ["N3"]},
+                           visible={"N3"}, assumptions=lambda refs: [], round_no=number)
+        visited = set()
+        visible_ideas = set()
+        for turn in range(1, 10):
+            ctx = s.reasoning_context(s.initial_delta())
+            visible_ideas.update(i["id"] for i in ctx["ideas"])
+            if turn > 1:
+                visited.update(i["anchor_ref"] for i in ctx["shortlist"] if i["selection_reason"] == "historical_rotation")
+            s.frontier.mark_exposed(s, ctx["shortlist"], turn)
+            s.ideas.mark_exposed(ctx["ideas"], turn)
+        self.assertIn("N2", visited)
+        self.assertIn("H1", visible_ideas)
 
     def test_reasoning_uses_only_delivered_refs_and_carries_hypothetical_conditions(self):
         root = "A organized an event."

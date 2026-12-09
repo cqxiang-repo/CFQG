@@ -86,6 +86,7 @@ class IdeaPool:
         self.limit = limit
         self.items = {}
         self.sequence = 0
+        self.exposed = {}
 
     def _id(self):
         self.sequence += 1
@@ -97,7 +98,15 @@ class IdeaPool:
                         key=lambda x: x["updated"], reverse=True)
         ready = sorted((x for x in self.items.values() if x["status"] == "ready"),
                        key=lambda x: x["updated"], reverse=True)[:1]
-        return [self.summary(x) for x in [*active[:limit], *ready]]
+        if len(active) > limit:
+            recent = active[:limit - 1]
+            rotating = min(active[limit - 1:], key=lambda x: self.exposed.get(x["id"], 0))
+            active = [*recent, rotating]
+        return [self.summary(x) for x in [*active, *ready]]
+
+    def mark_exposed(self, ideas, round_no):
+        for item in ideas:
+            self.exposed[item["id"]] = round_no
 
     @staticmethod
     def summary(item):
