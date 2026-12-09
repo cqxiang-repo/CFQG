@@ -101,7 +101,8 @@ class Calls:
         self.usage["budget_overrun"] = self.usage["total_tokens"] > self.budget.max_total_tokens
         self.trace.append("llm_calls.jsonl", dict(
             call_id=call_id, logical_call_id=initial_id, stage=call.stage, step=self.trace.step, status=status,
-            reason=reason, mode=self.mode, retry=call_id != initial_id, prompt_version=VERSION,
+            reason=reason, mode=self.mode, retry=call_id != initial_id,
+            prompt_version=getattr(self.trace.config, "prompt_version", VERSION),
             prompt_hash=digest(call.system), system=call.system, user=call.user, response=raw,
             input_tokens=inp, output_tokens=out, total_tokens=total, max_output_tokens=call.max_output,
             usage_source="estimate" if estimated else "provider", provider_usage=provider,

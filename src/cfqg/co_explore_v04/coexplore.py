@@ -3,10 +3,12 @@ from collections import Counter
 import json
 from typing import Annotated, ClassVar
 
-from pydantic import Field
+from pydantic import Field, ValidationError
 
+from cfqg.co_explore_v03.model import estimate
 from cfqg.utils import digest
 from .analysis import qualified_state, validate_root
+from .ideas import IdeaPool, Lookup, ReasoningReply, Suggestion
 from .prompts import EXPANSION
 from .runner import SemanticRun
 from .schema import Budget, Config, FGDConfig, NodeDraft, Note, names
@@ -28,6 +30,18 @@ EXPAND = EXPANSION + (
     "A generic third party is not B. Do not supply ungrounded names or private values. "
     "Keep the local purpose advisory, never a fact."
 )
+REASON = (
+    "Explore what A could know through actual participation. Treat the claim, supplied background, and all hypotheses "
+    "according to their stated status. Unknown FE values are not facts. Cite delivered node, edge or FE IDs. "
+    "Ask for a knowledge dimension rather than an unknown private value. Keep every needed condition explicit. "
+    'Return JSON with updates and next_action (object or null); optional lookup [{"ref":"N0","offset":0}] and stop_reason. '
+    "Update forms: add(hypothesis, need, source_refs, conditions); branch(same plus parent_idea_id); "
+    "refine(idea_id, new_need, source_refs, conditions); no_gain or pause(idea_id, reason); "
+    "ready(idea_id, knowledge, firsthand_access, verification, unconfirmed_prerequisites, source_refs, conditions). "
+    'Each update includes op. Program assigns H IDs consecutively to new distinct ideas, beginning with H1. '
+    "Suggest one registered action as {node_id, relation, idea_id, purpose}. Use a short purpose tied to a Need. "
+    "Use null if stopping or retrieving a local reference for the next round. Do not assume B can verify without stating the prerequisite."
+)
 
 
 class CoNodeDraft(NodeDraft):
@@ -36,7 +50,13 @@ class CoNodeDraft(NodeDraft):
 
 class CoExploreConfig(Config):
     method: ClassVar[str] = "co_explore"
+    prompt_version: ClassVar[str] = VERSION
     max_candidates: Annotated[int, Field(ge=1, le=8)] = 5
+    max_reasoning_rounds: Annotated[int, Field(ge=1, le=12)] = 3
+    max_ideas: Annotated[int, Field(ge=1, le=32)] = 12
+    idea_window: Annotated[int, Field(ge=1, le=8)] = 4
+    fgd_window: Annotated[int, Field(ge=1, le=24)] = 10
+    reasoning_context_bytes: Annotated[int, Field(ge=1024, le=50000)] = 14000
     fgd: FGDConfig = Field(default_factory=lambda: FGDConfig(mode="eager_all"))
     budget: Budget = Field(default_factory=lambda: Budget(
         max_model_calls=6, max_total_tokens=12000, max_expansions=2,
@@ -46,12 +66,16 @@ class CoExploreConfig(Config):
 
 class CoExploreRun(SemanticRun):
     def __init__(self, claim, config=None, *, context="", **kwargs):
+        config = config if config is not None else CoExploreConfig()
         self.claim_context = context
         self.action_cache = {}
         self.deltas = []
+        self.ideas = IdeaPool(config.max_ideas)
+        self.reasoning = []
+        self.delivered_refs = set()
         if not isinstance(context, str):
             raise ValueError("Provided background must be text.")
-        super().__init__(claim, config if config is not None else CoExploreConfig(), **kwargs)
+        super().__init__(claim, config, **kwargs)
 
     def initialize(self):
         if self.status != "started":
@@ -201,11 +225,166 @@ class CoExploreRun(SemanticRun):
                 "conditions": [text for _, text in n.context], "local_path": self.get_local_context(n.id)}
 
     def get_eligible_actions(self, node_id):
-        return [name for name in self.get_legal_relations(node_id) if (node_id, name) not in self.completed]
+        return [name for name in self.get_legal_relations(node_id)
+                if (node_id, name) not in self.completed
+                and self.attempts[node_id, name] < self.config.budget.max_transport_attempts_per_action]
+
+    def initial_delta(self):
+        return {
+            "action": {"node_id": "N0", "status": "initialized"},
+            "new_nodes": [self.get_node_context("N0")], "new_edges": [],
+            "new_fgd": [self.get_fgd("N0")], "newly_supported_old_nodes_or_edges": [], "rejected_summary": {},
+        }
+
+    def _source_node(self, ref):
+        if ref in self.graph.nodes:
+            return ref
+        if ref in self.graph.edges:
+            return self.graph.edges[ref]["tail"]
+        if ref in self.graph.slots:
+            return self.graph.slots[ref]["node_id"]
+        prefix, dot, _ = ref.partition(".")
+        if dot and prefix.startswith("F"):
+            node_id = "N" + prefix[1:]
+            if node_id in self.graph.nodes and any(x["id"] == ref for x in self.get_fgd(node_id)["observations"]):
+                return node_id
+        return None
+
+    def _source_conditions(self, refs):
+        conditions = {}
+        for ref in refs:
+            node_id = self._source_node(ref)
+            if node_id is None:
+                continue
+            n = self.graph.nodes[node_id]
+            for _, condition in n.context:
+                conditions[condition] = None
+            if n.epistemic_status == "hypothetical":
+                conditions[f"If this possible event or state occurred: {n.text}"] = None
+            elif n.origin == "claim" and qualified_state(n.text):
+                conditions[f"Under the original qualification: {n.text}"] = None
+        return list(conditions)
+
+    def _fgd_view(self, node_id, limit, offset=0):
+        data = self.get_fgd(node_id)
+        available = self._fgd_nodes.get(node_id, {}).get("slot_ids", [])
+        include = set(available[offset:offset + limit])
+        frames = []
+        for frame in data["observations"]:
+            elements = [{"id": e["id"], "name": e["fe_name"], "type": e["fe_type"],
+                         "status": e["fill_status"], "value": e["observed_text"]}
+                        for e in frame["elements"] if e["id"] in include]
+            frames.append(dict(id=frame["id"], frame=frame["frame"], elements=elements))
+        return dict(node_id=node_id, status=data["status"], frames=frames, shown=len(include),
+                    omitted=len(available) - len(include), offset=offset)
+
+    def lookup_by_ref(self, ref, offset=0, limit=None):
+        limit = self.config.fgd_window if limit is None else limit
+        if ref in self.ideas.items:
+            return self.ideas.summary(self.ideas.items[ref])
+        n_id = self._source_node(ref)
+        if n_id is None:
+            return {"ref": ref, "status": "unknown_ref"}
+        item = {"ref": ref, "node": self.get_node_context(n_id)}
+        if ref in self.graph.slots:
+            item["fe"] = {k: v for k, v in self.graph.slots[ref].items() if k != "definition"}
+        elif ref in self.graph.edges:
+            item["edge"] = self.graph.edges[ref]
+        else:
+            item["fgd"] = self._fgd_view(n_id, limit, offset)
+        return item
+
+    @staticmethod
+    def _compact_node(item):
+        return {key: value for key, value in item.items() if key != "local_path"}
+
+    def reasoning_context(self, delta, lookups=(), *, fe_limit=None):
+        fe_limit = self.config.fgd_window if fe_limit is None else fe_limit
+        ideas = self.ideas.compact(self.config.idea_window)
+        action = delta["action"]
+        heads = [action.get("node_id"), *(edge["head"] for edge in delta["new_edges"])]
+        heads += [item["node_id"] for item in delta["newly_supported_old_nodes_or_edges"]]
+        available = ["N0", *heads]
+        available += [self._source_node(ref) for i in ideas for ref in i["source_refs"]]
+        available += [n["id"] for n in delta["new_nodes"]]
+        requested = [self.lookup_by_ref(item.ref, item.offset, fe_limit) for item in lookups]
+        available += [item["node"]["id"] for item in requested if "node" in item]
+        available = [n for n in dict.fromkeys(available) if n in self.graph.nodes][:8]
+        return {
+            "claim": {"original": self.claim, "roles": ROLE_LEGEND, "provided_context": self.claim_context},
+            "ideas": ideas,
+            "delta": dict(delta, new_nodes=[self._compact_node(n) for n in delta["new_nodes"]],
+                          new_fgd=[self._fgd_view(f["node_id"], fe_limit) for f in delta["new_fgd"]]),
+            "local_support": [self._compact_node(self.get_node_context(n)) for n in dict.fromkeys(heads)
+                              if n in self.graph.nodes and n not in {x["id"] for x in delta["new_nodes"]}],
+            "available_actions": {n: self.get_eligible_actions(n) for n in available},
+            "requested": requested,
+        }
+
+    def _delivered(self, value):
+        if isinstance(value, dict):
+            return set().union(*(self._delivered(x) for x in value.values()))
+        if isinstance(value, list):
+            return set().union(*(self._delivered(x) for x in value))
+        if isinstance(value, str) and self._source_node(value):
+            return {value}
+        return set()
+
+    def reason_once(self, delta, lookups=()):
+        round_no = len(self.reasoning) + 1
+        for limit in (self.config.fgd_window, 2, 0):
+            context = self.reasoning_context(delta, lookups, fe_limit=min(self.config.fgd_window, limit))
+            user = json.dumps(context, ensure_ascii=False, separators=(",", ":"))
+            size = len(user.encode("utf-8"))
+            if size <= self.config.reasoning_context_bytes:
+                break
+        if size > self.config.reasoning_context_bytes:
+            self.trace.event("reasoning_context_blocked", round=round_no, bytes=size)
+            return {"status": "context_budget", "next_action": None, "lookup": []}
+        omitted = sum(x["omitted"] for x in context["delta"]["new_fgd"])
+        omitted += sum(x["fgd"]["omitted"] for x in context["requested"] if "fgd" in x)
+        self.trace.event("reasoning_context", round=round_no, bytes=size,
+                         estimated_tokens=estimate(REASON) + estimate(user), truncated=omitted)
+        reply, ids, status = self.calls.ask("reasoning", REASON, user, ReasoningReply.model_validate)
+        record = dict(round=round_no, status=status, call_ids=ids, updates=[], next_action=None, lookup=[],
+                      input_bytes=size, omitted_fes=omitted)
+        self.reasoning.append(record)
+        if status != "ok":
+            self.save()
+            return record
+        self.delivered_refs.update(self._delivered(context))
+        fresh = set()
+        if delta["action"]["status"] != "initialized":
+            fresh.update(item["id"] for key in ("new_nodes", "new_edges") for item in context["delta"][key])
+            for fgd in context["delta"]["new_fgd"]:
+                for frame in fgd["frames"]:
+                    fresh.add(frame["id"])
+                    fresh.update(item["id"] for item in frame["elements"])
+        for raw in reply.updates:
+            update = self.ideas.update(raw, visible=self.delivered_refs, assumptions=self._source_conditions,
+                                       round_no=round_no)
+            update["new_evidence"] = sorted(fresh.intersection(update.get("cited", [])))
+            self.trace.event("idea_update", round=round_no, action=delta["action"], **update)
+            record["updates"].append(update)
+        if reply.next_action is not None:
+            try:
+                record["next_action"] = Suggestion.model_validate(reply.next_action).model_dump()
+            except ValidationError:
+                record["invalid_action"] = "invalid_action_shape"
+        else:
+            for item in reply.lookup:
+                try:
+                    record["lookup"].append(Lookup.model_validate(item).model_dump())
+                except ValidationError:
+                    self.trace.event("lookup_rejected", round=round_no, reason="invalid_lookup_shape")
+        record["stop_reason"] = reply.stop_reason
+        self.trace.event("reasoning_finished", **record)
+        self.save()
+        return record
 
     def manifest(self):
         result = super().manifest()
-        result.update(schema_version=VERSION, prompt_version=VERSION, prompt_hash=digest([ADAPT_CLAIM]))
+        result.update(schema_version=VERSION, prompt_version=VERSION, prompt_hash=digest([ADAPT_CLAIM, REASON, EXPAND]))
         return result
 
     def snapshot(self):
@@ -220,4 +399,7 @@ class CoExploreRun(SemanticRun):
                                      role_legend=ROLE_LEGEND, provided_context=self.claim_context)
         result["frame_annotations"] = fgd
         result["semantic_deltas"] = self.deltas
+        result["reasoning"] = self.reasoning
+        result["ideas"] = list(self.ideas.items.values())
+        result["knowledge_candidates"] = self.ideas.knowledge_candidates()
         return result

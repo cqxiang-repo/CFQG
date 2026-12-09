@@ -5,6 +5,8 @@ import unittest
 
 from cfqg.co_explore_v04.coexplore import CoExploreConfig, CoExploreRun
 from cfqg.co_explore_v04.fgd import LocalFGD
+from cfqg.co_explore_v04.ideas import Lookup
+from cfqg.co_explore_v04.schema import NodeDraft
 from test_co_explore_v04_phase1 import Scripted, node
 
 
@@ -24,6 +26,54 @@ def semantic_session(claim, *answers, **kwargs):
 
 
 class CoExplorationTests(unittest.TestCase):
+    def test_reasoning_context_is_bounded_on_a_120_node_graph_and_can_lookup_an_old_node(self):
+        root = "A repaired shared equipment."
+        reply = {"updates": [{"op": "add", "hypothesis": "A may know the equipment's condition.",
+                              "need": "Find an opportunity to handle the equipment.", "source_refs": ["S1"]}],
+                 "next_action": {"node_id": "N105", "relation": "Causes", "idea_id": "H1", "purpose": "Find consequences"}}
+        s = semantic_session(root, node(root), reply, local=fixture_fgd())
+        self.assertTrue(s.initialize())
+        delta = s.initial_delta()
+        small = s.reasoning_context(delta)
+        for i in range(119):
+            label = chr(97 + i // 26) + chr(97 + i % 26)
+            draft = NodeDraft.model_validate(node("A performed fixture operation " + label + "."))
+            s.graph.admit(draft, s.graph.nodes["N0"], "HasSubEvent", 1, root)
+        self.assertEqual(len(s.graph.nodes), 120)
+        self.assertEqual(s.reasoning_context(delta), small)
+        note = s.reasoning_context(delta, [Lookup(ref="N105")])
+        self.assertEqual(note["requested"][0]["node"]["id"], "N105")
+        self.assertIn("Causes", note["available_actions"]["N105"])
+        record = s.reason_once(delta)
+        self.assertEqual(record["next_action"]["node_id"], "N105")
+        self.assertEqual(record["updates"][0]["status"], "applied")
+        self.assertGreater(record["omitted_fes"], 0)
+        self.assertNotIn("fixture operation", s.transport.calls[-1].user)
+
+    def test_reasoning_uses_only_delivered_refs_and_carries_hypothetical_conditions(self):
+        root = "A organized an event."
+        proposal = node("A checked the venue equipment.")
+        first = {"updates": [
+            {"op": "add", "hypothesis": "A might know the equipment layout.", "need": "Look for access.",
+             "source_refs": ["S17"]},
+            {"op": "add", "hypothesis": "A might know the equipment layout.", "need": "Look for access.",
+             "source_refs": ["N0"]},
+        ]}
+        later = {"updates": [
+            {"op": "branch", "parent_idea_id": "H1", "hypothesis": "A could know what they inspected.",
+             "need": "Find how the inspection could be verified.", "source_refs": ["N1"]},
+            {"op": "no_gain", "idea_id": "H1", "reason": "No new layout information."},
+        ]}
+        s = semantic_session(root, node(root), first, {"candidates": [proposal]}, later, local=fixture_fgd())
+        self.assertTrue(s.initialize())
+        self.assertEqual([x["status"] for x in s.reason_once(s.initial_delta())["updates"]], ["rejected", "applied"])
+        delta = s.expand("N0", "HasSubEvent")
+        turn = s.reason_once(delta)
+        self.assertEqual(turn["updates"][0]["new_evidence"], ["N1"])
+        self.assertIn("If this possible event or state occurred: " + proposal["text"], s.ideas.items["H2"]["conditions"])
+        self.assertEqual(turn["updates"][1]["status"], "logged")
+        self.assertIn("N1", s.graph.nodes)
+
     def test_claim_adapter_and_full_root_fgd(self):
         claim = "我去年去看了比赛。"
         draft = node("A went to watch a match last year.")
