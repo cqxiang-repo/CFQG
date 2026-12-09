@@ -1,12 +1,15 @@
 """The incremental co-exploration entry point over the v0.4 semantic runner."""
 from collections import Counter
+import argparse
 import json
+from pathlib import Path
 from typing import Annotated, ClassVar
 
 from pydantic import Field, ValidationError
 
 from cfqg.co_explore_v03.model import estimate
-from cfqg.utils import digest
+from cfqg.config import load_config
+from cfqg.utils import digest, read_json
 from .analysis import qualified_state, validate_root
 from .ideas import IdeaPool, Lookup, ReasoningReply, Suggestion
 from .prompts import EXPANSION
@@ -73,6 +76,7 @@ class CoExploreRun(SemanticRun):
         self.ideas = IdeaPool(config.max_ideas)
         self.reasoning = []
         self.delivered_refs = set()
+        self.stop_reason = None
         if not isinstance(context, str):
             raise ValueError("Provided background must be text.")
         super().__init__(claim, config, **kwargs)
@@ -146,7 +150,7 @@ class CoExploreRun(SemanticRun):
             raise Rejected("condition_required", "a qualified head requires an explicit assumption")
         return self.graph.admit(draft, head, relation, self.trace.step, claim, conditions=draft.conditions)
 
-    def expand(self, node_id, relation, purpose=None, *, explicit=True):
+    def expand(self, node_id, relation, purpose=None, *, explicit=True, idea_id=None):
         key = node_id, relation
         cached = self.action_cache.get(key)
         if cached is not None:
@@ -172,6 +176,10 @@ class CoExploreRun(SemanticRun):
             if key in self.completed:
                 self.action_cache[key] = dict(status=status, refs=cached_refs, call_ids=action["call_ids"])
             delta = self._delta(node_id, relation, status, purpose, action=action)
+        delta["action"]["idea_id"] = idea_id
+        return self._record_delta(delta)
+
+    def _record_delta(self, delta):
         self.deltas.append(delta)
         self.trace.event("semantic_delta", delta=delta)
         self.save()
@@ -186,7 +194,7 @@ class CoExploreRun(SemanticRun):
                        "reason": reason or (action.get("status") if status != action.get("status") and action else None),
                        "call_ids": action.get("call_ids", []), "cached_result": refs},
             "new_nodes": [self.get_node_context(n) for n in nodes],
-            "new_edges": [self.graph.edges[e] for e in edges],
+            "new_edges": [self._edge_context(e) for e in edges],
             "new_fgd": [self.get_fgd(n) for n in nodes],
             "newly_supported_old_nodes_or_edges": [
                 {"node_id": c["node_id"], "edge_id": c["edge_id"]}
@@ -194,6 +202,10 @@ class CoExploreRun(SemanticRun):
             ],
             "rejected_summary": dict(Counter(r["code"] for r in action.get("rejected", []))),
         }
+
+    def _edge_context(self, edge_id):
+        edge = self.graph.edges[edge_id]
+        return dict(edge, conditions=[text for _, text in self.graph.nodes[edge["tail"]].context])
 
     def get_fgd(self, node_id):
         if node_id not in self.graph.nodes:
@@ -382,6 +394,75 @@ class CoExploreRun(SemanticRun):
         self.save()
         return record
 
+    def _suggestion_error(self, action):
+        idea_id = action["idea_id"]
+        if idea_id is not None and (
+            idea_id not in self.ideas.items or self.ideas.items[idea_id]["status"] != "active"
+        ):
+            return "unknown_or_inactive_idea"
+        if idea_id is None and any(i["status"] == "active" for i in self.ideas.items.values()):
+            return "active_idea_reference_required"
+        if action["node_id"] not in self.graph.nodes:
+            return "unknown_node"
+        return self.graph.eligibility(self.graph.nodes[action["node_id"]], action["relation"])
+
+    def _loop(self):
+        delta = self.initial_delta()
+        lookups = []
+        for turn in range(self.config.max_reasoning_rounds):
+            record = self.reason_once(delta, lookups)
+            status = record["status"]
+            if status != "ok":
+                return status, "budget_exhausted" if status in {"budget", "context_budget"} else "partial_error"
+            if self.calls.usage["budget_overrun"]:
+                return "token_budget", "budget_exhausted"
+            action = record["next_action"]
+            if "invalid_action" in record:
+                delta = self._record_delta(self._delta(None, None, "invalid_action", None,
+                                                       reason=record["invalid_action"]))
+                lookups = []
+                continue
+            if action is None:
+                if not record["lookup"]:
+                    return "reasoning_stop", None
+                lookups = [Lookup.model_validate(item) for item in record["lookup"]]
+                delta = self._delta(None, None, "lookup", None)
+                continue
+            lookups = []
+            error = self._suggestion_error(action)
+            if error:
+                delta = self._delta(action["node_id"], action["relation"], "invalid_action",
+                                    action["purpose"], reason=error)
+                delta["action"]["idea_id"] = action["idea_id"]
+                self._record_delta(delta)
+            elif turn + 1 == self.config.max_reasoning_rounds:
+                # Reserve the final reasoning turn for processing previously delivered evidence.
+                self.trace.event("action_not_attempted", action=action, reason="reasoning_round_limit")
+                return "reasoning_round_limit", None
+            else:
+                delta = self.expand(**action, explicit=False)
+                if delta["action"]["status"] == "budget_blocked":
+                    return delta["action"]["reason"], "budget_exhausted"
+        return "reasoning_round_limit", None
+
+    def explore(self):
+        """Run the normal alternating entry point and persist a terminal snapshot."""
+        try:
+            if self.initialize():
+                self.stop_reason, terminal = self._loop()
+            else:
+                self.stop_reason, terminal = self.analysis_status, None
+        except KeyboardInterrupt:
+            self.stop_reason = "interrupted"
+            self.finish("interrupted")
+            raise
+        except Exception:
+            self.stop_reason = "execution_error"
+            self.finish("partial_error")
+            raise
+        self.finish(terminal)
+        return self
+
     def manifest(self):
         result = super().manifest()
         result.update(schema_version=VERSION, prompt_version=VERSION, prompt_hash=digest([ADAPT_CLAIM, REASON, EXPAND]))
@@ -394,6 +475,7 @@ class CoExploreRun(SemanticRun):
             annotations = fgd[node["id"]]
             node["fgd_status"] = annotations["status"]
             node["frame_observation_ids"] = [frame["id"] for frame in annotations["observations"]]
+        result["graph"]["edges"] = [self._edge_context(edge) for edge in self.graph.edges]
         _, root = self.get_root_and_claim()
         result["claim_input"] = dict(original_claim=self.claim, semantic_text=root.text if root else None,
                                      role_legend=ROLE_LEGEND, provided_context=self.claim_context)
@@ -402,4 +484,58 @@ class CoExploreRun(SemanticRun):
         result["reasoning"] = self.reasoning
         result["ideas"] = list(self.ideas.items.values())
         result["knowledge_candidates"] = self.ideas.knowledge_candidates()
+        result["outcome"] = dict(
+            stop_reason=self.stop_reason,
+            engineering_completed=self.status == "completed",
+            discovery_found=any(u["new_evidence"] for step in self.reasoning for u in step["updates"]),
+            target_ready=bool(result["knowledge_candidates"]),
+        )
         return result
+
+
+class FixtureTransport:
+    """Explicit scripted model replies for offline engineering replays."""
+
+    mode = "scripted_co_explore"
+    model = "fixture"
+
+    def __init__(self, replies):
+        self.replies = iter(replies)
+
+    def request(self, call, call_id):
+        row = next(self.replies, None)
+        if row is None or row["stage"] != call.stage:
+            raise ValueError(f"Missing fixture for {call.stage} ({call_id})")
+        value = row["response"]
+        return value if isinstance(value, str) else json.dumps(value, ensure_ascii=False), {}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="CFQG Claim/FGD/Reasoning/ATOMIC co-exploration")
+    parser.add_argument("--claim", required=True)
+    parser.add_argument("--claim-id", default="C001")
+    parser.add_argument("--context", default="")
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--fst-path")
+    parser.add_argument("--nltk-data")
+    parser.add_argument("--output-dir", type=Path, default=Path("runs/co-exploration"))
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--provider-config", type=Path)
+    source.add_argument("--fixture", type=Path, help="JSON sequence of staged scripted model replies")
+    args = parser.parse_args(argv)
+    config = CoExploreConfig.load(args.config) if args.config else CoExploreConfig()
+    if args.fst_path:
+        config.fgd.fst_path = args.fst_path
+    if args.nltk_data:
+        config.fgd.nltk_data = args.nltk_data
+    legacy = load_config(args.provider_config) if args.provider_config else None
+    fixture = FixtureTransport(read_json(args.fixture)) if args.fixture else None
+    run = CoExploreRun(args.claim, config, claim_id=args.claim_id, context=args.context,
+                       output_dir=args.output_dir, legacy=legacy, transport=fixture).explore()
+    print(json.dumps(dict(run.snapshot()["outcome"], status=run.status, directory=str(run.trace.directory)),
+                     ensure_ascii=True))
+    return int(run.status != "completed")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

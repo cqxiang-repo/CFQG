@@ -26,6 +26,50 @@ def semantic_session(claim, *answers, **kwargs):
 
 
 class CoExplorationTests(unittest.TestCase):
+    def test_main_loop_alternates_and_can_choose_an_old_node_after_new_evidence(self):
+        claim = "A organized an event."
+        first = {"updates": [{"op": "add", "hypothesis": "A may know the equipment they handled.",
+                              "need": "See possible access routes.", "source_refs": ["S1"]}],
+                 "next_action": {"node_id": "N0", "relation": "HasSubEvent", "idea_id": "H1", "purpose": "Find participation"}}
+        second = {"updates": [{"op": "branch", "parent_idea_id": "H1", "hypothesis": "A may know the supplies used.",
+                               "need": "Look for preparations.", "source_refs": ["N1"]}],
+                  "next_action": {"node_id": "N0", "relation": "isAfter", "idea_id": "H2", "purpose": "Look for earlier preparations"}}
+        final = {"updates": [{"op": "ready", "idea_id": "H2", "knowledge": "Types of supplies collected.",
+                              "firsthand_access": "A may have handled them during setup.",
+                              "verification": "Compare answers against a preparation checklist.",
+                              "unconfirmed_prerequisites": ["A participated in setup.", "B has independent access to the checklist."],
+                              "source_refs": ["N2"]}], "next_action": None}
+        s = semantic_session(claim, node(claim), first, {"candidates": [node("A set up chairs.")]},
+                             second, {"candidates": [node("A collected supplies.")]}, final, local=fixture_fgd())
+        s.explore()
+        self.assertEqual([c.stage for c in s.transport.calls],
+                         ["analysis", "reasoning", "expansion", "reasoning", "expansion", "reasoning"])
+        self.assertEqual([d["action"]["node_id"] for d in s.deltas], ["N0", "N0"])
+        self.assertEqual([d["action"]["idea_id"] for d in s.deltas], ["H1", "H2"])
+        self.assertEqual([x["node_id"] for x in s.fgd_events], ["N0", "N1", "N2"])
+        second_user = json.loads(s.transport.calls[3].user)
+        self.assertEqual(second_user["delta"]["new_fgd"][0]["node_id"], "N1")
+        self.assertEqual(second_user["ideas"][0]["id"], "H1")
+        self.assertEqual(s.snapshot()["outcome"],
+                         dict(stop_reason="reasoning_stop", engineering_completed=True,
+                              discovery_found=True, target_ready=True))
+        ready, = s.ideas.knowledge_candidates()
+        self.assertEqual(ready["source_refs"], ["S1", "N1", "N2"])
+        self.assertEqual(len(ready["conditions"]), 2)
+        self.assertIn("B has independent access to the checklist.", ready["unconfirmed_prerequisites"])
+
+    def test_invalid_action_is_feedback_and_does_not_trigger_a_model_expansion(self):
+        claim = "A owns a workshop."
+        s = semantic_session(claim, node(claim, "state"), {
+            "updates": [], "next_action": {"node_id": "N0", "relation": "HasSubEvent", "purpose": "Explore"}},
+            {"updates": [], "next_action": None})
+        s.explore()
+        self.assertEqual(s.deltas[0]["action"]["status"], "invalid_action")
+        self.assertEqual(len(s.graph.nodes), 1)
+        self.assertEqual([c.stage for c in s.transport.calls], ["analysis", "reasoning", "reasoning"])
+        self.assertEqual(json.loads(s.transport.calls[-1].user)["delta"]["action"]["reason"], "head_kind")
+        self.assertFalse(s.snapshot()["outcome"]["discovery_found"])
+
     def test_reasoning_context_is_bounded_on_a_120_node_graph_and_can_lookup_an_old_node(self):
         root = "A repaired shared equipment."
         reply = {"updates": [{"op": "add", "hypothesis": "A may know the equipment's condition.",
