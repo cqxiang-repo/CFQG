@@ -1,13 +1,16 @@
 """The incremental co-exploration entry point over the v0.4 semantic runner."""
+from collections import Counter
 import json
 from typing import Annotated, ClassVar
 
 from pydantic import Field
 
 from cfqg.utils import digest
-from .analysis import validate_root
+from .analysis import qualified_state, validate_root
+from .prompts import EXPANSION
 from .runner import SemanticRun
-from .schema import Budget, Config, FGDConfig, NodeDraft
+from .schema import Budget, Config, FGDConfig, NodeDraft, Note, names
+from .semantic import Rejected, numeric_values
 
 
 VERSION = "semantic-coexploration-v1"
@@ -20,6 +23,15 @@ ADAPT_CLAIM = (
     "experience can be represented as a situation when faithful. Keep mere properties, bare possession, and negated "
     "or qualified relations as stated. Do not add events or concrete private values; return no other fields."
 )
+EXPAND = EXPANSION + (
+    " Optional conditions array: only assumptions needed for the possible Tail. Do not erase inherited assumptions. "
+    "A generic third party is not B. Do not supply ungrounded names or private values. "
+    "Keep the local purpose advisory, never a fact."
+)
+
+
+class CoNodeDraft(NodeDraft):
+    conditions: Annotated[list[Note], Field(max_length=4)] = Field(default_factory=list)
 
 
 class CoExploreConfig(Config):
@@ -35,6 +47,8 @@ class CoExploreConfig(Config):
 class CoExploreRun(SemanticRun):
     def __init__(self, claim, config=None, *, context="", **kwargs):
         self.claim_context = context
+        self.action_cache = {}
+        self.deltas = []
         if not isinstance(context, str):
             raise ValueError("Provided background must be text.")
         super().__init__(claim, config if config is not None else CoExploreConfig(), **kwargs)
@@ -67,6 +81,95 @@ class CoExploreRun(SemanticRun):
 
     def ground_state(self, node_id):
         raise ValueError("Co-Exploration uses ATOMIC actions directly.")
+
+    def _auto_fgd(self):
+        return True
+
+    def expansion_system(self):
+        return EXPAND
+
+    def expansion_user(self, head, name):
+        data = super().expansion_user(head, name)
+        if self.claim_context:
+            data += "\nUser-supplied background (not model inference): " + self.claim_context
+        return data
+
+    def _atomic_draft(self, raw, head, relation, index):
+        if isinstance(raw, dict) and isinstance(raw.get("text"), str):
+            echoed = [key for key, value in (("node_id", head.id), ("relation", relation))
+                      if raw.get(key) == value]
+            if echoed:
+                raw = {key: value for key, value in raw.items() if key not in echoed}
+                self.trace.event("candidate_metadata_normalized", node_id=head.id, relation=relation,
+                                 index=index, removed_fields=echoed)
+            present = names(raw["text"])
+            others, focus = raw.get("others"), raw.get("x")
+            if (isinstance(others, list) and all(x in ("A", "B") for x in others)
+                    and len(others) == len(set(others)) and focus in ("A", "B")
+                    and focus in present and focus not in others):
+                missing = [x for x in others if x not in present]
+                if missing:
+                    raw = dict(raw, others=[x for x in others if x in present])
+                    self.trace.event("candidate_role_normalized", node_id=head.id, relation=relation,
+                                     index=index, removed_others=missing)
+        return CoNodeDraft.model_validate(raw)
+
+    def _admit_atomic(self, draft, head, relation):
+        claim = self.claim + "\n" + self.claim_context
+        if numeric_values(" ".join(draft.conditions)) - numeric_values(claim + "\n" + head.text):
+            raise Rejected("unsupported_condition_value", "new numeric value in candidate assumptions")
+        if qualified_state(head.text) and not (head.context or draft.conditions):
+            raise Rejected("condition_required", "a qualified head requires an explicit assumption")
+        return self.graph.admit(draft, head, relation, self.trace.step, claim, conditions=draft.conditions)
+
+    def expand(self, node_id, relation, purpose=None, *, explicit=True):
+        key = node_id, relation
+        cached = self.action_cache.get(key)
+        if cached is not None:
+            delta = self._delta(node_id, relation, "cached", purpose, refs=cached)
+        elif self.status == "ready" and node_id in self.graph.nodes and (
+            reason := self.graph.eligibility(self.graph.nodes[node_id], relation)
+        ):
+            delta = self._delta(node_id, relation, "invalid_action", purpose, reason=reason)
+        else:
+            action = self._execute(node_id, relation, explicit, purpose)
+            status = action["status"]
+            if status in {"budget", "expansion_budget"}:
+                status = "budget_blocked"
+            elif status in {"not_initialized", "unknown_node"}:
+                status = "invalid_action"
+            elif status == "rejected_candidates" and all(
+                r["code"] == "duplicate_edge" for r in action["rejected"]
+            ):
+                status = "duplicate_only"
+            cached_refs = list(dict.fromkeys(
+                [c["node_id"] for c in action["candidates"]] + action["edges_added"]
+            ))
+            if key in self.completed:
+                self.action_cache[key] = dict(status=status, refs=cached_refs, call_ids=action["call_ids"])
+            delta = self._delta(node_id, relation, status, purpose, action=action)
+        self.deltas.append(delta)
+        self.trace.event("semantic_delta", delta=delta)
+        self.save()
+        return delta
+
+    def _delta(self, node_id, relation, status, purpose, *, action=None, reason=None, refs=None):
+        action = action or {}
+        nodes = action.get("added", [])
+        edges = action.get("edges_added", [])
+        return {
+            "action": {"node_id": node_id, "relation": relation, "status": status, "purpose": purpose,
+                       "reason": reason or (action.get("status") if status != action.get("status") and action else None),
+                       "call_ids": action.get("call_ids", []), "cached_result": refs},
+            "new_nodes": [self.get_node_context(n) for n in nodes],
+            "new_edges": [self.graph.edges[e] for e in edges],
+            "new_fgd": [self.get_fgd(n) for n in nodes],
+            "newly_supported_old_nodes_or_edges": [
+                {"node_id": c["node_id"], "edge_id": c["edge_id"]}
+                for c in action.get("candidates", []) if not c["created"]
+            ],
+            "rejected_summary": dict(Counter(r["code"] for r in action.get("rejected", []))),
+        }
 
     def get_fgd(self, node_id):
         if node_id not in self.graph.nodes:
@@ -116,4 +219,5 @@ class CoExploreRun(SemanticRun):
         result["claim_input"] = dict(original_claim=self.claim, semantic_text=root.text if root else None,
                                      role_legend=ROLE_LEGEND, provided_context=self.claim_context)
         result["frame_annotations"] = fgd
+        result["semantic_deltas"] = self.deltas
         return result

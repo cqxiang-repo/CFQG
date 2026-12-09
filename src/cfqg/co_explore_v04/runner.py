@@ -158,7 +158,7 @@ class SemanticRun:
     def ground_state(self, node_id):
         return self._execute(node_id, EPISODE, True)
 
-    def _execute(self, node_id, relation, explicit):
+    def _execute(self, node_id, relation, explicit, purpose=None):
         key = node_id, relation
         result = self._result(*key)
         head = self.graph.nodes.get(node_id)
@@ -188,7 +188,9 @@ class SemanticRun:
         if relation == EPISODE:
             stage, system, user = "grounding", GROUNDING, self._context_input(head)
         else:
-            stage, system, user = "expansion", EXPANSION, self.expansion_user(head, relation)
+            stage, system, user = "expansion", self.expansion_system(), self.expansion_user(head, relation)
+            if purpose:
+                user += "\nLocal exploration purpose (not evidence): " + purpose
         retry_of = next((row["call_ids"][0] for row in self.actions if
                          (row["node_id"], row["relation"]) == key and row["call_ids"]
                          and row.get("source") != "inline_analysis"), None)
@@ -224,6 +226,18 @@ class SemanticRun:
         self.completed.add(key)
         self.outcomes.pop(key, None)
 
+    def expansion_system(self):
+        return EXPANSION
+
+    def _atomic_draft(self, raw, head, relation, index):
+        return NodeDraft.model_validate(raw)
+
+    def _admit_atomic(self, draft, head, relation):
+        return self.graph.admit(draft, head, relation, self.trace.step, self.claim)
+
+    def _auto_fgd(self):
+        return self.config.fgd.mode == "eager_all"
+
     def _admit(self, candidates, head, relation, result):
         episode = relation == EPISODE
         cap = 2 if episode else self.config.max_candidates
@@ -233,11 +247,11 @@ class SemanticRun:
                 result["rejected"].append(dict(index=index, code="candidate_limit", reason="candidate_limit"))
                 continue
             try:
-                draft = (EpisodeDraft if episode else NodeDraft).model_validate(raw)
+                draft = (EpisodeDraft.model_validate(raw) if episode
+                         else self._atomic_draft(raw, head, relation, index))
                 parsed += 1
-                operation = self.graph.ground if episode else self.graph.admit
-                args = (draft, head) if episode else (draft, head, relation)
-                entry = operation(*args, self.trace.step, self.claim)
+                entry = (self.graph.ground(draft, head, self.trace.step, self.claim) if episode
+                         else self._admit_atomic(draft, head, relation))
             except (ValidationError, Rejected) as exc:
                 code = exc.code if isinstance(exc, Rejected) else "candidate_schema"
                 reason = str(exc) if isinstance(exc, Rejected) else " | ".join(
@@ -251,7 +265,7 @@ class SemanticRun:
             self.trace.event(entry["status"], relation=relation, head=head.id, **entry)
             if entry["created"]:
                 result["added"].append(entry["node_id"])
-                if self.config.fgd.mode == "eager_all":
+                if self._auto_fgd():
                     try:
                         self.ensure_fgd(entry["node_id"], advance=False)
                     except KeyboardInterrupt:

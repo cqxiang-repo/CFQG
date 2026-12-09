@@ -105,7 +105,7 @@ class Graph:
         if not text_key(draft.text) or text_key(draft.text) == text_key(head.text):
             raise Rejected("self_copy", "self-copy")
 
-    def admit(self, draft, head, relation, step, claim):
+    def admit(self, draft, head, relation, step, claim, *, conditions=()):
         self._candidate_checks(draft, head, claim)
         if draft.kind not in self.registry.target_kinds(relation):
             raise Rejected("tail_kind", "unsupported tail kind for relation")
@@ -121,7 +121,10 @@ class Graph:
             raise Rejected("direction_mismatch", "explicit temporal marker reverses the relation")
         if relation == "Causes" and re.match(r"^(?:as part of\b|one (?:step|component) (?:of|is)\b|a subevent\b)", prefix):
             raise Rejected("direction_mismatch", "Causes requires a consequence, not a constituent")
-        return self._connect(draft, head, relation, step, "hypothetical", head.context, subject=subject)
+        inherited = {text_key(text) for _, text in head.context}
+        added = {text_key(text): text for text in conditions if text_key(text) not in inherited}
+        context = head.context + tuple((head.id, added[key]) for key in sorted(added))
+        return self._connect(draft, head, relation, step, "hypothetical", context, subject=subject)
 
     def ground(self, draft, head, step, claim):
         self._candidate_checks(draft, head, claim)
