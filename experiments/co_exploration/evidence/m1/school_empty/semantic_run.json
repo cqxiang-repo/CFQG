@@ -1,0 +1,125 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "c901228c77bb4d6d96348f1857212a6d",
+    "code_revision": "f98f9b475e13708aa88d61bf2e64450b3b836cf7",
+    "started_at": "2026-12-09T06:56:18.025146+00:00",
+    "finished_at": "2026-12-09T06:57:20.920490+00:00",
+    "mode": "scripted_adapter_real_local_fgd",
+    "config_hash": "bac5a9d8460af96ab6cd19ee5ce04cba0462ec5030a8bd653f5440b0b074d26d",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "5e0bf79554ca9a46fd2a0514d0931d2468202d12dc95685586500d2c6b368121",
+    "seed": 42,
+    "model": null,
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 61.039134399965405,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "school",
+  "claim": "我是你的小学同学。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B were classmates in elementary school.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_empty",
+        "frame_observation_ids": []
+      }
+    ],
+    "edges": [],
+    "slots": [],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [],
+  "fgd": [
+    {
+      "status": "fgd_empty",
+      "frames": [],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 1.7732960999710485,
+      "node_id": "N0",
+      "slot_ids": [],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 54,
+    "total_tokens": 358,
+    "elapsed_seconds": 0.0011251999530941248,
+    "succeeded": 1,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 1,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 1.7732960999710485
+  },
+  "claim_input": {
+    "original_claim": "我是你的小学同学。",
+    "semantic_text": "A and B were classmates in elementary school.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_empty",
+      "observations": [],
+      "errors": []
+    }
+  }
+}

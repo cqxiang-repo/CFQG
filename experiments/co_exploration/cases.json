@@ -1,0 +1,468 @@
+[
+  {
+    "id": "school",
+    "claim": "我是你的小学同学。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A and B were elementary school classmates.",
+          "kind": "situation",
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "add",
+              "hypothesis": "A may know details of ordinary shared school experiences.",
+              "need": "Find a concrete opportunity to share such information.",
+              "source_refs": [
+                "N0"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N0",
+            "relation": "HasSubEvent",
+            "idea_id": "H1",
+            "purpose": "Look for ordinary school activities actually experienced together if the relation is true."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A and B attended a classroom lesson together.",
+              "kind": "situation",
+              "x": "A",
+              "others": [
+                "B"
+              ],
+              "conditions": [
+                "They attended at least one lesson together."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "branch",
+              "parent_idea_id": "H1",
+              "hypothesis": "A may remember the format of a classroom task they experienced together.",
+              "need": "Look for a concrete shared classroom task that B might independently verify.",
+              "source_refs": [
+                "N1"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N1",
+            "relation": "HasSubEvent",
+            "idea_id": "H2",
+            "purpose": "Find a more concrete classroom activity."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A and B worked on a small-group classroom exercise.",
+              "kind": "situation",
+              "x": "A",
+              "others": [
+                "B"
+              ],
+              "conditions": [
+                "They were assigned to the same group."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "ready",
+              "idea_id": "H2",
+              "knowledge": "The format of a particular classroom exercise they both attended.",
+              "firsthand_access": "Direct participation would expose A to the task instructions and format.",
+              "verification": "Ask about the format without supplying it, then compare with B's independent recall.",
+              "unconfirmed_prerequisites": [
+                "B needs independent recall of the same exercise.",
+                "A and B must both have participated."
+              ],
+              "source_refs": [
+                "N2"
+              ]
+            }
+          ],
+          "next_action": null,
+          "stop_reason": "A conditional classroom direction is sufficient for this replay."
+        }
+      }
+    ]
+  },
+  {
+    "id": "car",
+    "claim": "我之前买过一辆二手车。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A previously bought a used car.",
+          "kind": "situation",
+          "x": "A",
+          "others": []
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "add",
+              "hypothesis": "A may know transaction or inspection details from direct participation.",
+              "need": "Look for steps where a buyer would encounter specific information.",
+              "source_refs": [
+                "N0"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N0",
+            "relation": "HasSubEvent",
+            "idea_id": "H1",
+            "purpose": "Explore possible buyer activities in the transaction."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A inspected the condition of the used car.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            },
+            {
+              "text": "A discussed the price with the seller.",
+              "kind": "situation",
+              "x": "A",
+              "others": [
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "branch",
+              "parent_idea_id": "H1",
+              "hypothesis": "A could know what they personally checked on the car.",
+              "need": "Identify inspection-level knowledge that is not just general vehicle knowledge.",
+              "source_refs": [
+                "N1"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N1",
+            "relation": "HasSubEvent",
+            "idea_id": "H2",
+            "purpose": "Look for specific features visible during inspection."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A compared the visible wear of the car's tires.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "ready",
+              "idea_id": "H2",
+              "knowledge": "Visible tire wear noticed during this inspection.",
+              "firsthand_access": "Someone personally examining the tires can see the wear and its distribution.",
+              "verification": "Compare an independent description to inspection notes or photos from that visit.",
+              "unconfirmed_prerequisites": [
+                "A must have examined the tires.",
+                "B needs records from that inspection."
+              ],
+              "source_refs": [
+                "N3"
+              ]
+            }
+          ],
+          "next_action": null,
+          "stop_reason": "The candidate remains tied to a concrete hypothetical observation."
+        }
+      }
+    ]
+  },
+  {
+    "id": "match",
+    "claim": "我去年去看了比赛。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A went to watch a match last year.",
+          "kind": "situation",
+          "x": "A",
+          "others": []
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "add",
+              "hypothesis": "A may know details of an event they personally attended.",
+              "need": "Look for experience during attendance, with time as an annotation.",
+              "source_refs": [
+                "N0"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N0",
+            "relation": "HasSubEvent",
+            "idea_id": "H1",
+            "purpose": "Look for possible spectator activity without guessing the match or date."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A watched part of the competition from the spectator area.",
+              "kind": "situation",
+              "x": "A",
+              "others": []
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "refine",
+              "idea_id": "H1",
+              "new_need": "Look for an independently checkable description of what A could observe from their viewing position.",
+              "source_refs": [
+                "N1"
+              ]
+            }
+          ],
+          "next_action": null,
+          "stop_reason": "No independent record or viewpoint is provided."
+        }
+      }
+    ]
+  },
+  {
+    "id": "assist",
+    "claim": "我帮你改过论文。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A previously helped B revise a paper.",
+          "kind": "situation",
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "add",
+              "hypothesis": "A may know the part of the edit they helped with.",
+              "need": "Find the scope of A's contribution without treating it as sole authorship.",
+              "source_refs": [
+                "N0"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N0",
+            "relation": "HasSubEvent",
+            "idea_id": "H1",
+            "purpose": "Look for a collaborative revision action."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A suggested wording changes for B to review.",
+              "kind": "situation",
+              "x": "A",
+              "others": [
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "refine",
+              "idea_id": "H1",
+              "new_need": "Separate wording A suggested from wording B independently changed.",
+              "source_refs": [
+                "N1"
+              ]
+            }
+          ],
+          "next_action": null,
+          "stop_reason": "No revision records are supplied."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modal",
+    "claim": "我可能是你以前的邻居。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A may have been B's neighbor.",
+          "kind": "state",
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "add",
+              "hypothesis": "A may know ordinary features of a shared residential area if they actually lived there.",
+              "need": "Keep any shared residential knowledge conditional.",
+              "source_refs": [
+                "N0"
+              ]
+            }
+          ],
+          "next_action": {
+            "node_id": "N0",
+            "relation": "Causes",
+            "idea_id": "H1",
+            "purpose": "Look only for possible knowledge from shared residence."
+          }
+        }
+      },
+      {
+        "stage": "expansion",
+        "response": {
+          "candidates": [
+            {
+              "text": "A became familiar with the shared residential entrance.",
+              "kind": "situation",
+              "x": "A",
+              "others": [],
+              "conditions": [
+                "A actually lived in the same vicinity and used a shared entrance."
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [
+            {
+              "op": "refine",
+              "idea_id": "H1",
+              "new_need": "Verification would need a shared entrance that B can independently recognize.",
+              "source_refs": [
+                "N1"
+              ]
+            }
+          ],
+          "next_action": null,
+          "stop_reason": "The residential premise and verification are both unconfirmed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "negation",
+    "claim": "我不是你的同事。",
+    "replies": [
+      {
+        "stage": "analysis",
+        "response": {
+          "text": "A was not B's colleague.",
+          "kind": "state",
+          "x": "A",
+          "others": [
+            "B"
+          ]
+        }
+      },
+      {
+        "stage": "reasoning",
+        "response": {
+          "updates": [],
+          "next_action": null,
+          "stop_reason": "A denial does not assert shared employment experience."
+        }
+      }
+    ]
+  }
+]

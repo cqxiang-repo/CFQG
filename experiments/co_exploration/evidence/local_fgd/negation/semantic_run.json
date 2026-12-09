@@ -1,0 +1,338 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "fa71a2a571ea411daa908054236665bb",
+    "code_revision": "25f0764b55083656f8025772365f3fd03fe69abd",
+    "started_at": "2026-12-09T07:11:39.416665+00:00",
+    "finished_at": "2026-12-09T07:11:42.423794+00:00",
+    "mode": "scripted_co_explore",
+    "config_hash": "688e2faa7c25b6020c5bea95c2ef1ca483bf857caf7a4f822d68f6f9c0388d98",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "958dc921dc7a343b7eb527892292631fdd548a9a5eba82f86c1f12b5ea4b8e25",
+    "seed": 42,
+    "model": "fixture",
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 16.629244099953212,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "negation",
+  "claim": "我不是你的同事。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A was not B's colleague.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_ok",
+        "frame_observation_ids": [
+          "F0.1"
+        ]
+      }
+    ],
+    "edges": [],
+    "slots": [
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Participant1",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The profiled member of a co-association relationship.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Participant2",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The backgrounded member(s) of a Co-association relationship.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Participants",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The members of a Co-association relationship (collectively).",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Institution",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The institution or organization that the Participants have in common.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The place at which the Co-association relationship exists.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Co-association",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The time during which the co-association relationship exists.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      }
+    }
+  },
+  "actions": [],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Co-association",
+          "trigger": "colleague",
+          "offset": 14,
+          "values": [
+            {
+              "fe": "Participant_1",
+              "text": "A"
+            },
+            {
+              "fe": "Participant_2",
+              "text": "B's"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 2.935965699958615,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 1218,
+    "output_tokens": 100,
+    "total_tokens": 1318,
+    "elapsed_seconds": 0.00021890003699809313,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 2.935965699958615
+  },
+  "claim_input": {
+    "original_claim": "我不是你的同事。",
+    "semantic_text": "A was not B's colleague.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_ok",
+      "observations": [
+        {
+          "id": "F0.1",
+          "node_id": "N0",
+          "frame": "Co-association",
+          "trigger": "colleague",
+          "offset": 14,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Participant_1",
+              "text": "A"
+            },
+            {
+              "fe": "Participant_2",
+              "text": "B's"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S1",
+              "fe_name": "Participant1",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The profiled member of a co-association relationship.",
+              "source": "framenet"
+            },
+            {
+              "id": "S2",
+              "fe_name": "Participant2",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The backgrounded member(s) of a Co-association relationship.",
+              "source": "framenet"
+            },
+            {
+              "id": "S3",
+              "fe_name": "Participants",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The members of a Co-association relationship (collectively).",
+              "source": "framenet"
+            },
+            {
+              "id": "S4",
+              "fe_name": "Institution",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The institution or organization that the Participants have in common.",
+              "source": "framenet"
+            },
+            {
+              "id": "S5",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The place at which the Co-association relationship exists.",
+              "source": "framenet"
+            },
+            {
+              "id": "S6",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The time during which the co-association relationship exists.",
+              "source": "framenet"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "semantic_deltas": [],
+  "reasoning": [
+    {
+      "round": 1,
+      "status": "ok",
+      "call_ids": [
+        "L00002"
+      ],
+      "updates": [],
+      "next_action": null,
+      "lookup": [],
+      "input_bytes": 1146,
+      "omitted_fes": 0,
+      "stop_reason": "A denial does not assert shared employment experience."
+    }
+  ],
+  "ideas": [],
+  "knowledge_candidates": [],
+  "outcome": {
+    "stop_reason": "reasoning_stop",
+    "engineering_completed": true,
+    "discovery_found": false,
+    "target_ready": false
+  }
+}

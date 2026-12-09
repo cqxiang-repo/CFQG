@@ -1,0 +1,195 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "dd0c1400ef78478a8a898dbd978e2152",
+    "code_revision": "a91792906c02c46bbb428314d81ac707ab40901e",
+    "started_at": "2026-12-09T07:07:18.995059+00:00",
+    "finished_at": "2026-12-09T07:07:22.904008+00:00",
+    "mode": "scripted_co_explore",
+    "config_hash": "688e2faa7c25b6020c5bea95c2ef1ca483bf857caf7a4f822d68f6f9c0388d98",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "958dc921dc7a343b7eb527892292631fdd548a9a5eba82f86c1f12b5ea4b8e25",
+    "seed": 42,
+    "model": "fixture",
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 17.176367999985814,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "negation",
+  "claim": "我不是你的同事。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A was not B's colleague.",
+        "kind": "state",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_error",
+        "frame_observation_ids": [
+          "F0.1"
+        ]
+      }
+    ],
+    "edges": [],
+    "slots": [],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "head_kind",
+        "HinderedBy": "head_kind",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "head_kind",
+        "isBefore": "head_kind",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_kind",
+        "oReact": "head_kind",
+        "oWant": "head_kind",
+        "xAttr": "head_kind",
+        "xEffect": "head_kind",
+        "xIntent": "head_kind",
+        "xNeed": "head_kind",
+        "xReact": "head_kind",
+        "xReason": "head_kind",
+        "xWant": "head_kind"
+      }
+    }
+  },
+  "actions": [],
+  "fgd": [
+    {
+      "status": "fgd_error",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Co-association",
+          "trigger": "colleague",
+          "offset": 14,
+          "values": [
+            {
+              "fe": "Participant_1",
+              "text": "A"
+            },
+            {
+              "fe": "Participant_2",
+              "text": "B's"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [
+        "Co-association: LookupError: Invalid FrameNet name: Co-association"
+      ],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 3.810774000012316,
+      "node_id": "N0",
+      "slot_ids": [],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 2,
+    "input_tokens": 1024,
+    "output_tokens": 100,
+    "total_tokens": 1124,
+    "elapsed_seconds": 0.0003173999721184373,
+    "succeeded": 2,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 2,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 3.810774000012316
+  },
+  "claim_input": {
+    "original_claim": "我不是你的同事。",
+    "semantic_text": "A was not B's colleague.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_error",
+      "observations": [
+        {
+          "id": "F0.1",
+          "node_id": "N0",
+          "frame": "Co-association",
+          "trigger": "colleague",
+          "offset": 14,
+          "extraction_status": "fgd_error",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Participant_1",
+              "text": "A"
+            },
+            {
+              "fe": "Participant_2",
+              "text": "B's"
+            }
+          ],
+          "elements": []
+        }
+      ],
+      "errors": [
+        "Co-association: LookupError: Invalid FrameNet name: Co-association"
+      ]
+    }
+  },
+  "semantic_deltas": [],
+  "reasoning": [
+    {
+      "round": 1,
+      "status": "ok",
+      "call_ids": [
+        "L00002"
+      ],
+      "updates": [],
+      "next_action": null,
+      "lookup": [],
+      "input_bytes": 662,
+      "omitted_fes": 0,
+      "stop_reason": "A denial does not assert shared employment experience."
+    }
+  ],
+  "ideas": [],
+  "knowledge_candidates": [],
+  "outcome": {
+    "stop_reason": "reasoning_stop",
+    "engineering_completed": true,
+    "discovery_found": false,
+    "target_ready": false
+  }
+}

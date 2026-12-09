@@ -1,0 +1,157 @@
+{
+  "one_node_bytes": 1673,
+  "graph_nodes": 120,
+  "context_bytes": 1673,
+  "estimated_tokens": 1126,
+  "cache_on_root": true,
+  "payload": {
+    "claim": {
+      "original": "我是你的小学同学。",
+      "roles": {
+        "A": "claimant",
+        "B": "verifier"
+      },
+      "provided_context": ""
+    },
+    "ideas": [],
+    "delta": {
+      "action": {
+        "node_id": "N0",
+        "status": "initialized"
+      },
+      "new_nodes": [
+        {
+          "id": "N0",
+          "text": "A and B were elementary school classmates.",
+          "kind": "situation",
+          "role_bindings": {
+            "x": "A",
+            "others": [
+              "B"
+            ]
+          },
+          "origin": "claim",
+          "epistemic_status": "claim_asserted",
+          "conditions": []
+        }
+      ],
+      "new_edges": [],
+      "new_fgd": [
+        {
+          "node_id": "N0",
+          "status": "fgd_ok",
+          "frames": [
+            {
+              "id": "F0.1",
+              "frame": "Aggregate",
+              "elements": [
+                {
+                  "id": "S1",
+                  "name": "Aggregate",
+                  "type": "core",
+                  "status": "filled",
+                  "value": "school"
+                },
+                {
+                  "id": "S4",
+                  "name": "Individuals",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                }
+              ]
+            },
+            {
+              "id": "F0.2",
+              "frame": "Education_teaching",
+              "elements": [
+                {
+                  "id": "S2",
+                  "name": "Student",
+                  "type": "core",
+                  "status": "filled",
+                  "value": "classmates"
+                },
+                {
+                  "id": "S3",
+                  "name": "Level",
+                  "type": "peripheral",
+                  "status": "filled",
+                  "value": "elementary school"
+                },
+                {
+                  "id": "S5",
+                  "name": "Course",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                },
+                {
+                  "id": "S6",
+                  "name": "Fact",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                },
+                {
+                  "id": "S7",
+                  "name": "Institution",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                },
+                {
+                  "id": "S8",
+                  "name": "Material",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                },
+                {
+                  "id": "S9",
+                  "name": "Precept",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                },
+                {
+                  "id": "S10",
+                  "name": "Qualification",
+                  "type": "core",
+                  "status": "unfilled",
+                  "value": null
+                }
+              ]
+            }
+          ],
+          "shown": 10,
+          "omitted": 11,
+          "offset": 0
+        }
+      ],
+      "newly_supported_old_nodes_or_edges": [],
+      "rejected_summary": {}
+    },
+    "local_support": [],
+    "available_actions": {
+      "N0": [
+        "Causes",
+        "HasSubEvent",
+        "HinderedBy",
+        "isAfter",
+        "isBefore",
+        "oEffect",
+        "oReact",
+        "oWant",
+        "xAttr",
+        "xEffect",
+        "xIntent",
+        "xNeed",
+        "xReact",
+        "xReason",
+        "xWant"
+      ]
+    },
+    "requested": []
+  }
+}

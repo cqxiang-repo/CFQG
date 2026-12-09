@@ -1,10 +1,11 @@
 """Deterministic checks for the independent co-exploration mode."""
 import json
+from pathlib import Path
+import sys
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from CFQG_FUNDAMENTAL_ALGORITHM.frame_backend import FrameNetLookup
 from cfqg.co_explore_v04.coexplore import CoExploreConfig, CoExploreRun
 from cfqg.co_explore_v04.fgd import LocalFGD
 from cfqg.co_explore_v04.ideas import Lookup
@@ -29,6 +30,11 @@ def semantic_session(claim, *answers, **kwargs):
 
 class CoExplorationTests(unittest.TestCase):
     def test_local_framenet_lookup_accepts_corpus_hyphens_but_not_paths(self):
+        # The shared backend lives at repository root, outside the installed src package.
+        repo = Path(__file__).resolve().parents[1]
+        with patch.object(sys, "path", [str(repo), *sys.path]):
+            from CFQG_FUNDAMENTAL_ALGORITHM.frame_backend import FrameNetLookup
+
         reader = Mock()
         reader.frame_by_name.return_value = SimpleNamespace(
             FE={"First_member": SimpleNamespace(coreType="Core", definition="One member of the association.")}

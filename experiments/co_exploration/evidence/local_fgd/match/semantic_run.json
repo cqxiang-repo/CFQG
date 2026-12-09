@@ -1,0 +1,2840 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "c9abcfb50cd94633a8d37f7bc0e0c4db",
+    "code_revision": "25f0764b55083656f8025772365f3fd03fe69abd",
+    "started_at": "2026-12-09T07:11:08.781104+00:00",
+    "finished_at": "2026-12-09T07:11:22.956035+00:00",
+    "mode": "scripted_co_explore",
+    "config_hash": "688e2faa7c25b6020c5bea95c2ef1ca483bf857caf7a4f822d68f6f9c0388d98",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "958dc921dc7a343b7eb527892292631fdd548a9a5eba82f86c1f12b5ea4b8e25",
+    "seed": 42,
+    "model": "fixture",
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 16.629244099953212,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "match",
+  "claim": "我去年去看了比赛。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A went to watch a match last year.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_ok",
+        "frame_observation_ids": [
+          "F0.1",
+          "F0.2",
+          "F0.3",
+          "F0.4",
+          "F0.5"
+        ]
+      },
+      {
+        "id": "N1",
+        "text": "A watched part of the competition from the spectator area.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 1,
+        "origin": "expansion",
+        "epistemic_status": "hypothetical",
+        "step": 1,
+        "context": [],
+        "fgd_status": "fgd_ok",
+        "frame_observation_ids": [
+          "F1.1",
+          "F1.2",
+          "F1.3",
+          "F1.4"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "E1",
+        "head": "N0",
+        "tail": "N1",
+        "relation": "HasSubEvent",
+        "step": 1,
+        "conditions": []
+      }
+    ],
+    "slots": [
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Perceiver_agentive",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "A",
+        "definition": "The Perceiver_agentive performs some action in order to have a perceptual experience. It is expressed as an External Argument:  'The waiter smelled the milk to see if it was fresh.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Competition",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "match",
+        "definition": "This FE is used for the name of the competition. 'Jo played in the foosball tournament'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Focal_occasion",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "year",
+        "definition": "The Focal_occasion is the event which is  being located in time with respect to some other event: The Focal_occasion is profiled, in contrast to the Landmark_occasion, which is backgrounded.  'Hours of eating and drinking followed the wedding ceremony.' 'Her belated party was still a success.' 'During the previous week, he had eaten 5 mangoes.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 5,
+        "frame": "Calendric_unit",
+        "fe": "Relative_time",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "last",
+        "definition": "Relative_time is used for the word or words that locate the time with respect to an identifiable reference point.  'Jo's mother will visit  this coming Tuesday.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Phenomenon",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "a match",
+        "definition": "Phenomenon indicates the entity or phenomenon to which the Perceiver_agentive directs his or her attention in order to have a perceptual experience. Typically, it is expressed as an Object with verbs.  'The waiter smelled the milk to see if it was fresh.' 'The policeman watched him run out the door'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 5,
+        "frame": "Calendric_unit",
+        "fe": "Unit",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "year",
+        "definition": "The calendric unit that is denoted. LUs in this frame all denote the Unit.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "filled",
+        "value": "last year",
+        "definition": "This FE identifies the Time when the Motion occurs.  'A radioactive cloud drifted across Britain after the fire at the Windscale nuclear factory.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S7",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Area",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Area identifies the setting in which the Theme's movement takes place without a specified Path.  'Emily moved restlessly around the room.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S8",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participant_1",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the first (or only) participant in a competition. 'Jo played the lottery every day.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S9",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Focal_participant",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Focal_participant is the participant in the Focal_occasion which is profiled as being in a relation of relative time to the Landmark_occasion.  'We were late for dinner.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S10",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 5,
+        "frame": "Calendric_unit",
+        "fe": "Whole",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Whole is used for the larger unit of which the target word names a part.  'Jo fled in the early morning of  Sunday December 15.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S11",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Direction",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for expressions that indicate motion along a line from the deitic center towards a reference point (which may be implicit) that is neither the Goal of the posture change nor a landmark along the way of the moving part of the body.  Often Direction is defined with reference to the canonical orientation of the Protagonist, or the orientation imposed by an implicit observer.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S12",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participant_2",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the second participant in a competition. 'Jo played Leslie at tennis.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S13",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Landmark_occasion",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Landmark_occasion is the event  with respect to which the Focal_occasion is located.  'Hours of eating and drinking followed the wedding ceremony.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S14",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Distance",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Distance is any expression which characterizes the extent of the Motion.  'The twig floated atop the water for about 100 yards.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S15",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participants",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for plural NP participants in a competition. 'Jo and Leslie played tennis.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S16",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Goal",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Goal is the location the Theme ends up in.  'The car moved into the slow lane.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S17",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Path",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Path refers to (a part of) the ground over which the Theme travels  or to a landmark by which the Theme travels.  'Jo moved past Dad into the hall.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S18",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Source",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Source is the location the Theme occupies initially before its change of location.  'The policeman moved away from the door.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S19",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Theme",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Theme is the entity that changes location. Note that it is not necessarily a self-mover. 'The explosion made me move in a hurry.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S20",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the Duration of  time for which the Motion takes place.  'The balloon floated for  hours.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S21",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the Duration of  time for which the Perception takes place.  'I  WATCH them for quite a while .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S22",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE describes the intensity of competition.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S23",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Degree to which event occurs",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S24",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 5,
+        "frame": "Calendric_unit",
+        "fe": "Count",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The number of intervals of the specified type.  'These last two weeks,  I just keep getting myself into trouble .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S25",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the Manner in which the Motion takes place. 'A naval airship drifted wildy in the stormy sea.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S26",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Ground",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Ground is the perceptual background against which the Phenomenon is experienced by the Perceiver_agentive.    'Kim looked at the cloud against the blue sky.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S27",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used to describe the length of time over which competition occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S28",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Interval",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Frequently, the Interval between the Reference and Focal Occasions is expressed: The article in the Times closely followed the singer's announcement that he was retiring.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S29",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 5,
+        "frame": "Calendric_unit",
+        "fe": "Name",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Name is used for the name of a day (month, etc.).   Note that only the word (or words) that is the name is (are) tagged, not the target word.  'Labor Day is just around the corner.' 'January is Black History Month.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S30",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Place is the general area in which a specific motion (with Source, Path, or Goal) occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S31",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Manner expressions may be of lexicographic interest if they describe properties of active perception as such: closely, carefully, etc.  'Dan looked at the inscription carefully.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S32",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The way the Participants compete.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S33",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 4,
+        "frame": "Relative_time",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Manner of performing an action",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S34",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Motion",
+        "fe": "Speed",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for the Speed at which the Theme moves.  'The ash cloud drifted at twenty-five kilometres per hour.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S35",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Means indicates the tool or method the Perceiver_agentive is using to actively perceive the Phenomenon.  May be confused with Direction in cases with through-PP, but is referring more to the instrument used than the path used.  'Joann peeked at John through the binoculars' 'You can observe distant galaxies with a good telescope. ' 'He observed babies using ultrasound and discovered that each showed a preference for one or the other thumb.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S36",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The action the Participants (or Participant_1) are involved in that constitutes a Competition.  'They played by seeing who could get the ball to the far side of the parking lot.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S37",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Obscuring_medium",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Obscuring_medium is the medium through which the Phenomenon makes itself perceivable to the Perceiver_agentive.  This is similar to the Direction, but occurs in the opposite direction and implies a movement of the Phenomenon.  'I eavesdropped on them through the wall'.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S38",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Where the event takes place.  A constituent tagged as Place may require annotation on a secondary FE-layer.  'First layer: John's first competition  at Wimbledon astonished the crowd.' 'Second layer: John's first competition  at Wimbledon astonished the crowd.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S39",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The general location within which the act of perception takes place.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S40",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Rank",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for the ranked results of a competition, and is translatable into a numerical value. 'Jo came in third.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S41",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Some action that the Perceiver_agentive is trying to accomplish by directing their own attention.  'She listened to the music to find out if it was actually written by Satan.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S42",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Score",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for the score in a game. 'The Yankees won the game 2 to 0.' EX: The Yankees won the game by two points.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S43",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "State",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "State is the location, activity, or other characteristic of the Phenomenon.  'I tasted the soup in the fridge.'  'I stared at the man running out the door.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S44",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The period of time when the Competition occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S45",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Perception_active",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "When the activity of attempting to perceive occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S46",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Venue",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is for the named venue of a competition, particularly when the place has been built for the purpose of a competition. 'The Mets will play at the ball park on Sunday.' 'The Mets  will play at Shea Stadium tonight.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S47",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Phenomenon",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "part of the competition",
+        "definition": "Phenomenon indicates the entity or phenomenon to which the Perceiver_agentive directs his or her attention in order to have a perceptual experience. Typically, it is expressed as an Object with verbs.  'The waiter smelled the milk to see if it was fresh.' 'The policeman watched him run out the door'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S48",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 2,
+        "frame": "Part_whole",
+        "fe": "Part",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "part",
+        "definition": "A Part of a larger Whole.'Sergey had  half of the pizza for breakfast.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S49",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Competition",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "competition",
+        "definition": "This FE is used for the name of the competition. 'Jo played in the foosball tournament'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S50",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 4,
+        "frame": "Locale",
+        "fe": "Locale",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "area",
+        "definition": "A stable bounded area.  It is typically the designation of the nouns of Locale-derived frames.  'There used to be a forest in that area.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S51",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 2,
+        "frame": "Part_whole",
+        "fe": "Whole",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "of the competition",
+        "definition": "An undivided entity having all its Parts. 'Sergey had  half of the pizza for breakfast.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S52",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "State",
+        "fe_type": "peripheral",
+        "fill_status": "filled",
+        "value": "from the spectator area",
+        "definition": "State is the location, activity, or other characteristic of the Phenomenon.  'I tasted the soup in the fridge.'  'I stared at the man running out the door.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S53",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Perceiver_agentive",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Perceiver_agentive performs some action in order to have a perceptual experience. It is expressed as an External Argument:  'The waiter smelled the milk to see if it was fresh.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S54",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participant_1",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the first (or only) participant in a competition. 'Jo played the lottery every day.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S55",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participant_2",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the second participant in a competition. 'Jo played Leslie at tennis.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S56",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Participants",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for plural NP participants in a competition. 'Jo and Leslie played tennis.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S57",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the Duration of  time for which the Perception takes place.  'I  WATCH them for quite a while .'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S58",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE describes the intensity of competition.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S59",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 4,
+        "frame": "Locale",
+        "fe": "Relative_location",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "A place that a Locale is located with respect to.  'For some reason, the place next to the lamp was damp.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S60",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Ground",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Ground is the perceptual background against which the Phenomenon is experienced by the Perceiver_agentive.    'Kim looked at the cloud against the blue sky.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S61",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used to describe the length of time over which competition occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S62",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Manner expressions may be of lexicographic interest if they describe properties of active perception as such: closely, carefully, etc.  'Dan looked at the inscription carefully.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S63",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The way the Participants compete.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S64",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Means indicates the tool or method the Perceiver_agentive is using to actively perceive the Phenomenon.  May be confused with Direction in cases with through-PP, but is referring more to the instrument used than the path used.  'Joann peeked at John through the binoculars' 'You can observe distant galaxies with a good telescope. ' 'He observed babies using ultrasound and discovered that each showed a preference for one or the other thumb.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S65",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The action the Participants (or Participant_1) are involved in that constitutes a Competition.  'They played by seeing who could get the ball to the far side of the parking lot.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S66",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Obscuring_medium",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Obscuring_medium is the medium through which the Phenomenon makes itself perceivable to the Perceiver_agentive.  This is similar to the Direction, but occurs in the opposite direction and implies a movement of the Phenomenon.  'I eavesdropped on them through the wall'.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S67",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Where the event takes place.  A constituent tagged as Place may require annotation on a secondary FE-layer.  'First layer: John's first competition  at Wimbledon astonished the crowd.' 'Second layer: John's first competition  at Wimbledon astonished the crowd.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S68",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The general location within which the act of perception takes place.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S69",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Rank",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for the ranked results of a competition, and is translatable into a numerical value. 'Jo came in third.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S70",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Some action that the Perceiver_agentive is trying to accomplish by directing their own attention.  'She listened to the music to find out if it was actually written by Satan.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S71",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Score",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is used for the score in a game. 'The Yankees won the game 2 to 0.' EX: The Yankees won the game by two points.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S72",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 1,
+        "frame": "Perception_active",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "When the activity of attempting to perceive occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S73",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The period of time when the Competition occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S74",
+        "node_id": "N1",
+        "step": 1
+      },
+      {
+        "detection": 3,
+        "frame": "Competition",
+        "fe": "Venue",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is for the named venue of a competition, particularly when the place has been built for the purpose of a competition. 'The Mets will play at the ball park on Sunday.' 'The Mets  will play at Shea Stadium tonight.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S75",
+        "node_id": "N1",
+        "step": 1
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      },
+      "N1": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [
+    {
+      "node_id": "N0",
+      "relation": "HasSubEvent",
+      "added": [
+        "N1"
+      ],
+      "edges_added": [
+        "E1"
+      ],
+      "candidates": [
+        {
+          "index": 0,
+          "status": "node_created",
+          "node_id": "N1",
+          "edge_id": "E1",
+          "created": true,
+          "semantic_review": "unchecked"
+        }
+      ],
+      "rejected": [],
+      "call_ids": [
+        "L00003"
+      ],
+      "attempt": 1,
+      "status": "ok",
+      "step": 1
+    }
+  ],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Motion",
+          "trigger": "went",
+          "offset": 2,
+          "values": [
+            {
+              "fe": "Purpose",
+              "text": "to watch a match"
+            },
+            {
+              "fe": "Time",
+              "text": "last year"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 2,
+          "frame": "Perception_active",
+          "trigger": "watch",
+          "offset": 10,
+          "values": [
+            {
+              "fe": "Perceiver_agentive",
+              "text": "A"
+            },
+            {
+              "fe": "Phenomenon",
+              "text": "a match"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 3,
+          "frame": "Competition",
+          "trigger": "match",
+          "offset": 18,
+          "values": [
+            {
+              "fe": "Competition",
+              "text": "match"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 4,
+          "frame": "Relative_time",
+          "trigger": "last",
+          "offset": 24,
+          "values": [
+            {
+              "fe": "Focal_occasion",
+              "text": "year"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 5,
+          "frame": "Calendric_unit",
+          "trigger": "year",
+          "offset": 29,
+          "values": [
+            {
+              "fe": "Relative_time",
+              "text": "last"
+            },
+            {
+              "fe": "Unit",
+              "text": "year"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 7.568372500012629,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S29",
+        "S30",
+        "S31",
+        "S32",
+        "S33",
+        "S34",
+        "S35",
+        "S36",
+        "S37",
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S43",
+        "S44",
+        "S45",
+        "S46",
+        "S47"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    },
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Perception_active",
+          "trigger": "watched",
+          "offset": 2,
+          "values": [
+            {
+              "fe": "Phenomenon",
+              "text": "part of the competition"
+            },
+            {
+              "fe": "State",
+              "text": "from the spectator area"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 2,
+          "frame": "Part_whole",
+          "trigger": "part",
+          "offset": 10,
+          "values": [
+            {
+              "fe": "Part_prop",
+              "text": "watched"
+            },
+            {
+              "fe": "Part",
+              "text": "part"
+            },
+            {
+              "fe": "Whole",
+              "text": "of the competition"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 3,
+          "frame": "Competition",
+          "trigger": "competition",
+          "offset": 22,
+          "values": [
+            {
+              "fe": "Competition",
+              "text": "competition"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 4,
+          "frame": "Locale",
+          "trigger": "area",
+          "offset": 53,
+          "values": [
+            {
+              "fe": "Descriptor",
+              "text": "spectator"
+            },
+            {
+              "fe": "Locale",
+              "text": "area"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 6.484031999949366,
+      "node_id": "N1",
+      "slot_ids": [
+        "S48",
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55",
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S62",
+        "S63",
+        "S64",
+        "S65",
+        "S66",
+        "S67",
+        "S68",
+        "S69",
+        "S70",
+        "S71",
+        "S72",
+        "S73",
+        "S74",
+        "S75"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 4,
+    "input_tokens": 3688,
+    "output_tokens": 397,
+    "total_tokens": 4085,
+    "elapsed_seconds": 0.0004752000095322728,
+    "succeeded": 4,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 4,
+    "budget_overrun": false,
+    "expansions": 1,
+    "attempted_expansions": 1,
+    "local_fgd_seconds": 14.052404499961995
+  },
+  "claim_input": {
+    "original_claim": "我去年去看了比赛。",
+    "semantic_text": "A went to watch a match last year.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_ok",
+      "observations": [
+        {
+          "id": "F0.1",
+          "node_id": "N0",
+          "frame": "Motion",
+          "trigger": "went",
+          "offset": 2,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Purpose",
+              "text": "to watch a match"
+            },
+            {
+              "fe": "Time",
+              "text": "last year"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S7",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "filled",
+              "observed_text": "last year",
+              "definition": "This FE identifies the Time when the Motion occurs.  'A radioactive cloud drifted across Britain after the fire at the Windscale nuclear factory.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S8",
+              "fe_name": "Area",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Area identifies the setting in which the Theme's movement takes place without a specified Path.  'Emily moved restlessly around the room.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S12",
+              "fe_name": "Direction",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for expressions that indicate motion along a line from the deitic center towards a reference point (which may be implicit) that is neither the Goal of the posture change nor a landmark along the way of the moving part of the body.  Often Direction is defined with reference to the canonical orientation of the Protagonist, or the orientation imposed by an implicit observer.",
+              "source": "framenet"
+            },
+            {
+              "id": "S15",
+              "fe_name": "Distance",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Distance is any expression which characterizes the extent of the Motion.  'The twig floated atop the water for about 100 yards.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S17",
+              "fe_name": "Goal",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Goal is the location the Theme ends up in.  'The car moved into the slow lane.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S18",
+              "fe_name": "Path",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Path refers to (a part of) the ground over which the Theme travels  or to a landmark by which the Theme travels.  'Jo moved past Dad into the hall.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S19",
+              "fe_name": "Source",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Source is the location the Theme occupies initially before its change of location.  'The policeman moved away from the door.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S20",
+              "fe_name": "Theme",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Theme is the entity that changes location. Note that it is not necessarily a self-mover. 'The explosion made me move in a hurry.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S21",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the Duration of  time for which the Motion takes place.  'The balloon floated for  hours.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S26",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the Manner in which the Motion takes place. 'A naval airship drifted wildy in the stormy sea.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S31",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Place is the general area in which a specific motion (with Source, Path, or Goal) occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S35",
+              "fe_name": "Speed",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for the Speed at which the Theme moves.  'The ash cloud drifted at twenty-five kilometres per hour.'",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.2",
+          "node_id": "N0",
+          "frame": "Perception_active",
+          "trigger": "watch",
+          "offset": 10,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Perceiver_agentive",
+              "text": "A"
+            },
+            {
+              "fe": "Phenomenon",
+              "text": "a match"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S1",
+              "fe_name": "Perceiver_agentive",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "A",
+              "definition": "The Perceiver_agentive performs some action in order to have a perceptual experience. It is expressed as an External Argument:  'The waiter smelled the milk to see if it was fresh.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S5",
+              "fe_name": "Phenomenon",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "a match",
+              "definition": "Phenomenon indicates the entity or phenomenon to which the Perceiver_agentive directs his or her attention in order to have a perceptual experience. Typically, it is expressed as an Object with verbs.  'The waiter smelled the milk to see if it was fresh.' 'The policeman watched him run out the door'",
+              "source": "framenet"
+            },
+            {
+              "id": "S22",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the Duration of  time for which the Perception takes place.  'I  WATCH them for quite a while .'",
+              "source": "framenet"
+            },
+            {
+              "id": "S27",
+              "fe_name": "Ground",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Ground is the perceptual background against which the Phenomenon is experienced by the Perceiver_agentive.    'Kim looked at the cloud against the blue sky.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S32",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Manner expressions may be of lexicographic interest if they describe properties of active perception as such: closely, carefully, etc.  'Dan looked at the inscription carefully.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S36",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Means indicates the tool or method the Perceiver_agentive is using to actively perceive the Phenomenon.  May be confused with Direction in cases with through-PP, but is referring more to the instrument used than the path used.  'Joann peeked at John through the binoculars' 'You can observe distant galaxies with a good telescope. ' 'He observed babies using ultrasound and discovered that each showed a preference for one or the other thumb.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S38",
+              "fe_name": "Obscuring_medium",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Obscuring_medium is the medium through which the Phenomenon makes itself perceivable to the Perceiver_agentive.  This is similar to the Direction, but occurs in the opposite direction and implies a movement of the Phenomenon.  'I eavesdropped on them through the wall'.",
+              "source": "framenet"
+            },
+            {
+              "id": "S40",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The general location within which the act of perception takes place.",
+              "source": "framenet"
+            },
+            {
+              "id": "S42",
+              "fe_name": "Purpose",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Some action that the Perceiver_agentive is trying to accomplish by directing their own attention.  'She listened to the music to find out if it was actually written by Satan.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S44",
+              "fe_name": "State",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "State is the location, activity, or other characteristic of the Phenomenon.  'I tasted the soup in the fridge.'  'I stared at the man running out the door.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S46",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "When the activity of attempting to perceive occurs.",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.3",
+          "node_id": "N0",
+          "frame": "Competition",
+          "trigger": "match",
+          "offset": 18,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Competition",
+              "text": "match"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S2",
+              "fe_name": "Competition",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "match",
+              "definition": "This FE is used for the name of the competition. 'Jo played in the foosball tournament'",
+              "source": "framenet"
+            },
+            {
+              "id": "S9",
+              "fe_name": "Participant_1",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the first (or only) participant in a competition. 'Jo played the lottery every day.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S13",
+              "fe_name": "Participant_2",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the second participant in a competition. 'Jo played Leslie at tennis.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S16",
+              "fe_name": "Participants",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for plural NP participants in a competition. 'Jo and Leslie played tennis.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S23",
+              "fe_name": "Degree",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE describes the intensity of competition.",
+              "source": "framenet"
+            },
+            {
+              "id": "S28",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used to describe the length of time over which competition occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S33",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The way the Participants compete.",
+              "source": "framenet"
+            },
+            {
+              "id": "S37",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The action the Participants (or Participant_1) are involved in that constitutes a Competition.  'They played by seeing who could get the ball to the far side of the parking lot.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S39",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Where the event takes place.  A constituent tagged as Place may require annotation on a secondary FE-layer.  'First layer: John's first competition  at Wimbledon astonished the crowd.' 'Second layer: John's first competition  at Wimbledon astonished the crowd.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S41",
+              "fe_name": "Rank",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for the ranked results of a competition, and is translatable into a numerical value. 'Jo came in third.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S43",
+              "fe_name": "Score",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for the score in a game. 'The Yankees won the game 2 to 0.' EX: The Yankees won the game by two points.",
+              "source": "framenet"
+            },
+            {
+              "id": "S45",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The period of time when the Competition occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S47",
+              "fe_name": "Venue",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is for the named venue of a competition, particularly when the place has been built for the purpose of a competition. 'The Mets will play at the ball park on Sunday.' 'The Mets  will play at Shea Stadium tonight.'",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.4",
+          "node_id": "N0",
+          "frame": "Relative_time",
+          "trigger": "last",
+          "offset": 24,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Focal_occasion",
+              "text": "year"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S3",
+              "fe_name": "Focal_occasion",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "year",
+              "definition": "The Focal_occasion is the event which is  being located in time with respect to some other event: The Focal_occasion is profiled, in contrast to the Landmark_occasion, which is backgrounded.  'Hours of eating and drinking followed the wedding ceremony.' 'Her belated party was still a success.' 'During the previous week, he had eaten 5 mangoes.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S10",
+              "fe_name": "Focal_participant",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Focal_participant is the participant in the Focal_occasion which is profiled as being in a relation of relative time to the Landmark_occasion.  'We were late for dinner.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S14",
+              "fe_name": "Landmark_occasion",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Landmark_occasion is the event  with respect to which the Focal_occasion is located.  'Hours of eating and drinking followed the wedding ceremony.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S24",
+              "fe_name": "Degree",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Degree to which event occurs",
+              "source": "framenet"
+            },
+            {
+              "id": "S29",
+              "fe_name": "Interval",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Frequently, the Interval between the Reference and Focal Occasions is expressed: The article in the Times closely followed the singer's announcement that he was retiring.",
+              "source": "framenet"
+            },
+            {
+              "id": "S34",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Manner of performing an action",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.5",
+          "node_id": "N0",
+          "frame": "Calendric_unit",
+          "trigger": "year",
+          "offset": 29,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Relative_time",
+              "text": "last"
+            },
+            {
+              "fe": "Unit",
+              "text": "year"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S4",
+              "fe_name": "Relative_time",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "last",
+              "definition": "Relative_time is used for the word or words that locate the time with respect to an identifiable reference point.  'Jo's mother will visit  this coming Tuesday.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S6",
+              "fe_name": "Unit",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "year",
+              "definition": "The calendric unit that is denoted. LUs in this frame all denote the Unit.",
+              "source": "framenet"
+            },
+            {
+              "id": "S11",
+              "fe_name": "Whole",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Whole is used for the larger unit of which the target word names a part.  'Jo fled in the early morning of  Sunday December 15.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S25",
+              "fe_name": "Count",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The number of intervals of the specified type.  'These last two weeks,  I just keep getting myself into trouble .'",
+              "source": "framenet"
+            },
+            {
+              "id": "S30",
+              "fe_name": "Name",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Name is used for the name of a day (month, etc.).   Note that only the word (or words) that is the name is (are) tagged, not the target word.  'Labor Day is just around the corner.' 'January is Black History Month.'",
+              "source": "framenet"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    },
+    "N1": {
+      "node_id": "N1",
+      "status": "fgd_ok",
+      "observations": [
+        {
+          "id": "F1.1",
+          "node_id": "N1",
+          "frame": "Perception_active",
+          "trigger": "watched",
+          "offset": 2,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Phenomenon",
+              "text": "part of the competition"
+            },
+            {
+              "fe": "State",
+              "text": "from the spectator area"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S48",
+              "fe_name": "Phenomenon",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "part of the competition",
+              "definition": "Phenomenon indicates the entity or phenomenon to which the Perceiver_agentive directs his or her attention in order to have a perceptual experience. Typically, it is expressed as an Object with verbs.  'The waiter smelled the milk to see if it was fresh.' 'The policeman watched him run out the door'",
+              "source": "framenet"
+            },
+            {
+              "id": "S53",
+              "fe_name": "State",
+              "fe_type": "peripheral",
+              "fill_status": "filled",
+              "observed_text": "from the spectator area",
+              "definition": "State is the location, activity, or other characteristic of the Phenomenon.  'I tasted the soup in the fridge.'  'I stared at the man running out the door.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S54",
+              "fe_name": "Perceiver_agentive",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Perceiver_agentive performs some action in order to have a perceptual experience. It is expressed as an External Argument:  'The waiter smelled the milk to see if it was fresh.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S58",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the Duration of  time for which the Perception takes place.  'I  WATCH them for quite a while .'",
+              "source": "framenet"
+            },
+            {
+              "id": "S61",
+              "fe_name": "Ground",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Ground is the perceptual background against which the Phenomenon is experienced by the Perceiver_agentive.    'Kim looked at the cloud against the blue sky.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S63",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Manner expressions may be of lexicographic interest if they describe properties of active perception as such: closely, carefully, etc.  'Dan looked at the inscription carefully.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S65",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Means indicates the tool or method the Perceiver_agentive is using to actively perceive the Phenomenon.  May be confused with Direction in cases with through-PP, but is referring more to the instrument used than the path used.  'Joann peeked at John through the binoculars' 'You can observe distant galaxies with a good telescope. ' 'He observed babies using ultrasound and discovered that each showed a preference for one or the other thumb.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S67",
+              "fe_name": "Obscuring_medium",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Obscuring_medium is the medium through which the Phenomenon makes itself perceivable to the Perceiver_agentive.  This is similar to the Direction, but occurs in the opposite direction and implies a movement of the Phenomenon.  'I eavesdropped on them through the wall'.",
+              "source": "framenet"
+            },
+            {
+              "id": "S69",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The general location within which the act of perception takes place.",
+              "source": "framenet"
+            },
+            {
+              "id": "S71",
+              "fe_name": "Purpose",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Some action that the Perceiver_agentive is trying to accomplish by directing their own attention.  'She listened to the music to find out if it was actually written by Satan.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S73",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "When the activity of attempting to perceive occurs.",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F1.2",
+          "node_id": "N1",
+          "frame": "Part_whole",
+          "trigger": "part",
+          "offset": 10,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Part_prop",
+              "text": "watched"
+            },
+            {
+              "fe": "Part",
+              "text": "part"
+            },
+            {
+              "fe": "Whole",
+              "text": "of the competition"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S49",
+              "fe_name": "Part",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "part",
+              "definition": "A Part of a larger Whole.'Sergey had  half of the pizza for breakfast.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S52",
+              "fe_name": "Whole",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "of the competition",
+              "definition": "An undivided entity having all its Parts. 'Sergey had  half of the pizza for breakfast.'",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F1.3",
+          "node_id": "N1",
+          "frame": "Competition",
+          "trigger": "competition",
+          "offset": 22,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Competition",
+              "text": "competition"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S50",
+              "fe_name": "Competition",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "competition",
+              "definition": "This FE is used for the name of the competition. 'Jo played in the foosball tournament'",
+              "source": "framenet"
+            },
+            {
+              "id": "S55",
+              "fe_name": "Participant_1",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the first (or only) participant in a competition. 'Jo played the lottery every day.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S56",
+              "fe_name": "Participant_2",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the second participant in a competition. 'Jo played Leslie at tennis.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S57",
+              "fe_name": "Participants",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for plural NP participants in a competition. 'Jo and Leslie played tennis.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S59",
+              "fe_name": "Degree",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE describes the intensity of competition.",
+              "source": "framenet"
+            },
+            {
+              "id": "S62",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used to describe the length of time over which competition occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S64",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The way the Participants compete.",
+              "source": "framenet"
+            },
+            {
+              "id": "S66",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The action the Participants (or Participant_1) are involved in that constitutes a Competition.  'They played by seeing who could get the ball to the far side of the parking lot.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S68",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Where the event takes place.  A constituent tagged as Place may require annotation on a secondary FE-layer.  'First layer: John's first competition  at Wimbledon astonished the crowd.' 'Second layer: John's first competition  at Wimbledon astonished the crowd.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S70",
+              "fe_name": "Rank",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for the ranked results of a competition, and is translatable into a numerical value. 'Jo came in third.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S72",
+              "fe_name": "Score",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is used for the score in a game. 'The Yankees won the game 2 to 0.' EX: The Yankees won the game by two points.",
+              "source": "framenet"
+            },
+            {
+              "id": "S74",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The period of time when the Competition occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S75",
+              "fe_name": "Venue",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is for the named venue of a competition, particularly when the place has been built for the purpose of a competition. 'The Mets will play at the ball park on Sunday.' 'The Mets  will play at Shea Stadium tonight.'",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F1.4",
+          "node_id": "N1",
+          "frame": "Locale",
+          "trigger": "area",
+          "offset": 53,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Descriptor",
+              "text": "spectator"
+            },
+            {
+              "fe": "Locale",
+              "text": "area"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S51",
+              "fe_name": "Locale",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "area",
+              "definition": "A stable bounded area.  It is typically the designation of the nouns of Locale-derived frames.  'There used to be a forest in that area.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S60",
+              "fe_name": "Relative_location",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "A place that a Locale is located with respect to.  'For some reason, the place next to the lamp was damp.'",
+              "source": "framenet"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "semantic_deltas": [
+    {
+      "action": {
+        "node_id": "N0",
+        "relation": "HasSubEvent",
+        "status": "ok",
+        "purpose": "Look for possible spectator activity without guessing the match or date.",
+        "reason": null,
+        "call_ids": [
+          "L00003"
+        ],
+        "cached_result": null,
+        "idea_id": "H1"
+      },
+      "new_nodes": [
+        {
+          "id": "N1",
+          "text": "A watched part of the competition from the spectator area.",
+          "kind": "situation",
+          "role_bindings": {
+            "x": "A",
+            "others": []
+          },
+          "origin": "expansion",
+          "epistemic_status": "hypothetical",
+          "conditions": [],
+          "local_path": "N0: A went to watch a match last year. → HasSubEvent → N1"
+        }
+      ],
+      "new_edges": [
+        {
+          "id": "E1",
+          "head": "N0",
+          "tail": "N1",
+          "relation": "HasSubEvent",
+          "step": 1,
+          "conditions": []
+        }
+      ],
+      "new_fgd": [
+        {
+          "node_id": "N1",
+          "status": "fgd_ok",
+          "observations": [
+            {
+              "id": "F1.1",
+              "node_id": "N1",
+              "frame": "Perception_active",
+              "trigger": "watched",
+              "offset": 2,
+              "extraction_status": "fgd_ok",
+              "source": "FST+FrameNet",
+              "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+              "detected_values": [
+                {
+                  "fe": "Phenomenon",
+                  "text": "part of the competition"
+                },
+                {
+                  "fe": "State",
+                  "text": "from the spectator area"
+                }
+              ],
+              "elements": [
+                {
+                  "id": "S48",
+                  "fe_name": "Phenomenon",
+                  "fe_type": "core",
+                  "fill_status": "filled",
+                  "observed_text": "part of the competition",
+                  "definition": "Phenomenon indicates the entity or phenomenon to which the Perceiver_agentive directs his or her attention in order to have a perceptual experience. Typically, it is expressed as an Object with verbs.  'The waiter smelled the milk to see if it was fresh.' 'The policeman watched him run out the door'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S53",
+                  "fe_name": "State",
+                  "fe_type": "peripheral",
+                  "fill_status": "filled",
+                  "observed_text": "from the spectator area",
+                  "definition": "State is the location, activity, or other characteristic of the Phenomenon.  'I tasted the soup in the fridge.'  'I stared at the man running out the door.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S54",
+                  "fe_name": "Perceiver_agentive",
+                  "fe_type": "core",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The Perceiver_agentive performs some action in order to have a perceptual experience. It is expressed as an External Argument:  'The waiter smelled the milk to see if it was fresh.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S58",
+                  "fe_name": "Duration",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE identifies the Duration of  time for which the Perception takes place.  'I  WATCH them for quite a while .'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S61",
+                  "fe_name": "Ground",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "Ground is the perceptual background against which the Phenomenon is experienced by the Perceiver_agentive.    'Kim looked at the cloud against the blue sky.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S63",
+                  "fe_name": "Manner",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "Manner expressions may be of lexicographic interest if they describe properties of active perception as such: closely, carefully, etc.  'Dan looked at the inscription carefully.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S65",
+                  "fe_name": "Means",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The Means indicates the tool or method the Perceiver_agentive is using to actively perceive the Phenomenon.  May be confused with Direction in cases with through-PP, but is referring more to the instrument used than the path used.  'Joann peeked at John through the binoculars' 'You can observe distant galaxies with a good telescope. ' 'He observed babies using ultrasound and discovered that each showed a preference for one or the other thumb.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S67",
+                  "fe_name": "Obscuring_medium",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The Obscuring_medium is the medium through which the Phenomenon makes itself perceivable to the Perceiver_agentive.  This is similar to the Direction, but occurs in the opposite direction and implies a movement of the Phenomenon.  'I eavesdropped on them through the wall'.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S69",
+                  "fe_name": "Place",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The general location within which the act of perception takes place.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S71",
+                  "fe_name": "Purpose",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "Some action that the Perceiver_agentive is trying to accomplish by directing their own attention.  'She listened to the music to find out if it was actually written by Satan.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S73",
+                  "fe_name": "Time",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "When the activity of attempting to perceive occurs.",
+                  "source": "framenet"
+                }
+              ]
+            },
+            {
+              "id": "F1.2",
+              "node_id": "N1",
+              "frame": "Part_whole",
+              "trigger": "part",
+              "offset": 10,
+              "extraction_status": "fgd_ok",
+              "source": "FST+FrameNet",
+              "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+              "detected_values": [
+                {
+                  "fe": "Part_prop",
+                  "text": "watched"
+                },
+                {
+                  "fe": "Part",
+                  "text": "part"
+                },
+                {
+                  "fe": "Whole",
+                  "text": "of the competition"
+                }
+              ],
+              "elements": [
+                {
+                  "id": "S49",
+                  "fe_name": "Part",
+                  "fe_type": "core",
+                  "fill_status": "filled",
+                  "observed_text": "part",
+                  "definition": "A Part of a larger Whole.'Sergey had  half of the pizza for breakfast.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S52",
+                  "fe_name": "Whole",
+                  "fe_type": "core",
+                  "fill_status": "filled",
+                  "observed_text": "of the competition",
+                  "definition": "An undivided entity having all its Parts. 'Sergey had  half of the pizza for breakfast.'",
+                  "source": "framenet"
+                }
+              ]
+            },
+            {
+              "id": "F1.3",
+              "node_id": "N1",
+              "frame": "Competition",
+              "trigger": "competition",
+              "offset": 22,
+              "extraction_status": "fgd_ok",
+              "source": "FST+FrameNet",
+              "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+              "detected_values": [
+                {
+                  "fe": "Competition",
+                  "text": "competition"
+                }
+              ],
+              "elements": [
+                {
+                  "id": "S50",
+                  "fe_name": "Competition",
+                  "fe_type": "core",
+                  "fill_status": "filled",
+                  "observed_text": "competition",
+                  "definition": "This FE is used for the name of the competition. 'Jo played in the foosball tournament'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S55",
+                  "fe_name": "Participant_1",
+                  "fe_type": "core",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE identifies the first (or only) participant in a competition. 'Jo played the lottery every day.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S56",
+                  "fe_name": "Participant_2",
+                  "fe_type": "core",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE identifies the second participant in a competition. 'Jo played Leslie at tennis.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S57",
+                  "fe_name": "Participants",
+                  "fe_type": "core",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE is used for plural NP participants in a competition. 'Jo and Leslie played tennis.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S59",
+                  "fe_name": "Degree",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE describes the intensity of competition.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S62",
+                  "fe_name": "Duration",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE is used to describe the length of time over which competition occurs.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S64",
+                  "fe_name": "Manner",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The way the Participants compete.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S66",
+                  "fe_name": "Means",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The action the Participants (or Participant_1) are involved in that constitutes a Competition.  'They played by seeing who could get the ball to the far side of the parking lot.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S68",
+                  "fe_name": "Place",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "Where the event takes place.  A constituent tagged as Place may require annotation on a secondary FE-layer.  'First layer: John's first competition  at Wimbledon astonished the crowd.' 'Second layer: John's first competition  at Wimbledon astonished the crowd.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S70",
+                  "fe_name": "Rank",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE is used for the ranked results of a competition, and is translatable into a numerical value. 'Jo came in third.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S72",
+                  "fe_name": "Score",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE is used for the score in a game. 'The Yankees won the game 2 to 0.' EX: The Yankees won the game by two points.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S74",
+                  "fe_name": "Time",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "The period of time when the Competition occurs.",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S75",
+                  "fe_name": "Venue",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "This FE is for the named venue of a competition, particularly when the place has been built for the purpose of a competition. 'The Mets will play at the ball park on Sunday.' 'The Mets  will play at Shea Stadium tonight.'",
+                  "source": "framenet"
+                }
+              ]
+            },
+            {
+              "id": "F1.4",
+              "node_id": "N1",
+              "frame": "Locale",
+              "trigger": "area",
+              "offset": 53,
+              "extraction_status": "fgd_ok",
+              "source": "FST+FrameNet",
+              "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+              "detected_values": [
+                {
+                  "fe": "Descriptor",
+                  "text": "spectator"
+                },
+                {
+                  "fe": "Locale",
+                  "text": "area"
+                }
+              ],
+              "elements": [
+                {
+                  "id": "S51",
+                  "fe_name": "Locale",
+                  "fe_type": "core",
+                  "fill_status": "filled",
+                  "observed_text": "area",
+                  "definition": "A stable bounded area.  It is typically the designation of the nouns of Locale-derived frames.  'There used to be a forest in that area.'",
+                  "source": "framenet"
+                },
+                {
+                  "id": "S60",
+                  "fe_name": "Relative_location",
+                  "fe_type": "peripheral",
+                  "fill_status": "unfilled",
+                  "observed_text": null,
+                  "definition": "A place that a Locale is located with respect to.  'For some reason, the place next to the lamp was damp.'",
+                  "source": "framenet"
+                }
+              ]
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "newly_supported_old_nodes_or_edges": [],
+      "rejected_summary": {}
+    }
+  ],
+  "reasoning": [
+    {
+      "round": 1,
+      "status": "ok",
+      "call_ids": [
+        "L00002"
+      ],
+      "updates": [
+        {
+          "op": "add",
+          "idea_id": "H1",
+          "status": "applied",
+          "cited": [
+            "N0"
+          ],
+          "new_evidence": []
+        }
+      ],
+      "next_action": {
+        "node_id": "N0",
+        "relation": "HasSubEvent",
+        "idea_id": "H1",
+        "purpose": "Look for possible spectator activity without guessing the match or date."
+      },
+      "lookup": [],
+      "input_bytes": 1795,
+      "omitted_fes": 37,
+      "stop_reason": null
+    },
+    {
+      "round": 2,
+      "status": "ok",
+      "call_ids": [
+        "L00004"
+      ],
+      "updates": [
+        {
+          "op": "refine",
+          "idea_id": "H1",
+          "status": "applied",
+          "cited": [
+            "N1"
+          ],
+          "new_evidence": [
+            "N1"
+          ]
+        }
+      ],
+      "next_action": null,
+      "lookup": [],
+      "input_bytes": 2583,
+      "omitted_fes": 18,
+      "stop_reason": "No independent record or viewpoint is provided."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "H1",
+      "hypothesis": "A may know details of an event they personally attended.",
+      "need": "Look for an independently checkable description of what A could observe from their viewing position.",
+      "status": "active",
+      "parents": [],
+      "source_refs": [
+        "N0",
+        "N1"
+      ],
+      "conditions": [
+        "If this possible event or state occurred: A watched part of the competition from the spectator area."
+      ],
+      "updated": 2
+    }
+  ],
+  "knowledge_candidates": [],
+  "outcome": {
+    "stop_reason": "reasoning_stop",
+    "engineering_completed": true,
+    "discovery_found": true,
+    "target_ready": false
+  }
+}

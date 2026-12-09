@@ -1,0 +1,585 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "5ef811ab15f24c159f2196dc4f03287d",
+    "code_revision": "6c3a99ab875588cebd21dffb062ace061af4331e",
+    "started_at": "2026-12-09T06:59:25.227689+00:00",
+    "finished_at": "2026-12-09T06:59:27.734038+00:00",
+    "mode": "scripted_adapter_real_local_fgd",
+    "config_hash": "bac5a9d8460af96ab6cd19ee5ce04cba0462ec5030a8bd653f5440b0b074d26d",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "5e0bf79554ca9a46fd2a0514d0931d2468202d12dc95685586500d2c6b368121",
+    "seed": 42,
+    "model": null,
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 13.706943499972112,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "car",
+  "claim": "我之前买过一辆二手车。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A previously bought a used car.",
+        "kind": "situation",
+        "x": "A",
+        "others": [],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_ok",
+        "frame_observation_ids": [
+          "F0.1",
+          "F0.2"
+        ]
+      }
+    ],
+    "edges": [],
+    "slots": [
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Goods",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "a used car",
+        "definition": "The FE Goods is anything (including labor or time, for example) which is exchanged for Money in a transaction.  ' Only one winner purchased the paintings'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Vehicle",
+        "fe": "Vehicle",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "car",
+        "definition": "Vehicle is the transportation device that the human beings use to travel.This FE is incorporated into each LU in this frame.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "filled",
+        "value": "previously",
+        "definition": "When the event occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Buyer",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Buyer wants the Goods and offers Money to a Seller in exchange for them. 'Jess bought a coat.' 'Lee bought a textbook from Abby.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Any description of the purchasing event which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). It may also indicate salient characteristics of the Buyer that affect the action (presumptuously, coldly, deliberately, eagerly, carefully). 'She gleefully bought the rock.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Vehicle",
+        "fe": "Descriptor",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies a characteristic or description of the Vehicle.  'Kim drove a  used car.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Means by which a commercial transaction occurs. ' Will they allow you to purchase by check? '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S7",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Vehicle",
+        "fe": "Itinerary",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The frame element tells about the time and route of the service of the transportation device. 'You must take the midnight train to get there by tomorrow noon.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S8",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Money",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Money is the thing given in exchange for Goods in a transaction. 'Sam bought the car for $12,000.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S9",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Vehicle",
+        "fe": "Possessor",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This Frame Element denotes the Possessor of the Vehicle. 'His car crashed into a tree'.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S10",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Where the event takes place.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S11",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Vehicle",
+        "fe": "Use",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The task which the Vehicle is put to.  Normally, this includes the transportation of some kind.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S12",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Purpose for which an intentional act is performed.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S13",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Rate",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "In some cases, price or payment is described per unit of Goods. ' Jon bought some expensive apples at five dollars a pound! '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S14",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Seller",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Seller has possession of the Goods and exchanges them for Money from a Buyer. 'Most of my audio equipment, I purchased from a department store near my apartment.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S15",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Commerce_buy",
+        "fe": "Unit",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE is any unit in which goods or services can be measured. Generally, it occurs in a by-PP.  'Lee buys potatoes by the pound. '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S16",
+        "node_id": "N0",
+        "step": 0
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "head_roles_or_scope",
+        "oReact": "head_roles_or_scope",
+        "oWant": "head_roles_or_scope",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Commerce_buy",
+          "trigger": "bought",
+          "offset": 13,
+          "values": [
+            {
+              "fe": "Time",
+              "text": "previously"
+            },
+            {
+              "fe": "Goods",
+              "text": "a used car"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 2,
+          "frame": "Vehicle",
+          "trigger": "car",
+          "offset": 27,
+          "values": [
+            {
+              "fe": "Vehicle",
+              "text": "car"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 2.4239379999926314,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 307,
+    "output_tokens": 48,
+    "total_tokens": 355,
+    "elapsed_seconds": 0.0005304999649524689,
+    "succeeded": 1,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 1,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 2.4239379999926314
+  },
+  "claim_input": {
+    "original_claim": "我之前买过一辆二手车。",
+    "semantic_text": "A previously bought a used car.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_ok",
+      "observations": [
+        {
+          "id": "F0.1",
+          "node_id": "N0",
+          "frame": "Commerce_buy",
+          "trigger": "bought",
+          "offset": 13,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Time",
+              "text": "previously"
+            },
+            {
+              "fe": "Goods",
+              "text": "a used car"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S1",
+              "fe_name": "Goods",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "a used car",
+              "definition": "The FE Goods is anything (including labor or time, for example) which is exchanged for Money in a transaction.  ' Only one winner purchased the paintings'",
+              "source": "framenet"
+            },
+            {
+              "id": "S3",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "filled",
+              "observed_text": "previously",
+              "definition": "When the event occurs.",
+              "source": "framenet"
+            },
+            {
+              "id": "S4",
+              "fe_name": "Buyer",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Buyer wants the Goods and offers Money to a Seller in exchange for them. 'Jess bought a coat.' 'Lee bought a textbook from Abby.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S5",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Any description of the purchasing event which is not covered by more specific FEs, including secondary effects (quietly, loudly), and general descriptions comparing events (the same way). It may also indicate salient characteristics of the Buyer that affect the action (presumptuously, coldly, deliberately, eagerly, carefully). 'She gleefully bought the rock.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S7",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Means by which a commercial transaction occurs. ' Will they allow you to purchase by check? '",
+              "source": "framenet"
+            },
+            {
+              "id": "S9",
+              "fe_name": "Money",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Money is the thing given in exchange for Goods in a transaction. 'Sam bought the car for $12,000.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S11",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Where the event takes place.",
+              "source": "framenet"
+            },
+            {
+              "id": "S13",
+              "fe_name": "Purpose",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Purpose for which an intentional act is performed.",
+              "source": "framenet"
+            },
+            {
+              "id": "S14",
+              "fe_name": "Rate",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "In some cases, price or payment is described per unit of Goods. ' Jon bought some expensive apples at five dollars a pound! '",
+              "source": "framenet"
+            },
+            {
+              "id": "S15",
+              "fe_name": "Seller",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Seller has possession of the Goods and exchanges them for Money from a Buyer. 'Most of my audio equipment, I purchased from a department store near my apartment.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S16",
+              "fe_name": "Unit",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE is any unit in which goods or services can be measured. Generally, it occurs in a by-PP.  'Lee buys potatoes by the pound. '",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.2",
+          "node_id": "N0",
+          "frame": "Vehicle",
+          "trigger": "car",
+          "offset": 27,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Vehicle",
+              "text": "car"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S2",
+              "fe_name": "Vehicle",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "car",
+              "definition": "Vehicle is the transportation device that the human beings use to travel.This FE is incorporated into each LU in this frame.",
+              "source": "framenet"
+            },
+            {
+              "id": "S6",
+              "fe_name": "Descriptor",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies a characteristic or description of the Vehicle.  'Kim drove a  used car.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S8",
+              "fe_name": "Itinerary",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The frame element tells about the time and route of the service of the transportation device. 'You must take the midnight train to get there by tomorrow noon.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S10",
+              "fe_name": "Possessor",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This Frame Element denotes the Possessor of the Vehicle. 'His car crashed into a tree'.",
+              "source": "framenet"
+            },
+            {
+              "id": "S12",
+              "fe_name": "Use",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The task which the Vehicle is put to.  Normally, this includes the transportation of some kind.",
+              "source": "framenet"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "semantic_deltas": []
+}

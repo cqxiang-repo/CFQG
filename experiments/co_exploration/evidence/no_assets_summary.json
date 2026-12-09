@@ -1,0 +1,148 @@
+[
+  {
+    "case": "school",
+    "completed": true,
+    "nodes": 3,
+    "usage": {
+      "model_calls": 6,
+      "input_tokens": 5027,
+      "output_tokens": 801,
+      "total_tokens": 5828,
+      "elapsed_seconds": 0.0015778999077156186,
+      "succeeded": 6,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 6,
+      "budget_overrun": false,
+      "expansions": 2,
+      "attempted_expansions": 2,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable",
+      "fgd_unavailable",
+      "fgd_unavailable"
+    ]
+  },
+  {
+    "case": "car",
+    "completed": true,
+    "nodes": 4,
+    "usage": {
+      "model_calls": 6,
+      "input_tokens": 4982,
+      "output_tokens": 766,
+      "total_tokens": 5748,
+      "elapsed_seconds": 0.000852899975143373,
+      "succeeded": 6,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 6,
+      "budget_overrun": false,
+      "expansions": 2,
+      "attempted_expansions": 2,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable",
+      "fgd_unavailable",
+      "fgd_unavailable",
+      "fgd_unavailable"
+    ]
+  },
+  {
+    "case": "match",
+    "completed": true,
+    "nodes": 2,
+    "usage": {
+      "model_calls": 4,
+      "input_tokens": 2847,
+      "output_tokens": 397,
+      "total_tokens": 3244,
+      "elapsed_seconds": 0.0005422001704573631,
+      "succeeded": 4,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 4,
+      "budget_overrun": false,
+      "expansions": 1,
+      "attempted_expansions": 1,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable",
+      "fgd_unavailable"
+    ]
+  },
+  {
+    "case": "assist",
+    "completed": true,
+    "nodes": 2,
+    "usage": {
+      "model_calls": 4,
+      "input_tokens": 2851,
+      "output_tokens": 363,
+      "total_tokens": 3214,
+      "elapsed_seconds": 0.0006959001766517758,
+      "succeeded": 4,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 4,
+      "budget_overrun": false,
+      "expansions": 1,
+      "attempted_expansions": 1,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable",
+      "fgd_unavailable"
+    ]
+  },
+  {
+    "case": "modal",
+    "completed": true,
+    "nodes": 2,
+    "usage": {
+      "model_calls": 4,
+      "input_tokens": 2805,
+      "output_tokens": 420,
+      "total_tokens": 3225,
+      "elapsed_seconds": 0.0006473999237641692,
+      "succeeded": 4,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 4,
+      "budget_overrun": false,
+      "expansions": 1,
+      "attempted_expansions": 1,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable",
+      "fgd_unavailable"
+    ]
+  },
+  {
+    "case": "negation",
+    "completed": true,
+    "nodes": 1,
+    "usage": {
+      "model_calls": 2,
+      "input_tokens": 1006,
+      "output_tokens": 100,
+      "total_tokens": 1106,
+      "elapsed_seconds": 0.0002801999216899276,
+      "succeeded": 2,
+      "failed": 0,
+      "retry_calls": 0,
+      "estimated_calls": 2,
+      "budget_overrun": false,
+      "expansions": 0,
+      "attempted_expansions": 0,
+      "local_fgd_seconds": 0.0
+    },
+    "fgd_statuses": [
+      "fgd_unavailable"
+    ]
+  }
+]

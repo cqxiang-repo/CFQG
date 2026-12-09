@@ -1,0 +1,715 @@
+{
+  "manifest": {
+    "schema_version": "semantic-coexploration-v1",
+    "run_id": "28fc97e4289944a7a1c00dd6aed9e2ec",
+    "code_revision": "6c3a99ab875588cebd21dffb062ace061af4331e",
+    "started_at": "2026-12-09T06:58:49.599117+00:00",
+    "finished_at": "2026-12-09T06:59:25.222471+00:00",
+    "mode": "scripted_adapter_real_local_fgd",
+    "config_hash": "bac5a9d8460af96ab6cd19ee5ce04cba0462ec5030a8bd653f5440b0b074d26d",
+    "registry_hash": "1fa8e9405347bdb0d94ed68a41b57ea060792224dbb5eaa0bb35f925dc283d49",
+    "prompt_version": "semantic-coexploration-v1",
+    "prompt_hash": "5e0bf79554ca9a46fd2a0514d0931d2468202d12dc95685586500d2c6b368121",
+    "seed": 42,
+    "model": null,
+    "provider": null,
+    "fgd": {
+      "mode": "real_local",
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+      "remote_fallback": false,
+      "setup_seconds": 13.706943499972112,
+      "reason": null,
+      "policy": "eager_all"
+    }
+  },
+  "claim_id": "school",
+  "claim": "我是你的小学同学。",
+  "status": "completed",
+  "analysis_status": "ok",
+  "graph": {
+    "root_id": "N0",
+    "nodes": [
+      {
+        "id": "N0",
+        "text": "A and B were elementary school classmates.",
+        "kind": "situation",
+        "x": "A",
+        "others": [
+          "B"
+        ],
+        "depth": 0,
+        "origin": "claim",
+        "epistemic_status": "claim_asserted",
+        "step": 0,
+        "context": [],
+        "fgd_status": "fgd_ok",
+        "frame_observation_ids": [
+          "F0.1",
+          "F0.2"
+        ]
+      }
+    ],
+    "edges": [],
+    "slots": [
+      {
+        "detection": 1,
+        "frame": "Aggregate",
+        "fe": "Aggregate",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "school",
+        "definition": "This FE identifies the collection of entities that are the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S1",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Student",
+        "fe_type": "core",
+        "fill_status": "filled",
+        "value": "classmates",
+        "definition": "One who is instructed by a Teacher in skills or knowledge.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S2",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Level",
+        "fe_type": "peripheral",
+        "fill_status": "filled",
+        "value": "elementary school",
+        "definition": "This FE identifies the Level of a student in his/her education. This is  distinct from the goal or qualification towards which a student is working (Qualification ). 'a graduate student ' 'a fourth grade student ' The above are both Levels, in contrast to: 'a doctoral Student ' 'an MA Student '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S3",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 1,
+        "frame": "Aggregate",
+        "fe": "Individuals",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "This FE identifies the people or things that form  the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S4",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Course",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "FN: a program of lectures or other matter dealing with a subject",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S5",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Fact",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "A piece of information that the Student is informed of by the Teacher.  'When I was two she taught me that a quarter was 25 cents and a dime was 10 cents.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S6",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Institution",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "An educational establishment, such as a school or college.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S7",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Material",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Educational Material, such as books, tapes, or videos, used by a Teacher or a Student to acquire skills or knowledge.  'All employees have received a booklet INSTRUCTING them on how to report ` anything from unwanted touching and uncalled-for blue jokes to overt demands for sexual favours . \"'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S8",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Precept",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "A guideline for correct behavior. In most cases, this concerns morally or socially desirable actions.  'My brother taught me not to be mean to guys when I'm not interested in them.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S9",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Qualification",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "A formal Qualification such as an academic degree or a certificate for which a student is aiming.   'She's Studying for a Master's degree' 'She's an MA Student'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S10",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Role",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "A role, typically professional or vocational,  that the Student is meant to be able to fill as a result of their training.  ' When his father died he went to live with an uncle in Ka'u who trained him as a warrior during his teenage years'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S11",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Skill",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "An action which the Student is able to perform as a result of instruction.   'Taut with worry, Dad taught us how to drive. '",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S12",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Subject",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The area of knowledge or skill which is taught by a Teacher or to a Student.  'She's a French Teacher'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S13",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Teacher",
+        "fe_type": "core",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "One who instructs a Student in some area of knowledge or skill.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S14",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Degree",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Degree to which event occurs",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S15",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Duration",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The amount of time for which a state holds or a process is ongoing.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S16",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Manner",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "Manner of performing an action",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S17",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Means",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "An intentional action performed by the actor (Student or Teacher depending on the profiling of particular words) that lets them achieve the instruction or learning they are attempting.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S18",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Place",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The Place is the location within which the teaching takes place.  <!--Consider whether a possible Place phrase is really where the training took place or is rather part of a description of the Institution. -->",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S19",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Purpose",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The state-of-affairs that the Teacher hopes to bring about by teaching.  'I teach so that I can see the little light-bulb light up.'",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S20",
+        "node_id": "N0",
+        "step": 0
+      },
+      {
+        "detection": 2,
+        "frame": "Education_teaching",
+        "fe": "Time",
+        "fe_type": "peripheral",
+        "fill_status": "unfilled",
+        "value": null,
+        "definition": "The time when the teaching occurs.",
+        "source": "framenet",
+        "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+        "id": "S21",
+        "node_id": "N0",
+        "step": 0
+      }
+    ],
+    "eligibility": {
+      "N0": {
+        "AtLocation": "head_kind",
+        "CapableOf": "head_kind",
+        "Causes": "eligible",
+        "Desires": "head_kind",
+        "HasProperty": "head_kind",
+        "HasSubEvent": "eligible",
+        "HinderedBy": "eligible",
+        "MadeUpOf": "head_kind",
+        "NotDesires": "head_kind",
+        "ObjectUse": "head_kind",
+        "isAfter": "eligible",
+        "isBefore": "eligible",
+        "isFilledBy": "filler_only",
+        "oEffect": "eligible",
+        "oReact": "eligible",
+        "oWant": "eligible",
+        "xAttr": "eligible",
+        "xEffect": "eligible",
+        "xIntent": "eligible",
+        "xNeed": "eligible",
+        "xReact": "eligible",
+        "xReason": "eligible",
+        "xWant": "eligible"
+      }
+    }
+  },
+  "actions": [],
+  "fgd": [
+    {
+      "status": "fgd_ok",
+      "frames": [
+        {
+          "detection": 1,
+          "frame": "Aggregate",
+          "trigger": "school",
+          "offset": 24,
+          "values": [
+            {
+              "fe": "Aggregate_property",
+              "text": "elementary"
+            },
+            {
+              "fe": "Aggregate",
+              "text": "school"
+            }
+          ],
+          "values_available": true
+        },
+        {
+          "detection": 2,
+          "frame": "Education_teaching",
+          "trigger": "classmates",
+          "offset": 31,
+          "values": [
+            {
+              "fe": "Level",
+              "text": "elementary school"
+            },
+            {
+              "fe": "Student",
+              "text": "classmates"
+            }
+          ],
+          "values_available": true
+        }
+      ],
+      "errors": [],
+      "cached": false,
+      "truncated_count": 0,
+      "seconds": 21.852652100031264,
+      "node_id": "N0",
+      "slot_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "S9",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21"
+      ],
+      "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6"
+    }
+  ],
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 53,
+    "total_tokens": 357,
+    "elapsed_seconds": 0.0008092999923974276,
+    "succeeded": 1,
+    "failed": 0,
+    "retry_calls": 0,
+    "estimated_calls": 1,
+    "budget_overrun": false,
+    "expansions": 0,
+    "attempted_expansions": 0,
+    "local_fgd_seconds": 21.852652100031264
+  },
+  "claim_input": {
+    "original_claim": "我是你的小学同学。",
+    "semantic_text": "A and B were elementary school classmates.",
+    "role_legend": {
+      "A": "claimant",
+      "B": "verifier"
+    },
+    "provided_context": ""
+  },
+  "frame_annotations": {
+    "N0": {
+      "node_id": "N0",
+      "status": "fgd_ok",
+      "observations": [
+        {
+          "id": "F0.1",
+          "node_id": "N0",
+          "frame": "Aggregate",
+          "trigger": "school",
+          "offset": 24,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Aggregate_property",
+              "text": "elementary"
+            },
+            {
+              "fe": "Aggregate",
+              "text": "school"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S1",
+              "fe_name": "Aggregate",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "school",
+              "definition": "This FE identifies the collection of entities that are the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S4",
+              "fe_name": "Individuals",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "This FE identifies the people or things that form  the Aggregate. 'A crowd of hoodlums filled the plaza.'",
+              "source": "framenet"
+            }
+          ]
+        },
+        {
+          "id": "F0.2",
+          "node_id": "N0",
+          "frame": "Education_teaching",
+          "trigger": "classmates",
+          "offset": 31,
+          "extraction_status": "fgd_ok",
+          "source": "FST+FrameNet",
+          "model_version": "4375b9238aee5e78fd6083c73d91c90fe97d52050ba5aa0534c6c4bdc4aaf0d6",
+          "detected_values": [
+            {
+              "fe": "Level",
+              "text": "elementary school"
+            },
+            {
+              "fe": "Student",
+              "text": "classmates"
+            }
+          ],
+          "elements": [
+            {
+              "id": "S2",
+              "fe_name": "Student",
+              "fe_type": "core",
+              "fill_status": "filled",
+              "observed_text": "classmates",
+              "definition": "One who is instructed by a Teacher in skills or knowledge.",
+              "source": "framenet"
+            },
+            {
+              "id": "S3",
+              "fe_name": "Level",
+              "fe_type": "peripheral",
+              "fill_status": "filled",
+              "observed_text": "elementary school",
+              "definition": "This FE identifies the Level of a student in his/her education. This is  distinct from the goal or qualification towards which a student is working (Qualification ). 'a graduate student ' 'a fourth grade student ' The above are both Levels, in contrast to: 'a doctoral Student ' 'an MA Student '",
+              "source": "framenet"
+            },
+            {
+              "id": "S5",
+              "fe_name": "Course",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "FN: a program of lectures or other matter dealing with a subject",
+              "source": "framenet"
+            },
+            {
+              "id": "S6",
+              "fe_name": "Fact",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "A piece of information that the Student is informed of by the Teacher.  'When I was two she taught me that a quarter was 25 cents and a dime was 10 cents.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S7",
+              "fe_name": "Institution",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "An educational establishment, such as a school or college.",
+              "source": "framenet"
+            },
+            {
+              "id": "S8",
+              "fe_name": "Material",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Educational Material, such as books, tapes, or videos, used by a Teacher or a Student to acquire skills or knowledge.  'All employees have received a booklet INSTRUCTING them on how to report ` anything from unwanted touching and uncalled-for blue jokes to overt demands for sexual favours . \"'",
+              "source": "framenet"
+            },
+            {
+              "id": "S9",
+              "fe_name": "Precept",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "A guideline for correct behavior. In most cases, this concerns morally or socially desirable actions.  'My brother taught me not to be mean to guys when I'm not interested in them.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S10",
+              "fe_name": "Qualification",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "A formal Qualification such as an academic degree or a certificate for which a student is aiming.   'She's Studying for a Master's degree' 'She's an MA Student'",
+              "source": "framenet"
+            },
+            {
+              "id": "S11",
+              "fe_name": "Role",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "A role, typically professional or vocational,  that the Student is meant to be able to fill as a result of their training.  ' When his father died he went to live with an uncle in Ka'u who trained him as a warrior during his teenage years'",
+              "source": "framenet"
+            },
+            {
+              "id": "S12",
+              "fe_name": "Skill",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "An action which the Student is able to perform as a result of instruction.   'Taut with worry, Dad taught us how to drive. '",
+              "source": "framenet"
+            },
+            {
+              "id": "S13",
+              "fe_name": "Subject",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The area of knowledge or skill which is taught by a Teacher or to a Student.  'She's a French Teacher'",
+              "source": "framenet"
+            },
+            {
+              "id": "S14",
+              "fe_name": "Teacher",
+              "fe_type": "core",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "One who instructs a Student in some area of knowledge or skill.",
+              "source": "framenet"
+            },
+            {
+              "id": "S15",
+              "fe_name": "Degree",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Degree to which event occurs",
+              "source": "framenet"
+            },
+            {
+              "id": "S16",
+              "fe_name": "Duration",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The amount of time for which a state holds or a process is ongoing.",
+              "source": "framenet"
+            },
+            {
+              "id": "S17",
+              "fe_name": "Manner",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "Manner of performing an action",
+              "source": "framenet"
+            },
+            {
+              "id": "S18",
+              "fe_name": "Means",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "An intentional action performed by the actor (Student or Teacher depending on the profiling of particular words) that lets them achieve the instruction or learning they are attempting.",
+              "source": "framenet"
+            },
+            {
+              "id": "S19",
+              "fe_name": "Place",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The Place is the location within which the teaching takes place.  <!--Consider whether a possible Place phrase is really where the training took place or is rather part of a description of the Institution. -->",
+              "source": "framenet"
+            },
+            {
+              "id": "S20",
+              "fe_name": "Purpose",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The state-of-affairs that the Teacher hopes to bring about by teaching.  'I teach so that I can see the little light-bulb light up.'",
+              "source": "framenet"
+            },
+            {
+              "id": "S21",
+              "fe_name": "Time",
+              "fe_type": "peripheral",
+              "fill_status": "unfilled",
+              "observed_text": null,
+              "definition": "The time when the teaching occurs.",
+              "source": "framenet"
+            }
+          ]
+        }
+      ],
+      "errors": []
+    }
+  },
+  "semantic_deltas": []
+}
