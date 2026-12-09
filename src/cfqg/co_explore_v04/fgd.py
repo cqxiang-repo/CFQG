@@ -66,8 +66,9 @@ class LocalFGD:
         except Exception as exc:
             status = "fgd_error"
             errors.append(f"{type(exc).__name__}: {exc}")
-        result = dict(status=status, frames=frames, slots=slots[:limit], errors=errors, cached=False,
-                      truncated_count=max(0, len(slots) - limit), seconds=perf_counter() - start)
+        saved = slots if limit is None else slots[:limit]
+        result = dict(status=status, frames=frames, slots=saved, errors=errors, cached=False,
+                      truncated_count=len(slots) - len(saved), seconds=perf_counter() - start)
         self.cache[key] = result
         return result
 

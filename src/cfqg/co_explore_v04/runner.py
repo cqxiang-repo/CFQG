@@ -64,11 +64,7 @@ class SemanticRun:
             self.trace.event("analysis_stopped", status=self.analysis_status, call_ids=ids, reason=draft)
             self.save()
             return False
-        root = self.graph.add_root(draft)
-        self.status, self.analysis_status = "ready", "ok"
-        self.trace.event("claim_initialized", node_id=root.id, call_ids=ids)
-        if self.config.fgd.mode in {"root_only", "eager_all"}:
-            self.ensure_fgd(root.id, advance=False)
+        root = self._initialize_root(draft, ids)
         if draft.episodes is not None and (root.kind == "state" or draft.episodes != []):
             if root.kind != "state" or not isinstance(draft.episodes, list):
                 self.trace.event("inline_episodes_ignored", node_id=root.id, reason="invalid inline episodes envelope")
@@ -83,6 +79,17 @@ class SemanticRun:
         self.save()
         return True
 
+    def _initialize_root(self, draft, call_ids):
+        root = self.graph.add_root(draft)
+        self.status, self.analysis_status = "ready", "ok"
+        self.trace.event("claim_initialized", node_id=root.id, call_ids=call_ids)
+        if self.config.fgd.mode in {"root_only", "eager_all"}:
+            self.ensure_fgd(root.id, advance=False)
+        return root
+
+    def fgd_slot_limit(self):
+        return self.config.fgd.max_slots_per_node
+
     def ensure_fgd(self, node_id, *, advance=True):
         if node_id in self._fgd_nodes:
             return self._fgd_nodes[node_id]
@@ -92,7 +99,7 @@ class SemanticRun:
         started = perf_counter()
         self.trace.event("local_fgd_started", node_id=node_id, mode=self.local.mode)
         try:
-            result = self.local.extract(node.text, self.config.fgd.max_slots_per_node)
+            result = self.local.extract(node.text, self.fgd_slot_limit())
         except KeyboardInterrupt:
             event = dict(node_id=node_id, status="fgd_interrupted", frames=[], slot_ids=[], cached=False,
                          model_version=self.local.version, errors=[], truncated_count=0, seconds=perf_counter() - started)
